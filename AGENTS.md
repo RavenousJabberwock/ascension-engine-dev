@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Ascension Engine game code lives in `src/game/`: `engine/` (types, fixed-timestep loop), `state/` (observable store), `components/` (React shell). The loop and store are framework-agnostic; React binds via `useSyncExternalStore` — keeps game logic testable and decoupled from rendering.
+
