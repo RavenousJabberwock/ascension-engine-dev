@@ -7,6 +7,9 @@ import races from "./data/races.json";
 import items from "./data/items.json";
 import events from "./data/events.json";
 import tiles from "./data/tiles.json";
+import backgrounds from "./data/backgrounds.json";
+import classes from "./data/classes.json";
+import traits from "./data/traits.json";
 
 let bootstrapped = false;
 
@@ -17,4 +20,7 @@ export function bootstrapRegistries(): void {
   registries.load("items", items as RegistryEntry[]);
   registries.load("events", events as RegistryEntry[]);
   registries.load("tiles", tiles as RegistryEntry[]);
+  registries.load("backgrounds", backgrounds as RegistryEntry[]);
+  registries.load("classes", classes as RegistryEntry[]);
+  registries.load("traits", traits as RegistryEntry[]);
 }

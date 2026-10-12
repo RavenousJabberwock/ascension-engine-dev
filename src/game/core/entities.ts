@@ -53,6 +53,11 @@ export interface Character {
   psyche: Psyche;
   /** Organically unlocked role paths (Monarch, Dictator, Holy Figure...). */
   rolePaths: string[];
+  backgroundId: string | null;
+  /** Class progress by class id; "mastered" unlocks prestige/exclusive classes. */
+  classes: Record<string, { level: number; mastered: boolean }>;
+  /** One starting bonus trait, plus an optional extra bonus paired with a flaw. */
+  traitIds: TraitId[];
   statusEffects: StatusEffect[];
   /** Independent recall anchor (Spec §5): a world node id, set per character. */
   recallAnchorId: string | null;
@@ -109,6 +114,9 @@ export function createCharacter(partial: Partial<Character> & { name: string }):
       morale: 80,
     },
     rolePaths: [],
+    backgroundId: null,
+    classes: {},
+    traitIds: [],
     statusEffects: [],
     recallAnchorId: null,
     kinship: { parentIds: [], childIds: [], spouseIds: [], siblingIds: [] },
