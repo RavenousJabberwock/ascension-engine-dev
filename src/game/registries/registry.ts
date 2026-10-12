@@ -1,0 +1,67 @@
+/**
+ * Ascension Engine — extensible JSON registry architecture (Spec §7).
+ * All game content (races, items, events, tiles, laws) lives in raw JSON
+ * registries. Mods inject extra JSON or script hooks at runtime without
+ * recompiling the core.
+ */
+
+export type RegistryKind = "races" | "items" | "events" | "tiles" | "successionLaws" | "skills";
+
+export interface RegistryEntry {
+  id: string;
+  name: string;
+  [key: string]: unknown;
+}
+
+type RegistryData = Record<RegistryKind, Record<string, RegistryEntry>>;
+
+/** Script hook: a mod-supplied function mutating game logic dynamically. */
+export interface ModHook {
+  id: string;
+  /** Lifecycle event names, e.g. "onDayTick", "onCombatStart", "onCraft". */
+  event: string;
+  handler: (context: unknown) => void;
+}
+
+class RegistryManager {
+  private data: RegistryData = {
+    races: {},
+    items: {},
+    events: {},
+    tiles: {},
+    successionLaws: {},
+    skills: {},
+  };
+  private hooks: ModHook[] = [];
+
+  load(kind: RegistryKind, entries: RegistryEntry[]): void {
+    for (const entry of entries) this.data[kind][entry.id] = entry;
+  }
+
+  get<T extends RegistryEntry>(kind: RegistryKind, id: string): T | undefined {
+    return this.data[kind][id] as T | undefined;
+  }
+
+  all<T extends RegistryEntry>(kind: RegistryKind): T[] {
+    return Object.values(this.data[kind]) as T[];
+  }
+
+  /** Mod injection point: merge arbitrary JSON content into a registry. */
+  injectJson(kind: RegistryKind, json: string): void {
+    const parsed = JSON.parse(json) as RegistryEntry[];
+    this.load(kind, parsed);
+  }
+
+  /** Mod injection point: register a raw script hook. */
+  registerHook(hook: ModHook): void {
+    this.hooks.push(hook);
+  }
+
+  runHooks(event: string, context: unknown): void {
+    for (const hook of this.hooks) {
+      if (hook.event === event) hook.handler(context);
+    }
+  }
+}
+
+export const registries = new RegistryManager();

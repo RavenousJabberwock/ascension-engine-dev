@@ -1,0 +1,7 @@
+[
+  { "id": "plains", "name": "Plains", "traversalCost": 1, "encounterChance": 0.05 },
+  { "id": "forest", "name": "Forest", "traversalCost": 2, "encounterChance": 0.12 },
+  { "id": "mountain", "name": "Mountain", "traversalCost": 4, "encounterChance": 0.08 },
+  { "id": "swamp", "name": "Swamp", "traversalCost": 3, "encounterChance": 0.15 },
+  { "id": "road", "name": "Road", "traversalCost": 1, "encounterChance": 0.03 }
+]
