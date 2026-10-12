@@ -5,7 +5,16 @@
  * recompiling the core.
  */
 
-export type RegistryKind = "races" | "items" | "events" | "tiles" | "successionLaws" | "skills";
+export type RegistryKind =
+  | "races"
+  | "items"
+  | "events"
+  | "tiles"
+  | "successionLaws"
+  | "skills"
+  | "backgrounds"
+  | "classes"
+  | "traits";
 
 export interface RegistryEntry {
   id: string;
@@ -31,6 +40,9 @@ class RegistryManager {
     tiles: {},
     successionLaws: {},
     skills: {},
+    backgrounds: {},
+    classes: {},
+    traits: {},
   };
   private hooks: ModHook[] = [];
 

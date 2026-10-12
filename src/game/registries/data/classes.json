@@ -1,0 +1,33 @@
+[
+  { "id": "warrior", "name": "Warrior", "tier": "base", "primary": ["might", "vitality"], "description": "Front-line fighter." },
+  { "id": "ranger", "name": "Ranger", "tier": "base", "primary": ["agility", "willpower"], "description": "Wilderness archer and tracker." },
+  { "id": "rogue", "name": "Rogue", "tier": "base", "primary": ["agility", "intellect"], "description": "Stealth, locks, and knives." },
+  { "id": "mage", "name": "Mage", "tier": "base", "primary": ["intellect", "willpower"], "description": "Scholar of the arcane." },
+  { "id": "cleric", "name": "Cleric", "tier": "base", "primary": ["willpower", "charisma"], "description": "Divine healer and warder." },
+  { "id": "druid", "name": "Druid", "tier": "base", "primary": ["willpower", "vitality"], "description": "Shaper of nature's power." },
+  { "id": "bard", "name": "Bard", "tier": "base", "primary": ["charisma", "agility"], "description": "Inspiring performer." },
+  { "id": "monk", "name": "Monk", "tier": "base", "primary": ["agility", "willpower"], "description": "Disciplined unarmed fighter." },
+  { "id": "alchemist", "name": "Alchemist", "tier": "base", "primary": ["intellect", "vitality"], "description": "Brewer of potions and reagents." },
+  { "id": "biomancer", "name": "Biomancer", "tier": "base", "primary": ["intellect", "willpower"], "description": "Manipulator of living flesh." },
+  { "id": "artisan", "name": "Artisan", "tier": "base", "primary": ["intellect", "might"], "description": "Crafter of arms, tools and goods." },
+  { "id": "merchant", "name": "Merchant", "tier": "base", "primary": ["charisma", "intellect"], "description": "Trader and negotiator." },
+  { "id": "diplomat", "name": "Diplomat", "tier": "base", "primary": ["charisma", "willpower"], "description": "Speaker, envoy and schemer." },
+  { "id": "tamer", "name": "Beast Tamer", "tier": "base", "primary": ["charisma", "willpower"], "description": "Bonds with and commands creatures." },
+  { "id": "servant", "name": "Servant", "tier": "base", "primary": ["vitality", "charisma"], "description": "Household management and service." },
+  { "id": "necromancer", "name": "Necromancer", "tier": "base", "primary": ["intellect", "willpower"], "description": "Commander of the dead." },
+
+  { "id": "paladin", "name": "Paladin", "tier": "prestige", "requires": { "classes": { "warrior": "mastered", "cleric": "mastered" } }, "description": "Holy knight. Unlocks after mastering Warrior and Cleric." },
+  { "id": "spellblade", "name": "Spellblade", "tier": "prestige", "requires": { "classes": { "warrior": "mastered", "mage": "mastered" } }, "description": "Blends steel and sorcery." },
+  { "id": "assassin", "name": "Assassin", "tier": "prestige", "requires": { "classes": { "rogue": "mastered" } }, "description": "Master of the killing blow." },
+  { "id": "archmage", "name": "Archmage", "tier": "prestige", "requires": { "classes": { "mage": "mastered" } }, "description": "Pinnacle of arcane study." },
+  { "id": "fleshweaver", "name": "Fleshweaver", "tier": "prestige", "requires": { "classes": { "biomancer": "mastered", "alchemist": "mastered" } }, "description": "Advanced grafting and rewriting." },
+  { "id": "warlord", "name": "Warlord", "tier": "prestige", "requires": { "classes": { "warrior": "mastered", "diplomat": "mastered" } }, "description": "Commander of armies." },
+  { "id": "trade-baron", "name": "Trade Baron", "tier": "prestige", "requires": { "classes": { "merchant": "mastered" } }, "description": "Controls markets and routes." },
+  { "id": "lich", "name": "Lich", "tier": "prestige", "requires": { "classes": { "necromancer": "mastered", "mage": "mastered" } }, "description": "Transcends death through phylactery." },
+
+  { "id": "monarch", "name": "Monarch", "tier": "exclusive", "requires": { "rolePath": "monarch" }, "unique": true, "description": "Sole sovereign of a realm. Only one may hold it per realm." },
+  { "id": "high-priest", "name": "Holy Figure", "tier": "exclusive", "requires": { "rolePath": "holy-figure" }, "unique": true, "description": "Living voice of a faith." },
+  { "id": "guildmaster", "name": "Thieves' Guildmaster", "tier": "exclusive", "requires": { "rolePath": "street-thief" }, "unique": true, "description": "Ruler of a city's underworld." },
+  { "id": "dragon-lord", "name": "Dragon Lord", "tier": "exclusive", "requires": { "species": ["dragonkin", "halfkin-dragon"], "classes": { "warrior": "mastered" } }, "description": "Awakens draconic heritage." },
+  { "id": "demon-prince", "name": "Demon Prince", "tier": "exclusive", "requires": { "species": ["demon", "tiefling"] }, "description": "Claims an infernal title." }
+]
