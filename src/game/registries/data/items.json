@@ -1,0 +1,26 @@
+[
+  {
+    "id": "recall-nexus",
+    "name": "Recall Nexus",
+    "kind": "consumable",
+    "buyPrice": 2500,
+    "craftCost": 40,
+    "description": "Teleports the user to their personal recall anchor, inflicting 1–3 days of Severe Strain."
+  },
+  {
+    "id": "minor-healing-draught",
+    "name": "Minor Healing Draught",
+    "kind": "consumable",
+    "buyPrice": 25,
+    "craftCost": 5,
+    "description": "A standard alchemist's brew. Restores a measure of vitality."
+  },
+  {
+    "id": "biomantic-catalyst",
+    "name": "Biomantic Catalyst",
+    "kind": "reagent",
+    "buyPrice": 800,
+    "craftCost": 120,
+    "description": "Rare reagent required for character-rewriting operations."
+  }
+]

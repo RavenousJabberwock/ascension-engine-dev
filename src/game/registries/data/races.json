@@ -1,0 +1,30 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "baseLifespan": 80,
+    "abilityModifiers": {},
+    "description": "Adaptable and ambitious, found in every corner of the world."
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "baseLifespan": 750,
+    "abilityModifiers": { "agility": 2, "intellect": 2, "vitality": -2 },
+    "description": "Long-lived attunement to magic and the wilds."
+  },
+  {
+    "id": "dwarf",
+    "name": "Dwarf",
+    "baseLifespan": 350,
+    "abilityModifiers": { "might": 2, "vitality": 2, "agility": -2 },
+    "description": "Stout delvers, master crafters, keepers of deep vaults."
+  },
+  {
+    "id": "beastfolk",
+    "name": "Beastfolk",
+    "baseLifespan": 60,
+    "abilityModifiers": { "agility": 3, "might": 1, "intellect": -2 },
+    "description": "Fierce tribal peoples with animalistic features."
+  }
+]

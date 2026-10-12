@@ -1,0 +1,23 @@
+[
+  {
+    "id": "market-boom",
+    "name": "Market Boom",
+    "kind": "economic",
+    "description": "A surge of trade floods the region. Item valuations rise sharply.",
+    "effects": { "priceMultiplier": 1.5, "durationDays": 3 }
+  },
+  {
+    "id": "bandit-sighting",
+    "name": "Bandit Sighting",
+    "kind": "encounter",
+    "description": "Travelers report armed figures on the road.",
+    "effects": { "encounterTableId": "bandits", "durationDays": 5 }
+  },
+  {
+    "id": "succession-crisis",
+    "name": "Succession Crisis",
+    "kind": "political",
+    "description": "A ruler has died without a clear heir. The region teeters.",
+    "effects": { "stabilityModifier": -20, "durationDays": 10 }
+  }
+]

@@ -3,10 +3,11 @@ import { gameStore } from "../state/store";
 
 /**
  * Ascension Engine — top-level game shell.
- * Placeholder start screen until the spec markup arrives.
+ * Placeholder start screen until the dual-paradigm interface (Spec §2) lands.
  */
 export function GameShell() {
   const state = useSyncExternalStore(gameStore.subscribe, gameStore.getState);
+  const phase = state.game.phase;
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
@@ -22,14 +23,16 @@ export function GameShell() {
       <button
         type="button"
         onClick={() =>
-          gameStore.setState({ phase: state.phase === "playing" ? "menu" : "playing" })
+          gameStore.setState({
+            game: { ...state.game, phase: phase === "playing" ? "menu" : "playing" },
+          })
         }
         className="mt-10 inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
       >
-        {state.phase === "playing" ? "Pause" : "Begin"}
+        {phase === "playing" ? "Pause" : "Begin"}
       </button>
       <p className="mt-6 text-xs text-muted-foreground">
-        Phase: <span className="font-mono text-foreground">{state.phase}</span>
+        Phase: <span className="font-mono text-foreground">{phase}</span>
       </p>
     </div>
   );
