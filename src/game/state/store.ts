@@ -4,18 +4,44 @@
  */
 
 import { initialGameState, type GameState } from "../engine/types";
+import type { Character } from "../core/entities";
+import type { WorldMap } from "../core/world";
+
+export interface AscensionState {
+  game: GameState;
+  characters: Record<string, Character>;
+  partyIds: string[];
+  world: WorldMap | null;
+  simDay: number;
+}
+
+const initialState: AscensionState = {
+  game: initialGameState,
+  characters: {},
+  partyIds: [],
+  world: null,
+  simDay: 0,
+};
 
 type Listener = () => void;
 
 class GameStore {
-  private state: GameState = initialGameState;
+  private state: AscensionState = initialState;
   private listeners = new Set<Listener>();
 
-  getState = (): GameState => this.state;
+  getState = (): AscensionState => this.state;
 
-  setState(partial: Partial<GameState>): void {
+  setState(partial: Partial<AscensionState>): void {
     this.state = { ...this.state, ...partial };
     for (const listener of this.listeners) listener();
+  }
+
+  updateCharacter(id: string, updater: (c: Character) => Character): void {
+    const existing = this.state.characters[id];
+    if (!existing) return;
+    this.setState({
+      characters: { ...this.state.characters, [id]: updater(existing) },
+    });
   }
 
   subscribe = (listener: Listener): (() => void) => {
@@ -24,7 +50,7 @@ class GameStore {
   };
 
   reset(): void {
-    this.state = initialGameState;
+    this.state = initialState;
     for (const listener of this.listeners) listener();
   }
 }
