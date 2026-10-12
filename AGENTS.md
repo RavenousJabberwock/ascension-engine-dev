@@ -11,5 +11,7 @@
 
 ## Architecture
 
-- Ascension Engine game code lives in `src/game/`: `engine/` (types, fixed-timestep loop), `state/` (observable store), `components/` (React shell). The loop and store are framework-agnostic; React binds via `useSyncExternalStore` — keeps game logic testable and decoupled from rendering.
+- Ascension Engine game code lives in `src/game/`: `engine/` (types, fixed-timestep loop), `core/` (entities, world, lineage, crafting, combat), `registries/` (JSON content registries + mod hooks, data in `registries/data/`), `sim/` (async delta-ticker), `persistence/` (localStorage + JSON export/import), `state/` (observable store), `components/` (React shell). The loop, store, and core systems are framework-agnostic; React binds via `useSyncExternalStore` — keeps game logic testable and decoupled from rendering.
+- Game content (races, items, events, tiles) is data-driven via JSON registries loaded in `registries/bootstrap.ts`; new content goes in `registries/data/*.json`, never hardcoded in components.
+- The full game spec is at `docs/ascension-spec.md`; section numbers in code comments refer to it.
 
