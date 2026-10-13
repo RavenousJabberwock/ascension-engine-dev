@@ -142,3 +142,36 @@
     color: var(--color-foreground);
   }
 }
+
+/* Ascension Engine — candlelit grimoire theme (overrides defaults above). */
+:root {
+  --background: oklch(0.16 0.012 60);
+  --foreground: oklch(0.9 0.03 80);
+  --card: oklch(0.21 0.015 60);
+  --card-foreground: oklch(0.9 0.03 80);
+  --popover: oklch(0.21 0.015 60);
+  --popover-foreground: oklch(0.9 0.03 80);
+  --primary: oklch(0.74 0.12 75);
+  --primary-foreground: oklch(0.16 0.012 60);
+  --secondary: oklch(0.27 0.02 60);
+  --secondary-foreground: oklch(0.9 0.03 80);
+  --muted: oklch(0.25 0.015 60);
+  --muted-foreground: oklch(0.66 0.03 75);
+  --accent: oklch(0.42 0.11 25);
+  --accent-foreground: oklch(0.93 0.03 80);
+  --destructive: oklch(0.6 0.19 27);
+  --border: oklch(0.74 0.12 75 / 20%);
+  --input: oklch(0.74 0.12 75 / 25%);
+  --ring: oklch(0.74 0.12 75);
+}
+
+@layer base {
+  body {
+    font-family: "Crimson Pro", Georgia, serif;
+    font-size: 1.05rem;
+  }
+  h1, h2, h3, .font-display {
+    font-family: "Cinzel", Georgia, serif;
+    letter-spacing: 0.04em;
+  }
+}
