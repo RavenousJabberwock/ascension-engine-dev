@@ -3,7 +3,7 @@
  * Extend these as the game spec lands.
  */
 
-export type GamePhase = "boot" | "menu" | "playing" | "paused" | "gameover";
+export type GamePhase = "boot" | "menu" | "creation" | "playing" | "paused" | "gameover";
 
 export interface GameTime {
   /** Seconds elapsed since the run started. */

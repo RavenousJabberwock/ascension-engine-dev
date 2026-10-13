@@ -38,10 +38,26 @@ export interface Graft {
   effects: Record<string, number | string | boolean>;
 }
 
+export interface Appearance {
+  skinTone: string;
+  hairColor: string;
+  eyeColor: string;
+  hairStyle: "short" | "long" | "braided" | "shaved" | "wild";
+  build: "slight" | "average" | "athletic" | "heavy";
+  heightCm: number;
+  notes: string;
+}
+
+/** Portrait: procedurally generated from appearance, or a custom uploaded image. */
+export type Portrait = { kind: "generated" } | { kind: "custom"; dataUrl: string };
+
 export interface Character {
   id: string;
   name: string;
   species: SpeciesId;
+  appearance: Appearance;
+  portrait: Portrait;
+  biography: string;
   gender: string;
   orientation: string;
   age: number;
@@ -97,6 +113,17 @@ export function createCharacter(partial: Partial<Character> & { name: string }):
   return {
     id: crypto.randomUUID(),
     species: "human",
+    appearance: {
+      skinTone: "#c99a76",
+      hairColor: "#3b2a1e",
+      eyeColor: "#4a6b8a",
+      hairStyle: "short",
+      build: "average",
+      heightCm: 170,
+      notes: "",
+    },
+    portrait: { kind: "generated" },
+    biography: "",
     gender: "unspecified",
     orientation: "unspecified",
     age: 20,
