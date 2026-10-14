@@ -30,7 +30,7 @@ export function GameShell() {
     );
   }
 
-  const party = state.partyIds.map((id) => state.characters[id]).filter(Boolean);
+  const party = state.partyIds.map((id) => state.characters[id]).filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   if (phase === "playing" && party.length) {
     return (

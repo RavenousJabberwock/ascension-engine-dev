@@ -15,3 +15,4 @@
 - Game content (races, items, events, tiles) is data-driven via JSON registries loaded in `registries/bootstrap.ts`; new content goes in `registries/data/*.json`, never hardcoded in components.
 - The full game spec is at `docs/ascension-spec.md`; section numbers in code comments refer to it.
 
+- Character portraits are either procedurally drawn from appearance data or stored as a downscaled image inside the character record, so saves stay self-contained JSON with no external files.
