@@ -19,6 +19,15 @@ export type RegistryKind =
 export interface RegistryEntry {
   id: string;
   name: string;
+  description?: string;
+  kind?: string;
+  tier?: string;
+  category?: string;
+  abilityModifiers?: Record<string, number>;
+  effects?: Record<string, number | string | boolean>;
+  baseLifespan?: number;
+  startingSkills?: string[];
+  primary?: string[];
   [key: string]: unknown;
 }
 

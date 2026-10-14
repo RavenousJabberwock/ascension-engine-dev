@@ -80,7 +80,7 @@ function CharacterEditor({ role, draft, set }: {
     set({ ...draft, appearance: { ...draft.appearance, [k]: v } });
 
   const randomize = () => {
-    const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+    const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]!;
     const hex = () => "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
     set({
       ...draft,
