@@ -110,7 +110,7 @@ function lifespanFor(d: CreationDraft): number {
   const base = Number(registries.get("races", d.species)?.baseLifespan ?? 80);
   let pct = 0;
   for (const id of [d.bonusTraitId, d.extraBonusId, d.flawId]) {
-    const v = effectsOf(id).lifespanPct;
+    const v = effectsOf(id)["lifespanPct"];
     if (typeof v === "number") pct += v;
   }
   return Math.round(base * (1 + pct / 100));
