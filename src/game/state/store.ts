@@ -6,6 +6,7 @@
 import { initialGameState, type GameState } from "../engine/types";
 import type { Character } from "../core/entities";
 import type { WorldMap } from "../core/world";
+import type { EstateState } from "../core/estate";
 
 export interface AscensionState {
   game: GameState;
@@ -13,6 +14,7 @@ export interface AscensionState {
   partyIds: string[];
   world: WorldMap | null;
   simDay: number;
+  estate: EstateState | null;
 }
 
 const initialState: AscensionState = {
@@ -21,6 +23,7 @@ const initialState: AscensionState = {
   partyIds: [],
   world: null,
   simDay: 0,
+  estate: null,
 };
 
 type Listener = () => void;
