@@ -1,7 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { gameStore } from "../state/store";
 import { bootstrapRegistries } from "../registries/bootstrap";
-import { registries } from "../registries/registry";
 import { CharacterCreation } from "./creation/CharacterCreation";
 import { PlayScreen } from "./play/PlayScreen";
 import { newEstate } from "../core/estate";
