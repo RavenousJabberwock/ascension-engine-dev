@@ -1,0 +1,223 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { gameStore, type AscensionState } from "../../state/store";
+import { registries } from "../../registries/registry";
+import { ABILITY_KEYS } from "../../core/creation";
+import type { Character } from "../../core/entities";
+import {
+  MAX_ENERGY, TRAIN_ENERGY, buy, dailyIncome, dailyUpkeep, doJob, endDay, jobChance, sell,
+  sellPrice, train, trainCost, upgradeCost, upgradeRoom, type EstateState, type Result,
+} from "../../core/estate";
+import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
+import { Portrait } from "../creation/Portrait";
+
+type View = "manor" | "jobs" | "market" | "training" | "log";
+const VIEWS: { id: View; label: string }[] = [
+  { id: "manor", label: "Manor" }, { id: "jobs", label: "Town Jobs" }, { id: "market", label: "Market" },
+  { id: "training", label: "Training Hall" }, { id: "log", label: "Chronicle" },
+];
+
+const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
+
+function Card({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+  return (
+    <div className="rounded-lg border border-border bg-card/70 p-4">
+      <h3 className="text-primary">{title}</h3>
+      {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+      <div className="mt-3">{children}</div>
+    </div>
+  );
+}
+
+export function PlayScreen({ state }: { state: AscensionState }) {
+  const estate = state.estate!;
+  const party = state.partyIds.map((id) => state.characters[id]).filter(Boolean) as Character[];
+  const [view, setView] = useState<View>("manor");
+  const [activeId, setActiveId] = useState(party[0]?.id);
+  const [toast, setToast] = useState<string | null>(null);
+  const [fade, setFade] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const active = party.find((c) => c.id === activeId) ?? party[0];
+
+  // Autosave to the browser whenever the game changes.
+  useEffect(() => {
+    saveToBrowser(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate }));
+  }, [state, estate]);
+
+  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2500); };
+  const setEstate = (e: EstateState | string) => (typeof e === "string" ? flash(e) : gameStore.setState({ estate: e }));
+  const apply = (r: Result | string) => {
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } });
+    if (r.fade) setFade(r.message); else flash(r.message);
+  };
+  const sleep = () => {
+    const r = endDay(estate, party);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    flash(`Day ${r.estate.day} begins.`);
+  };
+  const exportSave = () => downloadSave(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate }));
+  const importSave = async (f: File) => {
+    try {
+      const s = importFromJson(await f.text());
+      if (!s.estate || !s.partyIds) throw new Error("bad");
+      gameStore.setState({ game: s.gameState, characters: Object.fromEntries(s.characters.map((c) => [c.id, c])), partyIds: s.partyIds, world: s.world, estate: s.estate, simDay: s.simDay });
+      flash("Save loaded.");
+    } catch { flash("That file isn't a valid save."); }
+  };
+
+  const en = (c: Character) => estate.energy[c.id] ?? 0;
+
+  return (
+    <div className="flex min-h-screen flex-col lg:flex-row">
+      <main className="flex-1 px-4 py-6 lg:px-8">
+        <header className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Day {estate.day}</p>
+            <h1 className="text-3xl font-bold text-foreground">{VIEWS.find((v) => v.id === view)?.label}</h1>
+          </div>
+          <button type="button" className={btn} onClick={sleep}>Sleep until morning</button>
+        </header>
+        <nav className="mt-5 flex flex-wrap gap-2">
+          {VIEWS.map((v) => (
+            <button key={v.id} type="button" onClick={() => setView(v.id)}
+              className={`rounded-md px-4 py-2 text-sm ${view === v.id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}>
+              {v.label}
+            </button>
+          ))}
+        </nav>
+
+        {view !== "manor" && view !== "log" && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Acting:</span>
+            {party.map((c) => (
+              <button key={c.id} type="button" onClick={() => setActiveId(c.id)}
+                className={`rounded-full border px-3 py-1 ${c.id === active?.id ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
+                {c.name} · {en(c)} energy
+              </button>
+            ))}
+          </div>
+        )}
+
+        <section className="mt-5 grid gap-4 md:grid-cols-2">
+          {view === "manor" && registries.all("rooms").map((r) => {
+            const lvl = estate.rooms[r.id] ?? 0;
+            const maxed = lvl >= Number(r.maxLevel);
+            return (
+              <Card key={r.id} title={`${r.name}${lvl ? ` · Lv ${lvl}` : " · not built"}`} sub={r.description}>
+                <p className="text-xs text-muted-foreground">{String(r.effect)} · upkeep {String(r.upkeep)}g/level</p>
+                <button type="button" className={`${btn} mt-3`} disabled={maxed} onClick={() => setEstate(upgradeRoom(estate, r.id))}>
+                  {maxed ? "Fully upgraded" : `${lvl ? "Upgrade" : "Build"} · ${upgradeCost(r, lvl)}g`}
+                </button>
+              </Card>
+            );
+          })}
+
+          {view === "jobs" && active && registries.all("jobs").map((j) => (
+            <Card key={j.id} title={j.name} sub={j.description}>
+              <p className="text-xs text-muted-foreground">
+                Uses {String(j.ability)} · pays {String(j.payMin)}–{String(j.payMax)}g · {String(j.energy)} energy · {jobChance(active, j)}% success
+              </p>
+              <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j.energy)} onClick={() => apply(doJob(estate, active, j))}>
+                Send {active.name}
+              </button>
+            </Card>
+          ))}
+
+          {view === "market" && (
+            <>
+              <Card title="Merchant stalls" sub="Buy goods and supplies.">
+                <ul className="space-y-2">
+                  {registries.all("items").filter((i) => i.sold).map((i) => (
+                    <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
+                      <span title={i.description}>{i.name}</span>
+                      <button type="button" className={btn} disabled={estate.gold < Number(i.buyPrice)} onClick={() => setEstate(buy(estate, i.id))}>{String(i.buyPrice)}g</button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              <Card title="Sell your goods" sub="Traders pay half the market price.">
+                {Object.keys(estate.inventory).length === 0 && <p className="text-sm text-muted-foreground">Your packs are empty.</p>}
+                <ul className="space-y-2">
+                  {Object.entries(estate.inventory).map(([id, n]) => (
+                    <li key={id} className="flex items-center justify-between gap-2 text-sm">
+                      <span>{registries.get("items", id)?.name ?? id} ×{n}</span>
+                      <button type="button" className={btn} onClick={() => setEstate(sell(estate, id))}>Sell {sellPrice(id)}g</button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </>
+          )}
+
+          {view === "training" && active && ABILITY_KEYS.map((k) => (
+            <Card key={k} title={`${k[0].toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
+              <button type="button" className={btn} disabled={estate.gold < trainCost(active.abilities[k]) || en(active) < TRAIN_ENERGY}
+                onClick={() => apply(train(estate, active, k))}>
+                Train · {trainCost(active.abilities[k])}g
+              </button>
+            </Card>
+          ))}
+        </section>
+
+        {view === "log" && (
+          <ul className="mt-5 space-y-2 text-sm">
+            {estate.log.map((l, i) => (
+              <li key={i} className="rounded border border-border bg-card/50 px-3 py-2">
+                <span className="mr-2 text-xs text-muted-foreground">Day {l.day}</span>
+                <span className="text-foreground">{l.fade ? `${l.text} (the evening passes discreetly)` : l.text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+
+      {/* Persistent right-hand sidebar (Spec §2) */}
+      <aside className="w-full border-t border-border bg-card/60 p-5 lg:w-80 lg:border-l lg:border-t-0">
+        <div className="flex items-baseline justify-between">
+          <p className="text-2xl font-bold text-primary">{estate.gold}g</p>
+          <p className="text-xs text-muted-foreground">+{dailyIncome(estate)} / −{dailyUpkeep(estate)} per day</p>
+        </div>
+        <div className="mt-5 space-y-4">
+          {party.map((c) => (
+            <div key={c.id} className="flex gap-3">
+              <Portrait portrait={c.portrait} appearance={c.appearance} species={c.species} className="h-20 w-16 shrink-0 rounded border border-primary/40" />
+              <div className="min-w-0 flex-1 text-xs">
+                <p className="truncate text-sm text-foreground">{c.name}</p>
+                <p className="truncate text-muted-foreground">{registries.get("races", c.species)?.name} · {Object.keys(c.classes).map((k) => registries.get("classes", k)?.name).join(", ")}</p>
+                <Bar label="Energy" value={en(c)} max={MAX_ENERGY} />
+                <Bar label="Stress" value={c.psyche.stress} max={100} />
+                <p className="mt-1 text-muted-foreground">{ABILITY_KEYS.map((k) => `${k.slice(0, 3)} ${c.abilities[k]}`).join(" · ")}</p>
+                {c.statusEffects.length > 0 && <p className="text-destructive">{c.statusEffects.map((s) => s.name).join(", ")}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <button type="button" className={btn} onClick={exportSave}>Export save</button>
+          <button type="button" className={btn} onClick={() => fileRef.current?.click()}>Import save</button>
+          <button type="button" className={btn} onClick={() => { if (confirm("Abandon this game and start over?")) { clearBrowserSave(); gameStore.reset(); } }}>Start over</button>
+          <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) importSave(f); e.target.value = ""; }} />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Progress saves automatically in this browser.</p>
+      </aside>
+
+      {toast && <div className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-md border border-primary bg-card px-4 py-2 text-sm text-foreground shadow-lg">{toast}</div>}
+      {fade && (
+        <button type="button" onClick={() => setFade(null)} className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-6 text-center">
+          <p className="text-sm uppercase tracking-[0.35em] text-muted-foreground">The evening passes…</p>
+          <p className="mt-4 max-w-md text-foreground">{fade}</p>
+          <p className="mt-8 text-xs text-muted-foreground">Click to continue</p>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Bar({ label, value, max }: { label: string; value: number; max: number }) {
+  return (
+    <div className="mt-1">
+      <div className="flex justify-between text-muted-foreground"><span>{label}</span><span>{value}</span></div>
+      <div className="h-1.5 rounded bg-secondary"><div className="h-full rounded bg-primary" style={{ width: `${(value / max) * 100}%` }} /></div>
+    </div>
+  );
+}
