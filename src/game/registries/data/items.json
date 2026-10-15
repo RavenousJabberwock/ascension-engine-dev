@@ -5,7 +5,8 @@
     "kind": "consumable",
     "buyPrice": 2500,
     "craftCost": 40,
-    "description": "Teleports the user to their personal recall anchor, inflicting 1–3 days of Severe Strain."
+    "description": "Teleports the user to their personal recall anchor, inflicting 1\u20133 days of Severe Strain.",
+    "sold": true
   },
   {
     "id": "minor-healing-draught",
@@ -13,7 +14,8 @@
     "kind": "consumable",
     "buyPrice": 25,
     "craftCost": 5,
-    "description": "A standard alchemist's brew. Restores a measure of vitality."
+    "description": "A standard alchemist's brew. Restores a measure of vitality.",
+    "sold": true
   },
   {
     "id": "biomantic-catalyst",
@@ -22,5 +24,59 @@
     "buyPrice": 800,
     "craftCost": 120,
     "description": "Rare reagent required for character-rewriting operations."
+  },
+  {
+    "id": "bread-loaf",
+    "name": "Loaf of Bread",
+    "kind": "goods",
+    "buyPrice": 3,
+    "description": "Plain, filling, cheap.",
+    "sold": true
+  },
+  {
+    "id": "wild-herbs",
+    "name": "Wild Herbs",
+    "kind": "reagent",
+    "buyPrice": 6,
+    "description": "Common alchemical herbs."
+  },
+  {
+    "id": "rat-pelt",
+    "name": "Rat Pelt",
+    "kind": "goods",
+    "buyPrice": 4,
+    "description": "Tanners pay a little for these."
+  },
+  {
+    "id": "iron-dagger",
+    "name": "Iron Dagger",
+    "kind": "weapon",
+    "buyPrice": 40,
+    "description": "A dependable blade.",
+    "sold": true
+  },
+  {
+    "id": "leather-jerkin",
+    "name": "Leather Jerkin",
+    "kind": "armor",
+    "buyPrice": 60,
+    "description": "Light protection.",
+    "sold": true
+  },
+  {
+    "id": "trinket",
+    "name": "Painted Trinket",
+    "kind": "goods",
+    "buyPrice": 15,
+    "description": "Sells well to the right buyer.",
+    "sold": true
+  },
+  {
+    "id": "spellbook-spark",
+    "name": "Primer: Spark",
+    "kind": "tome",
+    "buyPrice": 120,
+    "description": "Teaches the 'spark' skill.",
+    "sold": true
   }
 ]

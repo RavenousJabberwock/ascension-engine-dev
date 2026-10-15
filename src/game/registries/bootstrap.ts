@@ -10,6 +10,8 @@ import tiles from "./data/tiles.json";
 import backgrounds from "./data/backgrounds.json";
 import classes from "./data/classes.json";
 import traits from "./data/traits.json";
+import jobs from "./data/jobs.json";
+import rooms from "./data/rooms.json";
 
 let bootstrapped = false;
 
@@ -23,4 +25,6 @@ export function bootstrapRegistries(): void {
   registries.load("backgrounds", backgrounds as RegistryEntry[]);
   registries.load("classes", classes as RegistryEntry[]);
   registries.load("traits", traits as RegistryEntry[]);
+  registries.load("jobs", jobs as RegistryEntry[]);
+  registries.load("rooms", rooms as RegistryEntry[]);
 }

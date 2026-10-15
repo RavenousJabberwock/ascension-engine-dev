@@ -14,7 +14,9 @@ export type RegistryKind =
   | "skills"
   | "backgrounds"
   | "classes"
-  | "traits";
+  | "traits"
+  | "jobs"
+  | "rooms";
 
 export interface RegistryEntry {
   id: string;
@@ -52,6 +54,8 @@ class RegistryManager {
     backgrounds: {},
     classes: {},
     traits: {},
+    jobs: {},
+    rooms: {},
   };
   private hooks: ModHook[] = [];
 
