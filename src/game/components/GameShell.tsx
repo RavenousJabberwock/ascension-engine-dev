@@ -1,9 +1,10 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { gameStore } from "../state/store";
 import { bootstrapRegistries } from "../registries/bootstrap";
-import { registries } from "../registries/registry";
 import { CharacterCreation } from "./creation/CharacterCreation";
-import { Portrait } from "./creation/Portrait";
+import { PlayScreen } from "./play/PlayScreen";
+import { newEstate } from "../core/estate";
+import { loadFromBrowser, type SaveFile } from "../persistence/save";
 
 bootstrapRegistries();
 
@@ -12,6 +13,16 @@ export function GameShell() {
   const state = useSyncExternalStore(gameStore.subscribe, gameStore.getState, gameStore.getState);
   const phase = state.game.phase;
   const setPhase = (p: typeof phase) => gameStore.setState({ game: { ...state.game, phase: p } });
+  const [saved, setSaved] = useState<SaveFile | null>(null);
+  useEffect(() => { try { setSaved(loadFromBrowser()); } catch { setSaved(null); } }, [phase]);
+  const resume = () => {
+    if (!saved?.estate || !saved.partyIds) return;
+    gameStore.setState({
+      game: { ...saved.gameState, phase: "playing" },
+      characters: Object.fromEntries(saved.characters.map((c) => [c.id, c])),
+      partyIds: saved.partyIds, world: saved.world, simDay: saved.simDay, estate: saved.estate,
+    });
+  };
 
   if (phase === "creation") {
     return (
@@ -23,6 +34,7 @@ export function GameShell() {
               characters: { [avatar.id]: avatar, [servant.id]: servant },
               partyIds: [avatar.id, servant.id],
               game: { ...state.game, phase: "playing" },
+              estate: newEstate([avatar.id, servant.id]),
             })
           }
         />
@@ -30,34 +42,8 @@ export function GameShell() {
     );
   }
 
-  const party = state.partyIds.map((id) => state.characters[id]).filter((c): c is NonNullable<typeof c> => Boolean(c));
-
-  if (phase === "playing" && party.length) {
-    return (
-      <div className="mx-auto min-h-screen max-w-4xl px-4 py-12">
-        <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Awakened</p>
-        <h1 className="mt-2 text-3xl font-bold text-foreground">Your party</h1>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {party.map((c) => (
-            <div key={c.id} className="flex gap-4 rounded-lg border border-border bg-card p-4">
-              <Portrait portrait={c.portrait} appearance={c.appearance} species={c.species} className="h-32 w-28 shrink-0 rounded border border-primary/40" />
-              <div className="text-sm">
-                <h2 className="text-lg text-primary">{c.name}</h2>
-                <p className="text-muted-foreground">
-                  {registries.get("races", c.species)?.name} · {Object.keys(c.classes).map((k) => registries.get("classes", k)?.name).join(", ")}
-                </p>
-                <p className="mt-2 text-muted-foreground">
-                  Traits: {c.traitIds.map((t) => registries.get("traits", t)?.name).join(", ")}
-                </p>
-                <p className="text-muted-foreground">Loyalty {c.psyche.loyalty} · Lifespan {c.maxLifespan}y</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-muted-foreground">Your dilapidated manor awaits. The town and manor come next.</p>
-        <button type="button" onClick={() => { gameStore.reset(); }} className="mt-6 text-sm text-muted-foreground hover:text-foreground">Start over</button>
-      </div>
-    );
+  if (phase === "playing" && state.estate && state.partyIds.length) {
+    return <PlayScreen state={state} />;
   }
 
   return (
@@ -69,8 +55,13 @@ export function GameShell() {
       </p>
       <button type="button" onClick={() => setPhase("creation")}
         className="mt-10 rounded-md bg-primary px-10 py-3 font-display text-sm font-bold text-primary-foreground hover:bg-primary/90">
-        Begin the Awakening
+        {saved?.estate ? "Begin a new Awakening" : "Begin the Awakening"}
       </button>
+      {saved?.estate && (
+        <button type="button" onClick={resume} className="mt-4 rounded-md border border-primary px-10 py-3 text-sm text-primary hover:bg-primary/10">
+          Continue · Day {saved.estate.day}
+        </button>
+      )}
     </div>
   );
 }

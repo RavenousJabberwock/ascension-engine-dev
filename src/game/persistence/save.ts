@@ -7,6 +7,7 @@
 import type { GameState } from "../engine/types";
 import type { Character } from "../core/entities";
 import type { WorldMap } from "../core/world";
+import type { EstateState } from "../core/estate";
 
 export interface SaveFile {
   version: 1;
@@ -15,6 +16,8 @@ export interface SaveFile {
   characters: Character[];
   world: WorldMap | null;
   simDay: number;
+  partyIds?: string[];
+  estate?: EstateState | null;
 }
 
 const STORAGE_KEY = "ascension-engine-save";
@@ -24,6 +27,7 @@ export function buildSaveFile(
   characters: Character[],
   world: WorldMap | null,
   simDay: number,
+  extra: { partyIds?: string[]; estate?: EstateState | null } = {},
 ): SaveFile {
   return {
     version: 1,
@@ -32,6 +36,7 @@ export function buildSaveFile(
     characters,
     world,
     simDay,
+    ...extra,
   };
 }
 
@@ -69,4 +74,8 @@ function parseSave(raw: string): SaveFile {
     throw new Error(`Unsupported save version: ${parsed.version}`);
   }
   return parsed;
+}
+
+export function clearBrowserSave(): void {
+  localStorage.removeItem(STORAGE_KEY);
 }
