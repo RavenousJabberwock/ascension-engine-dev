@@ -18,7 +18,7 @@ const VIEWS: { id: View; label: string }[] = [
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
 
-function Card({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+function Card({ title, sub, children }: { title: string; sub?: string | undefined; children: ReactNode }) {
   return (
     <div className="rounded-lg border border-border bg-card/70 p-4">
       <h3 className="text-primary">{title}</h3>
@@ -101,10 +101,10 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {
             const lvl = estate.rooms[r.id] ?? 0;
-            const maxed = lvl >= Number(r.maxLevel);
+            const maxed = lvl >= Number(r["maxLevel"]);
             return (
               <Card key={r.id} title={`${r.name}${lvl ? ` · Lv ${lvl}` : " · not built"}`} sub={r.description}>
-                <p className="text-xs text-muted-foreground">{String(r.effect)} · upkeep {String(r.upkeep)}g/level</p>
+                <p className="text-xs text-muted-foreground">{String(r["effect"])} · upkeep {String(r["upkeep"])}g/level</p>
                 <button type="button" className={`${btn} mt-3`} disabled={maxed} onClick={() => setEstate(upgradeRoom(estate, r.id))}>
                   {maxed ? "Fully upgraded" : `${lvl ? "Upgrade" : "Build"} · ${upgradeCost(r, lvl)}g`}
                 </button>
@@ -115,9 +115,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           {view === "jobs" && active && registries.all("jobs").map((j) => (
             <Card key={j.id} title={j.name} sub={j.description}>
               <p className="text-xs text-muted-foreground">
-                Uses {String(j.ability)} · pays {String(j.payMin)}–{String(j.payMax)}g · {String(j.energy)} energy · {jobChance(active, j)}% success
+                Uses {String(j["ability"])} · pays {String(j["payMin"])}–{String(j["payMax"])}g · {String(j["energy"])} energy · {jobChance(active, j)}% success
               </p>
-              <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j.energy)} onClick={() => apply(doJob(estate, active, j))}>
+              <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j["energy"])} onClick={() => apply(doJob(estate, active, j))}>
                 Send {active.name}
               </button>
             </Card>
@@ -127,10 +127,10 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             <>
               <Card title="Merchant stalls" sub="Buy goods and supplies.">
                 <ul className="space-y-2">
-                  {registries.all("items").filter((i) => i.sold).map((i) => (
+                  {registries.all("items").filter((i) => i["sold"]).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
                       <span title={i.description}>{i.name}</span>
-                      <button type="button" className={btn} disabled={estate.gold < Number(i.buyPrice)} onClick={() => setEstate(buy(estate, i.id))}>{String(i.buyPrice)}g</button>
+                      <button type="button" className={btn} disabled={estate.gold < Number(i["buyPrice"])} onClick={() => setEstate(buy(estate, i.id))}>{String(i["buyPrice"])}g</button>
                     </li>
                   ))}
                 </ul>
@@ -150,7 +150,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           )}
 
           {view === "training" && active && ABILITY_KEYS.map((k) => (
-            <Card key={k} title={`${k[0].toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
+            <Card key={k} title={`${k.charAt(0).toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
               <button type="button" className={btn} disabled={estate.gold < trainCost(active.abilities[k]) || en(active) < TRAIN_ENERGY}
                 onClick={() => apply(train(estate, active, k))}>
                 Train · {trainCost(active.abilities[k])}g

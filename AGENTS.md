@@ -16,3 +16,4 @@
 - The full game spec is at `docs/ascension-spec.md`; section numbers in code comments refer to it.
 
 - Character portraits are either procedurally drawn from appearance data or stored as a downscaled image inside the character record, so saves stay self-contained JSON with no external files.
+- Early-game estate loop (gold, day, energy, manor rooms, jobs, market, training) lives in `src/game/core/estate.ts` as pure functions over `EstateState`; jobs and rooms are JSON registries — keeps balance tweakable without touching UI.
