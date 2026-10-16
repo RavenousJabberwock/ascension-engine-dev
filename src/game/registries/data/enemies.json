@@ -1,0 +1,15 @@
+[
+  { "id": "giant-rat", "name": "Giant Rat", "power": 3, "hp": 6, "morale": 30, "capturable": false, "value": 0 },
+  { "id": "cutpurse", "name": "Cutpurse", "species": "human", "power": 4, "hp": 8, "morale": 35, "capturable": true, "value": 25 },
+  { "id": "bandit", "name": "Bandit", "species": "human", "power": 6, "hp": 12, "morale": 45, "capturable": true, "value": 40 },
+  { "id": "wolf", "name": "Wolf", "power": 5, "hp": 10, "morale": 40, "capturable": false, "value": 0 },
+  { "id": "goblin", "name": "Goblin", "species": "goblin", "power": 5, "hp": 9, "morale": 30, "capturable": true, "value": 35 },
+  { "id": "kobold", "name": "Kobold", "species": "kobold", "power": 4, "hp": 8, "morale": 25, "capturable": true, "value": 30 },
+  { "id": "hobgoblin", "name": "Hobgoblin", "species": "hobgoblin", "power": 8, "hp": 15, "morale": 60, "capturable": true, "value": 60 },
+  { "id": "gnoll", "name": "Gnoll", "species": "gnoll", "power": 9, "hp": 16, "morale": 50, "capturable": true, "value": 70 },
+  { "id": "wolfkin-raider", "name": "Wolfkin Raider", "species": "wolfkin", "power": 9, "hp": 15, "morale": 55, "capturable": true, "value": 85 },
+  { "id": "pixie-trickster", "name": "Pixie Trickster", "species": "pixie", "power": 6, "hp": 8, "morale": 35, "capturable": true, "value": 110 },
+  { "id": "orc-warrior", "name": "Orc Warrior", "species": "orc", "power": 12, "hp": 22, "morale": 65, "capturable": true, "value": 100 },
+  { "id": "ogre", "name": "Ogre", "species": "ogre", "power": 16, "hp": 34, "morale": 55, "capturable": true, "value": 160 },
+  { "id": "bugbear", "name": "Bugbear", "species": "bugbear", "power": 11, "hp": 20, "morale": 50, "capturable": true, "value": 90 }
+]

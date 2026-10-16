@@ -12,6 +12,8 @@ import classes from "./data/classes.json";
 import traits from "./data/traits.json";
 import jobs from "./data/jobs.json";
 import rooms from "./data/rooms.json";
+import locations from "./data/locations.json";
+import enemies from "./data/enemies.json";
 
 let bootstrapped = false;
 
@@ -27,4 +29,6 @@ export function bootstrapRegistries(): void {
   registries.load("traits", traits as RegistryEntry[]);
   registries.load("jobs", jobs as RegistryEntry[]);
   registries.load("rooms", rooms as RegistryEntry[]);
+  registries.load("locations", locations as RegistryEntry[]);
+  registries.load("enemies", enemies as RegistryEntry[]);
 }
