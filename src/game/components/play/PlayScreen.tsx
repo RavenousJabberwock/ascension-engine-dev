@@ -150,7 +150,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           )}
 
           {view === "training" && active && ABILITY_KEYS.map((k) => (
-            <Card key={k} title={`${k[0].toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
+            <Card key={k} title={`${k.charAt(0).toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
               <button type="button" className={btn} disabled={estate.gold < trainCost(active.abilities[k]) || en(active) < TRAIN_ENERGY}
                 onClick={() => apply(train(estate, active, k))}>
                 Train · {trainCost(active.abilities[k])}g
