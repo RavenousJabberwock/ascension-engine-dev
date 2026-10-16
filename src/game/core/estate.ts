@@ -50,7 +50,7 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry): Result 
   const ok = roll(100) <= jobChance(c, job);
   const min = Number(job["payMin"]), max = Number(job["payMax"]);
   const pay = ok ? min + roll(max - min + 1) - 1 : Math.floor(min / 3);
-  let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: e.energy[c.id] - cost } };
+  let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - cost } };
   if (ok && job["loot"]) next.inventory = { ...next.inventory, [String(job["loot"])]: (next.inventory[String(job["loot"])] ?? 0) + 1 };
   const stress = Number(job["stress"]) + (ok ? 0 : 5);
   const character = { ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } };
@@ -71,18 +71,18 @@ export function train(e: EstateState, c: Character, key: keyof AbilityScores): R
   if (c.abilities[key] >= 20) return "Already at mortal peak.";
   const character = { ...c, abilities: { ...c.abilities, [key]: c.abilities[key] + 1 } };
   const message = `${c.name} trained ${key} to ${character.abilities[key]}.`;
-  const estate = log({ ...e, gold: e.gold - cost, energy: { ...e.energy, [c.id]: e.energy[c.id] - TRAIN_ENERGY } }, message);
+  const estate = log({ ...e, gold: e.gold - cost, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - TRAIN_ENERGY } }, message);
   return { estate, character, message };
 }
 
 export function buy(e: EstateState, itemId: string): EstateState | string {
   const it = registries.get("items", itemId);
-  const price = Number(it?.buyPrice ?? 0);
+  const price = Number(it?.["buyPrice"] ?? 0);
   if (!it || e.gold < price) return "Not enough gold.";
   return log({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, `Bought ${it.name} for ${price} gold.`);
 }
 
-export const sellPrice = (itemId: string) => Math.max(1, Math.floor(Number(registries.get("items", itemId)?.buyPrice ?? 0) * SELL_RATE));
+export const sellPrice = (itemId: string) => Math.max(1, Math.floor(Number(registries.get("items", itemId)?.["buyPrice"] ?? 0) * SELL_RATE));
 
 export function sell(e: EstateState, itemId: string): EstateState | string {
   const n = e.inventory[itemId] ?? 0;
