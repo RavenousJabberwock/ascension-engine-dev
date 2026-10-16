@@ -20,7 +20,7 @@ export const SELL_RATE = 0.5;
 
 export function newEstate(partyIds: string[]): EstateState {
   const rooms: Record<string, number> = {};
-  for (const r of registries.all("rooms")) rooms[r.id] = Number(r.startLevel ?? 0);
+  for (const r of registries.all("rooms")) rooms[r.id] = Number(r["startLevel"] ?? 0);
   return {
     gold: 30,
     day: 1,
@@ -39,26 +39,26 @@ export interface Result { estate: EstateState; character: Character; fade?: bool
 
 /** Success chance = d20 + ability modifier vs difficulty + 5. */
 export function jobChance(c: Character, job: RegistryEntry): number {
-  const mod = Math.floor((c.abilities[job.ability as keyof AbilityScores] - 10) / 2);
-  const need = Number(job.difficulty) + 5 - mod;
+  const mod = Math.floor((c.abilities[job["ability"] as keyof AbilityScores] - 10) / 2);
+  const need = Number(job["difficulty"]) + 5 - mod;
   return clamp(Math.round(((21 - need) / 20) * 100), 5, 95);
 }
 
 export function doJob(e: EstateState, c: Character, job: RegistryEntry): Result | string {
-  const cost = Number(job.energy);
+  const cost = Number(job["energy"]);
   if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
   const ok = roll(100) <= jobChance(c, job);
-  const min = Number(job.payMin), max = Number(job.payMax);
+  const min = Number(job["payMin"]), max = Number(job["payMax"]);
   const pay = ok ? min + roll(max - min + 1) - 1 : Math.floor(min / 3);
   let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: e.energy[c.id] - cost } };
-  if (ok && job.loot) next.inventory = { ...next.inventory, [String(job.loot)]: (next.inventory[String(job.loot)] ?? 0) + 1 };
-  const stress = Number(job.stress) + (ok ? 0 : 5);
+  if (ok && job["loot"]) next.inventory = { ...next.inventory, [String(job["loot"])]: (next.inventory[String(job["loot"])] ?? 0) + 1 };
+  const stress = Number(job["stress"]) + (ok ? 0 : 5);
   const character = { ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } };
   const message = ok
     ? `${c.name} completed "${job.name}" and earned ${pay} gold.`
     : `${c.name} botched "${job.name}" and got only ${pay} gold.`;
-  next = log(next, message, Boolean(job.fadeToBlack));
-  return { estate: next, character, fade: Boolean(job.fadeToBlack), message };
+  next = log(next, message, Boolean(job["fadeToBlack"]));
+  return { estate: next, character, fade: Boolean(job["fadeToBlack"]), message };
 }
 
 export const trainCost = (score: number) => 10 + Math.max(0, score - 8) * 8;
@@ -93,12 +93,12 @@ export function sell(e: EstateState, itemId: string): EstateState | string {
   return log({ ...e, gold: e.gold + p, inventory: inv }, `Sold ${registries.get("items", itemId)?.name} for ${p} gold.`);
 }
 
-export const upgradeCost = (room: RegistryEntry, level: number) => Math.round(Number(room.baseCost) * Math.pow(1.6, level));
+export const upgradeCost = (room: RegistryEntry, level: number) => Math.round(Number(room["baseCost"]) * Math.pow(1.6, level));
 
 export function upgradeRoom(e: EstateState, roomId: string): EstateState | string {
   const room = registries.get("rooms", roomId);
   const lvl = e.rooms[roomId] ?? 0;
-  if (!room || lvl >= Number(room.maxLevel)) return "Already fully upgraded.";
+  if (!room || lvl >= Number(room["maxLevel"])) return "Already fully upgraded.";
   const cost = upgradeCost(room, lvl);
   if (e.gold < cost) return "Not enough gold.";
   return log({ ...e, gold: e.gold - cost, rooms: { ...e.rooms, [roomId]: lvl + 1 } },
@@ -106,7 +106,7 @@ export function upgradeRoom(e: EstateState, roomId: string): EstateState | strin
 }
 
 export function dailyUpkeep(e: EstateState): number {
-  return registries.all("rooms").reduce((s, r) => s + Number(r.upkeep ?? 0) * (e.rooms[r.id] ?? 0), 0);
+  return registries.all("rooms").reduce((s, r) => s + Number(r["upkeep"] ?? 0) * (e.rooms[r.id] ?? 0), 0);
 }
 export function dailyIncome(e: EstateState): number {
   return (e.rooms["crop-farm"] ?? 0) * 6 + (e.rooms["pasture"] ?? 0) * 8;
