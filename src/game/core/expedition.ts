@@ -93,15 +93,15 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
   const nextParty = party.map((c) => {
     const h = heroes.find((x) => x.c.id === c.id); if (!h) return c;
     const stress = clamp(c.psyche.stress + (victory ? 4 : 15));
-    const injured = h.out ? [...c.statusEffects, { id: "wounded", name: "Wounded", blocksStrenuous: true, daysRemaining: 2 }] : c.statusEffects;
+    const injured = h.out ? [...c.statusEffects, { id: "wounded", name: "Wounded", blocksStrenuous: true, daysRemaining: 2, modifiers: {} }] : c.statusEffects;
     return { ...c, psyche: { ...c.psyche, stress }, statusEffects: injured } as Character;
   });
   estate.log = [{ day: e.day, text: report[report.length - 1]! + ` (${loc.name})` }, ...e.log].slice(0, 60);
   return { estate, party: nextParty, report, victory };
 }
 
-/** Cellar holding space: 2 base plus 2 per guest-room level. */
-export const prisonCapacity = (e: EstateState) => 2 + 2 * (e.rooms["guest-room"] ?? 0);
+/** Holding space: 1 in the cellar plus 3 per kennels level. */
+export const prisonCapacity = (e: EstateState) => 1 + 3 * (e.rooms["kennels"] ?? 0);
 
 export function sellPrisoner(e: EstateState, id: string): EstateState | string {
   const p = (e.prisoners ?? []).find((x) => x.id === id);

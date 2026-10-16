@@ -4,6 +4,7 @@
  */
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { AbilityScores, Character } from "./entities";
+import type { Prisoner } from "./expedition";
 
 export interface EstateState {
   gold: number;
@@ -12,6 +13,8 @@ export interface EstateState {
   energy: Record<string, number>;
   inventory: Record<string, number>;
   rooms: Record<string, number>;
+  /** Captives awaiting sale (optional for older saves). */
+  prisoners?: Prisoner[];
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -27,6 +30,7 @@ export function newEstate(partyIds: string[]): EstateState {
     energy: Object.fromEntries(partyIds.map((id) => [id, MAX_ENERGY])),
     inventory: { "bread-loaf": 3, trinket: 1 },
     rooms,
+    prisoners: [],
     log: [{ day: 1, text: "You arrive at a crumbling manor with 30 gold to your name." }],
   };
 }

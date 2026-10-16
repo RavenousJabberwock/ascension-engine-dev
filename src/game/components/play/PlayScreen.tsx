@@ -8,11 +8,12 @@ import {
   sellPrice, train, trainCost, upgradeCost, upgradeRoom, type EstateState, type Result,
 } from "../../core/estate";
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
+import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../core/expedition";
 import { Portrait } from "../creation/Portrait";
 
-type View = "manor" | "jobs" | "market" | "training" | "log";
+type View = "manor" | "jobs" | "wilds" | "market" | "training" | "log";
 const VIEWS: { id: View; label: string }[] = [
-  { id: "manor", label: "Manor" }, { id: "jobs", label: "Town Jobs" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "log", label: "Chronicle" },
 ];
 
@@ -50,6 +51,13 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } });
     if (r.fade) setFade(r.message); else flash(r.message);
   };
+  const [report, setReport] = useState<string[] | null>(null);
+  const venture = (loc: Parameters<typeof runExpedition>[2]) => {
+    const r = runExpedition(estate, party, loc);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    setReport(r.report);
+  };
   const sleep = () => {
     const r = endDay(estate, party);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
@@ -86,7 +94,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </nav>
 
-        {view !== "manor" && view !== "log" && (
+        {view !== "manor" && view !== "log" && view !== "wilds" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -123,6 +131,15 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             </Card>
           ))}
 
+          {view === "wilds" && registries.all("locations").map((l) => (
+            <Card key={l.id} title={`${l.name} · ${riskLabel(party, l)}`} sub={l.description}>
+              <p className="text-xs text-muted-foreground">
+                Whole party goes · {String(l["energy"])} energy each · {String(l["goldMin"])}–{String(l["goldMax"])}g · foes: {(l["enemies"] as string[]).map((id) => registries.get("enemies", id)?.name).join(", ")}
+              </p>
+              <button type="button" className={`${btn} mt-3`} onClick={() => venture(l)}>Set out</button>
+            </Card>
+          ))}
+
           {view === "market" && (
             <>
               <Card title="Merchant stalls" sub="Buy goods and supplies.">
@@ -142,6 +159,17 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                     <li key={id} className="flex items-center justify-between gap-2 text-sm">
                       <span>{registries.get("items", id)?.name ?? id} ×{n}</span>
                       <button type="button" className={btn} onClick={() => setEstate(sell(estate, id))}>Sell {sellPrice(id)}g</button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              <Card title="Slaver's block" sub={`Captives held: ${(estate.prisoners ?? []).length} / ${prisonCapacity(estate)}. Build kennels to hold more.`}>
+                {(estate.prisoners ?? []).length === 0 && <p className="text-sm text-muted-foreground">No captives. Defeat foes on expeditions to take some alive.</p>}
+                <ul className="space-y-2">
+                  {(estate.prisoners ?? []).map((p) => (
+                    <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
+                      <span>{p.name} <span className="text-xs text-muted-foreground">· taken day {p.capturedDay}</span></span>
+                      <button type="button" className={btn} onClick={() => setEstate(sellPrisoner(estate, p.id))}>Sell {p.value}g</button>
                     </li>
                   ))}
                 </ul>
@@ -202,6 +230,15 @@ export function PlayScreen({ state }: { state: AscensionState }) {
       </aside>
 
       {toast && <div className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-md border border-primary bg-card px-4 py-2 text-sm text-foreground shadow-lg">{toast}</div>}
+      {report && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4">
+          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-lg border border-primary bg-card p-5">
+            <h2 className="text-xl text-primary">Expedition report</h2>
+            <ul className="mt-3 space-y-1.5 text-sm text-foreground">{report.map((l, i) => <li key={i}>{l}</li>)}</ul>
+            <button type="button" className={`${btn} mt-4`} onClick={() => setReport(null)}>Return to the manor</button>
+          </div>
+        </div>
+      )}
       {fade && (
         <button type="button" onClick={() => setFade(null)} className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-6 text-center">
           <p className="text-sm uppercase tracking-[0.35em] text-muted-foreground">The evening passes…</p>

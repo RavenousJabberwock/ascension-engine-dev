@@ -16,7 +16,9 @@ export type RegistryKind =
   | "classes"
   | "traits"
   | "jobs"
-  | "rooms";
+  | "rooms"
+  | "locations"
+  | "enemies";
 
 export interface RegistryEntry {
   id: string;
@@ -56,6 +58,8 @@ class RegistryManager {
     traits: {},
     jobs: {},
     rooms: {},
+    locations: {},
+    enemies: {},
   };
   private hooks: ModHook[] = [];
 
