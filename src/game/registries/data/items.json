@@ -15,7 +15,11 @@
     "buyPrice": 25,
     "craftCost": 5,
     "description": "A standard alchemist's brew. Restores a measure of vitality.",
-    "sold": true
+    "sold": true,
+    "use": {
+      "cures": "wounded",
+      "stress": -5
+    }
   },
   {
     "id": "biomantic-catalyst",
@@ -38,7 +42,8 @@
     "name": "Wild Herbs",
     "kind": "reagent",
     "buyPrice": 6,
-    "description": "Common alchemical herbs."
+    "description": "Common alchemical herbs.",
+    "sold": true
   },
   {
     "id": "rat-pelt",
@@ -78,5 +83,40 @@
     "buyPrice": 120,
     "description": "Teaches the 'spark' skill.",
     "sold": true
+  },
+  {
+    "id": "calming-tonic",
+    "name": "Calming Tonic",
+    "kind": "consumable",
+    "buyPrice": 30,
+    "description": "A lavender-bitter draught that soothes frayed nerves.",
+    "use": {
+      "stress": -25
+    }
+  },
+  {
+    "id": "vigor-tonic",
+    "name": "Vigor Tonic",
+    "kind": "consumable",
+    "buyPrice": 35,
+    "description": "Fizzing red brew that banishes fatigue.",
+    "use": {
+      "energy": 40
+    }
+  },
+  {
+    "id": "glowcap",
+    "name": "Glowcap",
+    "kind": "material",
+    "buyPrice": 12,
+    "description": "A faintly luminous fungus prized by alchemists.",
+    "sold": true
+  },
+  {
+    "id": "tallow-salve",
+    "name": "Tallow Salve",
+    "kind": "consumable",
+    "buyPrice": 18,
+    "description": "Rendered pelt fat and herbs. Sells well to dockhands."
   }
 ]

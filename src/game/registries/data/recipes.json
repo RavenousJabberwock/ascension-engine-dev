@@ -1,0 +1,53 @@
+[
+  {
+    "id": "brew-healing",
+    "name": "Minor Healing Draught",
+    "description": "Steep herbs into a wound-closing brew.",
+    "labLevel": 1,
+    "ingredients": {
+      "wild-herbs": 2
+    },
+    "output": "minor-healing-draught",
+    "energy": 20,
+    "difficulty": 8
+  },
+  {
+    "id": "brew-calming",
+    "name": "Calming Tonic",
+    "description": "Herbs and glowcap, simmered slowly.",
+    "labLevel": 1,
+    "ingredients": {
+      "wild-herbs": 1,
+      "glowcap": 1
+    },
+    "output": "calming-tonic",
+    "energy": 20,
+    "difficulty": 10
+  },
+  {
+    "id": "render-salve",
+    "name": "Tallow Salve",
+    "description": "Render rat pelts into a cheap salve for market.",
+    "labLevel": 1,
+    "ingredients": {
+      "rat-pelt": 2,
+      "wild-herbs": 1
+    },
+    "output": "tallow-salve",
+    "energy": 15,
+    "difficulty": 6
+  },
+  {
+    "id": "brew-vigor",
+    "name": "Vigor Tonic",
+    "description": "A volatile mix that needs a better-equipped lab.",
+    "labLevel": 2,
+    "ingredients": {
+      "glowcap": 2,
+      "bread-loaf": 1
+    },
+    "output": "vigor-tonic",
+    "energy": 25,
+    "difficulty": 12
+  }
+]

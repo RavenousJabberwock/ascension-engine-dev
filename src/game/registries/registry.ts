@@ -7,6 +7,7 @@
 
 export type RegistryKind =
   | "races"
+  | "recipes"
   | "items"
   | "events"
   | "tiles"
@@ -59,7 +60,7 @@ class RegistryManager {
     jobs: {},
     rooms: {},
     locations: {},
-    enemies: {},
+    enemies: {}, recipes: {},
   };
   private hooks: ModHook[] = [];
 
