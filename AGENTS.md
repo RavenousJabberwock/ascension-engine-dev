@@ -17,3 +17,4 @@
 
 - Character portraits are either procedurally drawn from appearance data or stored as a downscaled image inside the character record, so saves stay self-contained JSON with no external files.
 - Early-game estate loop (gold, day, energy, manor rooms, jobs, market, training) lives in `src/game/core/estate.ts` as pure functions over `EstateState`; jobs and rooms are JSON registries — keeps balance tweakable without touching UI.
+- Expeditions and captives live in `src/game/core/expedition.ts` as pure functions; locations and enemies are JSON registries — combat balance stays data-driven.
