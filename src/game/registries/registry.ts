@@ -60,7 +60,7 @@ class RegistryManager {
     jobs: {},
     rooms: {},
     locations: {},
-    enemies: {},
+    enemies: {}, recipes: {},
   };
   private hooks: ModHook[] = [];
 
