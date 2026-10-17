@@ -42,7 +42,8 @@
     "name": "Wild Herbs",
     "kind": "reagent",
     "buyPrice": 6,
-    "description": "Common alchemical herbs."
+    "description": "Common alchemical herbs.",
+    "sold": true
   },
   {
     "id": "rat-pelt",
