@@ -7,7 +7,7 @@ import type { Character } from "./entities";
 import { DEFAULT_BREAK_THRESHOLD } from "./combat";
 import type { EstateState } from "./estate";
 
-export interface Prisoner { id: string; enemyId: string; name: string; species?: string; value: number; capturedDay: number }
+export interface Prisoner { id: string; enemyId: string; name: string; species?: string | undefined; value: number; capturedDay: number }
 
 const roll = (n: number) => Math.floor(Math.random() * n) + 1;
 const mod = (s: number) => Math.floor((s - 10) / 2);
