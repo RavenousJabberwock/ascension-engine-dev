@@ -10,10 +10,11 @@ import {
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
 import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../core/expedition";
 import { Portrait } from "../creation/Portrait";
+import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 
-type View = "manor" | "jobs" | "wilds" | "market" | "training" | "log";
+type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "log";
 const VIEWS: { id: View; label: string }[] = [
-  { id: "manor", label: "Manor" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "log", label: "Chronicle" },
 ];
 
@@ -119,6 +120,35 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               </Card>
             );
           })}
+
+          {view === "lab" && active && (
+            <>
+              <Card title="Satchel" sub={`Drink or apply potions on ${active.name}.`}>
+                {Object.keys(estate.inventory).filter((id) => registries.get("items", id)?.["use"]).length === 0 && <p className="text-sm text-muted-foreground">No usable potions.</p>}
+                <ul className="space-y-2">
+                  {Object.entries(estate.inventory).filter(([id]) => registries.get("items", id)?.["use"]).map(([id, n]) => (
+                    <li key={id} className="flex items-center justify-between gap-2 text-sm">
+                      <span title={registries.get("items", id)?.description}>{registries.get("items", id)?.name} ×{n}</span>
+                      <button type="button" className={btn} onClick={() => apply(useItem(estate, active, id))}>Use</button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              {registries.all("recipes").map((r) => {
+                const locked = (estate.rooms["laboratory"] ?? 0) < Number(r["labLevel"]);
+                const missing = missingFor(estate, r);
+                const ing = Object.entries(r["ingredients"] as Record<string, number>).map(([id, n]) => `${n}× ${registries.get("items", id)?.name ?? id} (have ${estate.inventory[id] ?? 0})`).join(", ");
+                return (
+                  <Card key={r.id} title={r.name} sub={r.description}>
+                    <p className="text-xs text-muted-foreground">{ing} · {String(r["energy"])} energy · {brewChance(active, r)}% success (intelligence)</p>
+                    <button type="button" className={`${btn} mt-3`} disabled={locked || missing.length > 0 || en(active) < Number(r["energy"])} onClick={() => apply(brew(estate, active, r))}>
+                      {locked ? `Needs laboratory Lv ${String(r["labLevel"])}` : `Brew with ${active.name}`}
+                    </button>
+                  </Card>
+                );
+              })}
+            </>
+          )}
 
           {view === "jobs" && active && registries.all("jobs").map((j) => (
             <Card key={j.id} title={j.name} sub={j.description}>
