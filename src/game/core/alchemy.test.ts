@@ -6,7 +6,7 @@ import { brew, useItem } from "./alchemy";
 import type { Character } from "./entities";
 
 bootstrapRegistries();
-const c = { id: "a", name: "A", abilities: { intelligence: 14 }, psyche: { stress: 50 }, statusEffects: [{ id: "wounded" }] } as unknown as Character;
+const c = { id: "a", name: "A", abilities: { intellect: 14 }, psyche: { stress: 50 }, statusEffects: [{ id: "wounded" }] } as unknown as Character;
 describe("alchemy", () => {
   it("brewing needs a laboratory", () => {
     const e = { ...newEstate(["a"]), inventory: { "wild-herbs": 2 } };

@@ -9,9 +9,9 @@ import type { EstateState, Result } from "./estate";
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 const addLog = (e: EstateState, text: string): EstateState => ({ ...e, log: [{ day: e.day, text }, ...e.log].slice(0, 60) });
 
-/** Success chance uses intelligence: d20 + mod vs difficulty + 5. */
+/** Success chance uses intellect: d20 + mod vs difficulty + 5. */
 export function brewChance(c: Character, r: RegistryEntry): number {
-  const mod = Math.floor((c.abilities.intelligence - 10) / 2);
+  const mod = Math.floor((c.abilities.intellect - 10) / 2);
   const need = Number(r["difficulty"]) + 5 - mod;
   return Math.max(5, Math.min(95, Math.round(((21 - need) / 20) * 100)));
 }

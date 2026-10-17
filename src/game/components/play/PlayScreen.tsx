@@ -140,7 +140,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 const ing = Object.entries(r["ingredients"] as Record<string, number>).map(([id, n]) => `${n}× ${registries.get("items", id)?.name ?? id} (have ${estate.inventory[id] ?? 0})`).join(", ");
                 return (
                   <Card key={r.id} title={r.name} sub={r.description}>
-                    <p className="text-xs text-muted-foreground">{ing} · {String(r["energy"])} energy · {brewChance(active, r)}% success (intelligence)</p>
+                    <p className="text-xs text-muted-foreground">{ing} · {String(r["energy"])} energy · {brewChance(active, r)}% success (intellect)</p>
                     <button type="button" className={`${btn} mt-3`} disabled={locked || missing.length > 0 || en(active) < Number(r["energy"])} onClick={() => apply(brew(estate, active, r))}>
                       {locked ? `Needs laboratory Lv ${String(r["labLevel"])}` : `Brew with ${active.name}`}
                     </button>
