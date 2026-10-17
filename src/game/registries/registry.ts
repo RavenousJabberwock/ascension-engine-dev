@@ -7,6 +7,7 @@
 
 export type RegistryKind =
   | "races"
+  | "recipes"
   | "items"
   | "events"
   | "tiles"
