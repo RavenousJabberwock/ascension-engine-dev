@@ -10,7 +10,7 @@ import {
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
 import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../core/expedition";
 import { Portrait } from "../creation/Portrait";
-import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, takePrestige } from "../../core/progression";
+import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 
 type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
@@ -213,9 +213,19 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <Card title={`${active.name}'s classes`} sub={`Classes grow from jobs and training. Level ${MASTERY_LEVEL} means mastery.`}>
                 <ul className="space-y-2 text-sm">
                   {Object.entries(active.classes).map(([id, p]) => (
-                    <li key={id} className="flex justify-between gap-2">
+                    <li key={id} className="flex items-center justify-between gap-2">
                       <span>{registries.get("classes", id)?.name ?? id}</span>
-                      <span className="text-muted-foreground">{p.mastered ? "Mastered" : `Lv ${p.level} · ${p.xp ?? 0}/${XP_PER_LEVEL} xp`}</span>
+                      <span className="flex items-center gap-2">
+                        <span className="text-muted-foreground">{p.mastered ? "Mastered" : `Lv ${p.level} · ${p.xp ?? 0}/${XP_PER_LEVEL} xp`}</span>
+                        {!p.mastered && (
+                          <button type="button" className={btn} title="Testing aid: grants free experience"
+                            onClick={() => {
+                              const c = gainClassXp(active, 25);
+                              gameStore.setState({ characters: { ...state.characters, [c.id]: c } });
+                              flash(`+25 xp to ${registries.get("classes", id)?.name ?? id}.`);
+                            }}>+25 xp</button>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
