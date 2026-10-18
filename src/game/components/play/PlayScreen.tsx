@@ -10,7 +10,7 @@ import {
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
 import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../core/expedition";
 import { Portrait } from "../creation/Portrait";
-import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, takePrestige } from "../../core/progression";
+import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 
 type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
