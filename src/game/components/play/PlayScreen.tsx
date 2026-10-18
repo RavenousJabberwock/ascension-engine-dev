@@ -10,12 +10,13 @@ import {
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
 import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../core/expedition";
 import { Portrait } from "../creation/Portrait";
+import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 
-type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "log";
+type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
 const VIEWS: { id: View; label: string }[] = [
   { id: "manor", label: "Manor" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
-  { id: "training", label: "Training Hall" }, { id: "log", label: "Chronicle" },
+  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "log", label: "Chronicle" },
 ];
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
@@ -200,6 +201,36 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                     <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
                       <span>{p.name} <span className="text-xs text-muted-foreground">· taken day {p.capturedDay}</span></span>
                       <button type="button" className={btn} onClick={() => setEstate(sellPrisoner(estate, p.id))}>Sell {p.value}g</button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </>
+          )}
+
+          {view === "guild" && active && (
+            <>
+              <Card title={`${active.name}'s classes`} sub={`Classes grow from jobs and training. Level ${MASTERY_LEVEL} means mastery.`}>
+                <ul className="space-y-2 text-sm">
+                  {Object.entries(active.classes).map(([id, p]) => (
+                    <li key={id} className="flex justify-between gap-2">
+                      <span>{registries.get("classes", id)?.name ?? id}</span>
+                      <span className="text-muted-foreground">{p.mastered ? "Mastered" : `Lv ${p.level} · ${p.xp ?? 0}/${XP_PER_LEVEL} xp`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              <Card title="Prestige classes" sub="Unlocked by mastering the classes they build on.">
+                {availablePrestige(active).length === 0 && <p className="text-sm text-muted-foreground">None available yet.</p>}
+                <ul className="space-y-2">
+                  {availablePrestige(active).map((k) => (
+                    <li key={k.id} className="flex items-center justify-between gap-2 text-sm">
+                      <span title={k.description}>{k.name}</span>
+                      <button type="button" className={btn} onClick={() => {
+                        const r = takePrestige(active, k.id);
+                        if (typeof r === "string") return flash(r);
+                        gameStore.setState({ characters: { ...state.characters, [r.id]: r } }); flash(`${r.name} became a ${k.name}.`);
+                      }}>Take up</button>
                     </li>
                   ))}
                 </ul>
