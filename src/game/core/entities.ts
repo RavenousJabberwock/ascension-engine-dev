@@ -71,7 +71,7 @@ export interface Character {
   rolePaths: string[];
   backgroundId: string | null;
   /** Class progress by class id; "mastered" unlocks prestige/exclusive classes. */
-  classes: Record<string, { level: number; mastered: boolean }>;
+  classes: Record<string, { level: number; mastered: boolean; xp?: number }>;
   /** One starting bonus trait, plus an optional extra bonus paired with a flaw. */
   traitIds: TraitId[];
   statusEffects: StatusEffect[];

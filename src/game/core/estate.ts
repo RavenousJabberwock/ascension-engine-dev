@@ -5,6 +5,7 @@
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { AbilityScores, Character } from "./entities";
 import type { Prisoner } from "./expedition";
+import { gainClassXp } from "./progression";
 
 export interface EstateState {
   gold: number;
@@ -57,7 +58,7 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry): Result 
   let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - cost } };
   if (ok && job["loot"]) next.inventory = { ...next.inventory, [String(job["loot"])]: (next.inventory[String(job["loot"])] ?? 0) + 1 };
   const stress = Number(job["stress"]) + (ok ? 0 : 5);
-  const character = { ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } };
+  const character = gainClassXp({ ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } }, ok ? 20 : 8);
   const message = ok
     ? `${c.name} completed "${job.name}" and earned ${pay} gold.`
     : `${c.name} botched "${job.name}" and got only ${pay} gold.`;
@@ -73,7 +74,7 @@ export function train(e: EstateState, c: Character, key: keyof AbilityScores): R
   if (e.gold < cost) return "Not enough gold.";
   if ((e.energy[c.id] ?? 0) < TRAIN_ENERGY) return `${c.name} is too tired to train.`;
   if (c.abilities[key] >= 20) return "Already at mortal peak.";
-  const character = { ...c, abilities: { ...c.abilities, [key]: c.abilities[key] + 1 } };
+  const character = gainClassXp({ ...c, abilities: { ...c.abilities, [key]: c.abilities[key] + 1 } }, 10);
   const message = `${c.name} trained ${key} to ${character.abilities[key]}.`;
   const estate = log({ ...e, gold: e.gold - cost, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - TRAIN_ENERGY } }, message);
   return { estate, character, message };

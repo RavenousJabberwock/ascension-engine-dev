@@ -41,8 +41,8 @@ export function Portrait({ portrait, appearance: a, species, className }: Props)
       {f.halo && <ellipse cx="50" cy="18" rx="22" ry="5" fill="none" stroke="#f3d27a" strokeWidth="2.5" />}
       {a.hairStyle === "long" && <path d="M24 45 Q22 100 30 110 L70 110 Q78 100 76 45 Z" fill={hair} />}
       {a.hairStyle === "braided" && <rect x="66" y="50" width="7" height="50" rx="3" fill={hair} />}
-      <path d={`M${50 - w} 120 Q50 ${92 - w / 6} ${50 + w} 120 Z`} fill={shade(skin, -0.25)} />
-      <rect x="44" y="72" width="12" height="16" fill={shade(skin, -0.08)} />
+      <path d={`M${50 - w} 120 L${50 - w} 100 Q${50 - w} 86 42 84 L58 84 Q${50 + w} 86 ${50 + w} 100 L${50 + w} 120 Z`} fill={shade(skin, -0.25)} />
+      <rect x="44" y="70" width="12" height="18" fill={shade(skin, -0.08)} />
       {f.longEars && (<>
         <ellipse cx="38" cy="16" rx="5" ry="18" fill={hair} /><ellipse cx="62" cy="16" rx="5" ry="18" fill={hair} />
       </>)}
