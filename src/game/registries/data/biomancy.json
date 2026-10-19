@@ -1,0 +1,110 @@
+[
+  {
+    "id": "hone-might",
+    "name": "Hone Might",
+    "description": "Resculpt muscle and bone to raise the subject's Might by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "wild-herbs": 2 },
+    "op": { "type": "ability", "ability": "might", "delta": 1 }
+  },
+  {
+    "id": "hone-agility",
+    "name": "Hone Agility",
+    "description": "Retune nerves and sinew to raise the subject's Agility by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "wild-herbs": 2 },
+    "op": { "type": "ability", "ability": "agility", "delta": 1 }
+  },
+  {
+    "id": "hone-intellect",
+    "name": "Hone Intellect",
+    "description": "Rewire the subject's mind to raise Intellect by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "glowcap": 2 },
+    "op": { "type": "ability", "ability": "intellect", "delta": 1 }
+  },
+  {
+    "id": "hone-willpower",
+    "name": "Hone Willpower",
+    "description": "Fortify the subject's resolve, raising Willpower by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "glowcap": 2 },
+    "op": { "type": "ability", "ability": "willpower", "delta": 1 }
+  },
+  {
+    "id": "hone-charisma",
+    "name": "Hone Charisma",
+    "description": "Refine features and presence to raise Charisma by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "wild-herbs": 2 },
+    "op": { "type": "ability", "ability": "charisma", "delta": 1 }
+  },
+  {
+    "id": "hone-vitality",
+    "name": "Hone Vitality",
+    "description": "Bolster the subject's constitution, raising Vitality by 1.",
+    "labLevel": 2,
+    "energy": 50,
+    "reagents": { "biomantic-catalyst": 1, "wild-herbs": 2 },
+    "op": { "type": "ability", "ability": "vitality", "delta": 1 }
+  },
+  {
+    "id": "extend-lifespan",
+    "name": "Extend Lifespan",
+    "description": "Repair the subject's fading essence, adding 10 years to their maximum lifespan.",
+    "labLevel": 3,
+    "energy": 70,
+    "reagents": { "biomantic-catalyst": 2, "glowcap": 3 },
+    "op": { "type": "lifespan", "delta": 10 }
+  },
+  {
+    "id": "graft-extra-arms",
+    "name": "Graft: Extra Arms",
+    "description": "Grow a second pair of functional arms. Grants extra equipment slots.",
+    "labLevel": 3,
+    "energy": 80,
+    "reagents": { "biomantic-catalyst": 3, "wild-herbs": 4 },
+    "op": { "type": "graft", "traitId": "extra-arms", "effects": { "extraSlots": 2 } }
+  },
+  {
+    "id": "graft-wings",
+    "name": "Graft: Wings",
+    "description": "Grow a pair of great wings. Grants flight and faster overland travel.",
+    "labLevel": 3,
+    "energy": 80,
+    "reagents": { "biomantic-catalyst": 3, "glowcap": 4 },
+    "op": { "type": "graft", "traitId": "wings", "effects": { "flight": true, "traversalBonus": 1 } }
+  },
+  {
+    "id": "graft-hardened-skin",
+    "name": "Graft: Hardened Skin",
+    "description": "Thicken the subject's hide into natural armor.",
+    "labLevel": 3,
+    "energy": 80,
+    "reagents": { "biomantic-catalyst": 3, "rat-pelt": 5 },
+    "op": { "type": "graft", "traitId": "hardened-skin", "effects": { "armor": 2 } }
+  },
+  {
+    "id": "soothe-psyche",
+    "name": "Soothe Psyche",
+    "description": "Calm the subject's mind completely, reducing stress to zero.",
+    "labLevel": 2,
+    "energy": 40,
+    "reagents": { "biomantic-catalyst": 1, "glowcap": 1 },
+    "op": { "type": "psyche", "stress": 0 }
+  },
+  {
+    "id": "rewrite-gender",
+    "name": "Rewrite Gender",
+    "description": "Rebuild the subject's body, changing their gender.",
+    "labLevel": 4,
+    "energy": 90,
+    "reagents": { "biomantic-catalyst": 4, "glowcap": 3 },
+    "op": { "type": "identity", "field": "gender" }
+  }
+]
