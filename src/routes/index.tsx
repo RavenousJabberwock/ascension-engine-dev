@@ -7,12 +7,12 @@ export const Route = createFileRoute("/")({
       { title: "Ascension Engine" },
       {
         name: "description",
-        content: "Ascension Engine — a browser game built with TypeScript and React.",
+        content: "Create a fantasy household, restore your manor, explore the Manor Marches, and master powerful classes in Ascension Engine.",
       },
       { property: "og:title", content: "Ascension Engine" },
       {
         property: "og:description",
-        content: "Ascension Engine — a browser game built with TypeScript and React.",
+        content: "Create a fantasy household, restore your manor, explore the Manor Marches, and master powerful classes in Ascension Engine.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

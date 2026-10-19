@@ -20,3 +20,4 @@
 - Expeditions and captives live in `src/game/core/expedition.ts` as pure functions; locations and enemies are JSON registries — combat balance stays data-driven.
 - Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
+- The authored region uses the mapSites JSON registry; pure helpers in core/region.ts add compatible world defaults and record expedition visits in the existing save payload, keeping old saves playable.

@@ -12,10 +12,12 @@ import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../co
 import { Portrait } from "../creation/Portrait";
 import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
+import { RegionMap } from "./RegionMap";
+import { recordOuting } from "../../core/region";
 
-type View = "manor" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
+type View = "manor" | "map" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
 const VIEWS: { id: View; label: string }[] = [
-  { id: "manor", label: "Manor" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "log", label: "Chronicle" },
 ];
 
@@ -57,7 +59,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const venture = (loc: Parameters<typeof runExpedition>[2]) => {
     const r = runExpedition(estate, party, loc);
     if (typeof r === "string") return flash(r);
-    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    gameStore.setState({ estate: r.estate, world: recordOuting(state.world, loc.id, estate.day, r.victory), characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
     setReport(r.report);
   };
   const sleep = () => {
@@ -96,7 +98,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </nav>
 
-        {view !== "manor" && view !== "log" && view !== "wilds" && (
+        {view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -107,6 +109,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             ))}
           </div>
         )}
+
+        {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {
