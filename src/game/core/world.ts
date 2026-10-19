@@ -38,6 +38,8 @@ export interface WorldMap {
   nodes: Record<string, MapNode>;
   /** Adjacency for click/keyboard node navigation. */
   edges: Record<string, string[]>;
+  /** Completed outings by registered location; absent in older saves. */
+  expeditionVisits?: Record<string, { outings: number; victories: number; lastDay: number }>;
 }
 
 /** Procedural world generation entry point (Spec §6). Stub for now. */
