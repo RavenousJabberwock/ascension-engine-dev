@@ -16,7 +16,7 @@ const labEstate = (level: number, partyIds: string[] = []) => ({
 
 describe("biomancy", () => {
   it("raises an ability and consumes reagents and energy", () => {
-    const estate = labEstate(2);
+    const estate = labEstate(2, [c.id]);
     const c = subject();
     const before = c.abilities.might;
     const r = performBiomancy(estate, c, registries.get("biomancy", "hone-might")!);
@@ -40,13 +40,13 @@ describe("biomancy", () => {
 
   it("extends lifespan by the operation's delta", () => {
     const c = subject();
-    const r = performBiomancy(labEstate(3), c, registries.get("biomancy", "extend-lifespan")!);
+    const r = performBiomancy(labEstate(3, [c.id]), c, registries.get("biomancy", "extend-lifespan")!);
     if (typeof r === "string") throw new Error(r);
     expect(r.character.maxLifespan).toBe(c.maxLifespan + 10);
   });
 
   it("grafts once and refuses a duplicate", () => {
-    const estate = labEstate(3);
+    const estate = labEstate(3, [c.id]);
     const c = subject();
     const r = performBiomancy(estate, c, registries.get("biomancy", "graft-wings")!);
     if (typeof r === "string") throw new Error(r);
@@ -59,8 +59,8 @@ describe("biomancy", () => {
   it("rewrites gender only when a choice is given", () => {
     const c = subject();
     const entry = registries.get("biomancy", "rewrite-gender")!;
-    expect(typeof performBiomancy(labEstate(4), c, entry)).toBe("string");
-    const r = performBiomancy(labEstate(4), c, entry, { gender: "female" });
+    expect(typeof performBiomancy(labEstate(4, [c.id]), c, entry)).toBe("string");
+    const r = performBiomancy(labEstate(4, [c.id]), c, entry, { gender: "female" });
     if (typeof r === "string") throw new Error(r);
     expect(r.character.gender).toBe("female");
   });
