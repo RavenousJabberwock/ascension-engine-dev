@@ -4,7 +4,7 @@
  */
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { Character } from "./entities";
-import { DEFAULT_BREAK_THRESHOLD } from "./combat";
+import { DEFAULT_BREAK_THRESHOLD, useRecallNexus } from "./combat";
 import type { EstateState } from "./estate";
 
 export interface Prisoner { id: string; enemyId: string; name: string; species?: string | undefined; value: number; capturedDay: number }
@@ -37,6 +37,8 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
   const heroes = fit.map((c) => ({ c, hp: 12 + mod(c.abilities.vitality) * 3 + c.abilities.vitality, out: false }));
   const report = [`${fit.map((c) => c.name).join(" and ")} set out for ${loc.name} and meet ${count} foes.`];
   const broken: typeof foes = [];
+  let nexus = e.inventory["recall-nexus"] ?? 0;
+  const recalled = new Map<string, Character>();
 
   for (let round = 1; round <= 12; round++) {
     const live = foes.filter((f) => !f.out);
@@ -63,13 +65,21 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
       const h = heroes.filter((x) => !x.out)[roll(heroes.filter((x) => !x.out).length) - 1]; if (!h) break;
       if (roll(20) + Math.floor(Number(f.t["power"]) / 3) >= 10 + mod(h.c.abilities.agility)) {
         h.hp -= roll(Math.max(2, Math.floor(Number(f.t["power"]) / 2))) + 1;
-        if (h.hp <= 0) { h.out = true; report.push(`${h.c.name} is beaten down!`); }
+        if (h.hp <= 0) {
+          h.out = true;
+          // Spec §5: a carried Recall Nexus whisks a falling hero to their own anchor.
+          if (nexus > 0 && h.c.recallAnchorId) {
+            nexus--; recalled.set(h.c.id, useRecallNexus(h.c).character);
+            report.push(`${h.c.name} shatters a Recall Nexus and vanishes to ${registries.get("mapSites", h.c.recallAnchorId)?.name ?? "their anchor"}!`);
+          } else report.push(`${h.c.name} is beaten down!`);
+        }
       }
     }
   }
 
   const victory = foes.every((f) => f.out);
-  let estate: EstateState = { ...e, energy: { ...e.energy } };
+  let estate: EstateState = { ...e, energy: { ...e.energy }, inventory: { ...e.inventory } };
+  if (nexus > 0) estate.inventory["recall-nexus"] = nexus; else delete estate.inventory["recall-nexus"];
   for (const h of heroes) estate.energy[h.c.id] = Math.max(0, (estate.energy[h.c.id] ?? 0) - cost);
   const prisoners: Prisoner[] = [...(e.prisoners ?? [])];
   const cap = prisonCapacity(e);
@@ -92,6 +102,8 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
 
   const nextParty = party.map((c) => {
     const h = heroes.find((x) => x.c.id === c.id); if (!h) return c;
+    const r = recalled.get(c.id);
+    if (r) return { ...r, psyche: { ...r.psyche, stress: clamp(r.psyche.stress + 10) } } as Character;
     const stress = clamp(c.psyche.stress + (victory ? 4 : 15));
     const injured = h.out ? [...c.statusEffects, { id: "wounded", name: "Wounded", blocksStrenuous: true, daysRemaining: 2, modifiers: {} }] : c.statusEffects;
     return { ...c, psyche: { ...c.psyche, stress }, statusEffects: injured } as Character;
@@ -111,3 +123,6 @@ export function sellPrisoner(e: EstateState, id: string): EstateState | string {
     log: [{ day: e.day, text: `Sold a captive ${p.name} to the slaver's block for ${p.value} gold.` }, ...e.log].slice(0, 60),
   };
 }
+
+/** Spec §5: each character binds their own recall anchor to any map site. */
+export const setRecallAnchor = (c: Character, siteId: string): Character => ({ ...c, recallAnchorId: siteId });

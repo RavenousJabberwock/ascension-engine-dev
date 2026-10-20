@@ -6,14 +6,14 @@ import { registries, type RegistryEntry } from "../../registries/registry";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
 import type { WorldMap } from "../../core/world";
-import { riskLabel } from "../../core/expedition";
+import { riskLabel, setRecallAnchor } from "../../core/expedition";
 
 export type TownView = "manor" | "jobs" | "market" | "training" | "guild";
 const serviceNames: Record<string, string> = { jobs: "Town Jobs", market: "Market", training: "Training Hall", guild: "Guild Hall" };
 
-export function RegionMap({ party, estate, world, venture, openView }: {
+export function RegionMap({ party, estate, world, venture, openView, updateCharacter }: {
   party: Character[]; estate: EstateState; world: WorldMap | null;
-  venture: (location: RegistryEntry) => void; openView: (view: TownView) => void;
+  venture: (location: RegistryEntry) => void; openView: (view: TownView) => void; updateCharacter: (c: Character) => void;
 }) {
   const sites = registries.all("mapSites");
   const [selectedId, setSelectedId] = useState("manor");
@@ -75,6 +75,18 @@ export function RegionMap({ party, estate, world, venture, openView }: {
               {(site["services"] as TownView[] ?? []).map((view) => <Button key={view} variant="secondary" onClick={() => openView(view)}>{serviceNames[view]}<ArrowRight /></Button>)}
             </div>
           )}
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="text-sm text-primary">Recall anchors</p>
+            <p className="mt-1 text-xs text-muted-foreground">A carried Recall Nexus pulls a falling hero back to their own anchor ({estate.inventory["recall-nexus"] ?? 0} in your packs).</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {party.map((c) => (
+                <Button key={c.id} size="sm" variant="outline" disabled={c.recallAnchorId === site.id} onClick={() => updateCharacter(setRecallAnchor(c, site.id))}>
+                  {c.recallAnchorId === site.id ? `${c.name} anchored here` : `Bind ${c.name}'s anchor here`}
+                  <span className="text-xs text-muted-foreground">({c.recallAnchorId ? registries.get("mapSites", c.recallAnchorId)?.name ?? c.recallAnchorId : "none"})</span>
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </div>
