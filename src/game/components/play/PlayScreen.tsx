@@ -111,7 +111,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           </div>
         )}
 
-        {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} />}
+        {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {
