@@ -27,7 +27,8 @@
     "kind": "reagent",
     "buyPrice": 800,
     "craftCost": 120,
-    "description": "Rare reagent required for character-rewriting operations."
+    "description": "Rare reagent required for character-rewriting operations.",
+    "sold": true
   },
   {
     "id": "bread-loaf",

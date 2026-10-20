@@ -12,12 +12,13 @@ import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../co
 import { Portrait } from "../creation/Portrait";
 import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
+import { biomancyMissing, performBiomancy } from "../../core/biomancy";
 import { RegionMap } from "./RegionMap";
 import { recordOuting } from "../../core/region";
 
-type View = "manor" | "map" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
+type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
 const VIEWS: { id: View; label: string }[] = [
-  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "log", label: "Chronicle" },
 ];
 
@@ -149,6 +150,46 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                     <button type="button" className={`${btn} mt-3`} disabled={locked || missing.length > 0 || en(active) < Number(r["energy"])} onClick={() => apply(brew(estate, active, r))}>
                       {locked ? `Needs laboratory Lv ${String(r["labLevel"])}` : `Brew with ${active.name}`}
                     </button>
+                  </Card>
+                );
+              })}
+            </>
+          )}
+
+          {view === "biomancy" && active && (
+            <>
+              <Card title={`Subject: ${active.name}`} sub="Rewrite the raw stuff of a person. Deeper workings need a finer laboratory.">
+                <p className="text-xs text-muted-foreground">
+                  Age {active.age} / may live to {active.maxLifespan} · {active.gender} · {registries.get("races", active.species)?.name}
+                </p>
+                {active.grafts.length > 0 && (
+                  <p className="mt-1 text-xs text-primary">Grafts: {active.grafts.map((g) => g.traitId.replace(/-/g, " ")).join(", ")}</p>
+                )}
+              </Card>
+              {registries.all("biomancy").map((b) => {
+                const locked = (estate.rooms["laboratory"] ?? 0) < Number(b["labLevel"]);
+                const missing = biomancyMissing(estate, b);
+                const reqs = Object.entries(b["reagents"] as Record<string, number>).map(([id, n]) => `${n}× ${registries.get("items", id)?.name ?? id} (have ${estate.inventory[id] ?? 0})`).join(", ");
+                const op = b["op"] as { type: string };
+                return (
+                  <Card key={b.id} title={b.name} sub={b.description}>
+                    <p className="text-xs text-muted-foreground">{reqs} · {String(b["energy"])} energy</p>
+                    {op.type === "identity" && !locked ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {["male", "female", "other"].map((g) => (
+                          <button key={g} type="button" className={btn}
+                            disabled={missing.length > 0 || en(active) < Number(b["energy"]) || active.gender === g}
+                            onClick={() => apply(performBiomancy(estate, active, b, { gender: g }))}>
+                            Become {g}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <button type="button" className={`${btn} mt-3`} disabled={locked || missing.length > 0 || en(active) < Number(b["energy"])}
+                        onClick={() => apply(performBiomancy(estate, active, b))}>
+                        {locked ? `Needs laboratory Lv ${String(b["labLevel"])}` : `Perform on ${active.name}`}
+                      </button>
+                    )}
                   </Card>
                 );
               })}
