@@ -16,8 +16,8 @@ const labEstate = (level: number, partyIds: string[] = []) => ({
 
 describe("biomancy", () => {
   it("raises an ability and consumes reagents and energy", () => {
-    const estate = labEstate(2, [c.id]);
     const c = subject();
+    const estate = labEstate(2, [c.id]);
     const before = c.abilities.might;
     const r = performBiomancy(estate, c, registries.get("biomancy", "hone-might")!);
     expect(typeof r).not.toBe("string");
@@ -46,8 +46,8 @@ describe("biomancy", () => {
   });
 
   it("grafts once and refuses a duplicate", () => {
-    const estate = labEstate(3, [c.id]);
     const c = subject();
+    const estate = labEstate(3, [c.id]);
     const r = performBiomancy(estate, c, registries.get("biomancy", "graft-wings")!);
     if (typeof r === "string") throw new Error(r);
     expect(r.character.grafts).toHaveLength(1);
