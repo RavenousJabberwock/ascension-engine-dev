@@ -12,12 +12,13 @@ import { prisonCapacity, riskLabel, runExpedition, sellPrisoner } from "../../co
 import { Portrait } from "../creation/Portrait";
 import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePrestige } from "../../core/progression";
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
+import { biomancyMissing, performBiomancy } from "../../core/biomancy";
 import { RegionMap } from "./RegionMap";
 import { recordOuting } from "../../core/region";
 
-type View = "manor" | "map" | "lab" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
+type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
 const VIEWS: { id: View; label: string }[] = [
-  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "log", label: "Chronicle" },
 ];
 
