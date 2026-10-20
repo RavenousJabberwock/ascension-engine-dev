@@ -8,8 +8,8 @@ import { biomancyMissing, performBiomancy } from "./biomancy";
 bootstrapRegistries();
 
 const subject = () => createCharacter({ name: "Test Subject" });
-const labEstate = (level: number) => ({
-  ...newEstate(),
+const labEstate = (level: number, partyIds: string[] = []) => ({
+  ...newEstate(partyIds),
   rooms: { laboratory: level },
   inventory: { "biomantic-catalyst": 5, "wild-herbs": 5, glowcap: 5 },
 });
@@ -51,7 +51,7 @@ describe("biomancy", () => {
     const r = performBiomancy(estate, c, registries.get("biomancy", "graft-wings")!);
     if (typeof r === "string") throw new Error(r);
     expect(r.character.grafts).toHaveLength(1);
-    expect(r.character.grafts[0].traitId).toBe("wings");
+    expect(r.character.grafts[0]?.traitId).toBe("wings");
     const again = performBiomancy(r.estate, r.character, registries.get("biomancy", "graft-wings")!);
     expect(typeof again).toBe("string");
   });
