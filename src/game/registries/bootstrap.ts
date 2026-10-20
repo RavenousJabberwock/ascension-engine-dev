@@ -16,6 +16,7 @@ import locations from "./data/locations.json";
 import enemies from "./data/enemies.json";
 import recipes from "./data/recipes.json";
 import mapSites from "./data/map-sites.json";
+import biomancy from "./data/biomancy.json";
 
 let bootstrapped = false;
 
@@ -35,4 +36,5 @@ export function bootstrapRegistries(): void {
   registries.load("enemies", enemies as RegistryEntry[]);
   registries.load("recipes", recipes as RegistryEntry[]);
   registries.load("mapSites", mapSites as RegistryEntry[]);
+  registries.load("biomancy", biomancy as RegistryEntry[]);
 }
