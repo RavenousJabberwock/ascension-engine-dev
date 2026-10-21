@@ -7,9 +7,9 @@ import { registries } from "../registries/registry";
 bootstrapRegistries();
 
 describe("recruitment", () => {
-  it("party capacity is 2 plus guest-room level", () => {
+  it("party capacity is 2 plus guest-room level (starts at 1)", () => {
     const e = newEstate(["a", "b"]);
-    expect(partyCapacity(e)).toBe(2);
+    expect(partyCapacity(e)).toBe(3);
     expect(partyCapacity({ ...e, rooms: { ...e.rooms, "guest-room": 3 } })).toBe(5);
   });
 
@@ -26,10 +26,9 @@ describe("recruitment", () => {
     const c = generateRecruit();
     const cost = recruitCost(c);
     const rich = { ...e, gold: cost };
-    // party of 2 with no guest room = full
-    expect(hireRecruit(rich, c, 2)).toBe("No spare beds — build or upgrade the guest room.");
-    const withBeds = { ...rich, rooms: { ...rich.rooms, "guest-room": 1 } };
-    const r = hireRecruit(withBeds, c, 2);
+    // capacity 3, party of 3 = full
+    expect(hireRecruit(rich, c, 3)).toBe("No spare beds — build or upgrade the guest room.");
+    const r = hireRecruit(rich, c, 2);
     expect(typeof r).not.toBe("string");
     if (typeof r !== "string") {
       expect(r.estate.gold).toBe(0);
