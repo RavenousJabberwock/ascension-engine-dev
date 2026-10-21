@@ -77,6 +77,8 @@ export interface Character {
   statusEffects: StatusEffect[];
   /** Independent recall anchor (Spec §5): a world node id, set per character. */
   recallAnchorId: string | null;
+  /** Worn gear by slot id (see core/equipment.ts); optional for older saves. */
+  equipment?: Partial<Record<string, string>>;
   /** Kinship (Spec §4): ids of parents, children, spouses, siblings. */
   kinship: KinshipLinks;
   isPlayer: boolean;

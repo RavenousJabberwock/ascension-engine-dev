@@ -5,7 +5,7 @@
     "kind": "consumable",
     "buyPrice": 2500,
     "craftCost": 40,
-    "description": "Teleports the user to their personal recall anchor, inflicting 1\u20133 days of Severe Strain.",
+    "description": "Teleports the user to their personal recall anchor, inflicting 1–3 days of Severe Strain.",
     "sold": true
   },
   {
@@ -59,7 +59,11 @@
     "kind": "weapon",
     "buyPrice": 40,
     "description": "A dependable blade.",
-    "sold": true
+    "sold": true,
+    "equip": {
+      "slot": "hand",
+      "attack": 1
+    }
   },
   {
     "id": "leather-jerkin",
@@ -67,7 +71,12 @@
     "kind": "armor",
     "buyPrice": 60,
     "description": "Light protection.",
-    "sold": true
+    "sold": true,
+    "equip": {
+      "slot": "armor",
+      "defense": 1,
+      "hp": 2
+    }
   },
   {
     "id": "trinket",
@@ -119,5 +128,105 @@
     "kind": "consumable",
     "buyPrice": 18,
     "description": "Rendered pelt fat and herbs. Sells well to dockhands."
+  },
+  {
+    "id": "steel-longsword",
+    "name": "Steel Longsword",
+    "kind": "weapon",
+    "buyPrice": 180,
+    "description": "Balanced, sharp and heavy enough.",
+    "sold": true,
+    "equip": {
+      "slot": "hand",
+      "attack": 3
+    }
+  },
+  {
+    "id": "hunting-bow",
+    "name": "Hunting Bow",
+    "kind": "weapon",
+    "buyPrice": 120,
+    "description": "Strikes before the foe closes.",
+    "sold": true,
+    "equip": {
+      "slot": "hand",
+      "attack": 2,
+      "defense": 1
+    }
+  },
+  {
+    "id": "apprentice-staff",
+    "name": "Apprentice's Staff",
+    "kind": "weapon",
+    "buyPrice": 90,
+    "description": "Focuses a novice's spellwork.",
+    "sold": true,
+    "equip": {
+      "slot": "hand",
+      "attack": 2
+    }
+  },
+  {
+    "id": "oak-shield",
+    "name": "Oak Shield",
+    "kind": "shield",
+    "buyPrice": 70,
+    "description": "Iron-rimmed and dependable.",
+    "sold": true,
+    "equip": {
+      "slot": "offHand",
+      "defense": 2
+    }
+  },
+  {
+    "id": "chain-shirt",
+    "name": "Chain Shirt",
+    "kind": "armor",
+    "buyPrice": 260,
+    "description": "Rings of steel over padding.",
+    "sold": true,
+    "equip": {
+      "slot": "armor",
+      "defense": 3,
+      "hp": 4
+    }
+  },
+  {
+    "id": "mage-robes",
+    "name": "Warded Robes",
+    "kind": "armor",
+    "buyPrice": 150,
+    "description": "Stitched with faint protective sigils.",
+    "sold": true,
+    "equip": {
+      "slot": "armor",
+      "defense": 1,
+      "attack": 1
+    }
+  },
+  {
+    "id": "ring-of-fortitude",
+    "name": "Silver Ring of Fortitude",
+    "kind": "accessory",
+    "buyPrice": 300,
+    "description": "Its wearer shrugs off blows.",
+    "sold": true,
+    "equip": {
+      "slot": "accessory",
+      "hp": 6
+    }
+  },
+  {
+    "id": "wolf-tooth-charm",
+    "name": "Wolf-Tooth Charm",
+    "kind": "accessory",
+    "buyPrice": 110,
+    "description": "A hunter's luck token.",
+    "sold": true,
+    "equip": {
+      "slot": "accessory",
+      "attack": 1,
+      "defense": 1
+    }
   }
 ]
