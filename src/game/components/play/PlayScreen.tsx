@@ -143,18 +143,21 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Day {estate.day}</p>
             <h1 className="text-3xl font-bold text-foreground">{VIEWS.find((v) => v.id === view)?.label}</h1>
           </div>
-          <button type="button" className={btn} onClick={sleep}>Sleep until morning</button>
+          <div className="flex gap-2">
+            <button type="button" className={btn} onClick={() => setDebugOpen((o) => !o)}>Debug</button>
+            <button type="button" className={btn} onClick={sleep}>Sleep until morning</button>
+          </div>
         </header>
         <nav className="mt-5 flex flex-wrap gap-2">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" onClick={() => setView(v.id)}
+            <button key={v.id} type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
               className={`rounded-md px-4 py-2 text-sm ${view === v.id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}>
               {v.label}
             </button>
           ))}
         </nav>
 
-        {view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && (
+        {view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -358,6 +361,32 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </section>
 
+        {view === "recruit" && (
+          <div className="mt-5">
+            <Card title="The hiring square" sub={`Beds: ${party.length} / ${partyCapacity(estate)}. Build or upgrade the guest room to house more people. New faces each morning.`}>
+              <button type="button" className={btn} disabled={estate.gold < 10} onClick={rerollCandidates}>Ask around for others · 10g</button>
+            </Card>
+            <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {(todaysCandidates ?? []).map((c) => (
+                <Card key={c.id} title={c.name} sub={`${registries.get("races", c.species)?.name} · ${Object.keys(c.classes).map((k) => registries.get("classes", k)?.name).join(", ")} · age ${c.age}`}>
+                  <div className="flex gap-3">
+                    <Portrait portrait={c.portrait} appearance={c.appearance} species={c.species} className="h-24 w-20 shrink-0 rounded border border-primary/40" />
+                    <div className="text-xs text-muted-foreground">
+                      <p>{ABILITY_KEYS.map((k) => `${k.slice(0, 3)} ${c.abilities[k]}`).join(" · ")}</p>
+                      <p className="mt-1">Loyalty {c.psyche.loyalty} · Obedience {c.psyche.obedience}</p>
+                      <p className="mt-1 italic">{c.biography}</p>
+                    </div>
+                  </div>
+                  <button type="button" className={`${btn} mt-3`} disabled={estate.gold < recruitCost(c) || party.length >= partyCapacity(estate)} onClick={() => hire(c)}>
+                    Hire · {recruitCost(c)}g
+                  </button>
+                </Card>
+              ))}
+              {(todaysCandidates ?? []).length === 0 && <p className="text-sm text-muted-foreground">No one else is looking for work today. Sleep until morning or ask around.</p>}
+            </div>
+          </div>
+        )}
+
         {view === "log" && (
           <ul className="mt-5 space-y-2 text-sm">
             {estate.log.map((l, i) => (
@@ -400,6 +429,34 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         <p className="mt-2 text-xs text-muted-foreground">Progress saves automatically in this browser.</p>
       </aside>
 
+      {debugOpen && (
+        <div className="fixed right-0 top-0 z-40 h-full w-72 overflow-y-auto border-l border-primary bg-card p-4 shadow-xl">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg text-primary">Debug</h2>
+            <button type="button" className={btn} onClick={() => setDebugOpen(false)}>Close</button>
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">Testing aids — not part of the real game.</p>
+          <div className="mt-4 space-y-2 text-sm">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">Economy</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={btn} onClick={() => debug.gold(1000)}>+1,000g</button>
+              <button type="button" className={btn} onClick={() => debug.gold(10000)}>+10,000g</button>
+              <button type="button" className={btn} onClick={() => { gameStore.setState({ estate: { ...estate, gold: 0 } }); flash("Gold reset to 0."); }}>Reset gold</button>
+            </div>
+            <p className="pt-2 text-xs uppercase tracking-widest text-muted-foreground">Party</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={btn} onClick={debug.rest}>Full rest (energy + stress)</button>
+              <button type="button" className={btn} onClick={debug.heal}>Clear status effects</button>
+              <button type="button" className={btn} onClick={debug.xp}>+100 xp (active character)</button>
+            </div>
+            <p className="pt-2 text-xs uppercase tracking-widest text-muted-foreground">Estate</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={btn} onClick={debug.maxLab}>Max laboratory</button>
+              <button type="button" className={btn} onClick={debug.supplies}>Give supplies</button>
+            </div>
+          </div>
+        </div>
+      )}
       {toast && <div className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-md border border-primary bg-card px-4 py-2 text-sm text-foreground shadow-lg">{toast}</div>}
       {report && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4">
