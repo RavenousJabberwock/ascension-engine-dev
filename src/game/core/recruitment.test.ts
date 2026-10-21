@@ -18,7 +18,7 @@ describe("recruitment", () => {
     expect(registries.get("races", c.species)).toBeTruthy();
     expect(registries.get("backgrounds", c.backgroundId!)).toBeTruthy();
     expect(Object.keys(c.classes)).toHaveLength(1);
-    expect(registries.get("classes", Object.keys(c.classes)[0])).toBeTruthy();
+    expect(registries.get("classes", Object.keys(c.classes)[0]!)).toBeTruthy();
   });
 
   it("hiring costs gold and fails without a spare bed", () => {
