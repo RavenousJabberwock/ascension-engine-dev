@@ -15,11 +15,12 @@ import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 import { biomancyMissing, performBiomancy } from "../../core/biomancy";
 import { RegionMap } from "./RegionMap";
 import { recordOuting } from "../../core/region";
+import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 
-type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "log";
+type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
-  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "log", label: "Chronicle" },
+  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
 ];
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
