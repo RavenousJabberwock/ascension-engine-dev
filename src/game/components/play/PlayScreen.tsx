@@ -42,6 +42,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const [activeId, setActiveId] = useState(party[0]?.id);
   const [toast, setToast] = useState<string | null>(null);
   const [fade, setFade] = useState<string | null>(null);
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [candidates, setCandidates] = useState<{ day: number; list: Character[] } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const active = party.find((c) => c.id === activeId) ?? party[0];
 
@@ -80,6 +82,58 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   };
 
   const en = (c: Character) => estate.energy[c.id] ?? 0;
+
+  // --- Recruitment ---
+  const todaysCandidates = candidates?.day === estate.day ? candidates.list : null;
+  const openRecruit = () => {
+    if (!todaysCandidates) setCandidates({ day: estate.day, list: [generateRecruit(), generateRecruit(), generateRecruit()] });
+    setView("recruit");
+  };
+  const rerollCandidates = () => {
+    if (estate.gold < 10) return flash("Not enough gold.");
+    gameStore.setState({ estate: { ...estate, gold: estate.gold - 10 } });
+    setCandidates({ day: estate.day, list: [generateRecruit(), generateRecruit(), generateRecruit()] });
+  };
+  const hire = (c: Character) => {
+    const r = hireRecruit(estate, c, party.length);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, [c.id]: c }, partyIds: [...state.partyIds, c.id] });
+    setCandidates(todaysCandidates ? { day: estate.day, list: todaysCandidates.filter((x) => x.id !== c.id) } : null);
+    flash(`${c.name} joined the household.`);
+  };
+
+  // --- Debug drawer (testing aids) ---
+  const debug = {
+    gold: (n: number) => { gameStore.setState({ estate: { ...estate, gold: Math.max(0, estate.gold + n) } }); flash(`Gold ${n >= 0 ? "+" : ""}${n}.`); },
+    rest: () => {
+      const energy = Object.fromEntries(party.map((c) => [c.id, MAX_ENERGY]));
+      const chars = Object.fromEntries(party.map((c) => [c.id, { ...c, psyche: { ...c.psyche, stress: 0 } }]));
+      gameStore.setState({ estate: { ...estate, energy }, characters: { ...state.characters, ...chars } });
+      flash("Party rested: full energy, no stress.");
+    },
+    heal: () => {
+      const chars = Object.fromEntries(party.map((c) => [c.id, { ...c, statusEffects: [] }]));
+      gameStore.setState({ characters: { ...state.characters, ...chars } });
+      flash("All status effects cleared.");
+    },
+    xp: () => {
+      if (!active) return;
+      const c = gainClassXp(active, 100);
+      gameStore.setState({ characters: { ...state.characters, [c.id]: c } });
+      flash(`+100 xp to ${c.name}'s classes.`);
+    },
+    maxLab: () => {
+      const max = Number(registries.get("rooms", "laboratory")?.["maxLevel"] ?? 4);
+      gameStore.setState({ estate: { ...estate, rooms: { ...estate.rooms, laboratory: max } } });
+      flash(`Laboratory set to level ${max}.`);
+    },
+    supplies: () => {
+      const inv = { ...estate.inventory };
+      for (const [id, n] of [["bread-loaf", 5], ["glowcap", 5], ["biomantic-catalyst", 3], ["wild-herbs", 5]] as const) inv[id] = (inv[id] ?? 0) + n;
+      gameStore.setState({ estate: { ...estate, inventory: inv } });
+      flash("Supplies added to inventory.");
+    },
+  };
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
