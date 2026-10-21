@@ -17,7 +17,7 @@ const SKIN_TONES = ["#c99a76", "#8a5a3b", "#e8c39e", "#6b4632", "#d9a066", "#a67
 const HAIR_COLORS = ["#3b2a1e", "#a8743a", "#1a1a1a", "#c0c0c0", "#7a3b2e", "#d4b26a"];
 const EYE_COLORS = ["#4a6b8a", "#5a7a4a", "#8a5a2a", "#6b4a8a", "#3a3a3a"];
 
-const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
+const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)]!;
 const roll = (n: number) => Math.floor(Math.random() * n) + 1;
 
 /** Party size limit: the master bedroom fits 2; each guest-room level adds a bed. */
