@@ -21,3 +21,4 @@
 - Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
 - The authored region uses the mapSites JSON registry; pure helpers in core/region.ts add compatible world defaults and record expedition visits in the existing save payload, keeping old saves playable.
+- Equipment lives in src/game/core/equipment.ts; gear stats sit in each item's `equip` block in items.json and Character.equipment is optional — new gear needs no code and old saves load.
