@@ -22,3 +22,4 @@
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
 - The authored region uses the mapSites JSON registry; pure helpers in core/region.ts add compatible world defaults and record expedition visits in the existing save payload, keeping old saves playable.
 - Equipment lives in src/game/core/equipment.ts; gear stats sit in each item's `equip` block in items.json and Character.equipment is optional — new gear needs no code and old saves load.
+- Household duties use the assignments JSON registry and pure core/assignments.ts helpers; endDay resolves optional estate assignment orders before nightly recovery so rewards persist in existing saves and cannot use tomorrow's energy.
