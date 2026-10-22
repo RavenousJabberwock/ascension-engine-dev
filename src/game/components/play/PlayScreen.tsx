@@ -15,12 +15,13 @@ import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 import { biomancyMissing, performBiomancy } from "../../core/biomancy";
 import { RegionMap } from "./RegionMap";
 import { recordOuting } from "../../core/region";
+import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 
-type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "recruit" | "log";
+type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
-  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
+  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
 ];
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
@@ -350,6 +351,41 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               </Card>
             </>
           )}
+
+          {view === "gear" && active && (() => {
+            const b = gearBonus(active);
+            const doGear = (r: EquipResult | string, m: string) => {
+              if (typeof r === "string") return flash(r);
+              gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } }); flash(m);
+            };
+            return (
+              <>
+                <Card title={`${active.name}'s gear`} sub={`Attack +${b.attack} · Defense +${b.defense} · Health +${b.hp}`}>
+                  <ul className="space-y-3 text-sm">
+                    {slotsFor(active).map((slot) => {
+                      const worn = active.equipment?.[slot];
+                      const options = Object.keys(estate.inventory).filter((id) => { const g = gearOf(id); return g && fits(slot, g); });
+                      return (
+                        <li key={slot} className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span></span>
+                          <span className="flex flex-wrap gap-2">
+                            {options.map((id) => (
+                              <button key={id} type="button" className={btn} title={registries.get("items", id)?.["description"] as string}
+                                onClick={() => doGear(equip(estate, active, slot, id), `${active.name} equips ${registries.get("items", id)?.name}.`)}>
+                                Wear {registries.get("items", id)?.name}
+                              </button>
+                            ))}
+                            {worn && <button type="button" className={btn} onClick={() => doGear(unequip(estate, active, slot), "Returned to the packs.")}>Remove</button>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Card>
+                <Card title="How gear works" sub="Attack helps you hit and wound, defense helps you dodge, health keeps you standing. Extra Arms grafts add a second pair of hand slots. Buy gear at the Market." >{null}</Card>
+              </>
+            );
+          })()}
 
           {view === "training" && active && ABILITY_KEYS.map((k) => (
             <Card key={k} title={`${k.charAt(0).toUpperCase()}${k.slice(1)} · ${active.abilities[k]}`} sub={`Drill with the town's tutors. Costs ${TRAIN_ENERGY} energy.`}>
