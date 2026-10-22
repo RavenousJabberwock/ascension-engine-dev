@@ -154,8 +154,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         </header>
         <nav className="mt-5 flex flex-wrap gap-2">
           {VIEWS.map((v) => (
-            <Button key={v.id} variant="secondary" type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
-              className={`rounded-md px-4 py-2 text-sm ${view === v.id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}>
+            <Button key={v.id} variant={view === v.id ? "default" : "secondary"} type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
+              aria-current={view === v.id ? "page" : undefined}>
               {v.label}
             </Button>
           ))}
