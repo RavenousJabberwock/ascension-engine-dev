@@ -1,0 +1,7 @@
+[
+  { "id": "courier", "name": "Town Courier", "description": "Carry the town's daily parcels.", "roomId": "guest-room", "roomLevel": 1, "ability": "agility", "energy": 30, "strenuous": true, "gold": 12 },
+  { "id": "cook", "name": "Manor Cook", "description": "Prepare a warm supper for the household.", "roomId": "kitchen", "roomLevel": 1, "ability": "charisma", "energy": 20, "strenuous": false, "recovery": 8, "calm": 3 },
+  { "id": "herbalist", "name": "Herb Gatherer", "description": "Gather reagents along the manor's hedgerows.", "roomId": "guest-room", "roomLevel": 1, "ability": "willpower", "energy": 25, "strenuous": true, "items": { "wild-herbs": 2 } },
+  { "id": "farmhand", "name": "Farmhand", "description": "Tend the fields and take surplus produce to town.", "roomId": "crop-farm", "roomLevel": 1, "ability": "vitality", "energy": 30, "strenuous": true, "gold": 18 },
+  { "id": "researcher", "name": "Laboratory Assistant", "description": "Cultivate glowcaps and sort alchemical herbs.", "roomId": "laboratory", "roomLevel": 1, "ability": "intellect", "energy": 20, "strenuous": false, "items": { "wild-herbs": 1, "glowcap": 1 } }
+]

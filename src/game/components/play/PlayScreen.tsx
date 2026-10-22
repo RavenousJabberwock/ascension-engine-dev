@@ -17,9 +17,12 @@ import { RegionMap } from "./RegionMap";
 import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
+import { Assignments } from "./Assignments";
+import { Button } from "@/components/ui/button";
 
-type View = "manor" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
+type View = "manor" | "assignments" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "assignments", label: "Assignments" },
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
 ];
@@ -151,14 +154,14 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         </header>
         <nav className="mt-5 flex flex-wrap gap-2">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
-              className={`rounded-md px-4 py-2 text-sm ${view === v.id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}>
+            <Button key={v.id} variant={view === v.id ? "default" : "secondary"} type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
+              aria-current={view === v.id ? "page" : undefined}>
               {v.label}
-            </button>
+            </Button>
           ))}
         </nav>
 
-        {view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && view !== "recruit" && (
+        {view !== "assignments" && view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -171,6 +174,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         )}
 
         {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
+        {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {

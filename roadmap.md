@@ -1,4 +1,4 @@
 # Current build
-- [x] Add an illustrated regional map linking town services and expeditions.
-- [x] Preserve map expedition history in existing saves, including older games.
-- [x] Verify map navigation, expedition results, and save restoration.
+- [x] Add persistent daily household assignments with room and energy requirements.
+- [x] Resolve work before nightly recovery and record results in the Chronicle.
+- [x] Verify assignment rules, overnight rewards, and save restoration on screen.

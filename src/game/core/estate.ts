@@ -6,6 +6,7 @@ import { registries, type RegistryEntry } from "../registries/registry";
 import type { AbilityScores, Character } from "./entities";
 import type { Prisoner } from "./expedition";
 import { gainClassXp } from "./progression";
+import { resolveAssignments } from "./assignments";
 
 export interface EstateState {
   gold: number;
@@ -16,6 +17,8 @@ export interface EstateState {
   rooms: Record<string, number>;
   /** Captives awaiting sale (optional for older saves). */
   prisoners?: Prisoner[];
+  /** Standing household duty orders; absent in older saves. */
+  assignments?: Record<string, string>;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -32,6 +35,7 @@ export function newEstate(partyIds: string[]): EstateState {
     inventory: { "bread-loaf": 3, trinket: 1 },
     rooms,
     prisoners: [],
+    assignments: {},
     log: [{ day: 1, text: "You arrive at a crumbling manor with 30 gold to your name." }],
   };
 }
@@ -119,8 +123,11 @@ export function dailyIncome(e: EstateState): number {
 
 /** Sleep: restore energy, ease stress, apply upkeep/income, tick status effects. */
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
-  const recover = 50 + 8 * (e.rooms["master-bedroom"] ?? 0);
-  const calm = 2 + 3 * (e.rooms["kitchen"] ?? 0);
+  const work = resolveAssignments(e, party);
+  e = work.estate;
+  party = work.party;
+  const recover = 50 + 8 * (e.rooms["master-bedroom"] ?? 0) + work.recovery;
+  const calm = 2 + 3 * (e.rooms["kitchen"] ?? 0) + work.calm;
   const net = dailyIncome(e) - dailyUpkeep(e);
   const energy = Object.fromEntries(party.map((c) => [c.id, Math.min(MAX_ENERGY, (e.energy[c.id] ?? 0) + recover)]));
   const nextParty = party.map((c) => ({
