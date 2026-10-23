@@ -91,8 +91,9 @@
     "name": "Primer: Spark",
     "kind": "tome",
     "buyPrice": 120,
-    "description": "Teaches the 'spark' skill.",
-    "sold": true
+    "description": "Teaches the 'Spark' spell.",
+    "sold": true,
+    "teaches": "spark"
   },
   {
     "id": "calming-tonic",
@@ -228,5 +229,352 @@
       "attack": 1,
       "defense": 1
     }
+  },
+  {
+    "id": "rusty-cleaver",
+    "name": "Rusty Cleaver",
+    "kind": "weapon",
+    "grade": "crude",
+    "buyPrice": 18,
+    "description": "Crude, but it cuts.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 1 }
+  },
+  {
+    "id": "padded-cloth",
+    "name": "Padded Cloth",
+    "kind": "armor",
+    "grade": "crude",
+    "buyPrice": 25,
+    "description": "Better than nothing. Barely.",
+    "sold": true,
+    "equip": { "slot": "armor", "defense": 1 }
+  },
+  {
+    "id": "tower-shield",
+    "name": "Tower Shield",
+    "kind": "shield",
+    "grade": "standard",
+    "buyPrice": 160,
+    "description": "A wall you can carry.",
+    "sold": true,
+    "equip": { "slot": "offHand", "defense": 3 }
+  },
+  {
+    "id": "amulet-of-vigor",
+    "name": "Amulet of Vigor",
+    "kind": "accessory",
+    "grade": "standard",
+    "buyPrice": 140,
+    "description": "Its wearer tires more slowly.",
+    "sold": true,
+    "equip": { "slot": "accessory", "hp": 4 }
+  },
+  {
+    "id": "fine-rapier",
+    "name": "Fine Rapier",
+    "kind": "weapon",
+    "grade": "fine",
+    "buyPrice": 320,
+    "description": "A duellist's blade, light and deadly.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 4 }
+  },
+  {
+    "id": "fine-buckler",
+    "name": "Fine Buckler",
+    "kind": "shield",
+    "grade": "fine",
+    "buyPrice": 220,
+    "description": "Small, quick, and beautifully balanced.",
+    "sold": true,
+    "equip": { "slot": "offHand", "defense": 2, "attack": 1 }
+  },
+  {
+    "id": "fine-chainmail",
+    "name": "Fine Chainmail",
+    "kind": "armor",
+    "grade": "fine",
+    "buyPrice": 520,
+    "description": "Riveted rings of the finest steel.",
+    "sold": true,
+    "equip": { "slot": "armor", "defense": 4, "hp": 6 }
+  },
+  {
+    "id": "boots-of-speed",
+    "name": "Boots of Speed",
+    "kind": "accessory",
+    "grade": "fine",
+    "buyPrice": 400,
+    "description": "The wearer's steps blur.",
+    "sold": true,
+    "equip": { "slot": "accessory", "attack": 1, "defense": 2 }
+  },
+  {
+    "id": "vampiric-dagger",
+    "name": "Vampiric Dagger",
+    "kind": "weapon",
+    "grade": "fine",
+    "buyPrice": 480,
+    "description": "It drinks what it cuts.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 2, "hp": 2 }
+  },
+  {
+    "id": "ring-of-regeneration",
+    "name": "Ring of Regeneration",
+    "kind": "accessory",
+    "grade": "fine",
+    "buyPrice": 700,
+    "description": "Wounds close beneath its band.",
+    "sold": true,
+    "equip": { "slot": "accessory", "hp": 8 }
+  },
+  {
+    "id": "masterwork-warhammer",
+    "name": "Masterwork Warhammer",
+    "kind": "weapon",
+    "grade": "masterwork",
+    "buyPrice": 650,
+    "description": "A smith's lifetime masterpiece.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 5, "defense": 1 }
+  },
+  {
+    "id": "frostbrand-axe",
+    "name": "Frostbrand Axe",
+    "kind": "weapon",
+    "grade": "masterwork",
+    "buyPrice": 900,
+    "description": "Rimed with never-melting ice.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 5 }
+  },
+  {
+    "id": "masterwork-plate",
+    "name": "Masterwork Plate",
+    "kind": "armor",
+    "grade": "masterwork",
+    "buyPrice": 1200,
+    "description": "Articulated steel, fitted like a second skin.",
+    "sold": true,
+    "equip": { "slot": "armor", "defense": 6, "hp": 10 }
+  },
+  {
+    "id": "amulet-of-the-magi",
+    "name": "Amulet of the Magi",
+    "kind": "accessory",
+    "grade": "masterwork",
+    "buyPrice": 950,
+    "description": "Hums with stored power.",
+    "sold": true,
+    "equip": { "slot": "accessory", "attack": 2, "defense": 2 }
+  },
+  {
+    "id": "dawnbreaker",
+    "name": "Dawnbreaker",
+    "kind": "weapon",
+    "grade": "legendary",
+    "buyPrice": 2400,
+    "description": "A legendary blade that shines with first light.",
+    "sold": true,
+    "equip": { "slot": "hand", "attack": 7, "defense": 2 }
+  },
+  {
+    "id": "aegis-of-dawn",
+    "name": "Aegis of Dawn",
+    "kind": "shield",
+    "grade": "legendary",
+    "buyPrice": 1800,
+    "description": "No blow has ever marked its face.",
+    "sold": true,
+    "equip": { "slot": "offHand", "defense": 5, "hp": 4 }
+  },
+  {
+    "id": "robe-of-the-archmage",
+    "name": "Robe of the Archmage",
+    "kind": "armor",
+    "grade": "legendary",
+    "buyPrice": 2000,
+    "description": "Woven from spell-thread and starlight.",
+    "sold": true,
+    "equip": { "slot": "armor", "defense": 2, "attack": 3 }
+  },
+  {
+    "id": "tome-frost-nova",
+    "name": "Tome: Frost Nova",
+    "kind": "tome",
+    "buyPrice": 260,
+    "description": "Teaches the 'Frost Nova' spell.",
+    "sold": true,
+    "teaches": "frost-nova"
+  },
+  {
+    "id": "tome-mend-wounds",
+    "name": "Tome: Mend Wounds",
+    "kind": "tome",
+    "buyPrice": 200,
+    "description": "Teaches the 'Mend Wounds' spell.",
+    "sold": true,
+    "teaches": "mend-wounds"
+  },
+  {
+    "id": "tome-soothing-light",
+    "name": "Tome: Soothing Light",
+    "kind": "tome",
+    "buyPrice": 180,
+    "description": "Teaches the 'Soothing Light' spell.",
+    "sold": true,
+    "teaches": "soothing-light"
+  },
+  {
+    "id": "tome-haste",
+    "name": "Tome: Haste",
+    "kind": "tome",
+    "buyPrice": 350,
+    "description": "Teaches the 'Haste' spell.",
+    "sold": true,
+    "teaches": "haste"
+  },
+  {
+    "id": "tome-stoneskin",
+    "name": "Tome: Stoneskin",
+    "kind": "tome",
+    "buyPrice": 320,
+    "description": "Teaches the 'Stoneskin' spell.",
+    "sold": true,
+    "teaches": "stoneskin"
+  },
+  {
+    "id": "tome-fear",
+    "name": "Tome: Fear",
+    "kind": "tome",
+    "buyPrice": 300,
+    "description": "Teaches the 'Fear' spell.",
+    "sold": true,
+    "teaches": "fear"
+  },
+  {
+    "id": "tome-fireball",
+    "name": "Tome: Fireball",
+    "kind": "tome",
+    "buyPrice": 600,
+    "description": "Teaches the 'Fireball' spell.",
+    "sold": true,
+    "teaches": "fireball"
+  },
+  {
+    "id": "tome-greater-mend",
+    "name": "Tome: Greater Mend",
+    "kind": "tome",
+    "buyPrice": 550,
+    "description": "Teaches the 'Greater Mend' spell.",
+    "sold": true,
+    "teaches": "greater-mend"
+  },
+  {
+    "id": "tome-chain-lightning",
+    "name": "Tome: Chain Lightning",
+    "kind": "tome",
+    "buyPrice": 900,
+    "description": "Teaches the 'Chain Lightning' spell.",
+    "sold": true,
+    "teaches": "chain-lightning"
+  },
+  {
+    "id": "mandrake-root",
+    "name": "Mandrake Root",
+    "kind": "reagent",
+    "buyPrice": 20,
+    "description": "It screams when pulled. Alchemists pay well.",
+    "sold": true
+  },
+  {
+    "id": "void-salt",
+    "name": "Void Salt",
+    "kind": "reagent",
+    "buyPrice": 45,
+    "description": "Crystals of nothing, used in enchantment.",
+    "sold": true
+  },
+  {
+    "id": "dragon-blood",
+    "name": "Dragon's Blood",
+    "kind": "reagent",
+    "buyPrice": 150,
+    "description": "Still warm, impossibly.",
+    "sold": true
+  },
+  {
+    "id": "silver-dust",
+    "name": "Silver Dust",
+    "kind": "reagent",
+    "buyPrice": 30,
+    "description": "Ground moon-silver for runes and wards.",
+    "sold": true
+  },
+  {
+    "id": "soul-shard",
+    "name": "Soul Shard",
+    "kind": "reagent",
+    "buyPrice": 200,
+    "description": "A sliver of a soul, caught in crystal. Necromancers covet them.",
+    "sold": true
+  },
+  {
+    "id": "clockwork-parts",
+    "name": "Clockwork Parts",
+    "kind": "material",
+    "buyPrice": 60,
+    "description": "Gears, springs and escapements for construct-craft.",
+    "sold": true
+  },
+  {
+    "id": "living-clay",
+    "name": "Living Clay",
+    "kind": "material",
+    "buyPrice": 80,
+    "description": "River clay that quivers under the thumb. Golem-stuff.",
+    "sold": true
+  },
+  {
+    "id": "elemental-core",
+    "name": "Elemental Core",
+    "kind": "reagent",
+    "buyPrice": 250,
+    "description": "The burning heart of a wild elemental.",
+    "sold": true
+  },
+  {
+    "id": "panacea",
+    "name": "Panacea",
+    "kind": "consumable",
+    "buyPrice": 90,
+    "description": "Cures every ailment of the flesh.",
+    "use": { "cures": "*" }
+  },
+  {
+    "id": "elixir-of-strength",
+    "name": "Elixir of Strength",
+    "kind": "consumable",
+    "buyPrice": 70,
+    "description": "+2 might for 3 days.",
+    "use": { "buff": { "ability": "might", "amount": 2, "days": 3 } }
+  },
+  {
+    "id": "elixir-of-swiftness",
+    "name": "Elixir of Swiftness",
+    "kind": "consumable",
+    "buyPrice": 70,
+    "description": "+2 agility for 3 days.",
+    "use": { "buff": { "ability": "agility", "amount": 2, "days": 3 } }
+  },
+  {
+    "id": "mutagen",
+    "name": "Mutagen",
+    "kind": "consumable",
+    "buyPrice": 120,
+    "description": "+3 vitality for 2 days, but it rattles the nerves.",
+    "use": { "buff": { "ability": "vitality", "amount": 3, "days": 2 }, "stress": 10 }
   }
 ]

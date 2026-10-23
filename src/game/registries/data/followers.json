@@ -1,0 +1,110 @@
+[
+  {
+    "id": "familiar-imp",
+    "name": "Imp Familiar",
+    "kind": "familiar",
+    "description": "A small cunning imp bound to your service. Quick and clever, if frail.",
+    "labLevel": 1,
+    "gold": 50,
+    "energy": 25,
+    "reagents": { "glowcap": 2, "mandrake-root": 1 },
+    "species": "imp-familiar",
+    "abilities": { "might": 4, "agility": 14, "intellect": 12, "willpower": 8, "charisma": 10, "vitality": 6 }
+  },
+  {
+    "id": "skeleton-servant",
+    "name": "Skeleton Servant",
+    "kind": "necromancy",
+    "description": "Risen bones that never tire and never question.",
+    "labLevel": 2,
+    "gold": 80,
+    "energy": 30,
+    "reagents": { "soul-shard": 1, "wild-herbs": 2 },
+    "species": "skeleton",
+    "abilities": { "might": 12, "agility": 10, "intellect": 4, "willpower": 10, "charisma": 2, "vitality": 10 }
+  },
+  {
+    "id": "clay-golem",
+    "name": "Clay Golem",
+    "kind": "golem",
+    "description": "Shaped from living clay, slow but immensely strong.",
+    "labLevel": 2,
+    "gold": 100,
+    "energy": 40,
+    "reagents": { "living-clay": 2, "wild-herbs": 1 },
+    "species": "golem",
+    "abilities": { "might": 16, "agility": 6, "intellect": 4, "willpower": 12, "charisma": 2, "vitality": 14 }
+  },
+  {
+    "id": "mandrake-hulk",
+    "name": "Mandrake Hulk",
+    "kind": "plant",
+    "description": "A walking, groaning mass of root and leaf. Very hard to kill.",
+    "labLevel": 2,
+    "gold": 120,
+    "energy": 35,
+    "reagents": { "mandrake-root": 3, "wild-herbs": 3 },
+    "species": "plant-hulk",
+    "abilities": { "might": 13, "agility": 6, "intellect": 3, "willpower": 10, "charisma": 3, "vitality": 16 }
+  },
+  {
+    "id": "clockwork-automaton",
+    "name": "Clockwork Automaton",
+    "kind": "construct",
+    "description": "A brass-and-gear mechanical servant, precise and tireless.",
+    "labLevel": 3,
+    "gold": 400,
+    "energy": 50,
+    "reagents": { "clockwork-parts": 4, "silver-dust": 2 },
+    "species": "clockwork-construct",
+    "abilities": { "might": 12, "agility": 14, "intellect": 10, "willpower": 12, "charisma": 4, "vitality": 12 }
+  },
+  {
+    "id": "zombie-hulk",
+    "name": "Zombie Hulk",
+    "kind": "necromancy",
+    "description": "A hulking corpse stitched back to service. Slow, relentless, enduring.",
+    "labLevel": 3,
+    "gold": 250,
+    "energy": 45,
+    "reagents": { "soul-shard": 2, "biomantic-catalyst": 1 },
+    "species": "zombie",
+    "abilities": { "might": 16, "agility": 4, "intellect": 2, "willpower": 8, "charisma": 1, "vitality": 18 }
+  },
+  {
+    "id": "elemental-summon",
+    "name": "Bound Elemental",
+    "kind": "summon",
+    "description": "A wild elemental bound into lasting service.",
+    "labLevel": 3,
+    "gold": 350,
+    "energy": 55,
+    "reagents": { "elemental-core": 1, "glowcap": 2 },
+    "species": "elemental",
+    "abilities": { "might": 10, "agility": 12, "intellect": 14, "willpower": 12, "charisma": 6, "vitality": 10 }
+  },
+  {
+    "id": "iron-golem",
+    "name": "Iron Golem",
+    "kind": "golem",
+    "description": "A towering forge-born guardian of iron and fire.",
+    "labLevel": 4,
+    "gold": 600,
+    "energy": 60,
+    "reagents": { "living-clay": 1, "clockwork-parts": 3, "void-salt": 2 },
+    "species": "golem",
+    "abilities": { "might": 18, "agility": 5, "intellect": 4, "willpower": 14, "charisma": 2, "vitality": 18 }
+  },
+  {
+    "id": "living-spell",
+    "name": "Living Spell",
+    "kind": "living-spell",
+    "description": "A spell given will and form — a drifting, crackling servant of pure magic.",
+    "labLevel": 4,
+    "gold": 800,
+    "energy": 70,
+    "reagents": { "soul-shard": 1, "elemental-core": 1, "void-salt": 2 },
+    "species": "living-spell",
+    "abilities": { "might": 6, "agility": 14, "intellect": 18, "willpower": 14, "charisma": 8, "vitality": 8 }
+  }
+]

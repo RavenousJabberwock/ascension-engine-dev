@@ -18,6 +18,9 @@ import recipes from "./data/recipes.json";
 import mapSites from "./data/map-sites.json";
 import biomancy from "./data/biomancy.json";
 import assignments from "./data/assignments.json";
+import spells from "./data/spells.json";
+import enchants from "./data/enchants.json";
+import followers from "./data/followers.json";
 
 let bootstrapped = false;
 
@@ -39,4 +42,7 @@ export function bootstrapRegistries(): void {
   registries.load("mapSites", mapSites as RegistryEntry[]);
   registries.load("biomancy", biomancy as RegistryEntry[]);
   registries.load("assignments", assignments as RegistryEntry[]);
+  registries.load("spells", spells as RegistryEntry[]);
+  registries.load("enchants", enchants as RegistryEntry[]);
+  registries.load("followers", followers as RegistryEntry[]);
 }

@@ -19,6 +19,8 @@ export interface EstateState {
   prisoners?: Prisoner[];
   /** Standing household duty orders; absent in older saves. */
   assignments?: Record<string, string>;
+  /** Enchantments applied to pack items: item id -> enchant ids (optional). */
+  enchants?: Record<string, string[]>;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
