@@ -57,5 +57,12 @@
   { "id": "halfkin-bunny", "name": "Bunny Halfkin", "category": "halfkin", "baseLifespan": 70, "abilityModifiers": { "agility": 1, "charisma": 1 }, "description": "Human-like, with long rabbit ears." },
   { "id": "halfkin-tanuki", "name": "Tanuki Halfkin", "category": "halfkin", "baseLifespan": 80, "abilityModifiers": { "charisma": 1, "vitality": 1 }, "description": "Human-like, with round ears and bushy tail." },
   { "id": "halfkin-dragon", "name": "Dragon Halfkin", "category": "halfkin", "baseLifespan": 200, "abilityModifiers": { "willpower": 1, "might": 1 }, "description": "Human-like, with horns, scales and a tail." },
-  { "id": "halfkin-cow", "name": "Cow Halfkin", "category": "halfkin", "baseLifespan": 80, "abilityModifiers": { "vitality": 2, "agility": -1 }, "description": "Human-like, with small horns and bovine ears." }
+  { "id": "halfkin-cow", "name": "Cow Halfkin", "category": "halfkin", "baseLifespan": 80, "abilityModifiers": { "vitality": 2, "agility": -1 }, "description": "Human-like, with small horns and bovine ears." },
+  { "id": "skeleton", "name": "Skeleton", "category": "created", "baseLifespan": 9999, "abilityModifiers": { "willpower": 2, "charisma": -4 }, "description": "Risen bones held together by necromantic will." },
+  { "id": "zombie", "name": "Zombie", "category": "created", "baseLifespan": 9999, "abilityModifiers": { "vitality": 3, "intellect": -4, "charisma": -4 }, "description": "A reanimated corpse, slow and relentless." },
+  { "id": "clockwork-construct", "name": "Clockwork Construct", "category": "created", "baseLifespan": 500, "abilityModifiers": { "agility": 2, "charisma": -2 }, "description": "A mechanical being of brass, gears and wound springs." },
+  { "id": "plant-hulk", "name": "Plant Hulk", "category": "created", "baseLifespan": 300, "abilityModifiers": { "vitality": 3, "agility": -2, "intellect": -2 }, "description": "A walking mass of root, bark and leaf." },
+  { "id": "living-spell", "name": "Living Spell", "category": "created", "baseLifespan": 9999, "abilityModifiers": { "intellect": 4, "might": -2 }, "description": "A spell that woke up and kept going." },
+  { "id": "imp-familiar", "name": "Imp Familiar", "category": "created", "baseLifespan": 200, "abilityModifiers": { "agility": 2, "intellect": 1, "might": -3 }, "description": "A small bound imp, clever and quick." },
+  { "id": "elemental", "name": "Elemental", "category": "created", "baseLifespan": 9999, "abilityModifiers": { "intellect": 2, "willpower": 2, "charisma": -2 }, "description": "A bound spirit of fire, water, earth or air." }
 ]

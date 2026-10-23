@@ -49,5 +49,71 @@
     "output": "vigor-tonic",
     "energy": 25,
     "difficulty": 12
+  },
+  {
+    "id": "brew-strength",
+    "name": "Elixir of Strength",
+    "description": "Dragon's blood lends the drinker a giant's arm.",
+    "labLevel": 2,
+    "ingredients": {
+      "dragon-blood": 1,
+      "wild-herbs": 1
+    },
+    "output": "elixir-of-strength",
+    "energy": 25,
+    "difficulty": 12
+  },
+  {
+    "id": "brew-swiftness",
+    "name": "Elixir of Swiftness",
+    "description": "Light-footedness, bottled.",
+    "labLevel": 2,
+    "ingredients": {
+      "mandrake-root": 1,
+      "glowcap": 1
+    },
+    "output": "elixir-of-swiftness",
+    "energy": 25,
+    "difficulty": 11
+  },
+  {
+    "id": "distill-void-salt",
+    "name": "Distill Void Salt",
+    "description": "Sublime glowcap essence into enchantment-grade salt.",
+    "labLevel": 2,
+    "ingredients": {
+      "glowcap": 2,
+      "silver-dust": 1
+    },
+    "output": "void-salt",
+    "energy": 20,
+    "difficulty": 11
+  },
+  {
+    "id": "brew-panacea",
+    "name": "Panacea",
+    "description": "The alchemist's crown: a cure for every ill of the flesh.",
+    "labLevel": 3,
+    "ingredients": {
+      "mandrake-root": 1,
+      "glowcap": 1,
+      "wild-herbs": 1
+    },
+    "output": "panacea",
+    "energy": 30,
+    "difficulty": 14
+  },
+  {
+    "id": "brew-mutagen",
+    "name": "Mutagen",
+    "description": "A seething draught that rewrites the drinker's flesh — briefly.",
+    "labLevel": 3,
+    "ingredients": {
+      "biomantic-catalyst": 1,
+      "mandrake-root": 2
+    },
+    "output": "mutagen",
+    "energy": 30,
+    "difficulty": 15
   }
 ]
