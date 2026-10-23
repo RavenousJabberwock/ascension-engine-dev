@@ -1,0 +1,82 @@
+[
+  {
+    "id": "spark",
+    "name": "Spark",
+    "school": "fire",
+    "description": "A novice's bolt of flame. Adds a little battle damage on expeditions.",
+    "energy": 8,
+    "effect": { "kind": "attack", "power": 3 }
+  },
+  {
+    "id": "frost-nova",
+    "name": "Frost Nova",
+    "school": "frost",
+    "description": "A burst of biting cold. Adds battle damage on expeditions.",
+    "energy": 14,
+    "effect": { "kind": "attack", "power": 5 }
+  },
+  {
+    "id": "fear",
+    "name": "Fear",
+    "school": "shadow",
+    "description": "Unnerves the foe, breaking their nerve. Adds battle damage on expeditions.",
+    "energy": 12,
+    "effect": { "kind": "attack", "power": 4 }
+  },
+  {
+    "id": "fireball",
+    "name": "Fireball",
+    "school": "fire",
+    "description": "A roaring sphere of flame. Adds heavy battle damage on expeditions.",
+    "energy": 20,
+    "effect": { "kind": "attack", "power": 8 }
+  },
+  {
+    "id": "chain-lightning",
+    "name": "Chain Lightning",
+    "school": "storm",
+    "description": "Lightning that leaps from foe to foe. Adds massive battle damage on expeditions.",
+    "energy": 28,
+    "effect": { "kind": "attack", "power": 11 }
+  },
+  {
+    "id": "mend-wounds",
+    "name": "Mend Wounds",
+    "school": "life",
+    "description": "Knits flesh and bone. Cures the Wounded condition.",
+    "energy": 15,
+    "effect": { "kind": "cure", "cures": ["wounded"] }
+  },
+  {
+    "id": "greater-mend",
+    "name": "Greater Mend",
+    "school": "life",
+    "description": "A deep restoration. Cures Wounded and Severe Strain.",
+    "energy": 25,
+    "effect": { "kind": "cure", "cures": ["wounded", "recall-strain"] }
+  },
+  {
+    "id": "soothing-light",
+    "name": "Soothing Light",
+    "school": "life",
+    "description": "A warm radiance that washes away 30 stress.",
+    "energy": 12,
+    "effect": { "kind": "calm", "stress": -30 }
+  },
+  {
+    "id": "haste",
+    "name": "Haste",
+    "school": "storm",
+    "description": "Quickens the limbs: +2 agility for 2 days.",
+    "energy": 18,
+    "effect": { "kind": "buff", "ability": "agility", "amount": 2, "days": 2 }
+  },
+  {
+    "id": "stoneskin",
+    "name": "Stoneskin",
+    "school": "earth",
+    "description": "Skin like granite: +2 vitality for 2 days.",
+    "energy": 18,
+    "effect": { "kind": "buff", "ability": "vitality", "amount": 2, "days": 2 }
+  }
+]

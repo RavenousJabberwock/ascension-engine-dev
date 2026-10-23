@@ -1,0 +1,56 @@
+[
+  {
+    "id": "keen",
+    "name": "Keen Edge",
+    "description": "The blade never dulls. +1 attack.",
+    "labLevel": 2,
+    "energy": 15,
+    "reagents": { "silver-dust": 2 },
+    "bonus": { "attack": 1 }
+  },
+  {
+    "id": "flaming",
+    "name": "Flaming",
+    "description": "Wreaths the weapon in fire. +2 attack.",
+    "labLevel": 2,
+    "energy": 20,
+    "reagents": { "void-salt": 2 },
+    "bonus": { "attack": 2 }
+  },
+  {
+    "id": "warding",
+    "name": "Warding",
+    "description": "A shimmering protective veil. +2 defense.",
+    "labLevel": 2,
+    "energy": 20,
+    "reagents": { "glowcap": 2, "void-salt": 1 },
+    "bonus": { "defense": 2 }
+  },
+  {
+    "id": "vital",
+    "name": "Vitality",
+    "description": "The wearer endures. +5 health.",
+    "labLevel": 3,
+    "energy": 25,
+    "reagents": { "biomantic-catalyst": 1, "wild-herbs": 2 },
+    "bonus": { "hp": 5 }
+  },
+  {
+    "id": "swift",
+    "name": "Swiftness",
+    "description": "Quickened reflexes. +1 attack, +1 defense.",
+    "labLevel": 3,
+    "energy": 30,
+    "reagents": { "dragon-blood": 1 },
+    "bonus": { "attack": 1, "defense": 1 }
+  },
+  {
+    "id": "soulbound",
+    "name": "Soulbound",
+    "description": "A soul bound into the metal. +2 attack, +2 defense, +4 health.",
+    "labLevel": 4,
+    "energy": 40,
+    "reagents": { "soul-shard": 1, "dragon-blood": 1, "void-salt": 1 },
+    "bonus": { "attack": 2, "defense": 2, "hp": 4 }
+  }
+]
