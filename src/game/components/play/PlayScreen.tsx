@@ -18,12 +18,17 @@ import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
+import { Magic } from "./Magic";
+import { Workshop } from "./Workshop";
+import { learnSpell, castSpell } from "../../core/magic";
+import { enchantItem, enchantsOn } from "../../core/enchanting";
+import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
 
-type View = "manor" | "assignments" | "map" | "lab" | "biomancy" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
+type View = "manor" | "assignments" | "map" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
   { id: "assignments", label: "Assignments" },
-  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
+  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" }, { id: "workshop", label: "Workshop" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
 ];
 
@@ -106,6 +111,37 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     flash(`${c.name} joined the household.`);
   };
 
+  // --- Arcanum & Workshop ---
+  const study = (tomeId: string) => {
+    if (!active) return;
+    const r = learnSpell(estate, active, tomeId);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } });
+    flash(r.message);
+  };
+  const cast = (spellId: string, targetId: string) => {
+    if (!active) return;
+    const target = party.find((c) => c.id === targetId) ?? active;
+    const r = castSpell(estate, active, target, spellId);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.caster.id]: r.caster, [r.target.id]: r.target } });
+    flash(r.message);
+  };
+  const doEnchant = (itemId: string, enchantId: string) => {
+    if (!active) return;
+    const r = enchantItem(estate, active, itemId, enchantId);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate });
+    flash(r.message);
+  };
+  const shapeFollower = (f: Parameters<typeof createFollower>[2]) => {
+    if (!active) return;
+    const r = createFollower(estate, active, f, party.length);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character }, partyIds: [...state.partyIds, r.character.id] });
+    flash(r.message);
+  };
+
   // --- Debug drawer (testing aids) ---
   const debug = {
     gold: (n: number) => { gameStore.setState({ estate: { ...estate, gold: Math.max(0, estate.gold + n) } }); flash(`Gold ${n >= 0 ? "+" : ""}${n}.`); },
@@ -133,7 +169,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     },
     supplies: () => {
       const inv = { ...estate.inventory };
-      for (const [id, n] of [["bread-loaf", 5], ["glowcap", 5], ["biomantic-catalyst", 3], ["wild-herbs", 5]] as const) inv[id] = (inv[id] ?? 0) + n;
+      for (const [id, n] of [
+        ["bread-loaf", 5], ["glowcap", 5], ["biomantic-catalyst", 3], ["wild-herbs", 5],
+        ["mandrake-root", 5], ["void-salt", 5], ["dragon-blood", 3], ["silver-dust", 5],
+        ["soul-shard", 3], ["clockwork-parts", 5], ["living-clay", 3], ["elemental-core", 2],
+        ["tome-fireball", 1], ["tome-mend-wounds", 1], ["tome-haste", 1],
+      ] as const) inv[id] = (inv[id] ?? 0) + n;
       gameStore.setState({ estate: { ...estate, inventory: inv } });
       flash("Supplies added to inventory.");
     },
@@ -175,6 +216,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
 
         {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
+        {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
+        {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {
@@ -285,7 +328,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 <ul className="space-y-2">
                   {registries.all("items").filter((i) => i["sold"]).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
-                      <span title={i.description}>{i.name}</span>
+                      <span title={i.description}>{i.name}{i["grade"] ? <span className="ml-1 text-xs text-muted-foreground">· {String(i["grade"])}</span> : null}</span>
                       <button type="button" className={btn} disabled={estate.gold < Number(i["buyPrice"])} onClick={() => setEstate(buy(estate, i.id))}>{String(i["buyPrice"])}g</button>
                     </li>
                   ))}
@@ -357,7 +400,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           )}
 
           {view === "gear" && active && (() => {
-            const b = gearBonus(active);
+            const b = gearBonus(active, estate);
             const doGear = (r: EquipResult | string, m: string) => {
               if (typeof r === "string") return flash(r);
               gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } }); flash(m);
@@ -371,7 +414,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                       const options = Object.keys(estate.inventory).filter((id) => { const g = gearOf(id); return g && fits(slot, g); });
                       return (
                         <li key={slot} className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span></span>
+                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span>{worn && enchantsOn(estate, worn).length > 0 && <span className="ml-1 text-xs text-primary">({enchantsOn(estate, worn).map((x) => x.name).join(", ")})</span>}</span>
                           <span className="flex flex-wrap gap-2">
                             {options.map((id) => (
                               <button key={id} type="button" className={btn} title={registries.get("items", id)?.["description"] as string}
