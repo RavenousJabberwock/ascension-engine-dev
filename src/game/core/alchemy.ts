@@ -3,7 +3,7 @@
  * drink consumables. Recipes live in registries/data/recipes.json.
  */
 import { registries, type RegistryEntry } from "../registries/registry";
-import type { Character } from "./entities";
+import type { AbilityScores, Character } from "./entities";
 import type { EstateState, Result } from "./estate";
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -43,15 +43,29 @@ export function brew(e: EstateState, c: Character, r: RegistryEntry, rand = Math
 /** Drink/apply a consumable that has a "use" block. */
 export function useItem(e: EstateState, c: Character, itemId: string): Result | string {
   const it = registries.get("items", itemId);
-  const use = it?.["use"] as { cures?: string; stress?: number; energy?: number } | undefined;
+  const use = it?.["use"] as
+    | { cures?: string; stress?: number; energy?: number; buff?: { ability: keyof AbilityScores; amount: number; days: number } }
+    | undefined;
   if (!it || !use) return "That can't be used.";
   if ((e.inventory[itemId] ?? 0) < 1) return "None left.";
   const inv = { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) - 1 };
   if (inv[itemId] === 0) delete inv[itemId];
+  let statusEffects = use.cures
+    ? use.cures === "*"
+      ? []
+      : c.statusEffects.filter((s) => s.id !== use.cures)
+    : c.statusEffects;
+  if (use.buff) {
+    const id = `elixir-${use.buff.ability}`;
+    statusEffects = [
+      ...statusEffects.filter((s) => s.id !== id),
+      { id, name: it.name, daysRemaining: use.buff.days, blocksStrenuous: false, modifiers: { [use.buff.ability]: use.buff.amount } },
+    ];
+  }
   const character: Character = {
     ...c,
     psyche: { ...c.psyche, stress: clamp(c.psyche.stress + (use.stress ?? 0)) },
-    statusEffects: use.cures ? c.statusEffects.filter((s) => s.id !== use.cures) : c.statusEffects,
+    statusEffects,
   };
   const energy = use.energy ? { ...e.energy, [c.id]: clamp((e.energy[c.id] ?? 0) + use.energy) } : e.energy;
   const message = `${c.name} used a ${it.name}.`;

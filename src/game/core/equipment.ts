@@ -6,6 +6,7 @@
 import { registries } from "../registries/registry";
 import type { Character } from "./entities";
 import type { EstateState } from "./estate";
+import { enchantBonus } from "./enchanting";
 
 export type Slot = "mainHand" | "offHand" | "armor" | "accessory" | "mainHand2" | "offHand2";
 export const SLOT_LABELS: Record<Slot, string> = {
@@ -29,11 +30,15 @@ export function fits(slot: Slot, g: GearStats): boolean {
   return g.slot === "hand";
 }
 
-export function gearBonus(c: Character) {
+export function gearBonus(c: Character, e?: EstateState) {
   const t = { attack: 0, defense: 0, hp: 0 };
   for (const id of Object.values(c.equipment ?? {})) {
     const g = id ? gearOf(id) : undefined;
     if (g) { t.attack += g.attack ?? 0; t.defense += g.defense ?? 0; t.hp += g.hp ?? 0; }
+    if (e && id) {
+      const b = enchantBonus(e, id);
+      t.attack += b.attack; t.defense += b.defense; t.hp += b.hp;
+    }
   }
   return t;
 }
