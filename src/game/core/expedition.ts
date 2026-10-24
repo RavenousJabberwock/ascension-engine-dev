@@ -7,6 +7,7 @@ import type { Character } from "./entities";
 import { DEFAULT_BREAK_THRESHOLD, useRecallNexus } from "./combat";
 import type { EstateState } from "./estate";
 import { gearBonus } from "./equipment";
+import { attackSpellPower } from "./magic";
 
 export interface Prisoner { id: string; enemyId: string; name: string; species?: string | undefined; value: number; capturedDay: number }
 
@@ -15,11 +16,11 @@ const mod = (s: number) => Math.floor((s - 10) / 2);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 
 /** Rough party strength used for the risk label in the UI. */
-export const partyPower = (party: Character[]) =>
-  party.reduce((s, c) => s + 4 + gearBonus(c).attack + gearBonus(c).defense + mod(c.abilities.might) + mod(c.abilities.agility) + Math.max(0, mod(c.abilities.intellect)), 0);
+export const partyPower = (party: Character[], e?: EstateState) =>
+  party.reduce((s, c) => s + 4 + gearBonus(c, e).attack + gearBonus(c, e).defense + mod(c.abilities.might) + mod(c.abilities.agility) + Math.max(0, mod(c.abilities.intellect)) + Math.floor(attackSpellPower(c) / 3), 0);
 
-export function riskLabel(party: Character[], loc: RegistryEntry): string {
-  const ratio = partyPower(party) / (Number(loc["danger"]) * 5);
+export function riskLabel(party: Character[], loc: RegistryEntry, e?: EstateState): string {
+  const ratio = partyPower(party, e) / (Number(loc["danger"]) * 5);
   return ratio > 1.6 ? "Easy" : ratio > 1.1 ? "Fair" : ratio > 0.7 ? "Risky" : "Deadly";
 }
 
@@ -35,7 +36,7 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
     const t = pool[roll(pool.length) - 1]!;
     return { t, hp: Number(t["hp"]), morale: Number(t["morale"]), out: false, fled: false };
   });
-  const heroes = fit.map((c) => ({ c, hp: 12 + mod(c.abilities.vitality) * 3 + c.abilities.vitality + gearBonus(c).hp, gear: gearBonus(c), out: false }));
+  const heroes = fit.map((c) => ({ c, hp: 12 + mod(c.abilities.vitality) * 3 + c.abilities.vitality + gearBonus(c, e).hp, gear: gearBonus(c, e), spells: Math.floor(attackSpellPower(c) / 3), out: false }));
   const report = [`${fit.map((c) => c.name).join(" and ")} set out for ${loc.name} and meet ${count} foes.`];
   const broken: typeof foes = [];
   let nexus = e.inventory["recall-nexus"] ?? 0;
@@ -48,8 +49,8 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
     for (const h of up) {
       const f = live.find((x) => !x.out); if (!f) break;
       const best = Math.max(h.c.abilities.might, h.c.abilities.agility, h.c.abilities.intellect);
-      if (roll(20) + mod(best) + h.gear.attack >= 8 + Math.floor(Number(f.t["power"]) / 3)) {
-        const dmg = roll(6) + Math.max(0, mod(best)) + 1 + h.gear.attack;
+      if (roll(20) + mod(best) + h.gear.attack + h.spells >= 8 + Math.floor(Number(f.t["power"]) / 3)) {
+        const dmg = roll(6) + Math.max(0, mod(best)) + 1 + h.gear.attack + h.spells;
         f.hp -= dmg; f.morale -= dmg * 3;
         if (f.hp <= 0) { f.out = true; report.push(`${h.c.name} fells a ${f.t.name}.`); for (const o of foes) o.morale -= 8; }
       }
