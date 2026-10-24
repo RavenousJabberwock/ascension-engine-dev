@@ -328,7 +328,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 <ul className="space-y-2">
                   {registries.all("items").filter((i) => i["sold"]).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
-                      <span title={i.description}>{i.name}</span>
+                      <span title={i.description}>{i.name}{i["grade"] ? <span className="ml-1 text-xs text-muted-foreground">· {String(i["grade"])}</span> : null}</span>
                       <button type="button" className={btn} disabled={estate.gold < Number(i["buyPrice"])} onClick={() => setEstate(buy(estate, i.id))}>{String(i["buyPrice"])}g</button>
                     </li>
                   ))}
@@ -400,7 +400,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           )}
 
           {view === "gear" && active && (() => {
-            const b = gearBonus(active);
+            const b = gearBonus(active, estate);
             const doGear = (r: EquipResult | string, m: string) => {
               if (typeof r === "string") return flash(r);
               gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } }); flash(m);
@@ -414,7 +414,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                       const options = Object.keys(estate.inventory).filter((id) => { const g = gearOf(id); return g && fits(slot, g); });
                       return (
                         <li key={slot} className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span></span>
+                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span>{worn && enchantsOn(estate, worn).length > 0 && <span className="ml-1 text-xs text-primary">({enchantsOn(estate, worn).map((x) => x.name).join(", ")})</span>}</span>
                           <span className="flex flex-wrap gap-2">
                             {options.map((id) => (
                               <button key={id} type="button" className={btn} title={registries.get("items", id)?.["description"] as string}
