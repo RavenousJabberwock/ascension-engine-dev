@@ -25,6 +25,8 @@ import { learnSpell, castSpell } from "../../core/magic";
 import { enchantItem, enchantsOn } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
+import { DailyEvent } from "./DailyEvent";
+import { drawDailyEvent, householdEvents, resolveDailyEvent } from "../../core/dailyEvents";
 
 type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
@@ -47,7 +49,8 @@ function Card({ title, sub, children }: { title: string; sub?: string | undefine
 }
 
 export function PlayScreen({ state }: { state: AscensionState }) {
-  const estate = state.estate!;
+  const estate = state.estate;
+  if (!estate) return null;
   const party = state.partyIds.map((id) => state.characters[id]).filter(Boolean) as Character[];
   const [view, setView] = useState<View>("manor");
   const [activeId, setActiveId] = useState(party[0]?.id);
@@ -81,6 +84,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const r = endDay(estate, party);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
     flash(`Day ${r.estate.day} begins.`);
+  };
+  const chooseEvent = (id: string) => {
+    const r = resolveDailyEvent(estate, party, id);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    flash(r.message);
   };
   const exportSave = () => downloadSave(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate }));
   const importSave = async (f: File) => {
@@ -203,6 +212,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             </Button>
           ))}
         </nav>
+
+        <DailyEvent estate={estate} onChoose={chooseEvent} />
 
         {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
@@ -542,6 +553,16 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <button type="button" className={btn} onClick={debug.maxLab}>Max laboratory</button>
               <button type="button" className={btn} onClick={debug.supplies}>Give supplies</button>
             </div>
+            <p className="pt-2 text-xs uppercase tracking-widest text-muted-foreground">Morning events</p>
+            <Button variant="outline" size="sm" onClick={() => setEstate(drawDailyEvent(estate))}>Draw a visitor</Button>
+            <label className="block text-xs text-muted-foreground" htmlFor="debug-event">Choose visitor</label>
+            <select id="debug-event" className="w-full rounded border border-border bg-background p-2 text-foreground" value={estate.pendingEvent?.id ?? ""} onChange={(e) => {
+              const id = e.target.value;
+              if (id) setEstate({ ...estate, pendingEvent: { id, day: estate.day }, lastEventId: id });
+            }}>
+              <option value="">Select an event</option>
+              {householdEvents().map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+            </select>
           </div>
         </div>
       )}
