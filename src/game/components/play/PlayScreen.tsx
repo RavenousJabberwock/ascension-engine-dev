@@ -14,6 +14,7 @@ import { MASTERY_LEVEL, XP_PER_LEVEL, availablePrestige, gainClassXp, takePresti
 import { brew, brewChance, missingFor, useItem } from "../../core/alchemy";
 import { biomancyMissing, performBiomancy } from "../../core/biomancy";
 import { RegionMap } from "./RegionMap";
+import { TownMap } from "./TownMap";
 import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
@@ -25,9 +26,10 @@ import { enchantItem, enchantsOn } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
 
-type View = "manor" | "assignments" | "map" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
+type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
   { id: "assignments", label: "Assignments" },
+  { id: "town", label: "Town Map" },
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" }, { id: "workshop", label: "Workshop" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
   { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
 ];
@@ -202,7 +204,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </nav>
 
-        {view !== "assignments" && view !== "manor" && view !== "map" && view !== "log" && view !== "wilds" && view !== "recruit" && (
+        {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
+
+        {view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -215,6 +219,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         )}
 
         {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
+        {view === "town" && <TownMap party={party} estate={estate} venture={venture} openView={(next) => next === "recruit" ? openRecruit() : setView(next)} />}
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
         {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} />}

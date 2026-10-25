@@ -8,7 +8,7 @@ import type { EstateState } from "../../core/estate";
 import type { WorldMap } from "../../core/world";
 import { riskLabel, setRecallAnchor } from "../../core/expedition";
 
-export type TownView = "manor" | "jobs" | "market" | "training" | "guild";
+export type TownView = "manor" | "town" | "recruit" | "jobs" | "market" | "training" | "guild";
 const serviceNames: Record<string, string> = { jobs: "Town Jobs", market: "Market", training: "Training Hall", guild: "Guild Hall" };
 
 export function RegionMap({ party, estate, world, venture, openView, updateCharacter }: {
@@ -72,6 +72,7 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
             <Button className="mt-4" onClick={() => openView("manor")}><Home />Enter the manor</Button>
           ) : (
             <div className="mt-4 flex flex-wrap gap-2">
+              <Button onClick={() => openView("town")}><Castle />Enter the town<ArrowRight /></Button>
               {(site["services"] as TownView[] ?? []).map((view) => <Button key={view} variant="secondary" onClick={() => openView(view)}>{serviceNames[view]}<ArrowRight /></Button>)}
             </div>
           )}
