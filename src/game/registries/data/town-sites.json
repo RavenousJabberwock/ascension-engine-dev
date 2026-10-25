@@ -1,0 +1,8 @@
+[
+  { "id": "market-square", "name": "Market Square", "description": "Canvas stalls crowd the fountain. Traders offer provisions, equipment, reagents, and rare magical wares.", "x": 50, "y": 40, "icon": "market", "view": "market", "action": "Browse the market" },
+  { "id": "hiring-tavern", "name": "The Hiring Tavern", "description": "Travellers and would-be retainers gather around the courtyard, seeking a place in a new household.", "x": 24, "y": 65, "icon": "tavern", "view": "recruit", "action": "Meet recruits" },
+  { "id": "guild-hall", "name": "Guild Hall", "description": "Behind its tall doors, the guild records your class mastery and recognizes newly earned prestige paths.", "x": 49, "y": 20, "icon": "guild", "view": "guild", "action": "Enter the guild" },
+  { "id": "training-yard", "name": "Training Yard", "description": "Weapons ring against practice targets as the town's tutors put their pupils through demanding drills.", "x": 73, "y": 22, "icon": "training", "view": "training", "action": "Train with the tutors" },
+  { "id": "noticeboard", "name": "Town Noticeboard", "description": "Sealed parcels, repair requests, and offers of coin await a capable pair of hands.", "x": 51, "y": 66, "icon": "jobs", "view": "jobs", "action": "Look for work" },
+  { "id": "sewer-entrance", "name": "Sewer Entrance", "description": "A dark arch beside the canal leads beneath the streets, where rats and cutpurses make their home.", "x": 68, "y": 44, "icon": "sewers", "locationId": "sewers", "action": "Explore the sewers" }
+]
