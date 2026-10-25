@@ -19,5 +19,58 @@
     "kind": "political",
     "description": "A ruler has died without a clear heir. The region teeters.",
     "effects": { "stabilityModifier": -20, "durationDays": 10 }
+  },
+  {
+    "id": "travelling-herbalist", "name": "A Herbalist at the Gate", "kind": "household",
+    "description": "A mud-spattered herbalist offers a bundle of fresh plants before continuing to town.",
+    "choices": [
+      { "id": "buy", "name": "Buy the bundle", "gold": -10, "items": { "wild-herbs": 3, "glowcap": 1 }, "outcome": "You bought three bundles of wild herbs and one glowcap for 10 gold." },
+      { "id": "tea", "name": "Share a cup of tea", "stress": -3, "outcome": "Roadside stories and warm tea ease the household's worries." },
+      { "id": "decline", "name": "Wish them safe travels", "outcome": "The herbalist continues down the road." }
+    ]
+  },
+  {
+    "id": "hungry-neighbours", "name": "Hungry Neighbours", "kind": "household",
+    "description": "A family from a nearby cottage asks whether your kitchen has any bread to spare.",
+    "choices": [
+      { "id": "bread", "name": "Give two loaves", "items": { "bread-loaf": -2 }, "morale": 5, "outcome": "Two loaves feed your neighbours; the household takes pride in helping." },
+      { "id": "gold", "name": "Give them 5 gold", "gold": -5, "morale": 3, "outcome": "Your neighbours leave with 5 gold to buy supper." },
+      { "id": "decline", "name": "Turn them away", "outcome": "The family tries its luck in town." }
+    ]
+  },
+  {
+    "id": "guild-surplus", "name": "The Guild's Surplus", "kind": "household",
+    "description": "A guild courier offers an unclaimed practice weapon and a few odds and ends.",
+    "choices": [
+      { "id": "buy", "name": "Purchase the parcel", "gold": -15, "items": { "trinket": 2 }, "outcome": "You purchase two guild trinkets for 15 gold." },
+      { "id": "help", "name": "Point the courier toward town", "gold": 3, "outcome": "The grateful courier tips you 3 gold for directions." },
+      { "id": "decline", "name": "Decline the offer", "outcome": "The courier carries the surplus onward." }
+    ]
+  },
+  {
+    "id": "leaking-roof", "name": "Rain Through the Rafters", "kind": "household",
+    "description": "An overnight shower has found a loose roof tile above the servants' corridor.",
+    "choices": [
+      { "id": "repair", "name": "Hire a roofer", "gold": -8, "morale": 2, "outcome": "For 8 gold, a roofer seals the leak and restores confidence in the manor." },
+      { "id": "buckets", "name": "Set out buckets", "stress": 4, "outcome": "Buckets catch the rain, though the extra mess frays everyone's nerves." }
+    ]
+  },
+  {
+    "id": "arcane-exchange", "name": "An Alchemist's Exchange", "kind": "household",
+    "description": "A travelling scholar seeks glowcaps and offers silver dust from an academy workshop.",
+    "choices": [
+      { "id": "trade", "name": "Exchange two glowcaps", "requiresRoom": "laboratory", "items": { "glowcap": -2, "silver-dust": 2 }, "outcome": "Your laboratory exchanges two glowcaps for two measures of silver dust." },
+      { "id": "listen", "name": "Listen to the scholar's tales", "stress": -2, "outcome": "Stories of impossible experiments brighten an otherwise ordinary morning." },
+      { "id": "decline", "name": "Send the scholar onward", "outcome": "The scholar searches for another laboratory." }
+    ]
+  },
+  {
+    "id": "household-feast", "name": "A Quiet Celebration", "kind": "household",
+    "description": "Your companions suggest setting work aside briefly for a meal together.",
+    "choices": [
+      { "id": "feast", "name": "Arrange a small feast", "gold": -12, "requiresRoom": "kitchen", "stress": -8, "morale": 8, "outcome": "A 12-gold feast leaves the household calmer and in high spirits." },
+      { "id": "walk", "name": "Walk the grounds together", "stress": -2, "morale": 2, "outcome": "A peaceful walk gives everyone a moment of belonging." },
+      { "id": "decline", "name": "Keep to the day's work", "outcome": "The household returns to its usual routine." }
+    ]
   }
 ]
