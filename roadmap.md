@@ -1,4 +1,6 @@
 # Current build
+- [ ] Add daily household events, choices, and visitor outcomes.
+- [ ] Add event testing controls and verify choices survive saves.
 - [x] Add an illustrated town map linked to existing services and the regional map.
 - [x] Verify town navigation, a town service, and narrow-screen layout.
 - [x] Equipment grades + more gear and magic items (items.json).

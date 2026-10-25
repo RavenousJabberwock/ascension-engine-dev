@@ -7,6 +7,7 @@ import type { AbilityScores, Character } from "./entities";
 import type { Prisoner } from "./expedition";
 import { gainClassXp } from "./progression";
 import { resolveAssignments } from "./assignments";
+import { drawDailyEvent } from "./dailyEvents";
 
 export interface EstateState {
   gold: number;
@@ -21,6 +22,9 @@ export interface EstateState {
   assignments?: Record<string, string>;
   /** Enchantments applied to pack items: item id -> enchant ids (optional). */
   enchants?: Record<string, string[]>;
+  /** Daily choices, optional so older saves remain playable. */
+  pendingEvent?: { id: string; day: number } | null;
+  lastEventId?: string;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -141,5 +145,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
-  return { estate, party: nextParty };
+  return { estate: drawDailyEvent(estate), party: nextParty };
 }
