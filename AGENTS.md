@@ -21,6 +21,7 @@
 - Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
 - The authored region uses the mapSites JSON registry; pure helpers in core/region.ts add compatible world defaults and record expedition visits in the existing save payload, keeping old saves playable.
+- Town landmarks use the townSites JSON registry and open existing town services or expeditions; map selection is presentation-only so no save migration or duplicate economy is needed.
 - Equipment lives in src/game/core/equipment.ts; gear stats sit in each item's `equip` block in items.json and Character.equipment is optional — new gear needs no code and old saves load. Items may carry a `grade` (crude/standard/fine/masterwork/legendary) for display and price signaling; absent means standard.
 - Magic lives in src/game/core/magic.ts; spells are a JSON registry, tomes teach them via an item's `teaches` field (spell ids live in Character.skills), attack spells add expedition damage, utility spells (cure/calm/buff) cast from the Arcanum tab.
 - Enchanting lives in src/game/core/enchanting.ts; enchants are a JSON registry recorded on the optional `EstateState.enchants` map (item id -> enchant ids), and gearBonus takes the estate to include them — old saves load with no enchants.
