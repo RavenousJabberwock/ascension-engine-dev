@@ -27,6 +27,8 @@ import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
 import { DailyEvent } from "./DailyEvent";
 import { drawDailyEvent, householdEvents, resolveDailyEvent } from "../../core/dailyEvents";
+import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
+import { MarketCondition, RegionalNews } from "./RegionalNews";
 
 type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
 const VIEWS: { id: View; label: string }[] = [
@@ -234,6 +236,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
         {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} />}
+        {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
+        {view === "log" && <RegionalNews estate={estate} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {
@@ -345,18 +349,18 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                   {registries.all("items").filter((i) => i["sold"]).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
                       <span title={i.description}>{i.name}{i["grade"] ? <span className="ml-1 text-xs text-muted-foreground">· {String(i["grade"])}</span> : null}</span>
-                      <button type="button" className={btn} disabled={estate.gold < Number(i["buyPrice"])} onClick={() => setEstate(buy(estate, i.id))}>{String(i["buyPrice"])}g</button>
+                      <Button variant="secondary" size="sm" disabled={estate.gold < buyPrice(estate, i.id)} onClick={() => setEstate(buy(estate, i.id))} aria-label={`Buy ${i.name} for ${buyPrice(estate, i.id)} gold`}>{buyPrice(estate, i.id)}g</Button>
                     </li>
                   ))}
                 </ul>
               </Card>
-              <Card title="Sell your goods" sub="Traders pay half the market price.">
+              <Card title="Sell your goods" sub="Traders pay half today's price, rounded down; minimum 1g.">
                 {Object.keys(estate.inventory).length === 0 && <p className="text-sm text-muted-foreground">Your packs are empty.</p>}
                 <ul className="space-y-2">
                   {Object.entries(estate.inventory).map(([id, n]) => (
                     <li key={id} className="flex items-center justify-between gap-2 text-sm">
                       <span>{registries.get("items", id)?.name ?? id} ×{n}</span>
-                      <button type="button" className={btn} onClick={() => setEstate(sell(estate, id))}>Sell {sellPrice(id)}g</button>
+                      <Button variant="secondary" size="sm" onClick={() => setEstate(sell(estate, id))} aria-label={`Sell ${registries.get("items", id)?.name ?? id} for ${sellPrice(id, estate)} gold`}>Sell {sellPrice(id, estate)}g</Button>
                     </li>
                   ))}
                 </ul>
@@ -554,6 +558,11 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <button type="button" className={btn} onClick={debug.supplies}>Give supplies</button>
             </div>
             <p className="pt-2 text-xs uppercase tracking-widest text-muted-foreground">Morning events</p>
+            <label className="block text-xs text-muted-foreground" htmlFor="debug-region">Regional condition</label>
+            <select id="debug-region" className="w-full rounded border border-border bg-background p-2 text-foreground" value={estate.regional?.conditionId ?? ""} onChange={(e) => setEstate(setRegionalCondition(estate, e.target.value))}>
+              <option value="">Steady trade</option>
+              {registries.all("worldEvents").map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+            </select>
             <Button variant="outline" size="sm" onClick={() => setEstate(drawDailyEvent(estate))}>Draw a visitor</Button>
             <label className="block text-xs text-muted-foreground" htmlFor="debug-event">Choose visitor</label>
             <select id="debug-event" className="w-full rounded border border-border bg-background p-2 text-foreground" value={estate.pendingEvent?.id ?? ""} onChange={(e) => {
