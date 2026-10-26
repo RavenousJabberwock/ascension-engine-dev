@@ -22,6 +22,7 @@ import spells from "./data/spells.json";
 import enchants from "./data/enchants.json";
 import followers from "./data/followers.json";
 import townSites from "./data/town-sites.json";
+import worldEvents from "./data/world-events.json";
 
 let bootstrapped = false;
 
@@ -47,4 +48,5 @@ export function bootstrapRegistries(): void {
   registries.load("enchants", enchants as RegistryEntry[]);
   registries.load("followers", followers as RegistryEntry[]);
   registries.load("townSites", townSites as RegistryEntry[]);
+  registries.load("worldEvents", worldEvents as RegistryEntry[]);
 }

@@ -1,4 +1,6 @@
 # Current build
+- [ ] Add daily regional news and temporary market conditions with save compatibility.
+- [ ] Add market/news displays and condition testing controls; verify buying, selling, and reload.
 - [x] Add daily household events, choices, and visitor outcomes.
 - [x] Add event testing controls and verify choices survive saves.
 - [x] Add an illustrated town map linked to existing services and the regional map.

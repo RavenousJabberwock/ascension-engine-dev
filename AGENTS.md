@@ -28,3 +28,4 @@
 - Follower creation lives in src/game/core/followers.ts; follower types are a JSON registry (golems, familiars, undead, constructs, plants, living spells) producing ordinary Characters with loyalty/obedience 100, gated by lab level, gold, reagents and spare beds.
 - Household duties use the assignments JSON registry and pure core/assignments.ts helpers; endDay resolves optional estate assignment orders before nightly recovery so rewards persist in existing saves and cannot use tomorrow's energy.
 - Daily household choices live in the events JSON registry and core/dailyEvents.ts; optional estate fields persist pending visitors, while endDay draws after recovery so choices never duplicate on reload.
+- Regional conditions use the worldEvents JSON registry and core/livingWorld.ts, advancing only at estate dawn; prices and news live in optional estate save fields so reloads never reroll markets and older saves retain base prices.
