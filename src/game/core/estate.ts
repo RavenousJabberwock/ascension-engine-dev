@@ -8,6 +8,7 @@ import type { Prisoner } from "./expedition";
 import { gainClassXp } from "./progression";
 import { resolveAssignments } from "./assignments";
 import { drawDailyEvent } from "./dailyEvents";
+import { advanceRegion, buyPrice, type RegionalState } from "./livingWorld";
 
 export interface EstateState {
   gold: number;
@@ -25,6 +26,8 @@ export interface EstateState {
   /** Daily choices, optional so older saves remain playable. */
   pendingEvent?: { id: string; day: number } | null;
   lastEventId?: string;
+  /** Save-compatible regional trade conditions and news. */
+  regional?: RegionalState;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -92,19 +95,19 @@ export function train(e: EstateState, c: Character, key: keyof AbilityScores): R
 
 export function buy(e: EstateState, itemId: string): EstateState | string {
   const it = registries.get("items", itemId);
-  const price = Number(it?.["buyPrice"] ?? 0);
+  const price = buyPrice(e, itemId);
   if (!it || e.gold < price) return "Not enough gold.";
   return log({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, `Bought ${it.name} for ${price} gold.`);
 }
 
-export const sellPrice = (itemId: string) => Math.max(1, Math.floor(Number(registries.get("items", itemId)?.["buyPrice"] ?? 0) * SELL_RATE));
+export const sellPrice = (itemId: string, e?: EstateState) => Math.max(1, Math.floor(buyPrice(e, itemId) * SELL_RATE));
 
 export function sell(e: EstateState, itemId: string): EstateState | string {
   const n = e.inventory[itemId] ?? 0;
   if (n < 1) return "Nothing to sell.";
   const inv = { ...e.inventory, [itemId]: n - 1 };
   if (inv[itemId] === 0) delete inv[itemId];
-  const p = sellPrice(itemId);
+  const p = sellPrice(itemId, e);
   return log({ ...e, gold: e.gold + p, inventory: inv }, `Sold ${registries.get("items", itemId)?.name} for ${p} gold.`);
 }
 
@@ -145,5 +148,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
-  return { estate: drawDailyEvent(estate), party: nextParty };
+  return { estate: drawDailyEvent(advanceRegion(estate)), party: nextParty };
 }

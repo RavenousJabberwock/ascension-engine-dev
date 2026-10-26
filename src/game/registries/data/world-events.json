@@ -1,0 +1,8 @@
+[
+  { "id": "caravan-arrival", "name": "Caravan Arrival", "description": "Loaded wagons reach the town gates. Imported supplies flood the stalls.", "days": 3, "multipliers": { "reagent": 0.8, "consumable": 0.8 } },
+  { "id": "harvest-festival", "name": "Harvest Festival", "description": "The Marches celebrate a plentiful harvest. Food and common goods sell cheaply.", "days": 3, "multipliers": { "goods": 0.75 } },
+  { "id": "road-raids", "name": "Road Raids", "description": "Bandits disrupt the eastern road. Merchants raise prices on supplies.", "days": 2, "multipliers": { "goods": 1.5, "reagent": 1.25, "consumable": 1.25 } },
+  { "id": "guild-muster", "name": "Guild Muster", "description": "The adventurers' guild calls a muster. Arms and armor are in demand.", "days": 3, "multipliers": { "weapon": 1.25, "armor": 1.25 } },
+  { "id": "arcane-conclave", "name": "Arcane Conclave", "description": "Visiting mages gather at the guild. Reagents and enchanted curios command a premium.", "days": 4, "multipliers": { "reagent": 1.4, "accessory": 1.2 } },
+  { "id": "quiet-roads", "name": "Quiet Roads", "description": "Patrols report clear roads and steady trade across the Manor Marches.", "days": 2, "multipliers": {} }
+]

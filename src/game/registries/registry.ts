@@ -6,6 +6,7 @@
  */
 
 export type RegistryKind =
+  | "worldEvents"
   | "townSites"
   | "assignments"
   | "mapSites"
@@ -55,6 +56,7 @@ export interface ModHook {
 
 class RegistryManager {
   private data: RegistryData = {
+    worldEvents: {},
     townSites: {},
     assignments: {},
     mapSites: {},
