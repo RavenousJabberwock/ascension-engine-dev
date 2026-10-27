@@ -23,12 +23,16 @@ import enchants from "./data/enchants.json";
 import followers from "./data/followers.json";
 import townSites from "./data/town-sites.json";
 import worldEvents from "./data/world-events.json";
+import adventures from "./data/adventures.json";
+import pets from "./data/pets.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("adventures", adventures as RegistryEntry[]);
+  registries.load("pets", pets as RegistryEntry[]);
   registries.load("races", races as RegistryEntry[]);
   registries.load("items", items as RegistryEntry[]);
   registries.load("events", events as RegistryEntry[]);

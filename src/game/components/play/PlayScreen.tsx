@@ -29,9 +29,13 @@ import { DailyEvent } from "./DailyEvent";
 import { drawDailyEvent, householdEvents, resolveDailyEvent } from "../../core/dailyEvents";
 import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
 import { MarketCondition, RegionalNews } from "./RegionalNews";
+import { Adventure } from "./Adventure";
+import { PetSanctuary } from "./PetSanctuary";
+import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
 
-type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log";
+type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
   { id: "town", label: "Town Map" },
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" }, { id: "workshop", label: "Workshop" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
@@ -54,7 +58,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const estate = state.estate;
   if (!estate) return null;
   const party = state.partyIds.map((id) => state.characters[id]).filter(Boolean) as Character[];
-  const [view, setView] = useState<View>("manor");
+  const [view, setView] = useState<View>(estate.adventure ? "adventure" : "manor");
   const [activeId, setActiveId] = useState(party[0]?.id);
   const [toast, setToast] = useState<string | null>(null);
   const [fade, setFade] = useState<string | null>(null);
@@ -77,12 +81,26 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   };
   const [report, setReport] = useState<string[] | null>(null);
   const venture = (loc: Parameters<typeof runExpedition>[2]) => {
-    const r = runExpedition(estate, party, loc);
+    if (estate.adventure) { setView("adventure"); return; }
+    const next = startAdventure(estate, party, loc.id);
+    if (typeof next === "string") return flash(next);
+    gameStore.setState({ estate: next });
+    setView("adventure");
+  };
+  const finishBattle = () => {
+    const session = estate.adventure;
+    const r = resolveBattle(estate, party);
     if (typeof r === "string") return flash(r);
-    gameStore.setState({ estate: r.estate, world: recordOuting(state.world, loc.id, estate.day, r.victory), characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
-    setReport(r.report);
+    const record = session && (r.estate.adventure?.completed || !r.estate.adventure);
+    gameStore.setState({ estate: r.estate, world: record && session ? recordOuting(state.world, session.siteId, estate.day, Boolean(r.estate.adventure?.completed)) : state.world, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+  };
+  const returnHome = () => {
+    const next = leaveAdventure(estate);
+    if (typeof next === "string") return flash(next);
+    setEstate(next); setView("manor");
   };
   const sleep = () => {
+    if (estate.adventure) return flash("Return to the manor before sleeping.");
     const r = endDay(estate, party);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
     flash(`Day ${r.estate.day} begins.`);
@@ -201,25 +219,28 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Day {estate.day}</p>
             <h1 className="text-3xl font-bold text-foreground">{VIEWS.find((v) => v.id === view)?.label}</h1>
           </div>
-          <div className="flex gap-2">
-            <button type="button" className={btn} onClick={() => setDebugOpen((o) => !o)}>Debug</button>
-            <button type="button" className={btn} onClick={sleep}>Sleep until morning</button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={() => setDebugOpen((o) => !o)}>Debug</Button>
+            <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={sleep}>Sleep until morning</Button>
           </div>
         </header>
         <nav className="mt-5 flex flex-wrap gap-2">
           {VIEWS.map((v) => (
-            <Button key={v.id} variant={view === v.id ? "default" : "secondary"} type="button" onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
+            <Button key={v.id} variant={view === v.id ? "default" : "secondary"} type="button" disabled={Boolean(estate.adventure) && v.id !== "adventure"} onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
               aria-current={view === v.id ? "page" : undefined}>
               {v.label}
             </Button>
           ))}
         </nav>
 
-        <DailyEvent estate={estate} onChoose={chooseEvent} />
+        {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
+        {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
+        {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
+        {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
 
         {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
-        {view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
+        {view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (

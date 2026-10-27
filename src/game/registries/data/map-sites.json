@@ -5,5 +5,10 @@
   { "id": "old-road", "name": "The Old Road", "kind": "wilderness", "x": 53, "y": 44, "locationId": "old-road" },
   { "id": "goblin-warren", "name": "Goblin Warren", "kind": "dungeon", "x": 57, "y": 25, "locationId": "goblin-warren" },
   { "id": "whispering-wood", "name": "Whispering Wood", "kind": "wilderness", "x": 78, "y": 61, "locationId": "whispering-wood" },
-  { "id": "ruined-keep", "name": "Ruined Keep", "kind": "dungeon", "x": 87, "y": 14, "locationId": "ruined-keep" }
+  { "id": "ruined-keep", "name": "Ruined Keep", "kind": "dungeon", "x": 87, "y": 14, "locationId": "ruined-keep" },
+  { "id": "bandit-camp", "name": "Blackthorn Camp", "kind": "wilderness", "x": 50, "y": 76, "locationId": "bandit-camp" },
+  { "id": "sunken-crypt", "name": "Sunken Crypt", "kind": "dungeon", "x": 66, "y": 88, "locationId": "sunken-crypt" },
+  { "id": "riverford", "name": "Riverford Village", "description": "A farming village on the river, with an inn and local traders.", "kind": "town", "x": 14, "y": 29, "adventureId": "riverford" },
+  { "id": "oakhearth", "name": "Oakhearth Village", "description": "A woodland village of herbalists and travelling pet trainers.", "kind": "town", "x": 82, "y": 83, "adventureId": "oakhearth" },
+  { "id": "stonebridge", "name": "Stonebridge Town", "description": "A fortified trade town with market stalls and guild tutors.", "kind": "town", "x": 74, "y": 37, "adventureId": "stonebridge" }
 ]
