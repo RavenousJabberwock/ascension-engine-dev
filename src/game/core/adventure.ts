@@ -1,0 +1,225 @@
+import { FOV } from "rot-js";
+import { registries } from "../registries/registry";
+import type { Character } from "./entities";
+import type { EstateState } from "./estate";
+import { gearBonus } from "./equipment";
+import { gainClassXp } from "./progression";
+import { canPerformStrenuous, useRecallNexus } from "./combat";
+import { prisonCapacity } from "./expedition";
+import { addPet, petStats, petTemplate, petXp } from "./pets";
+import { knownSpells, spellEffect } from "./magic";
+
+export interface BattleUnit {
+  id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
+  hp: number; maxHp: number; mp: number; maxMp: number; attack: number; defense: number; speed: number;
+  guard: boolean; buff: number; element: string; morale: number; spells: string[];
+}
+export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: number; round: number; result: "active" | "victory" | "defeat" | "fled"; log: string[]; tile: string }
+export interface AdventureState {
+  siteId: string; x: number; y: number; seen: string[]; cleared: string[]; units: BattleUnit[];
+  battle?: TurnBattle | undefined; messages: string[]; completed: boolean;
+}
+export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string; spellId?: string; itemId?: string };
+export const coord = (x: number, y: number) => `${x},${y}`;
+export function adventureGrid(s: AdventureState): string[] { return (registries.get("adventures", s.siteId)?.["grid"] as string[] | undefined) ?? []; }
+export function visibleTiles(s: AdventureState): string[] {
+  const grid = adventureGrid(s), visible: string[] = [];
+  new FOV.PreciseShadowcasting((x, y) => { const t = grid[y]?.[x]; return t !== undefined && t !== "#"; }, { topology: 4 })
+    .compute(s.x, s.y, 4, (x, y) => { if (grid[y]?.[x] !== undefined) visible.push(coord(x, y)); });
+  return visible;
+}
+function reveal(s: AdventureState): AdventureState { return { ...s, seen: [...new Set([...s.seen, ...visibleTiles(s)])] }; }
+function say(s: AdventureState, text: string): AdventureState { return { ...s, messages: [text, ...s.messages].slice(0, 12) }; }
+export function startAdventure(e: EstateState, party: Character[], siteId: string): EstateState | string {
+  if (e.adventure) return "Return from your current journey first.";
+  const site = registries.get("adventures", siteId);
+  if (!site) return "That destination is not mapped.";
+  const cost = Number(site["energy"]), fit = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost).slice(0, 4);
+  if (!fit.length) return "Nobody is rested and healthy enough to travel.";
+  const energy = { ...e.energy };
+  const units: BattleUnit[] = fit.map((c) => {
+    energy[c.id] = (energy[c.id] ?? 0) - cost;
+    const g = gearBonus(c, e);
+    const score = (key: keyof Character["abilities"]) => c.abilities[key] + c.statusEffects.reduce((n, s) => n + (s.modifiers[key] ?? 0), 0);
+    const hp = Math.max(10, 12 + score("vitality") + g.hp), mp = 10 + score("intellect");
+    return { id: c.id, name: c.name, characterId: c.id, side: "party", hp, maxHp: hp, mp, maxMp: mp,
+      attack: Math.max(3, 5 + Math.floor((Math.max(score("might"), score("agility")) - 10) / 2) + g.attack), defense: g.defense,
+      speed: score("agility"), guard: false, buff: 0, element: "neutral", morale: c.psyche.morale, spells: knownSpells(c).map((s) => s.id) };
+  });
+  const pet = e.pets?.find((p) => p.id === e.activePetId);
+  if (pet) {
+    const stats = petStats(p), t = petTemplate(p);
+    units.push({ id: pet.id, name: pet.name, petId: pet.id, side: "party", hp: stats.hp, maxHp: stats.hp, mp: 20, maxMp: 20, attack: stats.attack,
+      defense: stats.defense, speed: 11 + pet.level, guard: false, buff: 0, element: String(t?.["element"] ?? "neutral"), morale: 100, spells: [] });
+  }
+  const grid = site["grid"] as string[], y = grid.findIndex((r) => r.includes("S")), x = grid[y]?.indexOf("S") ?? -1;
+  if (x < 0 || y < 0) return "This map has no entrance.";
+  const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [`Arrived at ${site.name}.`], completed: false });
+  return { ...e, energy, adventure: session };
+}
+export const currentActor = (b: TurnBattle): BattleUnit | undefined => b.units.find((u) => u.id === b.order[b.cursor]);
+function encounter(s: AdventureState, boss: boolean): AdventureState {
+  const site = registries.get("adventures", s.siteId);
+  const ids = boss ? [String(site?.["boss"])] : (site?.["enemies"] as string[] | undefined)?.slice(0, 2) ?? [];
+  const enemies = ids.flatMap((id, i): BattleUnit[] => {
+    const t = registries.get("enemies", id); if (!t) return [];
+    const hp = Number(t["hp"]) + (boss ? 8 : 0);
+    return [{ id: `enemy-${i}`, enemyId: id, name: `${t.name}${boss ? " · Leader" : ""}`, side: "enemy", hp, maxHp: hp, mp: 0, maxMp: 0,
+      attack: Number(t["power"]), defense: boss ? 2 : 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [] }];
+  });
+  const units = [...s.units.filter((u) => u.hp > 0).map((u) => ({ ...u, guard: false, buff: 0 })), ...enemies];
+  const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
+  return { ...s, battle: { units, order, cursor: 0, round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] } };
+}
+export function moveAdventure(e: EstateState, dx: number, dy: number): EstateState | string {
+  const s = e.adventure; if (!s) return "No journey is active.";
+  if (s.battle) return "Finish this battle first.";
+  if (Math.abs(dx) + Math.abs(dy) !== 1) return "Move one adjacent tile at a time.";
+  const x = s.x + dx, y = s.y + dy, tile = adventureGrid(s)[y]?.[x];
+  if (!tile || tile === "#") return "A wall blocks the way.";
+  let next = reveal({ ...s, x, y });
+  const key = coord(x, y);
+  if (!s.cleared.includes(key)) {
+    if (tile === "E" || tile === "B") next = encounter(next, tile === "B");
+    if (tile === "C") {
+      next = say({ ...next, cleared: [...next.cleared, key] }, "Opened a chest: 10 gold and a Healing Draught.");
+      return { ...e, gold: e.gold + 10, inventory: { ...e.inventory, "healing-draught": (e.inventory["healing-draught"] ?? 0) + 1 }, adventure: next };
+    }
+  }
+  return { ...e, adventure: next };
+}
+function logBattle(b: TurnBattle, text: string) { b.log = [text, ...b.log].slice(0, 25); }
+function finishCheck(b: TurnBattle) {
+  if (!b.units.some((u) => u.side === "enemy" && u.hp > 0)) b.result = "victory";
+  else if (!b.units.some((u) => u.side === "party" && u.hp > 0)) b.result = "defeat";
+}
+function nextTurn(b: TurnBattle) {
+  finishCheck(b); if (b.result !== "active") return;
+  for (let i = 0; i < b.order.length; i++) {
+    b.cursor++;
+    if (b.cursor >= b.order.length) { b.cursor = 0; b.round++; }
+    const u = currentActor(b);
+    if (u && u.hp > 0) { u.guard = false; break; }
+  }
+}
+function damage(b: TurnBattle, actor: BattleUnit, target: BattleUnit, power: number, random: () => number) {
+  const hit = Math.max(1, Math.floor((power + actor.buff + Math.floor(random() * 3) - target.defense) * (target.guard ? 0.5 : 1)));
+  target.hp = Math.max(0, target.hp - hit); target.morale = Math.max(0, target.morale - hit * 2);
+  logBattle(b, `${actor.name} hits ${target.name} for ${hit} damage${target.hp === 0 ? " — knocked out!" : "."}`);
+}
+function enemyTurns(b: TurnBattle, random: () => number) {
+  // A bounded loop prevents malformed imported orders from locking the UI.
+  for (let i = 0; i < b.order.length && b.result === "active"; i++) {
+    const actor = currentActor(b); if (!actor || actor.side === "party") break;
+    const targets = b.units.filter((u) => u.side === "party" && u.hp > 0);
+    const target = targets[Math.min(targets.length - 1, Math.floor(random() * targets.length))];
+    if (target) damage(b, actor, target, actor.attack, random);
+    nextTurn(b);
+  }
+}
+export function battleAction(e: EstateState, action: BattleAction, random: () => number = Math.random): EstateState | string {
+  const s = e.adventure, original = s?.battle;
+  if (!s || !original || original.result !== "active") return "No active battle.";
+  const b: TurnBattle = { ...original, units: original.units.map((u) => ({ ...u })), log: [...original.log] };
+  const actor = currentActor(b);
+  if (!actor || actor.side !== "party" || actor.hp <= 0) return "It is not your turn.";
+  const target = b.units.find((u) => u.id === action.targetId);
+  let inventory = { ...e.inventory }, prisoners = [...(e.prisoners ?? [])];
+  const enemyTarget = target && target.side === "enemy" && target.hp > 0;
+  const allyTarget = target && target.side === "party" && target.hp > 0;
+  if (action.kind === "flee") { b.result = "fled"; logBattle(b, "The party retreats from the encounter."); }
+  else if (action.kind === "guard") { actor.guard = true; logBattle(b, `${actor.name} guards until their next turn.`); }
+  else if (action.kind === "attack" || action.kind === "pet") {
+    if (!enemyTarget) return "Choose a standing enemy.";
+    let power = actor.attack;
+    if (action.kind === "pet") {
+      const pet = e.pets?.find((p) => p.id === actor.petId), t = pet && petTemplate(p);
+      if (!t || actor.mp < 5) return "Pet technique requires 5 MP.";
+      actor.mp -= 5;
+      power += 4;
+      if (target.element === t["strongAgainst"]) power = Math.floor(power * 1.5);
+      if (target.element === t["weakAgainst"]) power = Math.floor(power * 0.75);
+      logBattle(b, `${actor.name} uses ${String(t["move"])}!`);
+    }
+    damage(b, actor, target, power, random);
+  } else if (action.kind === "capture") {
+    if (!enemyTarget) return "Choose a standing enemy.";
+    const t = registries.get("enemies", target.enemyId ?? "");
+    if (!t?.["capturable"]) return "That foe cannot be taken prisoner.";
+    if (target.hp > target.maxHp / 2 && target.morale >= 25) return "Weaken the foe below half health or break their morale first.";
+    if (prisoners.length >= prisonCapacity(e)) return "No prisoner space available.";
+    prisoners.push({ id: crypto.randomUUID(), enemyId: t.id, name: t.name, species: t["species"] as string | undefined, value: Number(t["value"]), capturedDay: e.day });
+    target.hp = 0; logBattle(b, `${actor.name} binds the defeated ${t.name}.`);
+  } else if (action.kind === "item") {
+    if (!allyTarget) return "Choose a standing ally.";
+    if (action.itemId !== "healing-draught" || (inventory["healing-draught"] ?? 0) < 1) return "No Healing Draught available.";
+    if (target.hp === target.maxHp) return "That ally is already healthy.";
+    inventory["healing-draught"] = (inventory["healing-draught"] ?? 0) - 1;
+    target.hp = Math.min(target.maxHp, target.hp + 15); logBattle(b, `${actor.name} gives ${target.name} a Healing Draught (+15 HP).`);
+  } else if (action.kind === "spell") {
+    const spell = registries.get("spells", action.spellId ?? "");
+    if (!spell || !actor.spells.includes(spell.id)) return "That spell is not known.";
+    const cost = Number(spell["energy"]);
+    if (actor.mp < cost) return "Not enough MP.";
+    const fx = spellEffect(spell);
+    if (fx.kind === "attack") {
+      if (!enemyTarget) return "Choose a standing enemy.";
+      damage(b, actor, target, actor.attack + (fx.power ?? 0), random);
+    } else {
+      if (!allyTarget) return "Choose a standing ally.";
+      if (fx.kind === "cure") target.hp = Math.min(target.maxHp, target.hp + 15);
+      if (fx.kind === "buff") target.buff = fx.amount ?? 2;
+      if (fx.kind === "calm") { target.guard = true; target.morale = Math.min(100, target.morale + 30); }
+    }
+    actor.mp -= cost; logBattle(b, `${actor.name} casts ${spell.name}.`);
+  }
+  nextTurn(b); enemyTurns(b, random);
+  return { ...e, inventory, prisoners, adventure: { ...s, battle: b } };
+}
+export function resolveBattle(e: EstateState, party: Character[], random: () => number = Math.random): { estate: EstateState; party: Character[] } | string {
+  const s = e.adventure, b = s?.battle;
+  if (!s || !b || b.result === "active") return "Finish the battle first.";
+  let inventory = { ...e.inventory };
+  const down = b.units.filter((u) => u.side === "party" && u.hp === 0);
+  let nextParty = party.map((c) => {
+    if (!b.units.some((u) => u.characterId === c.id)) return c;
+    let next = c;
+    if (down.some((u) => u.characterId === c.id)) {
+      if (c.recallAnchorId && (inventory["recall-nexus"] ?? 0) > 0) {
+        inventory["recall-nexus"] = (inventory["recall-nexus"] ?? 0) - 1;
+        next = useRecallNexus(c, random).character;
+      } else next = { ...c, statusEffects: [...c.statusEffects.filter((x) => x.id !== "wounded"), { id: "wounded", name: "Wounded", daysRemaining: 2, blocksStrenuous: true, modifiers: {} }] };
+    }
+    return b.result === "victory" ? gainClassXp(next, 20) : next;
+  });
+  if (b.result !== "victory") {
+    return { estate: { ...e, inventory, adventure: undefined, log: [{ day: e.day, text: `${b.result === "fled" ? "Retreated" : "Driven back"} from ${registries.get("adventures", s.siteId)?.name}.` }, ...e.log].slice(0, 60) }, party: nextParty };
+  }
+  const grid = adventureGrid(s), boss = grid[s.y]?.[s.x] === "B";
+  const gold = Number(registries.get("adventures", s.siteId)?.["gold"] ?? 8) * (boss ? 2 : 1);
+  const units = b.units.filter((u) => u.side === "party" && u.hp > 0).map((u) => ({ ...u, guard: false, buff: 0 }));
+  const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) ? petXp(p, 20) : p);
+  const adventure = say({ ...s, units, battle: undefined, cleared: [...new Set([...s.cleared, b.tile])], completed: s.completed || boss }, `Victory! Recovered ${gold} gold and gained 20 XP${boss ? "; destination cleared." : "."}`);
+  return { estate: { ...e, gold: e.gold + gold, inventory, pets, adventure }, party: nextParty };
+}
+export function tameWildPet(e: EstateState): EstateState | string {
+  const s = e.adventure;
+  if (!s || s.battle || adventureGrid(s)[s.y]?.[s.x] !== "P") return "No wild pet here.";
+  if (registries.get("adventures", s.siteId)?.["kind"] === "settlement") return "Visit the sanctuary at home to choose a starter.";
+  const key = coord(s.x, s.y); if (s.cleared.includes(key)) return "This creature already joined you.";
+  if ((e.inventory["bread-loaf"] ?? 0) < 1) return "Taming requires one loaf of bread.";
+  const result = addPet(e, String(registries.get("adventures", s.siteId)?.["pet"]));
+  if (typeof result === "string") return result;
+  return { ...result, inventory: { ...result.inventory, "bread-loaf": (result.inventory["bread-loaf"] ?? 0) - 1 }, adventure: say({ ...s, cleared: [...s.cleared, key] }, "The wild creature accepts your offering and joins your sanctuary.") };
+}
+export function restAtInn(e: EstateState): EstateState | string {
+  const s = e.adventure;
+  if (!s || s.battle || adventureGrid(s)[s.y]?.[s.x] !== "I") return "You must be at an inn.";
+  if (e.gold < 10) return "A stay costs 10 gold.";
+  return { ...e, gold: e.gold - 10, adventure: say({ ...s, units: s.units.map((u) => ({ ...u, hp: u.maxHp, mp: u.maxMp })) }, "Rested at the inn. HP and MP restored.") };
+}
+export function leaveAdventure(e: EstateState): EstateState | string {
+  if (!e.adventure) return "No journey is active.";
+  if (e.adventure.battle) return "Finish the encounter or flee first.";
+  return { ...e, adventure: undefined, log: [{ day: e.day, text: `Returned from ${registries.get("adventures", e.adventure.siteId)?.name}${e.adventure.completed ? " after clearing its leader" : ""}.` }, ...e.log].slice(0, 60) };
+}
