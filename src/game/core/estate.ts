@@ -9,8 +9,13 @@ import { gainClassXp } from "./progression";
 import { resolveAssignments } from "./assignments";
 import { drawDailyEvent } from "./dailyEvents";
 import { advanceRegion, buyPrice, type RegionalState } from "./livingWorld";
+import type { AdventureState } from "./adventure";
+import type { BattlePet } from "./pets";
 
 export interface EstateState {
+  adventure?: AdventureState | undefined;
+  pets?: BattlePet[] | undefined;
+  activePetId?: string | undefined;
   gold: number;
   day: number;
   /** Energy 0–100 per character id; spent by jobs and training. */
@@ -132,6 +137,7 @@ export function dailyIncome(e: EstateState): number {
 
 /** Sleep: restore energy, ease stress, apply upkeep/income, tick status effects. */
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
+  if (e.adventure) return { estate: e, party };
   const work = resolveAssignments(e, party);
   e = work.estate;
   party = work.party;

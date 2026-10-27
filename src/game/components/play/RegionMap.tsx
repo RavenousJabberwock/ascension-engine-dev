@@ -20,6 +20,7 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
   const site = sites.find((s) => s.id === selectedId) ?? sites[0];
   const location = typeof site?.["locationId"] === "string" ? registries.get("locations", site["locationId"]) : undefined;
   const cost = Number(location?.["energy"] ?? 0);
+  const settlement = typeof site?.["adventureId"] === "string" ? registries.get("adventures", site["adventureId"]) : undefined;
   const ready = party.filter((c) => (estate.energy[c.id] ?? 0) >= cost && !c.statusEffects.some((s) => s.blocksStrenuous));
   const visits = location ? world?.expeditionVisits?.[location.id] : undefined;
 
@@ -68,6 +69,8 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
               {ready.length < party.length && <p className="mt-1 text-sm text-muted-foreground">Remaining household members stay at the manor.</p>}
               <Button className="mt-4" disabled={ready.length === 0} onClick={() => venture(location)}><Swords />Set out for {location.name}</Button>
             </>
+          ) : settlement ? (
+            <Button className="mt-4" onClick={() => venture(settlement)}><Castle />Travel to {settlement.name}</Button>
           ) : site.id === "manor" ? (
             <Button className="mt-4" onClick={() => openView("manor")}><Home />Enter the manor</Button>
           ) : (
