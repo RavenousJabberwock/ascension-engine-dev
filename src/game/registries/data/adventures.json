@@ -1,0 +1,214 @@
+[
+  {
+    "id": "sewers",
+    "name": "Town Sewers",
+    "kind": "dungeon",
+    "enemies": [
+      "giant-rat",
+      "cutpurse"
+    ],
+    "boss": "cutpurse",
+    "pet": "mossturtle",
+    "energy": 30,
+    "gold": 8,
+    "description": "Follow the canal tunnels to a cutpurse hideout.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "old-road",
+    "name": "The Old Road",
+    "kind": "wilderness",
+    "enemies": [
+      "bandit",
+      "wolf"
+    ],
+    "boss": "bandit",
+    "pet": "emberfox",
+    "energy": 40,
+    "gold": 15,
+    "description": "Trace the trade road through a deserted toll station.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "goblin-warren",
+    "name": "Goblin Warren",
+    "kind": "dungeon",
+    "enemies": [
+      "goblin",
+      "kobold"
+    ],
+    "boss": "hobgoblin",
+    "pet": "mossturtle",
+    "energy": 50,
+    "gold": 22,
+    "description": "Twisting burrows hide a hobgoblin guard and stolen stores.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "whispering-wood",
+    "name": "Whispering Wood",
+    "kind": "wilderness",
+    "enemies": [
+      "gnoll",
+      "pixie-trickster"
+    ],
+    "boss": "wolfkin-raider",
+    "pet": "moonmoth",
+    "energy": 60,
+    "gold": 30,
+    "description": "Explore a fey grove and challenge its raiders.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "ruined-keep",
+    "name": "Ruined Keep",
+    "kind": "dungeon",
+    "enemies": [
+      "orc-warrior",
+      "bugbear"
+    ],
+    "boss": "ogre",
+    "pet": "stormdrake",
+    "energy": 70,
+    "gold": 50,
+    "description": "Cross the fallen courtyard and face the ogre chieftain.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "bandit-camp",
+    "name": "Blackthorn Camp",
+    "kind": "camp",
+    "enemies": [
+      "bandit",
+      "cutpurse"
+    ],
+    "boss": "bandit-captain",
+    "pet": "emberfox",
+    "energy": 35,
+    "gold": 18,
+    "description": "A palisade camp of stolen wagons and watchfires.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "sunken-crypt",
+    "name": "Sunken Crypt",
+    "kind": "dungeon",
+    "enemies": [
+      "skeleton",
+      "giant-rat"
+    ],
+    "boss": "crypt-warden",
+    "pet": "moonmoth",
+    "energy": 45,
+    "gold": 25,
+    "description": "Waterlogged tombs guard a forgotten funerary vault.",
+    "grid": [
+      "#########",
+      "#S.E...B#",
+      "#.#.###.#",
+      "#C#...#.#",
+      "#.###.#.#",
+      "#..P..C.#",
+      "#########"
+    ]
+  },
+  {
+    "id": "riverford",
+    "name": "Riverford Village",
+    "kind": "settlement",
+    "energy": 10,
+    "gold": 0,
+    "description": "A riverside farming village with a provisioner, noticeboard, inn, and tutor.",
+    "grid": [
+      "#########",
+      "#S..M...#",
+      "#.#...#.#",
+      "#J..I..T#",
+      "#.#...#.#",
+      "#...P...#",
+      "#########"
+    ]
+  },
+  {
+    "id": "oakhearth",
+    "name": "Oakhearth Village",
+    "kind": "settlement",
+    "energy": 10,
+    "gold": 0,
+    "description": "A woodland hamlet where travelling trainers and herb merchants gather.",
+    "grid": [
+      "#########",
+      "#S..M...#",
+      "#.#...#.#",
+      "#J..I..T#",
+      "#.#...#.#",
+      "#...P...#",
+      "#########"
+    ]
+  },
+  {
+    "id": "stonebridge",
+    "name": "Stonebridge Town",
+    "kind": "settlement",
+    "energy": 10,
+    "gold": 0,
+    "description": "A fortified trade town with a busy market and guild-sponsored tutors.",
+    "grid": [
+      "#########",
+      "#S..M...#",
+      "#.#...#.#",
+      "#J..I..T#",
+      "#.#...#.#",
+      "#...P...#",
+      "#########"
+    ]
+  }
+]

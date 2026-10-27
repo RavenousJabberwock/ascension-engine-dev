@@ -1,0 +1,6 @@
+[
+  {"id":"emberfox","name":"Emberfox","element":"fire","strongAgainst":"nature","weakAgainst":"water","hp":24,"attack":7,"defense":1,"move":"Ember Pounce","evolution":"Pyretail","portrait":0,"description":"An affectionate fox whose tail sparks when danger approaches."},
+  {"id":"mossturtle","name":"Mossback","element":"nature","strongAgainst":"water","weakAgainst":"fire","hp":32,"attack":5,"defense":3,"move":"Briar Bash","evolution":"Grovewarden","portrait":1,"description":"A patient turtle carrying a tiny crystal garden on its shell."},
+  {"id":"stormdrake","name":"Stormling","element":"water","strongAgainst":"fire","weakAgainst":"nature","hp":25,"attack":8,"defense":1,"move":"Thunder Splash","evolution":"Tempest Drake","portrait":2,"description":"A mischievous hatchling with rain-cloud breath and electric wings."},
+  {"id":"moonmoth","name":"Moonmoth","element":"moon","strongAgainst":"shadow","weakAgainst":"fire","hp":22,"attack":8,"defense":1,"move":"Lunar Dust","evolution":"Lunarch","portrait":3,"description":"A curious moth whose shimmering wings scatter soothing moonlight."}
+]
