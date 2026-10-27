@@ -69,7 +69,10 @@ function encounter(s: AdventureState, boss: boolean): AdventureState {
   });
   const units = [...s.units.filter((u) => u.hp > 0).map((u) => ({ ...u, guard: false, buff: 0 })), ...enemies];
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
-  return { ...s, battle: { units, order, cursor: 0, round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] } };
+  const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] };
+  finishCheck(battle);
+  enemyTurns(battle, Math.random);
+  return { ...s, battle };
 }
 export function moveAdventure(e: EstateState, dx: number, dy: number): EstateState | string {
   const s = e.adventure; if (!s) return "No journey is active.";
