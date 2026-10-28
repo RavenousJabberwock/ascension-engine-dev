@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import battleArt from "@/assets/battle-courtyard.jpg";
+import enemyArt from "@/assets/battle-enemies.jpg";
 import { registries, type RegistryEntry } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import type { Character } from "../../core/entities";
@@ -12,6 +13,11 @@ import { PetPortrait } from "./PetSanctuary";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
   return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" && <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}</p>}</div>;
+}
+function EnemyPortrait({ unit }: { unit: BattleUnit }) {
+  const panel = registries.get("enemies", unit.enemyId ?? "")?.["battlePortrait"];
+  if (typeof panel !== "number") return <Skull className="h-12 w-12" />;
+  return <div className="relative aspect-square w-full overflow-hidden rounded-sm"><img src={enemyArt} alt={unit.name} loading="lazy" width={1024} height={1024} className="absolute max-w-none" style={{ width: "200%", height: "200%", left: `${-(panel % 2) * 100}%`, top: `${-Math.floor(panel / 2) * 100}%` }} /></div>;
 }
 export function Adventure({ estate, party, update, start, resolve, leave, openService }: {
   estate: EstateState; party: Character[]; update: (e: EstateState | string) => void;
@@ -37,7 +43,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
     {b ? <>
       <div className="relative isolate overflow-hidden rounded-md border border-border">
         <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="flex min-h-72 items-end justify-center gap-3 px-3 pb-5 pt-16 sm:min-h-96 sm:gap-8">{enemies.map((u) => <Button key={u.id} variant="secondary" aria-label={`Target ${u.name}`} aria-pressed={target?.id === u.id} disabled={u.hp === 0 || b.result !== "active"} onClick={() => setTargetId(u.id)} className={`h-auto min-w-0 flex-1 max-w-44 flex-col whitespace-normal border-2 p-3 ${target?.id === u.id ? "border-primary" : "border-border"}`}><Skull className="mb-2 h-12 w-12" /><span>{u.name}</span><div className="w-full"><Vitals unit={u} /></div></Button>)}</div>
+        <div className="flex min-h-72 items-end justify-center gap-3 px-3 pb-5 pt-16 sm:min-h-96 sm:gap-8">{enemies.map((u) => <Button key={u.id} variant="secondary" aria-label={`Target ${u.name}`} aria-pressed={target?.id === u.id} disabled={u.hp === 0 || b.result !== "active"} onClick={() => setTargetId(u.id)} className={`h-auto min-w-0 flex-1 max-w-44 flex-col whitespace-normal border-2 p-3 ${target?.id === u.id ? "border-primary" : "border-border"}`}><EnemyPortrait unit={u} /><span>{u.name}</span><div className="w-full"><Vitals unit={u} /></div></Button>)}</div>
         <p className="bg-background px-4 py-2 text-sm text-primary">Round {b.round} · {b.result === "active" ? `${actor?.name}'s turn` : b.result === "victory" ? "Victory!" : b.result === "fled" ? "Retreated" : "Defeat"}</p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">{allies.map((u) => {

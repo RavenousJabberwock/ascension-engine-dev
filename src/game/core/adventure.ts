@@ -19,7 +19,7 @@ export interface AdventureState {
   siteId: string; x: number; y: number; seen: string[]; cleared: string[]; units: BattleUnit[];
   battle?: TurnBattle | undefined; messages: string[]; completed: boolean;
 }
-export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string; spellId?: string; itemId?: string };
+export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string | undefined; spellId?: string | undefined; itemId?: string | undefined };
 export const coord = (x: number, y: number) => `${x},${y}`;
 export function adventureGrid(s: AdventureState): string[] { return (registries.get("adventures", s.siteId)?.["grid"] as string[] | undefined) ?? []; }
 export function visibleTiles(s: AdventureState): string[] {
@@ -48,7 +48,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   });
   const pet = e.pets?.find((p) => p.id === e.activePetId);
   if (pet) {
-    const stats = petStats(p), t = petTemplate(p);
+    const stats = petStats(pet), t = petTemplate(pet);
     units.push({ id: pet.id, name: pet.name, petId: pet.id, side: "party", hp: stats.hp, maxHp: stats.hp, mp: 20, maxMp: 20, attack: stats.attack,
       defense: stats.defense, speed: 11 + pet.level, guard: false, buff: 0, element: String(t?.["element"] ?? "neutral"), morale: 100, spells: [] });
   }
@@ -136,7 +136,7 @@ export function battleAction(e: EstateState, action: BattleAction, random: () =>
     if (!enemyTarget) return "Choose a standing enemy.";
     let power = actor.attack;
     if (action.kind === "pet") {
-      const pet = e.pets?.find((p) => p.id === actor.petId), t = pet && petTemplate(p);
+      const pet = e.pets?.find((p) => p.id === actor.petId), t = pet && petTemplate(pet);
       if (!t || actor.mp < 5) return "Pet technique requires 5 MP.";
       actor.mp -= 5;
       power += 4;

@@ -37,11 +37,11 @@
     "description": "Trace the trade road through a deserted toll station.",
     "grid": [
       "#########",
-      "#S.E...B#",
-      "#.#.###.#",
-      "#C#...#.#",
-      "#.###.#.#",
-      "#..P..C.#",
+      "#S..E..B#",
+      "#.#.#.#.#",
+      "#C..#...#",
+      "###.#.#.#",
+      "#P....C.#",
       "#########"
     ]
   },
@@ -60,11 +60,11 @@
     "description": "Twisting burrows hide a hobgoblin guard and stolen stores.",
     "grid": [
       "#########",
-      "#S.E...B#",
+      "#S..#..B#",
+      "#.#.#.#.#",
+      "#.E...#.#",
       "#.#.###.#",
-      "#C#...#.#",
-      "#.###.#.#",
-      "#..P..C.#",
+      "#C..P.C.#",
       "#########"
     ]
   },
@@ -83,11 +83,11 @@
     "description": "Explore a fey grove and challenge its raiders.",
     "grid": [
       "#########",
-      "#S.E...B#",
-      "#.#.###.#",
-      "#C#...#.#",
-      "#.###.#.#",
-      "#..P..C.#",
+      "#S...E.B#",
+      "#.#.#.#.#",
+      "#P..#...#",
+      "#.#.#.#.#",
+      "#..C..C.#",
       "#########"
     ]
   },
@@ -106,9 +106,9 @@
     "description": "Cross the fallen courtyard and face the ogre chieftain.",
     "grid": [
       "#########",
-      "#S.E...B#",
-      "#.#.###.#",
-      "#C#...#.#",
+      "#S..E..B#",
+      "###.#.#.#",
+      "#C..#...#",
       "#.###.#.#",
       "#..P..C.#",
       "#########"
@@ -129,10 +129,10 @@
     "description": "A palisade camp of stolen wagons and watchfires.",
     "grid": [
       "#########",
-      "#S.E...B#",
-      "#.#.###.#",
-      "#C#...#.#",
-      "#.###.#.#",
+      "#S.E.#B.#",
+      "#.#..#..#",
+      "#C...E..#",
+      "#.#.##..#",
       "#..P..C.#",
       "#########"
     ]
@@ -152,11 +152,11 @@
     "description": "Waterlogged tombs guard a forgotten funerary vault.",
     "grid": [
       "#########",
-      "#S.E...B#",
-      "#.#.###.#",
-      "#C#...#.#",
-      "#.###.#.#",
-      "#..P..C.#",
+      "#S..#..B#",
+      "#.#.#.#.#",
+      "#.E...#.#",
+      "###.#.#.#",
+      "#C..P.C.#",
       "#########"
     ]
   },
@@ -186,11 +186,11 @@
     "description": "A woodland hamlet where travelling trainers and herb merchants gather.",
     "grid": [
       "#########",
-      "#S..M...#",
-      "#.#...#.#",
-      "#J..I..T#",
-      "#.#...#.#",
-      "#...P...#",
+      "#S..P..M#",
+      "#.#.#.#.#",
+      "#J..I...#",
+      "#.#.#.#.#",
+      "#...T...#",
       "#########"
     ]
   },
@@ -203,11 +203,11 @@
     "description": "A fortified trade town with a busy market and guild-sponsored tutors.",
     "grid": [
       "#########",
-      "#S..M...#",
-      "#.#...#.#",
-      "#J..I..T#",
-      "#.#...#.#",
-      "#...P...#",
+      "#S..T..M#",
+      "#.#.#.#.#",
+      "#...I...#",
+      "#.#.#.#.#",
+      "#J..P...#",
       "#########"
     ]
   }
