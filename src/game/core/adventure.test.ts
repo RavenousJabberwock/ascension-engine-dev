@@ -23,6 +23,19 @@ describe("navigable adventures", () => {
     expect(registries.all("adventures").filter((s) => s["kind"] === "settlement").map((s) => s.id).sort()).toEqual(["oakhearth", "riverford", "stonebridge"]);
     expect(registries.get("adventures", "bandit-camp")?.["kind"]).toBe("camp");
     expect(registries.get("adventures", "sunken-crypt")?.["kind"]).toBe("dungeon");
+    for (const site of registries.all("adventures")) {
+      const grid = site["grid"] as string[];
+      const startY = grid.findIndex((row) => row.includes("S"));
+      const startX = grid[startY]?.indexOf("S") ?? -1;
+      const queue = [[startX, startY]], seen = new Set<string>();
+      while (queue.length) {
+        const point = queue.shift(); if (!point) break;
+        const [x = -1, y = -1] = point, key = `${x},${y}`, tile = grid[y]?.[x];
+        if (!tile || tile === "#" || seen.has(key)) continue;
+        seen.add(key); queue.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);
+      }
+      expect(seen.size, `${site.id} must have reachable paths and landmarks`).toBe(grid.reduce((n, row) => n + [...row].filter((t) => t !== "#").length, 0));
+    }
   });
   it("spends travel energy once, rejects walls and diagonal movement, and blocks sleeping or restarting mid-journey", () => {
     const e = entered();
