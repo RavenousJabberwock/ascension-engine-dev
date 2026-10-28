@@ -13,6 +13,7 @@
 
 - Navigable adventure sessions and turn battles are pure transitions in core/adventure.ts, with ROT.js visibility and authored adventures JSON; optional estate fields persist sessions and pets so old saves load and mid-battle reloads do not reroll.
 - Battle pets use dedicated estate records and core/pets.ts, separate from household followers; species stats and evolutions are registry content so pet balance and roster changes need no UI edits.
+- Journey recovery uses item `battle` blocks and core/battleItems.ts for both turn commands and travel; spell `battle` blocks define tactical effects independently of estate effects, preserving shared content and old potion ids.
 
 - Ascension Engine game code lives in `src/game/`: `engine/` (types, fixed-timestep loop), `core/` (entities, world, lineage, crafting, combat), `registries/` (JSON content registries + mod hooks, data in `registries/data/`), `sim/` (async delta-ticker), `persistence/` (localStorage + JSON export/import), `state/` (observable store), `components/` (React shell). The loop, store, and core systems are framework-agnostic; React binds via `useSyncExternalStore` — keeps game logic testable and decoupled from rendering.
 - Game content (races, items, events, tiles) is data-driven via JSON registries loaded in `registries/bootstrap.ts`; new content goes in `registries/data/*.json`, never hardcoded in components.

@@ -13,6 +13,7 @@
     "school": "frost",
     "description": "A burst of biting cold. Adds battle damage on expeditions.",
     "energy": 14,
+    "battle": { "allEnemies": true },
     "effect": { "kind": "attack", "power": 5 }
   },
   {
@@ -21,6 +22,7 @@
     "school": "shadow",
     "description": "Unnerves the foe, breaking their nerve. Adds battle damage on expeditions.",
     "energy": 12,
+    "battle": { "moraleDamage": 35 },
     "effect": { "kind": "attack", "power": 4 }
   },
   {
@@ -37,6 +39,7 @@
     "school": "storm",
     "description": "Lightning that leaps from foe to foe. Adds massive battle damage on expeditions.",
     "energy": 28,
+    "battle": { "allEnemies": true },
     "effect": { "kind": "attack", "power": 11 }
   },
   {
@@ -45,6 +48,7 @@
     "school": "life",
     "description": "Knits flesh and bone. Cures the Wounded condition.",
     "energy": 15,
+    "battle": { "heal": 15 },
     "effect": { "kind": "cure", "cures": ["wounded"] }
   },
   {
@@ -53,6 +57,7 @@
     "school": "life",
     "description": "A deep restoration. Cures Wounded and Severe Strain.",
     "energy": 25,
+    "battle": { "heal": 35 },
     "effect": { "kind": "cure", "cures": ["wounded", "recall-strain"] }
   },
   {
@@ -69,6 +74,7 @@
     "school": "storm",
     "description": "Quickens the limbs: +2 agility for 2 days.",
     "energy": 18,
+    "battle": { "speed": 4 },
     "effect": { "kind": "buff", "ability": "agility", "amount": 2, "days": 2 }
   },
   {
@@ -77,6 +83,7 @@
     "school": "earth",
     "description": "Skin like granite: +2 vitality for 2 days.",
     "energy": 18,
+    "battle": { "defense": 4 },
     "effect": { "kind": "buff", "ability": "vitality", "amount": 2, "days": 2 }
   }
 ]

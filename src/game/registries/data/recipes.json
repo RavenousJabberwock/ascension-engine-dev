@@ -1,5 +1,25 @@
 [
   {
+    "id": "brew-mana",
+    "name": "Mana Draught",
+    "description": "Distill glowcap and herbs into bottled arcane reserves.",
+    "labLevel": 1,
+    "ingredients": { "glowcap": 1, "wild-herbs": 1 },
+    "output": "mana-draught",
+    "energy": 20,
+    "difficulty": 10
+  },
+  {
+    "id": "brew-phoenix",
+    "name": "Phoenix Salve",
+    "description": "Bind restorative herbs with a spark of captured soul essence.",
+    "labLevel": 2,
+    "ingredients": { "soul-shard": 1, "wild-herbs": 2 },
+    "output": "phoenix-salve",
+    "energy": 25,
+    "difficulty": 12
+  },
+  {
     "id": "brew-healing",
     "name": "Minor Healing Draught",
     "description": "Steep herbs into a wound-closing brew.",

@@ -6,13 +6,14 @@ import enemyArt from "@/assets/battle-enemies.jpg";
 import { registries, type RegistryEntry } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import type { Character } from "../../core/entities";
-import { adventureGrid, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, visibleTiles, type BattleUnit } from "../../core/adventure";
+import { adventureGrid, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, visibleTiles, type BattleUnit } from "../../core/adventure";
+import { battleItem, battleItemEffect, recoveryMissing, recoveryLabel } from "../../core/battleItems";
 import { spellEffect } from "../../core/magic";
 import { Portrait } from "../creation/Portrait";
 import { PetPortrait } from "./PetSanctuary";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
-  return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" && <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}</p>}</div>;
+  return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" ? <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}{unit.spellDefense ? " · Stoneskin" : ""}{unit.spellSpeed ? " · Haste" : ""}</p> : <p className="mt-1 text-muted-foreground">Morale {unit.morale}</p>}</div>;
 }
 function EnemyPortrait({ unit }: { unit: BattleUnit }) {
   const panel = registries.get("enemies", unit.enemyId ?? "")?.["battlePortrait"];
@@ -33,7 +34,8 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
   const enemies = b?.units.filter((u) => u.side === "enemy") ?? [];
   const allies = b?.units.filter((u) => u.side === "party") ?? s.units;
   const target = enemies.find((u) => u.id === targetId && u.hp > 0) ?? enemies.find((u) => u.hp > 0);
-  const ally = allies.find((u) => u.id === allyId && u.hp > 0) ?? allies.find((u) => u.id === actor?.id) ?? allies.find((u) => u.hp > 0);
+  const ally = allies.find((u) => u.id === allyId) ?? allies.find((u) => u.id === actor?.id) ?? allies.find((u) => u.hp > 0);
+  const supplies = Object.entries(estate.inventory).filter(([id, n]) => n > 0 && battleItemEffect(id));
   const visible = new Set(visibleTiles(s));
   const tile = grid[s.y]?.[s.x];
   const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles };
@@ -57,7 +59,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
         <Button disabled={!target} onClick={() => update(battleAction(estate, { kind: "attack", targetId: target?.id }))}><Swords />Attack</Button>
         <Button variant="secondary" onClick={() => update(battleAction(estate, { kind: "guard" }))}><Shield />Guard</Button>
         {actor.petId && <Button variant="secondary" disabled={actor.mp < 5 || !target} onClick={() => update(battleAction(estate, { kind: "pet", targetId: target?.id }))}><PawPrint />Pet technique · 5 MP</Button>}
-        <Button variant="secondary" disabled={(estate.inventory["healing-draught"] ?? 0) < 1 || !ally || ally.hp >= ally.maxHp} onClick={() => update(battleAction(estate, { kind: "item", itemId: "healing-draught", targetId: ally?.id }))}><Package />Healing Draught ({estate.inventory["healing-draught"] ?? 0})</Button>
+        {supplies.map(([id, n]) => <Button key={id} variant="secondary" title={ally ? recoveryMissing(ally, id) ?? recoveryLabel(id) : "Choose an ally"} disabled={!ally || Boolean(recoveryMissing(ally, id))} onClick={() => update(battleAction(estate, { kind: "item", itemId: id, targetId: ally?.id }))}><Package />{battleItem(id)?.name} ({n}) · {recoveryLabel(id)}</Button>)}
         <Button variant="outline" disabled={!target || !registries.get("enemies", target.enemyId ?? "")?.["capturable"] || (target.hp > target.maxHp / 2 && target.morale >= 25)} onClick={() => update(battleAction(estate, { kind: "capture", targetId: target?.id }))}>Capture</Button>
         <Button variant="outline" onClick={() => update(battleAction(estate, { kind: "flee" }))}><DoorOpen />Flee</Button>
         {actor.spells.map((id) => { const spell = registries.get("spells", id); if (!spell) return null; return <Button key={id} variant="secondary" disabled={actor.mp < Number(spell["energy"])} onClick={() => update(battleAction(estate, { kind: "spell", spellId: id, targetId: spellEffect(spell).kind === "attack" ? target?.id : ally?.id }))}><Sparkles />{spell.name} · {String(spell["energy"])} MP</Button>; })}
@@ -81,7 +83,8 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
           {tile === "T" && <Button onClick={() => openService("training")}><Sparkles />Visit tutor</Button>}
         </div>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground" aria-live="polite">{s.messages.slice(0, 5).map((m, i) => <li key={i}>{m}</li>)}</ul>
-        <div className="mt-4 space-y-2">{s.units.map((u) => <div key={u.id} className="border-t border-border pt-2 text-sm">{u.name}<Vitals unit={u} /></div>)}</div>
+        <div className="mt-4 space-y-2">{s.units.map((u) => <Button key={u.id} variant="secondary" aria-label={`Traveller ${u.name}`} aria-pressed={ally?.id === u.id} onClick={() => setAllyId(u.id)} className={`h-auto w-full flex-col items-stretch whitespace-normal border p-2 text-left ${ally?.id === u.id ? "border-primary" : "border-border"}`}><span>{u.name}{u.hp === 0 ? " · KO" : ""}</span><Vitals unit={u} /></Button>)}</div>
+        <div className="mt-4 border-t border-border pt-3"><h3 className="mb-2 flex items-center gap-2 text-primary"><Package className="h-4 w-4" />Travelling satchel</h3>{supplies.length ? <div className="flex flex-col gap-2">{supplies.map(([id, n]) => <Button key={id} variant="secondary" className="h-auto justify-start whitespace-normal py-2 text-left" title={ally ? recoveryMissing(ally, id) ?? recoveryLabel(id) : "Choose a traveller"} disabled={!ally || Boolean(recoveryMissing(ally, id))} onClick={() => ally && update(useTravelItem(estate, id, ally.id))}>{battleItem(id)?.name} ({n}) · {recoveryLabel(id)}</Button>)}</div> : <p className="text-sm text-muted-foreground">No recovery supplies.</p>}</div>
       </div>
     </div>}
   </div>;
