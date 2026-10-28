@@ -1,8 +1,8 @@
 # Current build
-- [ ] Add navigable dungeons, additional settlements, and bandit camps.
-- [ ] Add manual turn-based battles with party commands, spells, items, and saved progress.
-- [ ] Add battle-pet taming, training, evolution, and battle participation.
-- [ ] Test adventure rules and verify exploration, combat, pets, and reload in the game.
+- [x] Add navigable dungeons, additional settlements, and bandit camps.
+- [x] Add manual turn-based battles with party commands, spells, items, and saved progress.
+- [x] Add battle-pet taming, training, evolution, and battle participation.
+- [x] Test adventure rules and verify exploration, combat, pets, and reload in the game.
 - [x] Add daily regional news and temporary market conditions with save compatibility.
 - [x] Add market/news displays and condition testing controls; verify buying, selling, and reload.
 - [x] Add daily household events, choices, and visitor outcomes.
