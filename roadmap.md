@@ -1,4 +1,6 @@
 # Current build
+- [ ] Add distinct tactical spell effects and registry-driven healing, mana, and revival items.
+- [ ] Add a travelling satchel and verify battle recovery, saves, and narrow-screen controls.
 - [x] Add navigable dungeons, additional settlements, and bandit camps.
 - [x] Add manual turn-based battles with party commands, spells, items, and saved progress.
 - [x] Add battle-pet taming, training, evolution, and battle participation.

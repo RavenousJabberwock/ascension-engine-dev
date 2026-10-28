@@ -16,10 +16,29 @@
     "craftCost": 5,
     "description": "A standard alchemist's brew. Restores a measure of vitality.",
     "sold": true,
+    "battle": { "hp": 15 },
     "use": {
       "cures": "wounded",
       "stress": -5
     }
+  },
+  {
+    "id": "mana-draught",
+    "name": "Mana Draught",
+    "kind": "consumable",
+    "buyPrice": 35,
+    "sold": true,
+    "description": "A blue glowcap distillate that restores 20 MP during a journey.",
+    "battle": { "mp": 20 }
+  },
+  {
+    "id": "phoenix-salve",
+    "name": "Phoenix Salve",
+    "kind": "consumable",
+    "buyPrice": 80,
+    "sold": true,
+    "description": "Restores a knocked-out traveller or battle pet with 12 HP.",
+    "battle": { "revive": 12 }
   },
   {
     "id": "biomantic-catalyst",
@@ -551,6 +570,7 @@
     "kind": "consumable",
     "buyPrice": 90,
     "description": "Cures every ailment of the flesh.",
+    "battle": { "hp": 40, "mp": 20 },
     "use": { "cures": "*" }
   },
   {
