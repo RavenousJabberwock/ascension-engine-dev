@@ -48,7 +48,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   });
   const pet = e.pets?.find((p) => p.id === e.activePetId);
   if (pet) {
-    const stats = petStats(p), t = petTemplate(p);
+    const stats = petStats(pet), t = petTemplate(pet);
     units.push({ id: pet.id, name: pet.name, petId: pet.id, side: "party", hp: stats.hp, maxHp: stats.hp, mp: 20, maxMp: 20, attack: stats.attack,
       defense: stats.defense, speed: 11 + pet.level, guard: false, buff: 0, element: String(t?.["element"] ?? "neutral"), morale: 100, spells: [] });
   }
