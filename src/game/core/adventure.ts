@@ -71,7 +71,7 @@ function encounter(s: AdventureState, boss: boolean): AdventureState {
   });
   const units = [...s.units.map((u) => ({ ...u, guard: false, buff: 0 })), ...enemies];
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
-  const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] };
+  const battle: TurnBattle = { units, order, cursor: Math.max(0, order.findIndex((id) => units.some((u) => u.id === id && u.hp > 0))), round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] };
   finishCheck(battle);
   enemyTurns(battle, Math.random);
   return { ...s, battle };

@@ -48,7 +48,7 @@ describe("navigable adventures", () => {
   it("pays chest loot exactly once", () => {
     const chest = valid(moveAdventure(valid(moveAdventure(entered(), 0, 1)), 0, 1));
     expect(chest.gold).toBe(40);
-    expect(chest.inventory["healing-draught"]).toBe(1);
+    expect(chest.inventory["minor-healing-draught"]).toBe(1);
     const repeat = valid(moveAdventure(valid(moveAdventure(chest, 0, -1)), 0, 1));
     expect(repeat.gold).toBe(40);
   });
