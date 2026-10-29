@@ -240,6 +240,24 @@ export function restAtInn(e: EstateState): EstateState | string {
   if (e.gold < 10) return "A stay costs 10 gold.";
   return { ...e, gold: e.gold - 10, adventure: say({ ...s, units: s.units.map((u) => ({ ...u, hp: u.maxHp, mp: u.maxMp })) }, "Rested at the inn. HP and MP restored.") };
 }
+export function useAdventureLandmark(e: EstateState): EstateState | string {
+  const s = e.adventure;
+  if (!s || s.battle) return "Finish your encounter first.";
+  const tile = adventureGrid(s)[s.y]?.[s.x], key = coord(s.x, s.y);
+  if (tile !== "R" && tile !== "H") return "No gathering site or shrine here.";
+  if (s.cleared.includes(key)) return "This landmark is already spent.";
+  const site = registries.get("adventures", s.siteId);
+  const adventure = { ...s, cleared: [...s.cleared, key] };
+  if (tile === "R") {
+    const resources = (site?.["forage"] as Record<string, number> | undefined) ?? { "wild-herbs": 2 };
+    const inventory = { ...e.inventory };
+    for (const [id, count] of Object.entries(resources)) inventory[id] = (inventory[id] ?? 0) + count;
+    const rewards = Object.entries(resources).map(([id, n]) => `${n} ${registries.get("items", id)?.name ?? id}`).join(", ");
+    return { ...e, inventory, adventure: say(adventure, `Gathered ${rewards}.`) };
+  }
+  const effect = (site?.["shrine"] as { hp: number; mp: number } | undefined) ?? { hp: 8, mp: 6 };
+  return { ...e, adventure: say({ ...adventure, units: s.units.map((u) => u.hp > 0 ? { ...u, hp: Math.min(u.maxHp, u.hp + effect.hp), mp: Math.min(u.maxMp, u.mp + effect.mp) } : u) }, `Shrine blessing: +${effect.hp} HP and +${effect.mp} MP to standing travellers.`) };
+}
 export function useTravelItem(e: EstateState, itemId: string, targetId: string): EstateState | string {
   const s = e.adventure;
   if (!s || s.battle) return "Use battle commands during an encounter.";

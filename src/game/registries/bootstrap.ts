@@ -25,12 +25,14 @@ import townSites from "./data/town-sites.json";
 import worldEvents from "./data/world-events.json";
 import adventures from "./data/adventures.json";
 import pets from "./data/pets.json";
+import biomes from "./data/biomes.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("biomes", biomes as RegistryEntry[]);
   registries.load("adventures", adventures as RegistryEntry[]);
   registries.load("pets", pets as RegistryEntry[]);
   registries.load("races", races as RegistryEntry[]);

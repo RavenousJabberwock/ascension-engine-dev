@@ -161,5 +161,165 @@
     "element": "shadow",
     "capturable": false,
     "value": 0
+  },
+  {
+    "id": "thorn-stalker",
+    "name": "Thorn Stalker",
+    "power": 5,
+    "hp": 14,
+    "morale": 65,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "briar-sentinel",
+    "name": "Briar Sentinel",
+    "power": 7,
+    "hp": 22,
+    "morale": 80,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "sand-scorpion",
+    "name": "Sand Scorpion",
+    "power": 6,
+    "hp": 16,
+    "morale": 65,
+    "element": "fire",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "dune-raider",
+    "name": "Dune Raider",
+    "power": 8,
+    "hp": 24,
+    "morale": 80,
+    "element": "fire",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "reef-stalker",
+    "name": "Reef Stalker",
+    "power": 6,
+    "hp": 16,
+    "morale": 65,
+    "element": "water",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "power": 8,
+    "hp": 24,
+    "morale": 80,
+    "element": "water",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "frost-wolf",
+    "name": "Frost Wolf",
+    "power": 7,
+    "hp": 18,
+    "morale": 65,
+    "element": "water",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "ice-revenant",
+    "name": "Ice Revenant",
+    "power": 9,
+    "hp": 26,
+    "morale": 80,
+    "element": "water",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "bog-wisp",
+    "name": "Bog Wisp",
+    "power": 7,
+    "hp": 18,
+    "morale": 65,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "mire-troll",
+    "name": "Mire Troll",
+    "power": 9,
+    "hp": 26,
+    "morale": 80,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "ash-hound",
+    "name": "Ash Hound",
+    "power": 9,
+    "hp": 23,
+    "morale": 65,
+    "element": "fire",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "cinder-knight",
+    "name": "Cinder Knight",
+    "power": 11,
+    "hp": 31,
+    "morale": 80,
+    "element": "fire",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "steppe-raptor",
+    "name": "Steppe Raptor",
+    "power": 5,
+    "hp": 14,
+    "morale": 65,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "storm-rider",
+    "name": "Storm Rider",
+    "power": 7,
+    "hp": 22,
+    "morale": 80,
+    "element": "nature",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "crystal-spider",
+    "name": "Crystal Spider",
+    "power": 9,
+    "hp": 24,
+    "morale": 65,
+    "element": "shadow",
+    "capturable": false,
+    "value": 0
+  },
+  {
+    "id": "echo-guardian",
+    "name": "Echo Guardian",
+    "power": 11,
+    "hp": 32,
+    "morale": 80,
+    "element": "shadow",
+    "capturable": false,
+    "value": 0
   }
 ]

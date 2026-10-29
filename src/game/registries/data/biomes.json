@@ -1,0 +1,56 @@
+[
+  {
+    "id": "marches",
+    "name": "Manor Marches",
+    "description": "Your home roads, river villages, and the old frontier.",
+    "portrait": 6
+  },
+  {
+    "id": "verdant",
+    "name": "Verdant Wilds",
+    "description": "Ancient canopy, fey ruins, and hidden tree settlements.",
+    "portrait": 0
+  },
+  {
+    "id": "desert",
+    "name": "Saffron Expanse",
+    "description": "Oasis caravans and buried kingdoms beneath endless dunes.",
+    "portrait": 1
+  },
+  {
+    "id": "coast",
+    "name": "Pearl Archipelago",
+    "description": "Island ports, tidal caves, and pirate coves.",
+    "portrait": 2
+  },
+  {
+    "id": "alpine",
+    "name": "Frostcrown Peaks",
+    "description": "Glacial passes and mountain halls beneath the aurora.",
+    "portrait": 3
+  },
+  {
+    "id": "wetland",
+    "name": "Mycelium Fen",
+    "description": "Luminous wetlands, stilt villages, and fungal vaults.",
+    "portrait": 4
+  },
+  {
+    "id": "volcanic",
+    "name": "Ember Wastes",
+    "description": "Ash roads, basalt citadels, and rivers of living fire.",
+    "portrait": 5
+  },
+  {
+    "id": "prairie",
+    "name": "Skygrass Steppe",
+    "description": "Open grasslands, nomad caravans, and storm-carved barrows.",
+    "portrait": 6
+  },
+  {
+    "id": "underground",
+    "name": "Prismatic Depths",
+    "description": "Crystal caverns, subterranean lakes, and buried cities.",
+    "portrait": 7
+  }
+]

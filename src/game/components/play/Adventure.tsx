@@ -1,16 +1,17 @@
 import { useState } from "react";
-import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User } from "lucide-react";
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import battleArt from "@/assets/battle-courtyard.jpg";
 import enemyArt from "@/assets/battle-enemies.jpg";
 import { registries, type RegistryEntry } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import type { Character } from "../../core/entities";
-import { adventureGrid, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, visibleTiles, type BattleUnit } from "../../core/adventure";
+import { adventureGrid, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, useAdventureLandmark, visibleTiles, type BattleUnit } from "../../core/adventure";
 import { battleItem, battleItemEffect, recoveryMissing, recoveryLabel } from "../../core/battleItems";
 import { spellEffect } from "../../core/magic";
 import { Portrait } from "../creation/Portrait";
 import { PetPortrait } from "./PetSanctuary";
+import { WorldAtlas, BiomeArt } from "./WorldAtlas";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
   return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" ? <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}{unit.spellDefense ? " · Stoneskin" : ""}{unit.spellSpeed ? " · Haste" : ""}</p> : <p className="mt-1 text-muted-foreground">Morale {unit.morale}</p>}</div>;
@@ -28,7 +29,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
   const [targetId, setTargetId] = useState<string>("");
   const [allyId, setAllyId] = useState<string>("");
   const s = estate.adventure;
-  if (!s) return <div className="mt-5 grid gap-4 sm:grid-cols-2">{registries.all("adventures").map((t) => <div key={t.id} className="rounded-md border border-border bg-card p-4"><h2 className="flex items-center gap-2 text-lg text-primary">{t["kind"] === "settlement" ? <Store /> : <Swords />}{t.name}</h2><p className="mt-2 text-sm text-muted-foreground">{t.description}</p><p className="mt-2 text-sm">{String(t["energy"])} energy per traveller · {String(t["kind"])}</p><Button className="mt-3" onClick={() => start(t)}><MapPin />Explore {t.name}</Button></div>)}</div>;
+  if (!s) return <WorldAtlas estate={estate} party={party} start={start} />;
   const site = registries.get("adventures", s.siteId), grid = adventureGrid(s), b = s.battle;
   const actor = b ? currentActor(b) : undefined;
   const enemies = b?.units.filter((u) => u.side === "enemy") ?? [];
@@ -38,13 +39,13 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
   const supplies = Object.entries(estate.inventory).filter(([id, n]) => n > 0 && battleItemEffect(id));
   const visible = new Set(visibleTiles(s));
   const tile = grid[s.y]?.[s.x];
-  const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles };
-  const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", "#": "Wall", ".": "Path" };
+  const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles, R: Leaf, H: Sparkles };
+  const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", ".": "Path" };
   return <div className="mt-5">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div>
     {b ? <>
       <div className="relative isolate overflow-hidden rounded-md border border-border">
-        <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        {site?.["biome"] && site["biome"] !== "marches" ? <BiomeArt biomeId={String(site["biome"])} className="absolute inset-0 -z-10" /> : <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
         <div className="flex min-h-72 items-end justify-center gap-3 px-3 pb-5 pt-16 sm:min-h-96 sm:gap-8">{enemies.map((u) => <Button key={u.id} variant="secondary" aria-label={`Target ${u.name}`} aria-pressed={target?.id === u.id} disabled={u.hp === 0 || b.result !== "active"} onClick={() => setTargetId(u.id)} className={`h-auto min-w-0 flex-1 max-w-44 flex-col whitespace-normal border-2 p-3 ${target?.id === u.id ? "border-primary" : "border-border"}`}><EnemyPortrait unit={u} /><span>{u.name}</span><div className="w-full"><Vitals unit={u} /></div></Button>)}</div>
         <p className="bg-background px-4 py-2 text-sm text-primary">Round {b.round} · {b.result === "active" ? `${actor?.name}'s turn` : b.result === "victory" ? "Victory!" : b.result === "fled" ? "Retreated" : "Defeat"}</p>
       </div>
@@ -67,7 +68,8 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
       <ol aria-label="Battle log" aria-live="polite" className="mt-4 max-h-48 space-y-1 overflow-y-auto text-sm">{b.log.map((text, i) => <li key={i} className={i === 0 ? "text-primary" : "text-muted-foreground"}>{text}</li>)}</ol>
     </> : <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_220px]">
       <div>
-        <div className="grid aspect-[9/7] w-full max-w-2xl gap-1 bg-background" role="group" aria-label="Dungeon map" style={{ gridTemplateColumns: `repeat(${grid[0]?.length ?? 9}, minmax(0, 1fr))` }}>{grid.flatMap((row, y) => [...row].map((t, x) => {
+        <BiomeArt biomeId={String(site?.["biome"] ?? "marches")} className="mb-3 aspect-[4/1] w-full max-w-2xl" />
+        <div className="grid w-full max-w-2xl gap-1 bg-background" role="group" aria-label="Dungeon map" style={{ aspectRatio: `${grid[0]?.length ?? 9}/${grid.length || 7}`, gridTemplateColumns: `repeat(${grid[0]?.length ?? 9}, minmax(0, 1fr))` }}>{grid.flatMap((row, y) => [...row].map((t, x) => {
           const key = coord(x, y), here = x === s.x && y === s.y, seen = s.seen.includes(key), lit = visible.has(key), cleared = s.cleared.includes(key), adjacent = Math.abs(x - s.x) + Math.abs(y - s.y) === 1;
           const Icon = here ? MapPin : !cleared ? icons[t] : undefined;
           return <Button key={key} variant={here ? "default" : "secondary"} aria-label={seen ? `${labels[t] ?? "Path"} ${x},${y}${here ? " · Party" : ""}` : "Unexplored"} title={seen ? labels[t] : "Unexplored"} disabled={!seen || !adjacent || t === "#"} onClick={() => update(moveAdventure(estate, x - s.x, y - s.y))} className={`h-full min-h-0 w-full min-w-0 rounded-sm p-0 disabled:opacity-100 ${!seen ? "bg-background border border-border" : t === "#" ? "bg-muted" : !lit ? "opacity-40" : ""}`}>{seen && Icon && <Icon className="h-5 w-5 sm:h-7 sm:w-7" />}</Button>;
@@ -77,6 +79,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
       <div><div className="mx-auto grid w-36 grid-cols-3 gap-2"><span /><Button size="icon" aria-label="Move north" title="North" onClick={() => update(moveAdventure(estate, 0, -1))}><ArrowUp /></Button><span /><Button size="icon" aria-label="Move west" title="West" onClick={() => update(moveAdventure(estate, -1, 0))}><ArrowLeft /></Button><span className="flex items-center justify-center text-xs text-muted-foreground">{s.x},{s.y}</span><Button size="icon" aria-label="Move east" title="East" onClick={() => update(moveAdventure(estate, 1, 0))}><ArrowRight /></Button><span /><Button size="icon" aria-label="Move south" title="South" onClick={() => update(moveAdventure(estate, 0, 1))}><ArrowDown /></Button></div>
         <div className="mt-4 space-y-2">{tile === "P" && site?.["kind"] !== "settlement" && !s.cleared.includes(coord(s.x, s.y)) && <><PetPortrait speciesId={String(site?.["pet"])} name="Wild creature" /><Button disabled={(estate.inventory["bread-loaf"] ?? 0) < 1} onClick={() => update(tameWildPet(estate))}><PawPrint />Befriend · 1 bread</Button></>}
           {tile === "P" && site?.["kind"] === "settlement" && <Button onClick={() => openService("pets")}><PawPrint />Visit pet trainer</Button>}
+          {(tile === "R" || tile === "H") && <Button disabled={s.cleared.includes(coord(s.x, s.y))} onClick={() => update(useAdventureLandmark(estate))}>{tile === "R" ? <Leaf /> : <Sparkles />}{s.cleared.includes(coord(s.x, s.y)) ? "Landmark spent" : tile === "R" ? "Gather reagents" : "Receive shrine blessing"}</Button>}
           {tile === "I" && <Button disabled={estate.gold < 10} onClick={() => update(restAtInn(estate))}><BedDouble />Rest · 10g</Button>}
           {tile === "M" && <Button onClick={() => openService("market")}><Store />Browse local market</Button>}
           {tile === "J" && <Button onClick={() => openService("jobs")}><ScrollText />Local jobs</Button>}
