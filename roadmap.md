@@ -1,4 +1,7 @@
 # Current build
+- [ ] Expand the world into multiple biomes with settlements, wilderness, camps, and dungeons.
+- [ ] Add a searchable regional atlas, biome artwork, new foes and wild pets.
+- [ ] Add foraging and shrines; verify new journeys and saved progress.
 - [x] Add distinct tactical spell effects and registry-driven healing, mana, and revival items.
 - [x] Add a travelling satchel and verify battle recovery, saves, and narrow-screen controls.
 - [x] Add navigable dungeons, additional settlements, and bandit camps.
