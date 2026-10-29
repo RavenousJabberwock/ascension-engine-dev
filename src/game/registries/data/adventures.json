@@ -20,7 +20,8 @@
       "#.###.#.#",
       "#..P..C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "old-road",
@@ -43,7 +44,8 @@
       "###.#.#.#",
       "#P....C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "goblin-warren",
@@ -66,7 +68,8 @@
       "#.#.###.#",
       "#C..P.C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "whispering-wood",
@@ -89,7 +92,8 @@
       "#.#.#.#.#",
       "#..C..C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "ruined-keep",
@@ -112,7 +116,8 @@
       "#.###.#.#",
       "#..P..C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "bandit-camp",
@@ -135,7 +140,8 @@
       "#.#.##..#",
       "#..P..C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "sunken-crypt",
@@ -158,7 +164,8 @@
       "###.#.#.#",
       "#C..P.C.#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "riverford",
@@ -175,7 +182,8 @@
       "#.#...#.#",
       "#...P...#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "oakhearth",
@@ -192,7 +200,8 @@
       "#.#.#.#.#",
       "#...T...#",
       "#########"
-    ]
+    ],
+    "biome": "marches"
   },
   {
     "id": "stonebridge",
@@ -209,6 +218,1039 @@
       "#.#.#.#.#",
       "#J..P...#",
       "#########"
+    ],
+    "biome": "marches"
+  },
+  {
+    "id": "verdant-settlement",
+    "name": "Canopyreach",
+    "kind": "settlement",
+    "biome": "verdant",
+    "description": "A refuge in the Verdant Wilds, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "moonmoth",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "verdant-wilderness",
+    "name": "Briarheart Grove",
+    "kind": "wilderness",
+    "biome": "verdant",
+    "description": "Explore the verdant wilds for reagents, wild companions, and forgotten shrines.",
+    "energy": 30,
+    "gold": 26,
+    "pet": "moonmoth",
+    "enemies": [
+      "thorn-stalker",
+      "briar-sentinel"
+    ],
+    "boss": "briar-sentinel",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S..#.#...P.#",
+      "###.....#.#.#",
+      "#...#.....#.#",
+      "#R#########.#",
+      "#..B..#.C.#.#",
+      "#####.#.EC#.#",
+      "#....H..#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "verdant-camp",
+    "name": "Thornwatch Camp",
+    "kind": "camp",
+    "biome": "verdant",
+    "description": "Raiders control this remote outpost in the verdant wilds.",
+    "energy": 35,
+    "gold": 34,
+    "pet": "moonmoth",
+    "enemies": [
+      "thorn-stalker",
+      "briar-sentinel"
+    ],
+    "boss": "briar-sentinel",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#SC.#..H#..E#",
+      "###...R...###",
+      "#.#..B#.#...#",
+      "#.#####P#.#.#",
+      "#..C....#.#.#",
+      "#.#####.###.#",
+      "#...........#",
+      "#############"
+    ]
+  },
+  {
+    "id": "verdant-dungeon",
+    "name": "Temple of Roots",
+    "kind": "dungeon",
+    "biome": "verdant",
+    "description": "An ancient labyrinth hidden deep within the verdant wilds.",
+    "energy": 40,
+    "gold": 42,
+    "pet": "moonmoth",
+    "enemies": [
+      "thorn-stalker",
+      "briar-sentinel"
+    ],
+    "boss": "briar-sentinel",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S....B.#...#",
+      "#.#.###...###",
+      "#.C.#...#.H.#",
+      "###.#.#####E#",
+      "#.R.#.#...P.#",
+      "#.###.#.##..#",
+      "#.....C.#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "desert-settlement",
+    "name": "Mirage Wells",
+    "kind": "settlement",
+    "biome": "desert",
+    "description": "A refuge in the Saffron Expanse, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "sandpangolin",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "desert-wilderness",
+    "name": "Singing Dunes",
+    "kind": "wilderness",
+    "biome": "desert",
+    "description": "Explore the saffron expanse for reagents, wild companions, and forgotten shrines.",
+    "energy": 34,
+    "gold": 32,
+    "pet": "sandpangolin",
+    "enemies": [
+      "sand-scorpion",
+      "dune-raider"
+    ],
+    "boss": "dune-raider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S....#.C...#",
+      "#####....##.#",
+      "#...#.#.R..H#",
+      "#.###.##.##.#",
+      "#.#...#.P.E.#",
+      "#B#.###.###.#",
+      "#......C#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "desert-camp",
+    "name": "Glassknife Camp",
+    "kind": "camp",
+    "biome": "desert",
+    "description": "Raiders control this remote outpost in the saffron expanse.",
+    "energy": 39,
+    "gold": 40,
+    "pet": "sandpangolin",
+    "enemies": [
+      "sand-scorpion",
+      "dune-raider"
+    ],
+    "boss": "dune-raider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#.......ER#",
+      "#.####.####P#",
+      "#...#.....#.#",
+      "###.#.###.#.#",
+      "#...#...#.#.#",
+      "#C###.B...#.#",
+      "#.H...#C....#",
+      "#############"
+    ]
+  },
+  {
+    "id": "desert-dungeon",
+    "name": "Sunken Sun Temple",
+    "kind": "dungeon",
+    "biome": "desert",
+    "description": "An ancient labyrinth hidden deep within the saffron expanse.",
+    "energy": 44,
+    "gold": 48,
+    "pet": "sandpangolin",
+    "enemies": [
+      "sand-scorpion",
+      "dune-raider"
+    ],
+    "boss": "dune-raider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S....#..HP.#",
+      "#.###.#.###.#",
+      "#.R.#...#C..#",
+      "###.#.###.#.#",
+      "#...#.B...#.#",
+      "#.###.#.###.#",
+      "#..E...C....#",
+      "#############"
+    ]
+  },
+  {
+    "id": "coast-settlement",
+    "name": "Pearlhaven",
+    "kind": "settlement",
+    "biome": "coast",
+    "description": "A refuge in the Pearl Archipelago, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "coralotter",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "coast-wilderness",
+    "name": "Coral Strand",
+    "kind": "wilderness",
+    "biome": "coast",
+    "description": "Explore the pearl archipelago for reagents, wild companions, and forgotten shrines.",
+    "energy": 38,
+    "gold": 38,
+    "pet": "coralotter",
+    "enemies": [
+      "reef-stalker",
+      "corsair"
+    ],
+    "boss": "corsair",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#..P...EH.#",
+      "#.###.#.#.###",
+      "#....C#.#.B.#",
+      "###.#R#.###C#",
+      "#.....#.#...#",
+      "#.###.#.#...#",
+      "#...#.....#.#",
+      "#############"
+    ]
+  },
+  {
+    "id": "coast-camp",
+    "name": "Redwake Anchorage",
+    "kind": "camp",
+    "biome": "coast",
+    "description": "Raiders control this remote outpost in the pearl archipelago.",
+    "energy": 43,
+    "gold": 46,
+    "pet": "coralotter",
+    "enemies": [
+      "reef-stalker",
+      "corsair"
+    ],
+    "boss": "corsair",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#.....#...#",
+      "#.#C###.#.#.#",
+      "#P......#.#.#",
+      "#####.###.#.#",
+      "#B#...#...#R#",
+      "#E#H#.#...#.#",
+      "#......C#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "coast-dungeon",
+    "name": "Drowned Observatory",
+    "kind": "dungeon",
+    "biome": "coast",
+    "description": "An ancient labyrinth hidden deep within the pearl archipelago.",
+    "energy": 48,
+    "gold": 54,
+    "pet": "coralotter",
+    "enemies": [
+      "reef-stalker",
+      "corsair"
+    ],
+    "boss": "corsair",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S........#B#",
+      "#########.#P#",
+      "#C......#...#",
+      "#.#.#.#####.#",
+      "#.#.....RH..#",
+      "#.###.###...#",
+      "#....CE.#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "alpine-settlement",
+    "name": "Winterhold",
+    "kind": "settlement",
+    "biome": "alpine",
+    "description": "A refuge in the Frostcrown Peaks, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "frostlynx",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "alpine-wilderness",
+    "name": "Aurora Pass",
+    "kind": "wilderness",
+    "biome": "alpine",
+    "description": "Explore the frostcrown peaks for reagents, wild companions, and forgotten shrines.",
+    "energy": 42,
+    "gold": 44,
+    "pet": "frostlynx",
+    "enemies": [
+      "frost-wolf",
+      "ice-revenant"
+    ],
+    "boss": "ice-revenant",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S..#..B....#",
+      "###.#E#.#.#.#",
+      "#.#.C.#.#.#.#",
+      "#.#####...#.#",
+      "#.PR#...#.#.#",
+      "#...#.#.#.#.#",
+      "#.#.H.#....C#",
+      "#############"
+    ]
+  },
+  {
+    "id": "alpine-camp",
+    "name": "Rimefang Camp",
+    "kind": "camp",
+    "biome": "alpine",
+    "description": "Raiders control this remote outpost in the frostcrown peaks.",
+    "energy": 47,
+    "gold": 52,
+    "pet": "frostlynx",
+    "enemies": [
+      "frost-wolf",
+      "ice-revenant"
+    ],
+    "boss": "ice-revenant",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S..#..R.BH.#",
+      "###.###.###.#",
+      "#.....#..C#.#",
+      "#.#.#.###.#.#",
+      "#...E.#...#.#",
+      "#.###.#.###.#",
+      "#...P......C#",
+      "#############"
+    ]
+  },
+  {
+    "id": "alpine-dungeon",
+    "name": "Hall of the Frozen King",
+    "kind": "dungeon",
+    "biome": "alpine",
+    "description": "An ancient labyrinth hidden deep within the frostcrown peaks.",
+    "energy": 52,
+    "gold": 60,
+    "pet": "frostlynx",
+    "enemies": [
+      "frost-wolf",
+      "ice-revenant"
+    ],
+    "boss": "ice-revenant",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#.P.......#",
+      "#.##.####.#C#",
+      "#BR.....#.#.#",
+      "######..#...#",
+      "#......E#.#.#",
+      "#.#.#.#####.#",
+      "#C#.......H.#",
+      "#############"
+    ]
+  },
+  {
+    "id": "wetland-settlement",
+    "name": "Lanternfen",
+    "kind": "settlement",
+    "biome": "wetland",
+    "description": "A refuge in the Mycelium Fen, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "crystalnewt",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "wetland-wilderness",
+    "name": "Glowcap Marsh",
+    "kind": "wilderness",
+    "biome": "wetland",
+    "description": "Explore the mycelium fen for reagents, wild companions, and forgotten shrines.",
+    "energy": 46,
+    "gold": 50,
+    "pet": "crystalnewt",
+    "enemies": [
+      "bog-wisp",
+      "mire-troll"
+    ],
+    "boss": "mire-troll",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S...P..#...#",
+      "#.#C###.###.#",
+      "#.....#.....#",
+      "#####.#.###.#",
+      "#CE.....#...#",
+      "#.#####R.H###",
+      "#..B..#.....#",
+      "#############"
+    ]
+  },
+  {
+    "id": "wetland-camp",
+    "name": "Mireclaw Camp",
+    "kind": "camp",
+    "biome": "wetland",
+    "description": "Raiders control this remote outpost in the mycelium fen.",
+    "energy": 51,
+    "gold": 58,
+    "pet": "crystalnewt",
+    "enemies": [
+      "bog-wisp",
+      "mire-troll"
+    ],
+    "boss": "mire-troll",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#..BE.....#",
+      "#.#.#.#R##..#",
+      "#C#....C#.H.#",
+      "#...###.#.###",
+      "#.#.#...#...#",
+      "#.###.#####.#",
+      "#.....#..P..#",
+      "#############"
+    ]
+  },
+  {
+    "id": "wetland-dungeon",
+    "name": "Spore Cathedral",
+    "kind": "dungeon",
+    "biome": "wetland",
+    "description": "An ancient labyrinth hidden deep within the mycelium fen.",
+    "energy": 56,
+    "gold": 66,
+    "pet": "crystalnewt",
+    "enemies": [
+      "bog-wisp",
+      "mire-troll"
+    ],
+    "boss": "mire-troll",
+    "forage": {
+      "glowcap": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S..........#",
+      "#P#.#######.#",
+      "#E#...H...#.#",
+      "#B###.###.#.#",
+      "#...#.R.#.#.#",
+      "###...#C#.#.#",
+      "#.....#.C...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "volcanic-settlement",
+    "name": "Cinderforge",
+    "kind": "settlement",
+    "biome": "volcanic",
+    "description": "A refuge in the Ember Wastes, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "emberfox",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "volcanic-wilderness",
+    "name": "Obsidian Flow",
+    "kind": "wilderness",
+    "biome": "volcanic",
+    "description": "Explore the ember wastes for reagents, wild companions, and forgotten shrines.",
+    "energy": 50,
+    "gold": 56,
+    "pet": "emberfox",
+    "enemies": [
+      "ash-hound",
+      "cinder-knight"
+    ],
+    "boss": "cinder-knight",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S..RB#.....#",
+      "#.#.#...#.###",
+      "#...E.H.#...#",
+      "###.#.#####.#",
+      "#C..#.#.....#",
+      "#.#####.###.#",
+      "#.PC....#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "volcanic-camp",
+    "name": "Ashbanner Camp",
+    "kind": "camp",
+    "biome": "volcanic",
+    "description": "Raiders control this remote outpost in the ember wastes.",
+    "energy": 55,
+    "gold": 64,
+    "pet": "emberfox",
+    "enemies": [
+      "ash-hound",
+      "cinder-knight"
+    ],
+    "boss": "cinder-knight",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S....#...#C#",
+      "#####.#B#.#.#",
+      "#.......#.#E#",
+      "#.#####.#...#",
+      "#.......#...#",
+      "#.###P###R#.#",
+      "#.C...#...H.#",
+      "#############"
+    ]
+  },
+  {
+    "id": "volcanic-dungeon",
+    "name": "Crucible of Embers",
+    "kind": "dungeon",
+    "biome": "volcanic",
+    "description": "An ancient labyrinth hidden deep within the ember wastes.",
+    "energy": 60,
+    "gold": 72,
+    "pet": "emberfox",
+    "enemies": [
+      "ash-hound",
+      "cinder-knight"
+    ],
+    "boss": "cinder-knight",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S.E#.H.....#",
+      "###...#.#####",
+      "#.R.#.......#",
+      "#.###.####.C#",
+      "#...#P..#...#",
+      "###.#####...#",
+      "#...C.B...#.#",
+      "#############"
+    ]
+  },
+  {
+    "id": "prairie-settlement",
+    "name": "Windrest",
+    "kind": "settlement",
+    "biome": "prairie",
+    "description": "A refuge in the Skygrass Steppe, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "sandpangolin",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "prairie-wilderness",
+    "name": "Thundergrass Plains",
+    "kind": "wilderness",
+    "biome": "prairie",
+    "description": "Explore the skygrass steppe for reagents, wild companions, and forgotten shrines.",
+    "energy": 54,
+    "gold": 62,
+    "pet": "sandpangolin",
+    "enemies": [
+      "steppe-raptor",
+      "storm-rider"
+    ],
+    "boss": "storm-rider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S...B......#",
+      "###########.#",
+      "#.#.....#...#",
+      "#H#....##.###",
+      "#.#C#.R.E.#.#",
+      "#.#.#.##.##.#",
+      "#..P..C.....#",
+      "#############"
+    ]
+  },
+  {
+    "id": "prairie-camp",
+    "name": "Kestrel Rider Camp",
+    "kind": "camp",
+    "biome": "prairie",
+    "description": "Raiders control this remote outpost in the skygrass steppe.",
+    "energy": 59,
+    "gold": 70,
+    "pet": "sandpangolin",
+    "enemies": [
+      "steppe-raptor",
+      "storm-rider"
+    ],
+    "boss": "storm-rider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S.R......E.#",
+      "#.#####.#...#",
+      "#...#...#.#.#",
+      "###...#.#.#H#",
+      "#.#P..#..C#.#",
+      "#.#########.#",
+      "#.B.C.......#",
+      "#############"
+    ]
+  },
+  {
+    "id": "prairie-dungeon",
+    "name": "Barrow of Storms",
+    "kind": "dungeon",
+    "biome": "prairie",
+    "description": "An ancient labyrinth hidden deep within the skygrass steppe.",
+    "energy": 64,
+    "gold": 78,
+    "pet": "sandpangolin",
+    "enemies": [
+      "steppe-raptor",
+      "storm-rider"
+    ],
+    "boss": "storm-rider",
+    "forage": {
+      "wild-herbs": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#.C..P..#H#",
+      "#.###.###.#.#",
+      "#R..#.#.#E..#",
+      "###.#...###.#",
+      "#.....#B..#.#",
+      "#.#.###..##.#",
+      "#..........C#",
+      "#############"
+    ]
+  },
+  {
+    "id": "underground-settlement",
+    "name": "Prismgate",
+    "kind": "settlement",
+    "biome": "underground",
+    "description": "A refuge in the Prismatic Depths, with markets, local work, tutors, and an inn.",
+    "energy": 10,
+    "gold": 0,
+    "pet": "crystalnewt",
+    "enemies": [],
+    "boss": null,
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "###########",
+      "#S..M.....#",
+      "#.#.#.#.#.#",
+      "#...R.....#",
+      "#.#.#.#.#.#",
+      "#J..I..T..#",
+      "#.#.#.#.#.#",
+      "#P.....H..#",
+      "###########"
+    ]
+  },
+  {
+    "id": "underground-wilderness",
+    "name": "Crystal Hollows",
+    "kind": "wilderness",
+    "biome": "underground",
+    "description": "Explore the prismatic depths for reagents, wild companions, and forgotten shrines.",
+    "energy": 58,
+    "gold": 68,
+    "pet": "crystalnewt",
+    "enemies": [
+      "crystal-spider",
+      "echo-guardian"
+    ],
+    "boss": "echo-guardian",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#.#.....P.#",
+      "#.#.#.#..##.#",
+      "#E#.C.#.RB#.#",
+      "#.#######.#.#",
+      "#H....#.....#",
+      "#..##.#.###.#",
+      "#C......#...#",
+      "#############"
+    ]
+  },
+  {
+    "id": "underground-camp",
+    "name": "Deepdelver Camp",
+    "kind": "camp",
+    "biome": "underground",
+    "description": "Raiders control this remote outpost in the prismatic depths.",
+    "energy": 63,
+    "gold": 76,
+    "pet": "crystalnewt",
+    "enemies": [
+      "crystal-spider",
+      "echo-guardian"
+    ],
+    "boss": "echo-guardian",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#...#..H..#",
+      "#C###.#.#.#.#",
+      "#...E...#.#.#",
+      "###.##P##.#.#",
+      "#.......#.#.#",
+      "#.###.#.#...#",
+      "#.C...#.R.#B#",
+      "#############"
+    ]
+  },
+  {
+    "id": "underground-dungeon",
+    "name": "Vault of Echoes",
+    "kind": "dungeon",
+    "biome": "underground",
+    "description": "An ancient labyrinth hidden deep within the prismatic depths.",
+    "energy": 68,
+    "gold": 84,
+    "pet": "crystalnewt",
+    "enemies": [
+      "crystal-spider",
+      "echo-guardian"
+    ],
+    "boss": "echo-guardian",
+    "forage": {
+      "elemental-core": 2
+    },
+    "shrine": {
+      "hp": 8,
+      "mp": 6
+    },
+    "grid": [
+      "#############",
+      "#S#B...CE..C#",
+      "#.###P###...#",
+      "#...#.......#",
+      "###.###.#.#R#",
+      "#.#.....#...#",
+      "#.#######.###",
+      "#.........H.#",
+      "#############"
     ]
   }
 ]
