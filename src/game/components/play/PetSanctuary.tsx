@@ -1,13 +1,14 @@
 import { PawPrint, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import petArt from "@/assets/battle-pets.jpg";
+import frontierArt from "@/assets/frontier-pets.jpg";
 import { registries } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import { addPet, evolvePet, petStats, petTemplate, trainPet, type BattlePet } from "../../core/pets";
 
 export function PetPortrait({ speciesId, name, className = "h-28 w-28" }: { speciesId: string; name: string; className?: string }) {
-  const panel = Number(registries.get("pets", speciesId)?.["portrait"] ?? 0);
-  return <div role="img" aria-label={name} className={`relative shrink-0 overflow-hidden rounded-md ${className}`}><img src={petArt} loading="lazy" width={1024} height={1024} alt="" className="absolute max-w-none" style={{ width: "200%", height: "200%", left: `${-(panel % 2) * 100}%`, top: `${-Math.floor(panel / 2) * 100}%` }} /></div>;
+  const template = registries.get("pets", speciesId), panel = Number(template?.["portrait"] ?? 0);
+  return <div role="img" aria-label={name} className={`relative shrink-0 overflow-hidden rounded-md ${className}`}><img src={template?.["portraitSet"] === "frontier" ? frontierArt : petArt} loading="lazy" width={1024} height={1024} alt="" className="absolute max-w-none" style={{ width: "200%", height: "200%", left: `${-(panel % 2) * 100}%`, top: `${-Math.floor(panel / 2) * 100}%` }} /></div>;
 }
 export function PetSanctuary({ estate, update }: { estate: EstateState; update: (e: EstateState | string) => void }) {
   const pets = estate.pets ?? [];

@@ -12,6 +12,7 @@
 ## Architecture
 
 - Navigable adventure sessions and turn battles are pure transitions in core/adventure.ts, with ROT.js visibility and authored adventures JSON; optional estate fields persist sessions and pets so old saves load and mid-battle reloads do not reroll.
+- The world atlas derives biome groups and filters from biomes/adventures JSON via core/atlas.ts; gathering and shrine landmarks use the existing saved cleared-tile list so reloads cannot duplicate rewards.
 - Battle pets use dedicated estate records and core/pets.ts, separate from household followers; species stats and evolutions are registry content so pet balance and roster changes need no UI edits.
 - Journey recovery uses item `battle` blocks and core/battleItems.ts for both turn commands and travel; spell `battle` blocks define tactical effects independently of estate effects, preserving shared content and old potion ids.
 
