@@ -16,6 +16,7 @@ export function petXp(p: BattlePet, xp: number): BattlePet {
 export function addPet(e: EstateState, speciesId: string, starter = false): EstateState | string {
   const t = registries.get("pets", speciesId);
   if (!t) return "Unknown creature.";
+  if (starter && t["wildOnly"]) return "This creature must be befriended in the wild.";
   if (starter && (e.pets?.length ?? 0) > 0) return "You already have a battle pet.";
   if ((e.pets?.length ?? 0) >= 12) return "Your pet sanctuary is full.";
   const p: BattlePet = { id: crypto.randomUUID(), speciesId, name: t.name, level: 1, xp: 0, evolved: false };

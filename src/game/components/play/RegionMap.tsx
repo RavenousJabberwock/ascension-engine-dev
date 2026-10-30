@@ -7,6 +7,7 @@ import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
 import type { WorldMap } from "../../core/world";
 import { riskLabel, setRecallAnchor } from "../../core/expedition";
+import { WorldAtlas } from "./WorldAtlas";
 
 export type TownView = "manor" | "town" | "recruit" | "jobs" | "market" | "training" | "guild";
 const serviceNames: Record<string, string> = { jobs: "Town Jobs", market: "Market", training: "Training Hall", guild: "Guild Hall" };
@@ -17,6 +18,7 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
 }) {
   const sites = registries.all("mapSites");
   const [selectedId, setSelectedId] = useState("manor");
+  const [atlas, setAtlas] = useState(false);
   const site = sites.find((s) => s.id === selectedId) ?? sites[0];
   const location = typeof site?.["locationId"] === "string" ? registries.get("locations", site["locationId"]) : undefined;
   const cost = Number(location?.["energy"] ?? 0);
@@ -26,6 +28,8 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
 
   return (
     <div className="mt-5">
+      <div className="mb-4 flex gap-2"><Button variant={atlas ? "outline" : "default"} aria-pressed={!atlas} onClick={() => setAtlas(false)}>Home region</Button><Button variant={atlas ? "default" : "outline"} aria-pressed={atlas} onClick={() => setAtlas(true)}>World Atlas</Button></div>
+      {atlas ? <WorldAtlas party={party} estate={estate} start={venture} /> : <>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg text-primary">The Manor Marches</h2>
         <span className="text-sm text-muted-foreground">Home: Your Manor · Day {estate.day}</span>
@@ -93,6 +97,7 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
           </div>
         </div>
       )}
+      </>}
     </div>
   );
 }
