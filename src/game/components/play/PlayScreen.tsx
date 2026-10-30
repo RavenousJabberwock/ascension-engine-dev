@@ -17,6 +17,7 @@ import { RegionMap } from "./RegionMap";
 import { TownMap } from "./TownMap";
 import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
+import { FamilyView } from "./FamilyView";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
@@ -33,13 +34,13 @@ import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
 import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
 
-type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets";
+type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family";
 const VIEWS: { id: View; label: string }[] = [
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
   { id: "town", label: "Town Map" },
   { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" }, { id: "workshop", label: "Workshop" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
-  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "log", label: "Chronicle" },
+  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "family", label: "Family" }, { id: "log", label: "Chronicle" },
 ];
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
@@ -302,6 +303,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               })}
             </>
           )}
+
+          {view === "family" && active && <FamilyView state={state} estate={estate} party={party} active={active} flash={flash} />}
 
           {view === "biomancy" && active && (
             <>

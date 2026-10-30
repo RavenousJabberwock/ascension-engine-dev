@@ -21,3 +21,4 @@
 - [x] Follower creation: golems, familiars, summons, undead, constructs, plant hulks, living spells.
 - [x] UI: Arcanum (magic) and Workshop (enchanting + followers) tabs; debug supplies update.
 - [x] Tests for magic, enchanting, followers; typecheck; browser verification.
+- [x] Add a Family tab with marriage, heirs and bloodline view.

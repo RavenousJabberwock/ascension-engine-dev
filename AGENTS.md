@@ -34,3 +34,4 @@
 - Household duties use the assignments JSON registry and pure core/assignments.ts helpers; endDay resolves optional estate assignment orders before nightly recovery so rewards persist in existing saves and cannot use tomorrow's energy.
 - Daily household choices live in the events JSON registry and core/dailyEvents.ts; optional estate fields persist pending visitors, while endDay draws after recovery so choices never duplicate on reload.
 - Regional conditions use the worldEvents JSON registry and core/livingWorld.ts, advancing only at estate dawn; prices and news live in optional estate save fields so reloads never reroll markets and older saves retain base prices.
+- Household lineage (marriage, heirs) uses pure core/family.ts over existing Character.kinship links, so no save migration is needed.
