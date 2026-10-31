@@ -57,7 +57,7 @@ export function HouseholdBonds({ estate, party, active, apply, flash }: {
           <h3 className="flex items-center gap-2 font-semibold"><Icon size={18} className="text-primary" />{activity.name}</h3>
           <p className="mt-2 text-xs text-muted-foreground">{Number(activity["energy"])} energy each · {Number(activity["gold"])}g · Bond +{Number(activity["bond"])}</p>
           <p className="mt-1 text-xs text-muted-foreground">Stress {Number(activity["stress"])} · Morale +{Number(activity["morale"])}{activity["xp"] ? ` · +${Number(activity["xp"])} XP` : ""}</p>
-          {activity["mentorship"] && <select aria-label="Mentorship class" value={selectedClass ?? ""} onChange={(e) => setClassId(e.target.value)} disabled={!classes.length} className="mt-3 w-full rounded border border-border bg-background p-2 text-sm">
+          {Boolean(activity["mentorship"]) && <select aria-label="Mentorship class" value={selectedClass ?? ""} onChange={(e) => setClassId(e.target.value)} disabled={!classes.length} className="mt-3 w-full rounded border border-border bg-background p-2 text-sm">
             {!classes.length && <option value="">No mastered base classes</option>}
             {classes.map((c) => <option key={c.id} value={c.id}>{c.name} · {partner.classes[c.id] ? "Continue studies" : "Begin studies"}</option>)}
           </select>}

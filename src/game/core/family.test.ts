@@ -2,13 +2,21 @@ import { describe, expect, it } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { createCharacter } from "./entities";
 import { newEstate } from "./estate";
-import { HEIR_COST, MARRIAGE_COST, marry, raiseHeir } from "./family";
+import { HEIR_COST, MARRIAGE_COST, marry, raiseHeir, linkHeirSiblings } from "./family";
 
 bootstrapRegistries();
 
 const pair = () => [createCharacter({ name: "A", age: 30 }), createCharacter({ name: "B", age: 28 })] as const;
 
 describe("family", () => {
+  it("links both siblings and rejects a shared parent even on older one-sided links", () => {
+    const a = createCharacter({ name: "First", kinship: { parentIds: ["parent"], childIds: [], spouseIds: [], siblingIds: [] } });
+    const b = createCharacter({ name: "Second", kinship: { parentIds: ["parent"], childIds: [], spouseIds: [], siblingIds: [] } });
+    const linked = linkHeirSiblings({ [a.id]: a }, b);
+    expect(linked[a.id]?.kinship.siblingIds).toEqual([b.id]);
+    expect(linked[b.id]?.kinship.siblingIds).toEqual([a.id]);
+    expect(marry({ ...newEstate([a.id, b.id]), gold: 500 }, a, b)).toBe("Close kin cannot wed.");
+  });
   it("weds two adults for the marriage fee", () => {
     const [a, b] = pair();
     const e = { ...newEstate([a.id, b.id]), gold: 200 };
