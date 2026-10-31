@@ -1,0 +1,6 @@
+[
+  { "id": "conversation", "name": "Heart-to-heart", "energy": 10, "gold": 0, "bond": 8, "stress": -8, "morale": 4, "loyalty": 2 },
+  { "id": "meal", "name": "Share supper", "energy": 5, "gold": 6, "roomId": "kitchen", "bond": 12, "stress": -10, "morale": 6, "loyalty": 3 },
+  { "id": "spar", "name": "Friendly sparring", "energy": 20, "gold": 0, "strenuous": true, "bond": 6, "stress": -3, "morale": 3, "xp": 15 },
+  { "id": "mentor", "name": "Class mentorship", "energy": 25, "gold": 0, "strenuous": true, "bond": 10, "stress": -4, "morale": 4, "xp": 25, "mentorship": true }
+]

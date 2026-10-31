@@ -20,7 +20,20 @@ const withLog = (e: EstateState, text: string): EstateState => ({ ...e, log: [{ 
 /** Close kin (parent, child, sibling) cannot wed. */
 export function areCloseKin(a: Character, b: Character): boolean {
   const k = kin(a);
-  return k.parentIds.includes(b.id) || k.childIds.includes(b.id) || k.siblingIds.includes(b.id);
+  const other = kin(b);
+  return k.parentIds.includes(b.id) || k.childIds.includes(b.id) || k.siblingIds.includes(b.id)
+    || other.parentIds.includes(a.id) || other.childIds.includes(a.id) || other.siblingIds.includes(a.id)
+    || k.parentIds.some((id) => other.parentIds.includes(id));
+}
+
+/** Update existing siblings when another heir joins, including older save links. */
+export function linkHeirSiblings(characters: Record<string, Character>, child: Character): Record<string, Character> {
+  const siblings = Object.values(characters).filter((c) => c.id !== child.id
+    && kin(c).parentIds.some((id) => kin(child).parentIds.includes(id)));
+  const linked = { ...child, kinship: { ...kin(child), siblingIds: siblings.map((c) => c.id) } };
+  return { ...characters, [child.id]: linked, ...Object.fromEntries(siblings.map((c) => [c.id, {
+    ...c, kinship: { ...kin(c), siblingIds: [...new Set([...kin(c).siblingIds, child.id])] },
+  }])) };
 }
 
 export function marriageMissing(e: EstateState, a: Character, b: Character): string | null {
@@ -65,7 +78,7 @@ export function raiseHeir(
   const from = random() < 0.5 ? a : b;
   const other = from === a ? b : a;
   const child = createCharacter({
-    name: HEIR_NAMES[Math.floor(random() * HEIR_NAMES.length)]!,
+    name: HEIR_NAMES[Math.floor(random() * HEIR_NAMES.length)] ?? "Heir",
     species: from.species,
     gender: random() < 0.5 ? "male" : "female",
     age: ADULT_AGE,

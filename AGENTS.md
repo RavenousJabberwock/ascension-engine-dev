@@ -35,3 +35,4 @@
 - Daily household choices live in the events JSON registry and core/dailyEvents.ts; optional estate fields persist pending visitors, while endDay draws after recovery so choices never duplicate on reload.
 - Regional conditions use the worldEvents JSON registry and core/livingWorld.ts, advancing only at estate dawn; prices and news live in optional estate save fields so reloads never reroll markets and older saves retain base prices.
 - Household lineage (marriage, heirs) uses pure core/family.ts over existing Character.kinship links, so no save migration is needed.
+- Household social activities use the socialActivities JSON registry and pure core/social.ts; optional estate bonds store unordered character pairs and last activity day, and mentorship uses ordinary class progress so saves preserve daily limits and learning.

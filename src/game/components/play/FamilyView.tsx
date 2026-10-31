@@ -2,10 +2,10 @@ import { useState } from "react";
 import { gameStore, type AscensionState } from "../../state/store";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
-import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, marry, raiseHeir } from "../../core/family";
+import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, marry, raiseHeir, linkHeirSiblings } from "../../core/family";
 import { Portrait } from "../creation/Portrait";
-
-const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
+import { Button } from "@/components/ui/button";
+import { emptyKinship } from "../../core/lineage";
 
 export function FamilyView({ state, estate, party, active, flash }: {
   state: AscensionState; estate: EstateState; party: Character[]; active: Character; flash: (m: string) => void;
@@ -14,7 +14,7 @@ export function FamilyView({ state, estate, party, active, flash }: {
   const [partnerId, setPartnerId] = useState(others[0]?.id ?? "");
   const partner = others.find((c) => c.id === partnerId) ?? others[0];
   const name = (id: string) => state.characters[id]?.name ?? "Departed";
-  const k = active.kinship;
+  const k = active.kinship ?? emptyKinship();
 
   const wed = () => {
     if (!partner) return;
@@ -29,7 +29,7 @@ export function FamilyView({ state, estate, party, active, flash }: {
     if (typeof r === "string") return flash(r);
     gameStore.setState({
       estate: r.estate,
-      characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b, [r.child.id]: r.child },
+      characters: linkHeirSiblings({ ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b }, r.child),
       partyIds: [...state.partyIds, r.child.id],
     });
     flash(`${r.child.name} joins the bloodline.`);
@@ -40,12 +40,12 @@ export function FamilyView({ state, estate, party, active, flash }: {
   );
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-lg border border-border bg-card/70 p-4">
+    <div className="space-y-6 md:col-span-2">
+      <div className="border-b border-border pb-4">
         <h3 className="text-primary">Bloodline of {active.name}</h3>
         <div className="mt-3 flex gap-4">
           <Portrait portrait={active.portrait} appearance={active.appearance} species={active.species} className="h-24 w-20 shrink-0 rounded border border-primary/40" />
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1 break-words">
             {row("Parents", k.parentIds)}
             {row("Spouses", k.spouseIds)}
             {row("Siblings", k.siblingIds)}
@@ -53,16 +53,15 @@ export function FamilyView({ state, estate, party, active, flash }: {
           </div>
         </div>
       </div>
-      <div className="rounded-lg border border-border bg-card/70 p-4">
+      <div>
         <h3 className="text-primary">Unions & heirs</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Heirs blend both parents' gifts and may inherit grafts and skills. They arrive grown and loyal, and need a spare bed.</p>
         {partner ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <select aria-label="Partner" className="rounded-md border border-border bg-background px-2 py-1.5 text-sm" value={partner.id} onChange={(ev) => setPartnerId(ev.target.value)}>
               {others.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
-            <button className={btn} onClick={wed} disabled={!!marriageMissing(estate, active, partner)} title={marriageMissing(estate, active, partner) ?? ""}>Wed ({MARRIAGE_COST}g)</button>
-            <button className={btn} onClick={heir} disabled={!!heirMissing(estate, active, partner, party.length)} title={heirMissing(estate, active, partner, party.length) ?? ""}>Raise an heir ({HEIR_COST}g)</button>
+            <Button variant="secondary" onClick={wed} disabled={Boolean(marriageMissing(estate, active, partner))} title={marriageMissing(estate, active, partner) ?? ""}>Wed ({MARRIAGE_COST}g)</Button>
+            <Button variant="secondary" onClick={heir} disabled={Boolean(heirMissing(estate, active, partner, party.length))} title={heirMissing(estate, active, partner, party.length) ?? ""}>Raise an heir ({HEIR_COST}g)</Button>
             <span className="text-xs text-muted-foreground">{marriageMissing(estate, active, partner) ?? ""} {k.spouseIds.includes(partner.id) ? heirMissing(estate, active, partner, party.length) ?? "" : ""}</span>
           </div>
         ) : <p className="mt-3 text-sm text-muted-foreground">No one else in the household yet.</p>}

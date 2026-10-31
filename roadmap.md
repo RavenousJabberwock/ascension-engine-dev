@@ -22,3 +22,5 @@
 - [x] UI: Arcanum (magic) and Workshop (enchanting + followers) tabs; debug supplies update.
 - [x] Tests for magic, enchanting, followers; typecheck; browser verification.
 - [x] Add a Family tab with marriage, heirs and bloodline view.
+- [x] Add saved household bonds, shared activities, and class mentorship.
+- [x] Verify family links, shared activity limits, mentorship, and saved progress in play.
