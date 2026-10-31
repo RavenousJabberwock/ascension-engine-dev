@@ -18,6 +18,7 @@ import { TownMap } from "./TownMap";
 import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { FamilyView } from "./FamilyView";
+import { HouseholdBonds } from "./HouseholdBonds";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
@@ -34,8 +35,9 @@ import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
 import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
 
-type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family";
+type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "bonds", label: "Household" },
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
   { id: "town", label: "Town Map" },
@@ -258,6 +260,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
         {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} />}
+        {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
         {view === "log" && <RegionalNews estate={estate} />}
 

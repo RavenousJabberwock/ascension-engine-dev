@@ -11,8 +11,10 @@ import { drawDailyEvent } from "./dailyEvents";
 import { advanceRegion, buyPrice, type RegionalState } from "./livingWorld";
 import type { AdventureState } from "./adventure";
 import type { BattlePet } from "./pets";
+import type { HouseholdBond } from "./social";
 
 export interface EstateState {
+  bonds?: Record<string, HouseholdBond>;
   adventure?: AdventureState | undefined;
   pets?: BattlePet[] | undefined;
   activePetId?: string | undefined;
