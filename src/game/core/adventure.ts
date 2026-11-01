@@ -57,7 +57,10 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   const grid = site["grid"] as string[], y = grid.findIndex((r) => r.includes("S")), x = grid[y]?.indexOf("S") ?? -1;
   if (x < 0 || y < 0) return "This map has no entrance.";
   const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [`Arrived at ${site.name}.`], completed: false });
-  return { ...e, energy, adventure: session };
+  return { ...e, energy, adventure: session, journeyProgress: {
+    visited: [...new Set([...(e.journeyProgress?.visited ?? []), siteId])],
+    cleared: e.journeyProgress?.cleared ?? [],
+  } };
 }
 export const currentActor = (b: TurnBattle): BattleUnit | undefined => b.units.find((u) => u.id === b.order[b.cursor]);
 function encounter(s: AdventureState, boss: boolean): AdventureState {
@@ -222,7 +225,10 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
   const units = b.units.filter((u) => u.side === "party").map((u) => ({ ...u, guard: false, buff: 0, spellDefense: 0, spellSpeed: 0 }));
   const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) ? petXp(p, 20) : p);
   const adventure = say({ ...s, units, battle: undefined, cleared: [...new Set([...s.cleared, b.tile])], completed: s.completed || boss }, `Victory! Recovered ${gold} gold and gained 20 XP${boss ? "; destination cleared." : "."}`);
-  return { estate: { ...e, gold: e.gold + gold, inventory, pets, adventure }, party: nextParty };
+  return { estate: { ...e, gold: e.gold + gold, inventory, pets, adventure, journeyProgress: {
+    visited: [...new Set([...(e.journeyProgress?.visited ?? []), s.siteId])],
+    cleared: [...new Set([...(e.journeyProgress?.cleared ?? []), ...(boss ? [s.siteId] : [])])],
+  } }, party: nextParty };
 }
 export function tameWildPet(e: EstateState): EstateState | string {
   const s = e.adventure;

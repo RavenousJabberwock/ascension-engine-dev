@@ -1,4 +1,6 @@
 # Current build
+- [x] Add a saved quest journal with regional exploration, boss contracts, deliveries, and pet goals.
+- [x] Verify acceptance, progress, reward claiming, and reload in play.
 - [x] Expand the world into multiple biomes with settlements, wilderness, camps, and dungeons.
 - [x] Add a searchable regional atlas, biome artwork, new foes and wild pets.
 - [x] Add foraging and shrines; verify new journeys and saved progress.
