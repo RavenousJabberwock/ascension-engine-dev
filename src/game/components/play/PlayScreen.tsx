@@ -19,6 +19,7 @@ import { recordOuting } from "../../core/region";
 import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type EquipResult } from "../../core/equipment";
 import { FamilyView } from "./FamilyView";
 import { HouseholdBonds } from "./HouseholdBonds";
+import { QuestJournal } from "./QuestJournal";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
@@ -35,8 +36,9 @@ import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
 import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
 
-type View = "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "quests" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "quests", label: "Quest Journal" },
   { id: "bonds", label: "Household" },
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
@@ -240,6 +242,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
+        {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
 
         {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
