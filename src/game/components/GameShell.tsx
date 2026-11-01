@@ -8,7 +8,7 @@ import { loadFromBrowser, type SaveFile } from "../persistence/save";
 
 bootstrapRegistries();
 
-/** Ascension Engine — top-level game shell: title → Awakening → party overview. */
+/** Ascension Forge — top-level game shell: title → Awakening → party overview. */
 export function GameShell() {
   const state = useSyncExternalStore(gameStore.subscribe, gameStore.getState, gameStore.getState);
   const phase = state.game.phase;
@@ -49,7 +49,7 @@ export function GameShell() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
       <p className="text-xs font-medium uppercase tracking-[0.35em] text-muted-foreground">A sandbox of power</p>
-      <h1 className="mt-4 text-5xl font-bold text-primary sm:text-6xl">Ascension Engine</h1>
+      <h1 className="mt-4 text-5xl font-bold text-primary sm:text-6xl">Ascension Forge</h1>
       <p className="mt-4 max-w-md text-muted-foreground">
         Shape yourself and one impossibly loyal servant, then claim a crumbling manor and rise.
       </p>

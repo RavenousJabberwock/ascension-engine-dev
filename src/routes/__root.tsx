@@ -78,15 +78,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ascension Engine" },
+      { title: "Ascension Forge" },
       {
         name: "description",
-        content: "Ascension Engine — a browser game built with TypeScript and React.",
+        content: "Ascension Forge — a browser game built with TypeScript and React.",
       },
-      { property: "og:title", content: "Ascension Engine" },
+      { property: "og:title", content: "Ascension Forge" },
       {
         property: "og:description",
-        content: "Ascension Engine — a browser game built with TypeScript and React.",
+        content: "Ascension Forge — a browser game built with TypeScript and React.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
