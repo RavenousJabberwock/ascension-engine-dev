@@ -90,6 +90,10 @@ class RegistryManager {
     for (const entry of entries) this.data[kind][entry.id] = entry;
   }
 
+  removePrefix(kind: RegistryKind, prefix: string): void {
+    for (const id of Object.keys(this.data[kind])) if (id.startsWith(prefix)) delete this.data[kind][id];
+  }
+
   get<T extends RegistryEntry>(kind: RegistryKind, id: string): T | undefined {
     return this.data[kind][id] as T | undefined;
   }
