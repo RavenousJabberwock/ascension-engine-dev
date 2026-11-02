@@ -12,8 +12,10 @@ import { advanceRegion, buyPrice, type RegionalState } from "./livingWorld";
 import type { AdventureState } from "./adventure";
 import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
+import type { FrontierState } from "./frontier";
 
 export interface EstateState {
+  frontier?: FrontierState;
   quests?: Record<string, { acceptedDay: number; claimedDay?: number }>;
   journeyProgress?: { visited: string[]; cleared: string[] };
   bonds?: Record<string, HouseholdBond>;

@@ -7,6 +7,7 @@ import { initialGameState, type GameState } from "../engine/types";
 import type { Character } from "../core/entities";
 import type { WorldMap } from "../core/world";
 import type { EstateState } from "../core/estate";
+import { restoreFrontier } from "../core/frontier";
 
 export interface AscensionState {
   game: GameState;
@@ -35,6 +36,7 @@ class GameStore {
   getState = (): AscensionState => this.state;
 
   setState(partial: Partial<AscensionState>): void {
+    if (partial.estate !== undefined) restoreFrontier(partial.estate);
     this.state = { ...this.state, ...partial };
     for (const listener of this.listeners) listener();
   }
@@ -53,6 +55,7 @@ class GameStore {
   };
 
   reset(): void {
+    restoreFrontier(null);
     this.state = initialState;
     for (const listener of this.listeners) listener();
   }

@@ -11,6 +11,8 @@
 
 ## Architecture
 
+- Seeded frontier generation lives in core/frontier.ts with JSON generation pools; optional estate seed/count fields regenerate namespaced registry content before store notifications, keeping imports, reloads, generated loot, and contracts consistent without saving arbitrary registry overrides.
+
 - Quest definitions live in the quests JSON registry; pure core/quests.ts helpers evaluate optional estate journey history and existing inventory/pets, consuming deliveries and recording claims atomically so saves cannot duplicate rewards.
 
 - Navigable adventure sessions and turn battles are pure transitions in core/adventure.ts, with ROT.js visibility and authored adventures JSON; optional estate fields persist sessions and pets so old saves load and mid-battle reloads do not reroll.

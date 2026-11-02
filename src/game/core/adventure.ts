@@ -90,8 +90,9 @@ export function moveAdventure(e: EstateState, dx: number, dy: number): EstateSta
   if (!s.cleared.includes(key)) {
     if (tile === "E" || tile === "B") next = encounter(next, tile === "B");
     if (tile === "C") {
-      next = say({ ...next, cleared: [...next.cleared, key] }, "Opened a chest: 10 gold and a Minor Healing Draught.");
-      return { ...e, gold: e.gold + 10, inventory: { ...e.inventory, "minor-healing-draught": (e.inventory["minor-healing-draught"] ?? 0) + 1 }, adventure: next };
+      const itemId = String(registries.get("adventures", s.siteId)?.["chestItem"] ?? "minor-healing-draught");
+      next = say({ ...next, cleared: [...next.cleared, key] }, `Opened a chest: 10 gold and ${registries.get("items", itemId)?.name ?? itemId}.`);
+      return { ...e, gold: e.gold + 10, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 }, adventure: next };
     }
   }
   return { ...e, adventure: next };
