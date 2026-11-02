@@ -1,0 +1,33 @@
+{
+  "placePrefixes": ["Silver", "Thorn", "Moon", "Mist", "Raven", "Hollow", "Dawn", "Star", "Iron", "Willow"],
+  "placeSuffixes": { "settlement": ["Haven", "Crossing", "Reach"], "dungeon": ["Vault", "Catacombs", "Labyrinth"], "camp": ["Outpost", "Encampment", "Stockade"], "wilderness": ["Grove", "Trail", "Hollows"] },
+  "names": ["Asha", "Bram", "Cerys", "Dain", "Eira", "Fenn", "Galen", "Hana", "Ivo", "Jessa", "Kael", "Liora", "Marek", "Nessa", "Orin", "Pella", "Riven", "Suri", "Tarek", "Una"],
+  "surnames": ["Reed", "Vale", "Ash", "Briar", "Stone", "Wren", "Moss", "Flint"],
+  "roles": ["Cartographer", "Apothecary", "Relic hunter"],
+  "personalities": ["patient", "curious", "wry", "cautious", "bold", "warmhearted"],
+  "greetings": ["The old paths are waking. I have marked a few on your chart.", "Bring a little courage and a full satchel. These roads take their toll.", "There are treasures beneath our feet, if the guardians let you pass."],
+  "gear": [
+    { "name": "Blade", "slot": "hand", "attack": 2 },
+    { "name": "Ward", "slot": "offHand", "defense": 1 },
+    { "name": "Mail", "slot": "armor", "defense": 2 },
+    { "name": "Talisman", "slot": "accessory", "hp": 4 }
+  ],
+  "affixes": [
+    { "name": "Ember", "attack": 1 },
+    { "name": "Sentinel", "defense": 1 },
+    { "name": "Vital", "hp": 3 },
+    { "name": "Storm", "attack": 2 }
+  ],
+  "grades": [
+    { "id": "crude", "bonus": 0, "price": 35 },
+    { "id": "standard", "bonus": 1, "price": 70 },
+    { "id": "fine", "bonus": 2, "price": 140 },
+    { "id": "masterwork", "bonus": 3, "price": 280 },
+    { "id": "legendary", "bonus": 4, "price": 560 }
+  ],
+  "resources": ["wild-herbs", "glowcap", "silver-dust"],
+  "map": { "width": 17, "height": 11 },
+  "travelEnergy": 20,
+  "encounterGold": 12,
+  "contractGold": 45
+}
