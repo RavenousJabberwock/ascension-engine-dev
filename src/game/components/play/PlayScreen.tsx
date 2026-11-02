@@ -35,9 +35,12 @@ import { MarketCondition, RegionalNews } from "./RegionalNews";
 import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
 import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
+import { Frontier } from "./Frontier";
+import { hireFrontierNpc } from "../../core/frontier";
 
-type View = "quests" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "frontier" | "quests" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "frontier", label: "Frontiers" },
   { id: "quests", label: "Quest Journal" },
   { id: "bonds", label: "Household" },
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
@@ -243,10 +246,16 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
+        {view === "frontier" && <Frontier estate={estate} party={party} update={setEstate} start={venture} hire={(npc) => {
+          const r = hireFrontierNpc(estate, npc, party.length);
+          if (typeof r === "string") return flash(r);
+          gameStore.setState({ estate: r.estate, characters: { ...state.characters, [npc.id]: npc }, partyIds: [...state.partyIds, npc.id] });
+          flash(`${npc.name} joined the household.`);
+        }} />}
 
         {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
-        {view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
+        {view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
