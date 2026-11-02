@@ -95,7 +95,7 @@ export function restoreFrontier(e: EstateState | null): void {
   for (let i = 0; i < f.charters; i++) { const c = generateCharter(f.seed, i); registries.load("adventures", c.sites); registries.load("items", c.items); registries.load("quests", c.quests); }
   loadedKey = key;
 }
-export function discoverFrontier(e: EstateState, seed = crypto.randomUUID()): EstateState | string {
+export function discoverFrontier(e: EstateState, seed: string = crypto.randomUUID()): EstateState | string {
   if (e.adventure) return "Return home before charting another frontier.";
   const f = e.frontier ?? { seed, charters: 0, hiredIds: [] };
   if (f.charters >= 500) return "Every frontier charter in this world has been charted.";
