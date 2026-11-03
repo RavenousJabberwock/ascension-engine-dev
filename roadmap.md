@@ -1,6 +1,6 @@
 # Current build
-- [ ] Add saved, seeded frontier generation for NPCs, contracts, equipment, and navigable destinations.
-- [ ] Verify generated rewards, recruiting, dungeon navigation, and reload in play.
+- [x] Add saved, seeded frontier generation for NPCs, contracts, equipment, and navigable destinations.
+- [x] Verify generated rewards, recruiting, dungeon navigation, and reload in play.
 - [x] Add a saved quest journal with regional exploration, boss contracts, deliveries, and pet goals.
 - [x] Verify acceptance, progress, reward claiming, and reload in play.
 - [x] Expand the world into multiple biomes with settlements, wilderness, camps, and dungeons.
