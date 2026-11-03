@@ -63,6 +63,7 @@ export interface ModHook {
 class RegistryManager {
   private data: RegistryData = {
     quests: {},
+    titles: {},
     socialActivities: {},
     biomes: {},
     adventures: {}, pets: {},
