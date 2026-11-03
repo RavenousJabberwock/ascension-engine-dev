@@ -7,6 +7,7 @@
 
 export type RegistryKind =
   | "quests"
+  | "titles"
   | "socialActivities"
   | "biomes"
   | "adventures"

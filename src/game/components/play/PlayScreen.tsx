@@ -20,6 +20,7 @@ import { SLOT_LABELS, equip, fits, gearBonus, gearOf, slotsFor, unequip, type Eq
 import { FamilyView } from "./FamilyView";
 import { HouseholdBonds } from "./HouseholdBonds";
 import { QuestJournal } from "./QuestJournal";
+import { RenownView } from "./RenownView";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
@@ -38,10 +39,11 @@ import { startAdventure, resolveBattle, leaveAdventure } from "../../core/advent
 import { Frontier } from "./Frontier";
 import { hireFrontierNpc } from "../../core/frontier";
 
-type View = "frontier" | "quests" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
   { id: "frontier", label: "Frontiers" },
   { id: "quests", label: "Quest Journal" },
+  { id: "renown", label: "Titles & Renown" },
   { id: "bonds", label: "Household" },
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
@@ -246,6 +248,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
+        {view === "renown" && <RenownView estate={estate} />}
         {view === "frontier" && <Frontier estate={estate} party={party} update={setEstate} start={venture} hire={(npc) => {
           const r = hireFrontierNpc(estate, npc, party.length);
           if (typeof r === "string") return flash(r);

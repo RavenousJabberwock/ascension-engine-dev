@@ -1,0 +1,9 @@
+[
+  { "id": "commoner", "name": "Commoner", "renown": 0, "discount": 0, "description": "A name few outside the manor know." },
+  { "id": "freeholder", "name": "Freeholder", "renown": 40, "discount": 0.03, "description": "Townsfolk nod as you pass; merchants shave a little off." },
+  { "id": "gentry", "name": "Landed Gentry", "renown": 120, "discount": 0.06, "description": "Your manor is spoken of with respect at the guild." },
+  { "id": "baronet", "name": "Baronet", "renown": 250, "discount": 0.09, "description": "A minor honour granted for service to the Marches." },
+  { "id": "baron", "name": "Baron", "renown": 450, "discount": 0.12, "description": "Lord of a recognised house, with standing in court." },
+  { "id": "viscount", "name": "Viscount", "renown": 750, "discount": 0.15, "description": "Your banner flies over distant villages." },
+  { "id": "count", "name": "Count", "renown": 1200, "discount": 0.2, "description": "A great house of the realm; merchants compete for your favour." }
+]

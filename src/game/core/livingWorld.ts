@@ -1,4 +1,5 @@
 /** Spec §6: daily, save-contained regional conditions; no real-time drift. */
+import { titleDiscount } from "./renown";
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { EstateState } from "./estate";
 
@@ -46,5 +47,6 @@ export function priceMultiplier(e: EstateState | undefined, itemId: string): num
 }
 
 export function buyPrice(e: EstateState | undefined, itemId: string): number {
-  return Math.max(1, Math.round(Number(registries.get("items", itemId)?.["buyPrice"] ?? 0) * priceMultiplier(e, itemId)));
+  const base = Number(registries.get("items", itemId)?.["buyPrice"] ?? 0) * priceMultiplier(e, itemId);
+  return Math.max(1, Math.round(base * (1 - titleDiscount(e))));
 }
