@@ -40,3 +40,4 @@
 - Regional conditions use the worldEvents JSON registry and core/livingWorld.ts, advancing only at estate dawn; prices and news live in optional estate save fields so reloads never reroll markets and older saves retain base prices.
 - Household lineage (marriage, heirs) uses pure core/family.ts over existing Character.kinship links, so no save migration is needed.
 - Household social activities use the socialActivities JSON registry and pure core/social.ts; optional estate bonds store unordered character pairs and last activity day, and mentorship uses ordinary class progress so saves preserve daily limits and learning.
+- Household renown and noble titles are derived in core/renown.ts from existing journey, quest, room and pet progress, with title thresholds in the titles JSON registry; no save fields so old saves gain titles instantly.

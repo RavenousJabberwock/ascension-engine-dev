@@ -33,7 +33,7 @@ export function allTitles(): Title[] {
 export function currentTitle(e: EstateState): Title {
   const r = renown(e);
   const titles = allTitles();
-  return titles.filter((t) => r >= t.renown).pop() ?? titles[0];
+  return titles.filter((t) => r >= t.renown).pop() ?? titles[0]!;
 }
 
 export function nextTitle(e: EstateState): Title | undefined {
