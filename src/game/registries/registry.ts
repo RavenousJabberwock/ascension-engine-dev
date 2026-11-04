@@ -8,6 +8,7 @@
 export type RegistryKind =
   | "quests"
   | "titles"
+  | "seasons"
   | "socialActivities"
   | "biomes"
   | "adventures"
@@ -64,6 +65,7 @@ class RegistryManager {
   private data: RegistryData = {
     quests: {},
     titles: {},
+    seasons: {},
     socialActivities: {},
     biomes: {},
     adventures: {}, pets: {},

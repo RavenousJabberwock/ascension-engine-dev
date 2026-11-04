@@ -29,3 +29,4 @@
 - [x] Add saved household bonds, shared activities, and class mentorship.
 - [x] Verify family links, shared activity limits, mentorship, and saved progress in play.
 - [x] Add derived household renown and noble titles with market discounts.
+- [x] Add a seasonal calendar (derived from day) that shifts market prices.
