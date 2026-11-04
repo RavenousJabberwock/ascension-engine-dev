@@ -1,12 +1,20 @@
 import type { EstateState } from "../../core/estate";
 import { currentCondition } from "../../core/livingWorld";
-import { Newspaper } from "lucide-react";
+import { Newspaper, Leaf } from "lucide-react";
+import { seasonFor, seasonYear, daysLeftInSeason } from "../../core/seasons";
 
 export function MarketCondition({ estate }: { estate: EstateState }) {
   const condition = currentCondition(estate);
   const multipliers = (condition?.["multipliers"] ?? {}) as Record<string, number>;
+  const season = seasonFor(estate.day);
+  const seasonal = (season?.["multipliers"] ?? {}) as Record<string, number>;
   return (
     <div className="mt-5 border-y border-border py-4">
+      {season && <div className="mb-3">
+        <h2 className="flex items-center gap-2 text-lg text-primary"><Leaf size={18} aria-hidden="true" />{season.name} · Year {seasonYear(estate.day)}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{season.description}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{daysLeftInSeason(estate.day)} day(s) left · {Object.entries(seasonal).map(([k, n]) => `${k}: ${n > 1 ? "+" : ""}${Math.round((n - 1) * 100)}%`).join(" · ")}</p>
+      </div>}
       <h2 className="flex items-center gap-2 text-lg text-primary"><Newspaper size={18} aria-hidden="true" />{condition?.name ?? "Steady Trade"}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{condition?.description ?? "Merchants offer their usual prices across the Marches."}</p>
       {condition && <p className="mt-2 text-xs text-muted-foreground">Through day {estate.regional?.untilDay} · {Object.entries(multipliers).map(([kind, n]) => `${kind}: ${n > 1 ? "+" : ""}${Math.round((n - 1) * 100)}%`).join(" · ") || "Usual prices"}</p>}

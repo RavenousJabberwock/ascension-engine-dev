@@ -29,6 +29,7 @@ import biomes from "./data/biomes.json";
 import socialActivities from "./data/social-activities.json";
 import quests from "./data/quests.json";
 import titles from "./data/titles.json";
+import seasons from "./data/seasons.json";
 
 let bootstrapped = false;
 
@@ -37,6 +38,7 @@ export function bootstrapRegistries(): void {
   bootstrapped = true;
   registries.load("quests", quests as RegistryEntry[]);
   registries.load("titles", titles as RegistryEntry[]);
+  registries.load("seasons", seasons as RegistryEntry[]);
   registries.load("socialActivities", socialActivities as RegistryEntry[]);
   registries.load("biomes", biomes as RegistryEntry[]);
   registries.load("adventures", adventures as RegistryEntry[]);

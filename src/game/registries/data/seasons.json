@@ -1,0 +1,6 @@
+[
+  { "id": "spring", "name": "Thawmonth (Spring)", "description": "Fresh growth fills the hedgerows; reagents are plentiful and cheap.", "multipliers": { "reagent": 0.85, "goods": 1.0 } },
+  { "id": "summer", "name": "Highsun (Summer)", "description": "Caravans roam freely; arms and armour flow into the markets.", "multipliers": { "weapon": 0.9, "armor": 0.9, "consumable": 1.1 } },
+  { "id": "autumn", "name": "Reaping (Autumn)", "description": "Harvests are in; food is cheap while scholars return to their tomes.", "multipliers": { "goods": 0.8, "tome": 1.1 } },
+  { "id": "winter", "name": "Frostfall (Winter)", "description": "Snow closes the roads; food and potions grow dear.", "multipliers": { "goods": 1.3, "consumable": 1.2, "reagent": 1.2 } }
+]
