@@ -30,12 +30,14 @@ import socialActivities from "./data/social-activities.json";
 import quests from "./data/quests.json";
 import titles from "./data/titles.json";
 import seasons from "./data/seasons.json";
+import stocks from "./data/stocks.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("stocks", stocks as RegistryEntry[]);
   registries.load("quests", quests as RegistryEntry[]);
   registries.load("titles", titles as RegistryEntry[]);
   registries.load("seasons", seasons as RegistryEntry[]);

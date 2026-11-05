@@ -1,7 +1,7 @@
 /** Seasonal calendar derived from the estate day; no save fields needed. */
 import { registries, type RegistryEntry } from "../registries/registry";
 
-export const SEASON_LENGTH = 7;
+export const SEASON_LENGTH = 90;
 
 export function seasonFor(day: number): RegistryEntry | undefined {
   const all = registries.all("seasons");
