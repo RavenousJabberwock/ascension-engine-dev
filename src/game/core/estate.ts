@@ -13,8 +13,10 @@ import type { AdventureState } from "./adventure";
 import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
+import { advanceExchange, recordExchangeAction, type ExchangeState } from "./exchange";
 
 export interface EstateState {
+  exchange?: ExchangeState;
   frontier?: FrontierState;
   quests?: Record<string, { acceptedDay: number; claimedDay?: number }>;
   journeyProgress?: { visited: string[]; cleared: string[] };
@@ -86,7 +88,7 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry): Result 
   const message = ok
     ? `${c.name} completed "${job.name}" and earned ${pay} gold.`
     : `${c.name} botched "${job.name}" and got only ${pay} gold.`;
-  next = log(next, message, Boolean(job["fadeToBlack"]));
+  next = log(ok ? recordExchangeAction(next, "job") : next, message, Boolean(job["fadeToBlack"]));
   return { estate: next, character, fade: Boolean(job["fadeToBlack"]), message };
 }
 
@@ -108,7 +110,8 @@ export function buy(e: EstateState, itemId: string): EstateState | string {
   const it = registries.get("items", itemId);
   const price = buyPrice(e, itemId);
   if (!it || e.gold < price) return "Not enough gold.";
-  return log({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, `Bought ${it.name} for ${price} gold.`);
+  const next = recordExchangeAction({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, String(it.kind));
+  return log(recordExchangeAction(next, "trade"), `Bought ${it.name} for ${price} gold.`);
 }
 
 export const sellPrice = (itemId: string, e?: EstateState) => Math.max(1, Math.floor(buyPrice(e, itemId) * SELL_RATE));
@@ -130,7 +133,7 @@ export function upgradeRoom(e: EstateState, roomId: string): EstateState | strin
   if (!room || lvl >= Number(room["maxLevel"])) return "Already fully upgraded.";
   const cost = upgradeCost(room, lvl);
   if (e.gold < cost) return "Not enough gold.";
-  return log({ ...e, gold: e.gold - cost, rooms: { ...e.rooms, [roomId]: lvl + 1 } },
+  return log(recordExchangeAction({ ...e, gold: e.gold - cost, rooms: { ...e.rooms, [roomId]: lvl + 1 } }, "build"),
     `${lvl === 0 ? "Built" : "Upgraded"} the ${room.name} (level ${lvl + 1}) for ${cost} gold.`);
 }
 
@@ -144,6 +147,7 @@ export function dailyIncome(e: EstateState): number {
 /** Sleep: restore energy, ease stress, apply upkeep/income, tick status effects. */
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
   if (e.adventure) return { estate: e, party };
+  e = { ...e, exchange: e.exchange ?? exchangeForDay(e) };
   const work = resolveAssignments(e, party);
   e = work.estate;
   party = work.party;
@@ -160,5 +164,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
-  return { estate: drawDailyEvent(advanceRegion(estate)), party: nextParty };
+  return { estate: drawDailyEvent(advanceExchange(advanceRegion(estate))), party: nextParty };
 }

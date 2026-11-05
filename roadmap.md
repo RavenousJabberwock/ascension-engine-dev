@@ -1,4 +1,7 @@
 # Current build
+- [ ] Extend seasons to 90 days and test calendar boundaries.
+- [ ] Add a saved stock exchange with event/action-driven quotes, trading, dividends and price history.
+- [ ] Verify trades, daily updates and reload in play.
 - [x] Add saved, seeded frontier generation for NPCs, contracts, equipment, and navigable destinations.
 - [x] Verify generated rewards, recruiting, dungeon navigation, and reload in play.
 - [x] Add a saved quest journal with regional exploration, boss contracts, deliveries, and pet goals.
