@@ -13,7 +13,7 @@ import type { AdventureState } from "./adventure";
 import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
-import { advanceExchange, recordExchangeAction, type ExchangeState } from "./exchange";
+import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
 
 export interface EstateState {
   exchange?: ExchangeState;
@@ -147,7 +147,7 @@ export function dailyIncome(e: EstateState): number {
 /** Sleep: restore energy, ease stress, apply upkeep/income, tick status effects. */
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
   if (e.adventure) return { estate: e, party };
-  e = { ...e, exchange: e.exchange ?? exchangeForDay(e) };
+  e = { ...e, exchange: exchangeFor(e) };
   const work = resolveAssignments(e, party);
   e = work.estate;
   party = work.party;
