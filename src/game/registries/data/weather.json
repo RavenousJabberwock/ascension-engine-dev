@@ -1,0 +1,50 @@
+[
+  {
+    "id": "clear",
+    "name": "Clear Skies",
+    "description": "Bright weather favours travellers and traders alike.",
+    "weights": { "spring": 5, "summer": 6, "autumn": 5, "winter": 4 },
+    "multipliers": {},
+    "danger": 0
+  },
+  {
+    "id": "rain",
+    "name": "Steady Rain",
+    "description": "Rain swells the fields; food runs cheap while the roads turn to mud.",
+    "weights": { "spring": 4, "summer": 2, "autumn": 4, "winter": 1 },
+    "multipliers": { "goods": 0.9 },
+    "danger": 0
+  },
+  {
+    "id": "storm",
+    "name": "Howling Storm",
+    "description": "A violent storm batters the Marches; traders stay home and the wilds grow perilous.",
+    "weights": { "spring": 1, "summer": 1, "autumn": 1, "winter": 1 },
+    "multipliers": { "goods": 1.15, "consumable": 1.15, "reagent": 1.15, "material": 1.15, "weapon": 1.15, "armor": 1.15, "tome": 1.15 },
+    "danger": 2
+  },
+  {
+    "id": "snow",
+    "name": "Heavy Snow",
+    "description": "Snowdrifts choke the passes; food and potions grow dear and the trails are treacherous.",
+    "weights": { "spring": 0, "summer": 0, "autumn": 1, "winter": 5 },
+    "multipliers": { "goods": 1.2, "consumable": 1.15 },
+    "danger": 1
+  },
+  {
+    "id": "heatwave",
+    "name": "Scorching Heatwave",
+    "description": "A punishing heat settles over the region; drink and remedies fetch high prices.",
+    "weights": { "spring": 0, "summer": 4, "autumn": 0, "winter": 0 },
+    "multipliers": { "consumable": 1.2, "goods": 1.1 },
+    "danger": 1
+  },
+  {
+    "id": "fog",
+    "name": "Clinging Fog",
+    "description": "A grey fog smothers the valleys; things stir unseen beyond the manor walls.",
+    "weights": { "spring": 2, "summer": 1, "autumn": 3, "winter": 2 },
+    "multipliers": {},
+    "danger": 1
+  }
+]
