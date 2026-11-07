@@ -1,6 +1,7 @@
 /** Spec §6: daily, save-contained regional conditions; no real-time drift. */
 import { titleDiscount } from "./renown";
 import { seasonMultiplier } from "./seasons";
+import { weatherMultiplier } from "./weather";
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { EstateState } from "./estate";
 
@@ -44,7 +45,7 @@ export function priceMultiplier(e: EstateState | undefined, itemId: string): num
   if (!e) return 1;
   const item = registries.get("items", itemId);
   const multipliers = currentCondition(e)?.["multipliers"] as Record<string, number> | undefined;
-  return (multipliers?.[String(item?.kind)] ?? 1) * seasonMultiplier(e.day, String(item?.kind));
+  return (multipliers?.[String(item?.kind)] ?? 1) * seasonMultiplier(e.day, String(item?.kind)) * weatherMultiplier(e, String(item?.kind));
 }
 
 export function buyPrice(e: EstateState | undefined, itemId: string): number {

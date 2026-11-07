@@ -14,6 +14,7 @@ import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
 import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
+import { advanceWeather, type WeatherState } from "./weather";
 
 export interface EstateState {
   exchange?: ExchangeState;
@@ -41,6 +42,8 @@ export interface EstateState {
   lastEventId?: string;
   /** Save-compatible regional trade conditions and news. */
   regional?: RegionalState;
+  /** Today's weather, drawn at dawn; absent in older saves. */
+  weather?: WeatherState;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -164,5 +167,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
-  return { estate: drawDailyEvent(advanceExchange(advanceRegion(estate))), party: nextParty };
+  return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(estate)))), party: nextParty };
 }

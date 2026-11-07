@@ -8,6 +8,7 @@ import { DEFAULT_BREAK_THRESHOLD, useRecallNexus } from "./combat";
 import type { EstateState } from "./estate";
 import { gearBonus } from "./equipment";
 import { attackSpellPower } from "./magic";
+import { weatherDanger } from "./weather";
 
 export interface Prisoner { id: string; enemyId: string; name: string; species?: string | undefined; value: number; capturedDay: number }
 
@@ -20,7 +21,7 @@ export const partyPower = (party: Character[], e?: EstateState) =>
   party.reduce((s, c) => s + 4 + gearBonus(c, e).attack + gearBonus(c, e).defense + mod(c.abilities.might) + mod(c.abilities.agility) + Math.max(0, mod(c.abilities.intellect)) + Math.floor(attackSpellPower(c) / 3), 0);
 
 export function riskLabel(party: Character[], loc: RegistryEntry, e?: EstateState): string {
-  const ratio = partyPower(party, e) / (Number(loc["danger"]) * 5);
+  const ratio = partyPower(party, e) / ((Number(loc["danger"]) + weatherDanger(e)) * 5);
   return ratio > 1.6 ? "Easy" : ratio > 1.1 ? "Fair" : ratio > 0.7 ? "Risky" : "Deadly";
 }
 
@@ -31,7 +32,7 @@ export function runExpedition(e: EstateState, party: Character[], loc: RegistryE
   const fit = party.filter((c) => (e.energy[c.id] ?? 0) >= cost && !c.statusEffects.some((s) => s.blocksStrenuous));
   if (fit.length === 0) return "Nobody is rested and healthy enough to go.";
   const pool = (loc["enemies"] as string[]).map((id) => registries.get("enemies", id)!).filter(Boolean);
-  const count = 1 + roll(Math.min(4, 1 + Number(loc["danger"])));
+  const count = 1 + roll(Math.min(4, 1 + Number(loc["danger"]) + weatherDanger(e)));
   const foes = Array.from({ length: count }, () => {
     const t = pool[roll(pool.length) - 1]!;
     return { t, hp: Number(t["hp"]), morale: Number(t["morale"]), out: false, fled: false };
