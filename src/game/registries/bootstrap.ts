@@ -31,6 +31,7 @@ import quests from "./data/quests.json";
 import titles from "./data/titles.json";
 import seasons from "./data/seasons.json";
 import stocks from "./data/stocks.json";
+import weather from "./data/weather.json";
 
 let bootstrapped = false;
 
@@ -65,4 +66,5 @@ export function bootstrapRegistries(): void {
   registries.load("followers", followers as RegistryEntry[]);
   registries.load("townSites", townSites as RegistryEntry[]);
   registries.load("worldEvents", worldEvents as RegistryEntry[]);
+  registries.load("weather", weather as RegistryEntry[]);
 }

@@ -14,6 +14,7 @@ import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
 import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
+import { advanceWeather, type WeatherState } from "./weather";
 
 export interface EstateState {
   exchange?: ExchangeState;
@@ -41,6 +42,8 @@ export interface EstateState {
   lastEventId?: string;
   /** Save-compatible regional trade conditions and news. */
   regional?: RegionalState;
+  /** Today's weather, drawn at dawn; absent in older saves. */
+  weather?: WeatherState;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -50,7 +53,7 @@ export const SELL_RATE = 0.5;
 export function newEstate(partyIds: string[]): EstateState {
   const rooms: Record<string, number> = {};
   for (const r of registries.all("rooms")) rooms[r.id] = Number(r["startLevel"] ?? 0);
-  return {
+  return advanceWeather({
     gold: 30,
     day: 1,
     energy: Object.fromEntries(partyIds.map((id) => [id, MAX_ENERGY])),
@@ -59,7 +62,7 @@ export function newEstate(partyIds: string[]): EstateState {
     prisoners: [],
     assignments: {},
     log: [{ day: 1, text: "You arrive at a crumbling manor with 30 gold to your name." }],
-  };
+  });
 }
 
 const roll = (n: number) => Math.floor(Math.random() * n) + 1;
@@ -164,5 +167,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
-  return { estate: drawDailyEvent(advanceExchange(advanceRegion(estate))), party: nextParty };
+  return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(estate)))), party: nextParty };
 }
