@@ -1,15 +1,27 @@
 import type { EstateState } from "../../core/estate";
 import { currentCondition } from "../../core/livingWorld";
-import { Newspaper, Leaf } from "lucide-react";
+import { Newspaper, Leaf, CloudSun } from "lucide-react";
 import { seasonFor, seasonYear, daysLeftInSeason } from "../../core/seasons";
+import { currentWeather, weatherDanger } from "../../core/weather";
 
 export function MarketCondition({ estate }: { estate: EstateState }) {
   const condition = currentCondition(estate);
   const multipliers = (condition?.["multipliers"] ?? {}) as Record<string, number>;
   const season = seasonFor(estate.day);
   const seasonal = (season?.["multipliers"] ?? {}) as Record<string, number>;
+  const weather = currentWeather(estate);
+  const weatherPrices = (weather?.["multipliers"] ?? {}) as Record<string, number>;
+  const danger = weatherDanger(estate);
   return (
     <div className="mt-5 border-y border-border py-4">
+      {weather && <div className="mb-3">
+        <h2 className="flex items-center gap-2 text-lg text-primary"><CloudSun size={18} aria-hidden="true" />{weather.name}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{weather.description}</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {Object.entries(weatherPrices).map(([k, n]) => `${k}: ${n > 1 ? "+" : ""}${Math.round((n - 1) * 100)}%`).join(" · ") || "Usual prices"}
+          {danger > 0 && ` · expeditions +${danger} danger`}
+        </p>
+      </div>}
       {season && <div className="mb-3">
         <h2 className="flex items-center gap-2 text-lg text-primary"><Leaf size={18} aria-hidden="true" />{season.name} · Year {seasonYear(estate.day)}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{season.description}</p>
