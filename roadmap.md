@@ -1,4 +1,8 @@
 # Current build
+- [ ] Answer which securities trade and whether arbitrage exists.
+- [ ] Add organization favor, positions, and guild quest chains alongside noble titles.
+- [ ] Add on-demand shop inventory, market pricing, and securities CSV exports.
+- [ ] Test guild reward rules and verify advancement, saved progress, and downloads in play.
 - [x] Extend seasons to 90 days and test calendar boundaries.
 - [x] Add a saved stock exchange with event/action-driven quotes, trading, dividends and price history.
 - [x] Verify trades, daily updates and reload in play.
