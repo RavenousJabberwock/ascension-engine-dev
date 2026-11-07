@@ -53,7 +53,7 @@ export const SELL_RATE = 0.5;
 export function newEstate(partyIds: string[]): EstateState {
   const rooms: Record<string, number> = {};
   for (const r of registries.all("rooms")) rooms[r.id] = Number(r["startLevel"] ?? 0);
-  return {
+  return advanceWeather({
     gold: 30,
     day: 1,
     energy: Object.fromEntries(partyIds.map((id) => [id, MAX_ENERGY])),
@@ -62,7 +62,7 @@ export function newEstate(partyIds: string[]): EstateState {
     prisoners: [],
     assignments: {},
     log: [{ day: 1, text: "You arrive at a crumbling manor with 30 gold to your name." }],
-  };
+  });
 }
 
 const roll = (n: number) => Math.floor(Math.random() * n) + 1;
