@@ -37,6 +37,8 @@ export function QuestJournal({ estate, update }: { estate: EstateState; update: 
           </ul>
           <div className="mt-auto border-t border-border pt-3">
             <p className="flex items-center gap-1 text-sm text-primary"><Coins size={15} />{q.reward.gold} gold</p>
+            {Object.entries(q.reward.favor ?? {}).map(([id, n]) => <p key={id} className="mt-1 text-xs text-primary">+{n} favor · {registries.get("organizations", id)?.name ?? id}</p>)}
+            {q.reward.renown && <p className="mt-1 text-xs text-primary">+{q.reward.renown} renown · Royal honor</p>}
             {Object.entries(q.reward.items ?? {}).map(([id, n]) => <p key={id} className="mt-1 text-xs text-muted-foreground">{n} × {registries.get("items", id)?.name ?? id}</p>)}
             {filter === "available" && <Button variant="secondary" className="mt-3" disabled={Boolean(locked)} title={locked} onClick={() => update(acceptQuest(estate, q.id))}><ScrollText size={16} />Accept quest</Button>}
             {filter === "active" && <Button className="mt-3" disabled={!ready} onClick={() => update(claimQuest(estate, q.id))}><Check size={16} />Claim reward</Button>}

@@ -1,0 +1,7 @@
+[
+  { "id": "merchants", "name": "Merchants' League", "description": "River traders, caravan factors, and the brokers of the Marches.", "ranks": [{ "name": "Associate", "favor": 20 }, { "name": "Trade Factor", "favor": 60 }, { "name": "League Councilor", "favor": 120 }] },
+  { "id": "watch", "name": "Town Watch", "description": "Wardens protecting the towns and their roads.", "ranks": [{ "name": "Deputy", "favor": 20 }, { "name": "Watch Captain", "favor": 60 }, { "name": "High Warden", "favor": 120 }] },
+  { "id": "cartographers", "name": "Marches Cartographers", "description": "Surveyors charting the wild frontiers of the realm.", "ranks": [{ "name": "Field Surveyor", "favor": 20 }, { "name": "Master Cartographer", "favor": 60 }, { "name": "Atlas Keeper", "favor": 120 }] },
+  { "id": "sanctuary", "name": "Sanctuary Circle", "description": "Keepers dedicated to the training and protection of battle pets.", "ranks": [{ "name": "Pet Keeper", "favor": 20 }, { "name": "Beast Warden", "favor": 60 }, { "name": "Sanctuary Elder", "favor": 120 }] },
+  { "id": "arcanists", "name": "Alchemists' Concord", "description": "Apothecaries and researchers tending the realm's magical supplies.", "ranks": [{ "name": "Guild Apprentice", "favor": 20 }, { "name": "Adept Alchemist", "favor": 60 }, { "name": "Concord Magister", "favor": 120 }] }
+]

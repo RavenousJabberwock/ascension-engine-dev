@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import type { EstateState } from "../../core/estate";
 import { allStocks, exchangeFor, brokerageFee, tradeShares } from "../../core/exchange";
 import { MarketCondition } from "./RegionalNews";
+import { MarketExports } from "./MarketExports";
 
 export function StockExchange({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
   const stocks = allStocks();
@@ -30,6 +31,7 @@ export function StockExchange({ estate, update }: { estate: EstateState; update:
       </dl>
     </div>
     <MarketCondition estate={estate} />
+    <MarketExports estate={estate} exchange />
     <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="min-w-0 overflow-x-auto"><table className="w-full text-left text-sm">
         <thead className="text-xs text-muted-foreground"><tr className="border-b border-border"><th className="py-3">Company</th><th>Quote</th><th>Daily</th><th>Owned</th></tr></thead>
