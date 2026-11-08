@@ -10,7 +10,7 @@ export interface Quest extends RegistryEntry {
   giver: string;
   objectives: QuestObjective[];
   requires?: string[];
-  reward: { gold: number; items?: Record<string, number> };
+  reward: { gold: number; items?: Record<string, number>; favor?: Record<string, number> };
 }
 export const allQuests = () => registries.all<Quest>("quests");
 export function objectiveProgress(e: EstateState, o: QuestObjective): number {
