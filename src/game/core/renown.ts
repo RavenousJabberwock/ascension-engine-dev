@@ -1,6 +1,7 @@
 // Household renown and noble titles, derived purely from existing save progress.
 import { registries } from "../registries/registry";
 import type { EstateState } from "./estate";
+import { allQuests } from "./quests";
 
 export interface RenownSource { label: string; points: number }
 export interface Title { id: string; name: string; renown: number; discount: number; description: string }
@@ -17,6 +18,7 @@ export function renownSources(e: EstateState): RenownSource[] {
     { label: `Places visited (${visited})`, points: visited * RENOWN.visit },
     { label: `Leaders defeated (${cleared})`, points: cleared * RENOWN.clear },
     { label: `Quests completed (${quests})`, points: quests * RENOWN.quest },
+    { label: "Royal writs and honors", points: allQuests().reduce((sum, q) => sum + (e.quests?.[q.id]?.claimedDay !== undefined ? q.reward.renown ?? 0 : 0), 0) },
     { label: `Manor room levels (${rooms})`, points: rooms * RENOWN.roomLevel },
     { label: `Battle pets (${pets})`, points: pets * RENOWN.pet },
   ];
