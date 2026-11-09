@@ -7,7 +7,11 @@ import { initialGameState } from "../engine/types";
 
 bootstrapRegistries();
 // Isolate regional pricing from the randomly drawn weather in new games.
-const newEstate = (ids: string[]) => ({ ...createEstate(ids), weather: undefined });
+const newEstate = (ids: string[]) => {
+  const e = createEstate(ids);
+  delete e.weather;
+  return e;
+};
 describe("living-world trade", () => {
   it("keeps base prices in older saves", () => {
     expect(buyPrice(newEstate([]), "wild-herbs")).toBe(6);
