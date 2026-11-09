@@ -1,5 +1,45 @@
 [
   {
+    "id": "spring-seedfair", "name": "The Seedfair", "kind": "household",
+    "calendar": { "season": "spring", "day": 45 },
+    "description": "Seed sellers and herbalists fill the town square beneath garlands of fresh leaves.",
+    "choices": [
+      { "id": "herbs", "name": "Visit the herbalists", "gold": -12, "items": { "wild-herbs": 4, "glowcap": 2 }, "outcome": "For 12 gold, you bring home four bundles of herbs and two glowcaps." },
+      { "id": "join", "name": "Join the spring procession", "stress": -5, "morale": 4, "outcome": "Music and fresh air lift the household's spirits." },
+      { "id": "decline", "name": "Remain at the manor", "outcome": "The Seedfair passes quietly beyond your gates." }
+    ]
+  },
+  {
+    "id": "summer-tourney", "name": "The Highsun Tourney", "kind": "household",
+    "calendar": { "season": "summer", "day": 45 },
+    "description": "Tournament pennants rise over town; local households gather to watch the exhibition bouts.",
+    "choices": [
+      { "id": "host", "name": "Sponsor a household pavilion", "gold": -20, "stress": -6, "morale": 10, "outcome": "Your 20-gold pavilion gives everyone a memorable afternoon at the tourney." },
+      { "id": "join", "name": "Watch from the commons", "morale": 3, "outcome": "The household cheers the champions from the commons." },
+      { "id": "decline", "name": "Remain at the manor", "outcome": "The tourney proceeds without your household." }
+    ]
+  },
+  {
+    "id": "autumn-harvest", "name": "The Harvest Table", "kind": "household",
+    "calendar": { "season": "autumn", "day": 45 },
+    "description": "Neighbours set long tables in the square, sharing the season's bounty before the roads grow cold.",
+    "choices": [
+      { "id": "share", "name": "Contribute three loaves", "items": { "bread-loaf": -3 }, "stress": -4, "morale": 8, "outcome": "Three loaves join the communal table, and your household returns heartened." },
+      { "id": "buy", "name": "Buy a harvest hamper", "gold": -8, "items": { "bread-loaf": 5 }, "outcome": "You buy five loaves for 8 gold at the harvest fair." },
+      { "id": "decline", "name": "Remain at the manor", "outcome": "The neighbours celebrate while your household keeps its routine." }
+    ]
+  },
+  {
+    "id": "winter-lanterns", "name": "The Lantern Vigil", "kind": "household",
+    "calendar": { "season": "winter", "day": 45 },
+    "description": "Lanterns glow in every window as families gather for a night of warmth, stories and remembrance.",
+    "choices": [
+      { "id": "feast", "name": "Hold a lantern supper", "gold": -15, "requiresRoom": "kitchen", "stress": -10, "morale": 8, "outcome": "A 15-gold supper warms the manor and soothes the household's worries." },
+      { "id": "join", "name": "Light a lantern together", "stress": -3, "morale": 3, "outcome": "A shared lantern shines against the winter darkness." },
+      { "id": "decline", "name": "Keep the usual evening", "outcome": "The Lantern Vigil passes beyond the manor walls." }
+    ]
+  },
+  {
     "id": "market-boom",
     "name": "Market Boom",
     "kind": "economic",
