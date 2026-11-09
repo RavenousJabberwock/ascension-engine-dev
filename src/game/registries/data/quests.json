@@ -393,5 +393,112 @@
     "merchants": 20
    }
   }
+ },
+ {
+  "id": "merchants-council",
+  "name": "Seat on the League Council",
+  "giver": "Merchants' League",
+  "description": "Complete this final commission to earn a senior position within the organization.",
+  "requires": [
+   "league-ledger"
+  ],
+  "objectives": [
+   {
+    "kind": "visits",
+    "count": 10
+   }
+  ],
+  "reward": {
+   "gold": 200,
+   "favor": {
+    "merchants": 60
+   }
+  }
+ },
+ {
+  "id": "watch-council",
+  "name": "The High Warden\u2019s Oath",
+  "giver": "Town Watch",
+  "description": "Complete this final commission to earn a senior position within the organization.",
+  "requires": [
+   "watch-commission"
+  ],
+  "objectives": [
+   {
+    "kind": "clear",
+    "target": "sunken-crypt",
+    "count": 1
+   }
+  ],
+  "reward": {
+   "gold": 200,
+   "favor": {
+    "watch": 60
+   }
+  }
+ },
+ {
+  "id": "cartographers-council",
+  "name": "Keeper of the Great Atlas",
+  "giver": "Marches Cartographers",
+  "description": "Complete this final commission to earn a senior position within the organization.",
+  "requires": [
+   "atlas-fellowship"
+  ],
+  "objectives": [
+   {
+    "kind": "biomes",
+    "count": 7
+   }
+  ],
+  "reward": {
+   "gold": 200,
+   "favor": {
+    "cartographers": 60
+   }
+  }
+ },
+ {
+  "id": "arcanists-council",
+  "name": "The Magister\u2019s Thesis",
+  "giver": "Guild Alchemists",
+  "description": "Complete this final commission to earn a senior position within the organization.",
+  "requires": [
+   "concord-research"
+  ],
+  "objectives": [
+   {
+    "kind": "item",
+    "target": "glowcap",
+    "count": 6
+   }
+  ],
+  "reward": {
+   "gold": 200,
+   "favor": {
+    "arcanists": 60
+   }
+  }
+ },
+ {
+  "id": "sanctuary-council",
+  "name": "Elder of the Circle",
+  "giver": "Sanctuary Keeper",
+  "description": "Complete this final commission to earn a senior position within the organization.",
+  "requires": [
+   "sanctuary-roster"
+  ],
+  "objectives": [
+   {
+    "kind": "species",
+    "count": 5
+   }
+  ],
+  "reward": {
+   "gold": 200,
+   "favor": {
+    "sanctuary": 60
+   }
+  }
  }
 ]
