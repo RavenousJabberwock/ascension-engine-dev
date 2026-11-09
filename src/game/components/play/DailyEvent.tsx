@@ -18,7 +18,7 @@ export function DailyEvent({ estate, onChoose }: { estate: EstateState; onChoose
   if (!event || estate.pendingEvent?.day !== estate.day) return null;
   return (
     <section aria-label="Morning visitor" className="mt-6 border-y border-primary/40 py-5">
-      <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Sunrise className="h-4 w-4" />At the manor gate · Day {estate.day}</p>
+      <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Sunrise className="h-4 w-4" />{event.calendar ? "Seasonal festival" : "At the manor gate"} · Day {estate.day}</p>
       <h2 className="mt-2 text-xl text-primary">{event.name}</h2>
       <p className="mt-2 max-w-2xl text-sm text-foreground">{event.description}</p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-4">

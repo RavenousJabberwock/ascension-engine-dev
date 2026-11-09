@@ -1,4 +1,7 @@
 # Current build
+- [ ] Add annual seasonal festivals with household choices and a visible calendar.
+- [ ] Test festival timing, costs, rewards, and save-safe claiming; verify in play.
+- [ ] Audit the original spec and publish an implemented/partial/remaining checklist.
 - [x] Answer which securities trade and whether arbitrage exists.
 - [x] Add organization favor, positions, and guild quest chains alongside noble titles.
 - [x] Add on-demand shop inventory, market pricing, and securities CSV exports.

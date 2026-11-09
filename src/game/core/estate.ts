@@ -40,6 +40,8 @@ export interface EstateState {
   /** Daily choices, optional so older saves remain playable. */
   pendingEvent?: { id: string; day: number } | null;
   lastEventId?: string;
+  /** Absolute festival resolution days prevent duplicate annual rewards. */
+  festivalClaims?: Record<string, number>;
   /** Save-compatible regional trade conditions and news. */
   regional?: RegionalState;
   /** Today's weather, drawn at dawn; absent in older saves. */

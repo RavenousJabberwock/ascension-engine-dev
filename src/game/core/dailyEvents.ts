@@ -1,6 +1,7 @@
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { Character } from "./entities";
 import type { EstateState } from "./estate";
+import { SEASON_LENGTH, seasonFor } from "./seasons";
 
 export interface EventChoice {
   id: string;
@@ -15,14 +16,31 @@ export interface EventChoice {
 export interface HouseholdEvent extends RegistryEntry {
   kind: "household";
   choices: EventChoice[];
+  calendar?: { season: string; day: number };
 }
 
 export const householdEvents = () => registries.all<HouseholdEvent>("events").filter((e) => e.kind === "household" && Array.isArray(e.choices));
 
+export function festivalToday(day: number): HouseholdEvent | undefined {
+  const seasonDay = (Math.max(1, day) - 1) % SEASON_LENGTH + 1;
+  return householdEvents().find((e) => e.calendar?.season === seasonFor(day)?.id && e.calendar.day === seasonDay);
+}
+
+export function nextFestival(day: number): { event: HouseholdEvent; day: number } | undefined {
+  for (let offset = 0; offset < SEASON_LENGTH * 4; offset++) {
+    const event = festivalToday(day + offset);
+    if (event) return { event, day: day + offset };
+  }
+}
+
 /** One visitor per dawn; unresolved visitors depart when the day ends. */
 export function drawDailyEvent(estate: EstateState, random = Math.random): EstateState {
-  const candidates = householdEvents().filter((e) => e.id !== estate.lastEventId);
-  const event = candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor(random() * candidates.length)))];
+  if (estate.pendingEvent?.day === estate.day) return estate;
+  const festival = festivalToday(estate.day);
+  const candidates = householdEvents().filter((e) => !e.calendar && e.id !== estate.lastEventId);
+  const event = festival && estate.festivalClaims?.[festival.id] !== estate.day
+    ? festival
+    : candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor(random() * candidates.length)))];
   if (!event) return estate;
   const old = estate.pendingEvent ? registries.get("events", estate.pendingEvent.id) : undefined;
   const log = old ? [{ day: estate.day - 1, text: `${old.name}: the opportunity passed without an answer.` }, ...estate.log].slice(0, 60) : estate.log;
@@ -45,6 +63,7 @@ export function resolveDailyEvent(estate: EstateState, party: Character[], choic
   const event = householdEvents().find((e) => e.id === pending.id);
   const choice = event?.choices.find((c) => c.id === choiceId);
   if (!event || !choice) return "That choice is unavailable.";
+  if (event.calendar && (festivalToday(estate.day)?.id !== event.id || estate.festivalClaims?.[event.id] === estate.day)) return "That festival is not awaiting a choice today.";
   const missing = eventChoiceMissing(estate, choice);
   if (missing.length) return missing.join(" · ");
   const inventory = { ...estate.inventory };
@@ -54,7 +73,7 @@ export function resolveDailyEvent(estate: EstateState, party: Character[], choic
   }
   const clamp = (n: number) => Math.max(0, Math.min(100, n));
   return {
-    estate: { ...estate, pendingEvent: null, inventory, gold: estate.gold + (choice.gold ?? 0), log: [{ day: estate.day, text: `${event.name}: ${choice.outcome}` }, ...estate.log].slice(0, 60) },
+    estate: { ...estate, pendingEvent: null, festivalClaims: event.calendar ? { ...estate.festivalClaims, [event.id]: estate.day } : estate.festivalClaims, inventory, gold: estate.gold + (choice.gold ?? 0), log: [{ day: estate.day, text: `${event.name}: ${choice.outcome}` }, ...estate.log].slice(0, 60) },
     party: party.map((c) => ({ ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + (choice.stress ?? 0)), morale: clamp(c.psyche.morale + (choice.morale ?? 0)) } })),
     message: choice.outcome,
   };
