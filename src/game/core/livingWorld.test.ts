@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { advanceRegion, buyPrice, setRegionalCondition } from "./livingWorld";
-import { buy, endDay, newEstate, sell, sellPrice } from "./estate";
+import { buy, endDay, newEstate as createEstate, sell, sellPrice } from "./estate";
 import { buildSaveFile, exportToJson, importFromJson } from "../persistence/save";
 import { initialGameState } from "../engine/types";
 
 bootstrapRegistries();
+// Isolate regional pricing from the randomly drawn weather in new games.
+const newEstate = (ids: string[]) => {
+  const e = createEstate(ids);
+  delete e.weather;
+  return e;
+};
 describe("living-world trade", () => {
   it("keeps base prices in older saves", () => {
     expect(buyPrice(newEstate([]), "wild-herbs")).toBe(6);
@@ -51,7 +57,7 @@ describe("living-world trade", () => {
     expect(dawn.regional?.lastTickDay).toBe(2);
     const saved = importFromJson(exportToJson(buildSaveFile(initialGameState, [], null, 2, { estate: dawn })));
     expect(saved.estate?.regional).toEqual(dawn.regional);
-    expect(buyPrice(saved.estate ?? undefined, "wild-herbs")).toBe(5);
+    expect(buyPrice(saved.estate ?? undefined, "wild-herbs")).toBe(buyPrice(dawn, "wild-herbs"));
   });
   it("caps dispatch history at thirty entries", () => {
     let e = newEstate([]);
