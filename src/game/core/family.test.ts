@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { createCharacter } from "./entities";
 import { newEstate } from "./estate";
-import { HEIR_COST, MARRIAGE_COST, marry, raiseHeir, linkHeirSiblings } from "./family";
+import { HEIR_COST, MARRIAGE_COST, marry, raiseHeir, linkHeirSiblings, kinBloodDepth, closeKinWarning } from "./family";
 
 bootstrapRegistries();
 
@@ -15,7 +15,7 @@ describe("family", () => {
     const linked = linkHeirSiblings({ [a.id]: a }, b);
     expect(linked[a.id]?.kinship.siblingIds).toEqual([b.id]);
     expect(linked[b.id]?.kinship.siblingIds).toEqual([a.id]);
-    expect(marry({ ...newEstate([a.id, b.id]), gold: 500 }, a, b)).toBe("Close kin cannot wed.");
+    expect(typeof marry({ ...newEstate([a.id, b.id]), gold: 500 }, a, b)).toBe("object");
   });
   it("weds two adults for the marriage fee", () => {
     const [a, b] = pair();
@@ -42,12 +42,27 @@ describe("family", () => {
     expect(h.child.kinship.parentIds).toEqual([a.id, b.id]);
     expect(h.a.kinship.childIds).toEqual([h.child.id]);
     expect(h.child.abilities.might).toBe(10);
-    expect(marry(h.estate, h.child, h.a)).toBe("Close kin cannot wed.");
   });
   it("needs a spare bed", () => {
     const [a, b] = pair();
     const m = marry({ ...newEstate([a.id, b.id]), gold: 500, rooms: { "guest-room": 0 } }, a, b);
     if (typeof m === "string") throw new Error(m);
     expect(raiseHeir(m.estate, m.a, m.b, 2)).toMatch(/No spare beds/);
+  });
+  it("allows close-kin unions but weakens heirs, compounding over generations", () => {
+    const [a, b] = pair();
+    const e = { ...newEstate([a.id, b.id]), gold: 5000, rooms: { "guest-room": 5 } };
+    const m = marry(e, a, b); if (typeof m === "string") throw new Error(m);
+    const h1 = raiseHeir(m.estate, m.a, m.b, 2, () => 0.4); if (typeof h1 === "string") throw new Error(h1);
+    const h2 = raiseHeir(h1.estate, h1.a, h1.b, 3, () => 0.4); if (typeof h2 === "string") throw new Error(h2);
+    const sibs = linkHeirSiblings({ [h1.child.id]: h1.child }, h2.child);
+    const s1 = sibs[h1.child.id]!, s2 = sibs[h2.child.id]!;
+    expect(closeKinWarning(s1, s2)).not.toBeNull();
+    const w = marry(h2.estate, s1, s2); if (typeof w === "string") throw new Error(w);
+    const g = raiseHeir(w.estate, w.a, w.b, 4, () => 0.4); if (typeof g === "string") throw new Error(g);
+    expect(kinBloodDepth(g.child)).toBe(1);
+    expect(g.child.abilities.might).toBe(9);
+    expect(g.child.species).toBe(s1.species);
+    expect(g.child.maxLifespan).toBeLessThan(s1.maxLifespan);
   });
 });
