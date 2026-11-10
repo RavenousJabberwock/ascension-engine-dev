@@ -23,7 +23,7 @@ export const householdEvents = () => registries.all<HouseholdEvent>("events").fi
 
 export function festivalToday(day: number): HouseholdEvent | undefined {
   const seasonDay = (Math.max(1, day) - 1) % SEASON_LENGTH + 1;
-  return householdEvents().find((e) => e.calendar?.season === seasonFor(day)?.id && e.calendar.day === seasonDay);
+  return householdEvents().find((e) => e.calendar && e.calendar.season === seasonFor(day)?.id && e.calendar.day === seasonDay);
 }
 
 export function nextFestival(day: number): { event: HouseholdEvent; day: number } | undefined {
@@ -31,6 +31,7 @@ export function nextFestival(day: number): { event: HouseholdEvent; day: number 
     const event = festivalToday(day + offset);
     if (event) return { event, day: day + offset };
   }
+  return undefined;
 }
 
 /** One visitor per dawn; unresolved visitors depart when the day ends. */
@@ -73,7 +74,7 @@ export function resolveDailyEvent(estate: EstateState, party: Character[], choic
   }
   const clamp = (n: number) => Math.max(0, Math.min(100, n));
   return {
-    estate: { ...estate, pendingEvent: null, festivalClaims: event.calendar ? { ...estate.festivalClaims, [event.id]: estate.day } : estate.festivalClaims, inventory, gold: estate.gold + (choice.gold ?? 0), log: [{ day: estate.day, text: `${event.name}: ${choice.outcome}` }, ...estate.log].slice(0, 60) },
+    estate: { ...estate, pendingEvent: null, ...(event.calendar ? { festivalClaims: { ...estate.festivalClaims, [event.id]: estate.day } } : {}), inventory, gold: estate.gold + (choice.gold ?? 0), log: [{ day: estate.day, text: `${event.name}: ${choice.outcome}` }, ...estate.log].slice(0, 60) },
     party: party.map((c) => ({ ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + (choice.stress ?? 0)), morale: clamp(c.psyche.morale + (choice.morale ?? 0)) } })),
     message: choice.outcome,
   };
