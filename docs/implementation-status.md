@@ -68,4 +68,4 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 ## Verification for this update
 
 - 132 tests passed across 27 test files, including festival scheduling, affordability, one-time rewards and JSON save restoration.
-- Festival playtest and display checks are recorded after the current verification run finishes.
+- Browser-verified two-character creation, normal sleep progression to the day-45 Seedfair, purchase costs and goods, one-time claiming, and reload persistence; checked desktop and phone layouts with no horizontal overflow or runtime errors.
