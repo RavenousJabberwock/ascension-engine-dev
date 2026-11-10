@@ -1,3 +1,4 @@
+import { resolveRaid } from "../../core/defense";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gameStore, type AscensionState } from "../../state/store";
 import { registries } from "../../registries/registry";
@@ -607,6 +608,11 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <button type="button" className={btn} onClick={debug.maxLab}>Max laboratory</button>
               <button type="button" className={btn} onClick={debug.supplies}>Give supplies</button>
             </div>
+            <label className="flex items-center gap-2 pt-1 text-sm text-foreground">
+              <input type="checkbox" checked={Boolean(estate.defense?.perfect)} onChange={(ev) => { setEstate({ ...estate, defense: { ...estate.defense, perfect: ev.target.checked } }); flash(ev.target.checked ? "Perfect manor defence on." : "Perfect manor defence off."); }} />
+              Perfect manor defence
+            </label>
+            <button type="button" className={btn} onClick={() => { const r = resolveRaid(estate, party); gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } }); flash(r.estate.log[0]?.text ?? "Raid resolved."); }}>Trigger raid now</button>
             <p className="pt-2 text-xs uppercase tracking-widest text-muted-foreground">Morning events</p>
             <label className="block text-xs text-muted-foreground" htmlFor="debug-region">Regional condition</label>
             <select id="debug-region" className="w-full rounded border border-border bg-background p-2 text-foreground" value={estate.regional?.conditionId ?? ""} onChange={(e) => setEstate(setRegionalCondition(estate, e.target.value))}>

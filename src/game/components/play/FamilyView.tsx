@@ -2,7 +2,7 @@ import { useState } from "react";
 import { gameStore, type AscensionState } from "../../state/store";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
-import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, marry, raiseHeir, linkHeirSiblings } from "../../core/family";
+import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, closeKinWarning, kinBloodDepth, marry, raiseHeir, linkHeirSiblings } from "../../core/family";
 import { Portrait } from "../creation/Portrait";
 import { Button } from "@/components/ui/button";
 import { emptyKinship } from "../../core/lineage";
@@ -50,6 +50,7 @@ export function FamilyView({ state, estate, party, active, flash }: {
             {row("Spouses", k.spouseIds)}
             {row("Siblings", k.siblingIds)}
             {row("Children", k.childIds)}
+            {kinBloodDepth(active) > 0 && <p className="text-sm text-muted-foreground">Pure line — close-kin blood depth {kinBloodDepth(active)}</p>}
           </div>
         </div>
       </div>
@@ -62,6 +63,7 @@ export function FamilyView({ state, estate, party, active, flash }: {
             </select>
             <Button variant="secondary" onClick={wed} disabled={Boolean(marriageMissing(estate, active, partner))} title={marriageMissing(estate, active, partner) ?? ""}>Wed ({MARRIAGE_COST}g)</Button>
             <Button variant="secondary" onClick={heir} disabled={Boolean(heirMissing(estate, active, partner, party.length))} title={heirMissing(estate, active, partner, party.length) ?? ""}>Raise an heir ({HEIR_COST}g)</Button>
+            {closeKinWarning(active, partner) && <p className="w-full text-xs text-destructive">{closeKinWarning(active, partner)}</p>}
             <span className="text-xs text-muted-foreground">{marriageMissing(estate, active, partner) ?? ""} {k.spouseIds.includes(partner.id) ? heirMissing(estate, active, partner, party.length) ?? "" : ""}</span>
           </div>
         ) : <p className="mt-3 text-sm text-muted-foreground">No one else in the household yet.</p>}
