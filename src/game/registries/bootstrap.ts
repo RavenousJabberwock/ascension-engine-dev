@@ -29,6 +29,7 @@ import biomes from "./data/biomes.json";
 import socialActivities from "./data/social-activities.json";
 import quests from "./data/quests.json";
 import titles from "./data/titles.json";
+import rivals from "./data/rivals.json";
 import seasons from "./data/seasons.json";
 import stocks from "./data/stocks.json";
 import weather from "./data/weather.json";
@@ -43,6 +44,7 @@ export function bootstrapRegistries(): void {
   registries.load("stocks", stocks as RegistryEntry[]);
   registries.load("quests", quests as RegistryEntry[]);
   registries.load("titles", titles as RegistryEntry[]);
+  registries.load("rivals", rivals as RegistryEntry[]);
   registries.load("seasons", seasons as RegistryEntry[]);
   registries.load("socialActivities", socialActivities as RegistryEntry[]);
   registries.load("biomes", biomes as RegistryEntry[]);

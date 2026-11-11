@@ -255,7 +255,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}
-        {view === "renown" && <RenownView estate={estate} />}
+        {view === "renown" && <RenownView estate={estate} update={setEstate} />}
         {view === "organizations" && <Organizations estate={estate} openQuests={() => setView("quests")} />}
         {view === "market" && <MarketExports estate={estate} />}
         {view === "frontier" && <Frontier estate={estate} party={party} update={setEstate} start={venture} hire={(npc) => {
