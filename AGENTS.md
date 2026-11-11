@@ -27,14 +27,9 @@
 - Character portraits are either procedurally drawn from appearance data or stored as a downscaled image inside the character record, so saves stay self-contained JSON with no external files.
 - Early-game estate loop (gold, day, energy, manor rooms, jobs, market, training) lives in `src/game/core/estate.ts` as pure functions over `EstateState`; jobs and rooms are JSON registries — keeps balance tweakable without touching UI.
 - Expeditions and captives live in `src/game/core/expedition.ts` as pure functions; locations and enemies are JSON registries — combat balance stays data-driven.
-- Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
-- Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
 - The authored region uses the mapSites JSON registry; pure helpers in core/region.ts add compatible world defaults and record expedition visits in the existing save payload, keeping old saves playable.
 - Town landmarks use the townSites JSON registry and open existing town services or expeditions; map selection is presentation-only so no save migration or duplicate economy is needed.
 - Equipment lives in src/game/core/equipment.ts; gear stats sit in each item's `equip` block in items.json and Character.equipment is optional — new gear needs no code and old saves load. Items may carry a `grade` (crude/standard/fine/masterwork/legendary) for display and price signaling; absent means standard.
-- Magic lives in src/game/core/magic.ts; spells are a JSON registry, tomes teach them via an item's `teaches` field (spell ids live in Character.skills), attack spells add expedition damage, utility spells (cure/calm/buff) cast from the Arcanum tab.
-- Enchanting lives in src/game/core/enchanting.ts; enchants are a JSON registry recorded on the optional `EstateState.enchants` map (item id -> enchant ids), and gearBonus takes the estate to include them — old saves load with no enchants.
-- Follower creation lives in src/game/core/followers.ts; follower types are a JSON registry (golems, familiars, undead, constructs, plants, living spells) producing ordinary Characters with loyalty/obedience 100, gated by lab level, gold, reagents and spare beds.
 - Household duties use the assignments JSON registry and pure core/assignments.ts helpers; endDay resolves optional estate assignment orders before nightly recovery so rewards persist in existing saves and cannot use tomorrow's energy.
 - Daily household choices live in the events JSON registry and core/dailyEvents.ts; optional estate fields persist pending visitors, while endDay draws after recovery so choices never duplicate on reload.
 - Regional conditions use the worldEvents JSON registry and core/livingWorld.ts, advancing only at estate dawn; prices and news live in optional estate save fields so reloads never reroll markets and older saves retain base prices.
@@ -42,4 +37,3 @@
 - Household social activities use the socialActivities JSON registry and pure core/social.ts; optional estate bonds store unordered character pairs and last activity day, and mentorship uses ordinary class progress so saves preserve daily limits and learning.
 - Household renown and noble titles are derived in core/renown.ts from existing journey, quest, room and pet progress, with title thresholds in the titles JSON registry; no save fields so old saves gain titles instantly.
 - Seasons are derived from estate day via core/seasons.ts and the seasons JSON registry, stacking with regional price multipliers; no save fields so old saves gain seasons instantly.
-- Raids: core/defense.ts, rolled in endDay; optional estate.defense keeps old saves loading.
