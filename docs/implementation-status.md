@@ -35,7 +35,7 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 
 ## Partial — playable foundations, more depth needed
 
-- [ ] **Dynasties/genetics:** heirs and family links exist, but no complete genetic model, mutations, ageing, childhood or ruler-death succession. Heirs currently join grown; the family system restricts close-kin marriage.
+- [ ] **Dynasties/genetics:** heirs and family links exist, but no complete genetic model, mutations, ageing, childhood or ruler-death succession. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
 - [ ] **Political power:** favor, guild positions and noble ranks exist; territorial governance, laws, political marriages, rival houses and political succession do not.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
@@ -51,7 +51,8 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 
 - [ ] Succession-law evaluation and transfer of territory, titles and vaults on ruler death.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
-- [ ] Manor defense/raids and rival-house competition.
+- [x] Manor defense: dawn raids with Debug perfect-defence toggle.
+- [ ] Rival-house competition.
 - [ ] Full diplomacy, hostile faction standing and faction-driven access to locations.
 - [ ] Separate town shop inventories and regional price spreads with genuine arbitrage.
 - [ ] Bonds, commodities, derivatives, short selling or lending: only the six company stocks currently trade.
