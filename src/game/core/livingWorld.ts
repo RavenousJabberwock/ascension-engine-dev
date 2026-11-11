@@ -1,5 +1,6 @@
 /** Spec §6: daily, save-contained regional conditions; no real-time drift. */
 import { titleDiscount } from "./renown";
+import { rivalPriceMultiplier } from "./rivals";
 import { seasonMultiplier } from "./seasons";
 import { weatherMultiplier } from "./weather";
 import { registries, type RegistryEntry } from "../registries/registry";
@@ -50,5 +51,5 @@ export function priceMultiplier(e: EstateState | undefined, itemId: string): num
 
 export function buyPrice(e: EstateState | undefined, itemId: string): number {
   const base = Number(registries.get("items", itemId)?.["buyPrice"] ?? 0) * priceMultiplier(e, itemId);
-  return Math.max(1, Math.round(base * (1 - titleDiscount(e))));
+  return Math.max(1, Math.round(base * (1 - titleDiscount(e)) * rivalPriceMultiplier(e)));
 }

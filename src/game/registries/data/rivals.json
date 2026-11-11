@@ -1,0 +1,5 @@
+[
+  { "id": "house-varrow", "name": "House Varrow", "motto": "Iron before gold.", "base": 30, "growth": 1.2, "description": "Old border lords who hoard soldiers and grudges." },
+  { "id": "house-lisle", "name": "House Lisle", "motto": "Every door has a price.", "base": 20, "growth": 1.6, "description": "Merchant upstarts buying their way into court." },
+  { "id": "house-morrow", "name": "House Morrow", "motto": "The night remembers.", "base": 10, "growth": 2.1, "description": "A quiet house rumoured to deal with necromancers." }
+]

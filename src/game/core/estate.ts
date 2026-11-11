@@ -49,6 +49,7 @@ export interface EstateState {
   weather?: WeatherState;
   /** Manor defence record and the perfect-defence test toggle; optional. */
   defense?: DefenseState;
+  rivals?: import("./rivals").RivalsState;
   log: { day: number; text: string; fade?: boolean }[];
 }
 

@@ -11,6 +11,7 @@ export type RegistryKind =
   | "stocks"
   | "quests"
   | "titles"
+  | "rivals"
   | "seasons"
   | "socialActivities"
   | "biomes"
@@ -71,6 +72,7 @@ class RegistryManager {
     stocks: {},
     quests: {},
     titles: {},
+    rivals: {},
     seasons: {},
     socialActivities: {},
     biomes: {},

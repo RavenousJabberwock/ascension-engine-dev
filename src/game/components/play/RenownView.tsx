@@ -1,8 +1,10 @@
 import { Crown } from "lucide-react";
 import type { EstateState } from "../../core/estate";
+import { Button } from "@/components/ui/button";
+import { allRivals, rivalRenown, schemeAgainst, SCHEME_COST } from "../../core/rivals";
 import { allTitles, currentTitle, nextTitle, renown, renownSources } from "../../core/renown";
 
-export function RenownView({ estate }: { estate: EstateState }) {
+export function RenownView({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
   const r = renown(estate);
   const cur = currentTitle(estate);
   const next = nextTitle(estate);
@@ -17,6 +19,15 @@ export function RenownView({ estate }: { estate: EstateState }) {
           <div className="mt-3 h-2 rounded bg-muted"><div className="h-2 rounded bg-primary" style={{ width: `${pct}%` }} /></div>
           <p className="mt-1 text-xs text-muted-foreground">{next.renown - r} renown until {next.name}</p>
         </>}
+      </section>
+      <section className="rounded-lg border border-border bg-card p-4">
+        <h3 className="font-semibold">Rival houses</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Each house with more renown than yours raises your market prices by 2%. Spreading rumours costs {SCHEME_COST} gold, once per house per day.</p>
+        <ul className="mt-2 space-y-3 text-sm">{allRivals().map((h) => { const rr = rivalRenown(estate, h); const done = estate.rivals?.[h.id]?.lastSchemeDay === estate.day; return (
+          <li key={h.id} className="flex flex-wrap items-center justify-between gap-2">
+            <div><p className="font-medium">{h.name} <span className={rr > r ? "text-destructive" : "text-muted-foreground"}>· {rr} renown{rr > r ? " · ahead of you" : ""}</span></p><p className="text-xs italic text-muted-foreground">"{h.motto}" {h.description}</p></div>
+            <Button size="sm" variant="secondary" disabled={done || estate.gold < SCHEME_COST} onClick={() => update(schemeAgainst(estate, h.id))}>{done ? "Done today" : `Spread rumours · ${SCHEME_COST}g`}</Button>
+          </li>); })}</ul>
       </section>
       <section className="rounded-lg border border-border bg-card p-4">
         <h3 className="font-semibold">Sources of renown</h3>
