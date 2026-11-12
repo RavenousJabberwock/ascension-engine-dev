@@ -9,6 +9,7 @@ import { prisonCapacity } from "./expedition";
 import { addPet, petStats, petTemplate, petXp } from "./pets";
 import { knownSpells, spellEffect } from "./magic";
 import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
+import { raidOutcome } from "./defense";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -20,6 +21,8 @@ export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: numb
 export interface AdventureState {
   siteId: string; x: number; y: number; seen: string[]; cleared: string[]; units: BattleUnit[];
   battle?: TurnBattle | undefined; messages: string[]; completed: boolean;
+  /** Set when this session is a turn-based manor defence rather than a journey. */
+  raid?: { who: string } | undefined;
 }
 export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string | undefined; spellId?: string | undefined; itemId?: string | undefined };
 export const coord = (x: number, y: number) => `${x},${y}`;
@@ -32,15 +35,9 @@ export function visibleTiles(s: AdventureState): string[] {
 }
 function reveal(s: AdventureState): AdventureState { return { ...s, seen: [...new Set([...s.seen, ...visibleTiles(s)])] }; }
 function say(s: AdventureState, text: string): AdventureState { return { ...s, messages: [text, ...s.messages].slice(0, 12) }; }
-export function startAdventure(e: EstateState, party: Character[], siteId: string): EstateState | string {
-  if (e.adventure) return "Return from your current journey first.";
-  const site = registries.get("adventures", siteId);
-  if (!site) return "That destination is not mapped.";
-  const cost = Number(site["energy"]), fit = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost).slice(0, 4);
-  if (!fit.length) return "Nobody is rested and healthy enough to travel.";
-  const energy = { ...e.energy };
+/** Battle units for household members plus the active battle pet. */
+export function partyUnits(e: EstateState, fit: Character[]): BattleUnit[] {
   const units: BattleUnit[] = fit.map((c) => {
-    energy[c.id] = (energy[c.id] ?? 0) - cost;
     const g = gearBonus(c, e);
     const score = (key: keyof Character["abilities"]) => c.abilities[key] + c.statusEffects.reduce((n, s) => n + (s.modifiers[key] ?? 0), 0);
     const hp = Math.max(10, 12 + score("vitality") + g.hp), mp = 10 + score("intellect");
@@ -54,6 +51,38 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
     units.push({ id: pet.id, name: pet.name, petId: pet.id, side: "party", hp: stats.hp, maxHp: stats.hp, mp: 20, maxMp: 20, attack: stats.attack,
       defense: stats.defense, speed: 11 + pet.level, guard: false, buff: 0, element: String(t?.["element"] ?? "neutral"), morale: 100, spells: [] });
   }
+  return units;
+}
+
+/** Starts a turn-based defence of the manor against the raiders at the gates. */
+export function startRaidBattle(e: EstateState, party: Character[]): EstateState | string {
+  const pending = e.defense?.pending;
+  if (!pending) return "No raiders at the gates.";
+  if (e.adventure) return "Return from your current journey first.";
+  const fit = party.filter((c) => canPerformStrenuous(c)).slice(0, 4);
+  if (!fit.length) return "Nobody is fit to fight.";
+  const scale = 1 + e.day / 200;
+  const enemies = pending.foes.flatMap((id, i): BattleUnit[] => {
+    const t = registries.get("enemies", id); if (!t) return [];
+    const hp = Math.round(Number(t["hp"]) * scale);
+    return [{ id: `enemy-${i}`, enemyId: id, name: t.name, side: "enemy", hp, maxHp: hp, mp: 0, maxMp: 0, attack: Math.round(Number(t["power"]) * Math.min(2, scale)),
+      defense: 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [] }];
+  });
+  const units = [...partyUnits(e, fit), ...enemies];
+  const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
+  const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: "manor", log: [`The ${pending.who} storms the gates!`] };
+  finishCheck(battle); enemyTurns(battle, Math.random);
+  return { ...e, adventure: { siteId: "manor", x: 0, y: 0, seen: [], cleared: [], units: units.filter((u) => u.side === "party"), battle, messages: [], completed: false, raid: { who: pending.who } } };
+}
+export function startAdventure(e: EstateState, party: Character[], siteId: string): EstateState | string {
+  if (e.adventure) return "Return from your current journey first.";
+  const site = registries.get("adventures", siteId);
+  if (!site) return "That destination is not mapped.";
+  const cost = Number(site["energy"]), fit = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost).slice(0, 4);
+  if (!fit.length) return "Nobody is rested and healthy enough to travel.";
+  const energy = { ...e.energy };
+  for (const c of fit) energy[c.id] = (energy[c.id] ?? 0) - cost;
+  const units = partyUnits(e, fit);
   const grid = site["grid"] as string[], y = grid.findIndex((r) => r.includes("S")), x = grid[y]?.indexOf("S") ?? -1;
   if (x < 0 || y < 0) return "This map has no entrance.";
   const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [`Arrived at ${site.name}.`], completed: false });
@@ -207,6 +236,7 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
   if (!s || !b || b.result === "active") return "Finish the battle first.";
   let inventory = { ...e.inventory };
   const down = b.units.filter((u) => u.side === "party" && u.hp === 0);
+  const raid = s.raid;
   let nextParty = party.map((c) => {
     if (!b.units.some((u) => u.characterId === c.id)) return c;
     let next = c;
@@ -218,6 +248,11 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     }
     return b.result === "victory" ? gainClassXp(next, 20) : next;
   });
+  if (raid) {
+    const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) && b.result === "victory" ? petXp(p, 20) : p);
+    const r = raidOutcome({ ...e, inventory, pets, adventure: undefined }, nextParty, b.result === "victory", raid.who, random, " in open battle");
+    return r;
+  }
   if (b.result !== "victory") {
     return { estate: { ...e, inventory, adventure: undefined, log: [{ day: e.day, text: `${b.result === "fled" ? "Retreated" : "Driven back"} from ${registries.get("adventures", s.siteId)?.name}.` }, ...e.log].slice(0, 60) }, party: nextParty };
   }
