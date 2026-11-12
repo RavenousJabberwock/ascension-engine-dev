@@ -14,6 +14,8 @@ export const SCHEME_COST = 40;
 export const SCHEME_SETBACK = 20;
 /** Market price increase per rival house that outranks you. */
 export const RIVAL_PRICE_PRESSURE = 0.02;
+/** Rivals ignore a new house for its first month. */
+export const RIVAL_GRACE_DAYS = 30;
 
 export const allRivals = (): RivalHouse[] => registries.all("rivals") as unknown as RivalHouse[];
 
@@ -27,7 +29,7 @@ export function rivalsAhead(e: EstateState): RivalHouse[] {
 }
 
 export function rivalPriceMultiplier(e: EstateState | undefined): number {
-  return e ? 1 + RIVAL_PRICE_PRESSURE * rivalsAhead(e).length : 1;
+  return e && e.day > RIVAL_GRACE_DAYS ? 1 + RIVAL_PRICE_PRESSURE * rivalsAhead(e).length : 1;
 }
 
 /** Spread rumours against a rival: costs gold, once per rival per day. */
