@@ -52,7 +52,7 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 - [ ] Succession-law evaluation and transfer of territory, titles and vaults on ruler death.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
-- [ ] Rival-house competition.
+- [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy, hostile faction standing and faction-driven access to locations.
 - [ ] Separate town shop inventories and regional price spreads with genuine arbitrage.
 - [ ] Bonds, commodities, derivatives, short selling or lending: only the six company stocks currently trade.
