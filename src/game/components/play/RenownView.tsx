@@ -22,7 +22,7 @@ export function RenownView({ estate, update }: { estate: EstateState; update: (n
       </section>
       <section className="rounded-lg border border-border bg-card p-4">
         <h3 className="font-semibold">Rival houses</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Each house with more renown than yours raises your market prices by 2%. Spreading rumours costs {SCHEME_COST} gold, once per house per day.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Each house with more renown than yours raises your market prices by 2% (after day 30). Spreading rumours costs {SCHEME_COST} gold, once per house per day.</p>
         <ul className="mt-2 space-y-3 text-sm">{allRivals().map((h) => { const rr = rivalRenown(estate, h); const done = estate.rivals?.[h.id]?.lastSchemeDay === estate.day; return (
           <li key={h.id} className="flex flex-wrap items-center justify-between gap-2">
             <div><p className="font-medium">{h.name} <span className={rr > r ? "text-destructive" : "text-muted-foreground"}>· {rr} renown{rr > r ? " · ahead of you" : ""}</span></p><p className="text-xs italic text-muted-foreground">"{h.motto}" {h.description}</p></div>
