@@ -1,4 +1,5 @@
 import { resolveRaid } from "../../core/defense";
+import { startRaidBattle } from "../../core/adventure";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gameStore, type AscensionState } from "../../state/store";
 import { registries } from "../../registries/registry";
@@ -107,7 +108,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const session = estate.adventure;
     const r = resolveBattle(estate, party);
     if (typeof r === "string") return flash(r);
-    const record = session && (r.estate.adventure?.completed || !r.estate.adventure);
+    const record = session && !session.raid && (r.estate.adventure?.completed || !r.estate.adventure);
+    if (session?.raid) { flash(r.estate.log[0]?.text ?? "The raid is over."); setView("manor"); }
     gameStore.setState({ estate: r.estate, world: record && session ? recordOuting(state.world, session.siteId, estate.day, Boolean(r.estate.adventure?.completed)) : state.world, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
   };
   const returnHome = () => {
@@ -249,8 +251,16 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </nav>
 
+        {!estate.adventure && estate.defense?.pending && <section className="mt-4 rounded-md border border-destructive bg-card p-4" aria-live="polite">
+          <h2 className="text-lg text-primary">Raiders at the gates!</h2>
+          <p className="mt-1 text-sm text-muted-foreground">A {estate.defense.pending.who} ({estate.defense.pending.foes.length} foes) threatens the manor. Fight them turn by turn, or let the household hold the walls on its own. If you sleep, the household meets them alone.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button onClick={() => { const next = startRaidBattle(estate, party); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }}>Defend in battle</Button>
+            <Button variant="secondary" onClick={() => { const r = resolveRaid(estate, party); gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } }); flash(r.estate.log[0]?.text ?? "Raid resolved."); }}>Let the household hold</Button>
+          </div>
+        </section>}
         {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
-        {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
+        {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
