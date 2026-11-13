@@ -11,7 +11,6 @@ import { knownSpells, spellEffect } from "./magic";
 import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
-import { jobChance } from "./estate";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
