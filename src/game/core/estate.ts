@@ -18,6 +18,8 @@ import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
 
 export interface EstateState {
+  /** Unique artifacts already discovered; each drops at most once per save. */
+  artifactsFound?: string[];
   exchange?: ExchangeState;
   frontier?: FrontierState;
   quests?: Record<string, { acceptedDay: number; claimedDay?: number }>;

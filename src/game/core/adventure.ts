@@ -10,6 +10,8 @@ import { addPet, petStats, petTemplate, petXp } from "./pets";
 import { knownSpells, spellEffect } from "./magic";
 import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
+import { rollArtifact } from "./artifacts";
+import { jobChance } from "./estate";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -23,6 +25,8 @@ export interface AdventureState {
   battle?: TurnBattle | undefined; messages: string[]; completed: boolean;
   /** Set when this session is a turn-based manor defence rather than a journey. */
   raid?: { who: string } | undefined;
+  /** Set when this session is a turn-based town job. */
+  job?: { id: string; characterId: string } | undefined;
 }
 export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string | undefined; spellId?: string | undefined; itemId?: string | undefined };
 export const coord = (x: number, y: number) => `${x},${y}`;
@@ -61,18 +65,35 @@ export function startRaidBattle(e: EstateState, party: Character[]): EstateState
   if (e.adventure) return "Return from your current journey first.";
   const fit = party.filter((c) => canPerformStrenuous(c)).slice(0, 4);
   if (!fit.length) return "Nobody is fit to fight.";
-  const scale = 1 + e.day / 200;
-  const enemies = pending.foes.flatMap((id, i): BattleUnit[] => {
-    const t = registries.get("enemies", id); if (!t) return [];
-    const hp = Math.round(Number(t["hp"]) * scale);
-    return [{ id: `enemy-${i}`, enemyId: id, name: t.name, side: "enemy", hp, maxHp: hp, mp: 0, maxMp: 0, attack: Math.round(Number(t["power"]) * Math.min(2, scale)),
-      defense: 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [] }];
-  });
+  const enemies = foeUnits(pending.foes, 1 + e.day / 200);
   const units = [...partyUnits(e, fit), ...enemies];
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
   const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: "manor", log: [`The ${pending.who} storms the gates!`] };
   finishCheck(battle); enemyTurns(battle, Math.random);
   return { ...e, adventure: { siteId: "manor", x: 0, y: 0, seen: [], cleared: [], units: units.filter((u) => u.side === "party"), battle, messages: [], completed: false, raid: { who: pending.who } } };
+}
+function foeUnits(ids: string[], scale: number): BattleUnit[] {
+  return ids.flatMap((id, i): BattleUnit[] => {
+    const t = registries.get("enemies", id); if (!t) return [];
+    const hp = Math.round(Number(t["hp"]) * scale);
+    return [{ id: `enemy-${i}`, enemyId: id, name: t.name, side: "enemy", hp, maxHp: hp, mp: 0, maxMp: 0, attack: Math.round(Number(t["power"]) * Math.min(2, scale)),
+      defense: 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [] }];
+  });
+}
+/** Starts a town job as a turn-based fight: the worker (plus active pet) against the job's foes. */
+export function startJobBattle(e: EstateState, c: Character, jobId: string): EstateState | string {
+  const job = registries.get("jobs", jobId), fight = job?.["battle"] as { foes: string[]; intro: string } | undefined;
+  if (!job || !fight) return "That job has no fight.";
+  if (e.adventure) return "Return from your current journey first.";
+  if (!canPerformStrenuous(c)) return `${c.name} is not fit to fight.`;
+  const cost = Number(job["energy"]);
+  if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
+  const units = [...partyUnits(e, [c]), ...foeUnits(fight.foes, 1 + e.day / 300)];
+  const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
+  const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: "town", log: [fight.intro] };
+  finishCheck(battle); enemyTurns(battle, Math.random);
+  return { ...e, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - cost },
+    adventure: { siteId: "town", x: 0, y: 0, seen: [], cleared: [], units: units.filter((u) => u.side === "party"), battle, messages: [], completed: false, job: { id: jobId, characterId: c.id } } };
 }
 export function startAdventure(e: EstateState, party: Character[], siteId: string): EstateState | string {
   if (e.adventure) return "Return from your current journey first.";
@@ -248,6 +269,18 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     }
     return b.result === "victory" ? gainClassXp(next, 20) : next;
   });
+  if (s.job) {
+    const job = registries.get("jobs", s.job.id), won = b.result === "victory";
+    const min = Number(job?.["payMin"] ?? 0), max = Number(job?.["payMax"] ?? 0);
+    const pay = won ? max + Math.floor(random() * 6) : Math.floor(min / 3);
+    if (won && job?.["loot"]) inventory[String(job["loot"])] = (inventory[String(job["loot"])] ?? 0) + 1;
+    const pets = e.pets?.map((p) => won && b.units.some((u) => u.petId === p.id) ? petXp(p, 15) : p);
+    const worker = party.find((c) => c.id === s.job!.characterId);
+    let estate: EstateState = { ...e, gold: e.gold + pay, inventory, pets, adventure: undefined,
+      log: [{ day: e.day, text: won ? `${worker?.name} fought through "${job?.name}" and earned ${pay} gold.` : `${worker?.name} was beaten during "${job?.name}" and got only ${pay} gold.` }, ...e.log].slice(0, 60) };
+    if (won) estate = rollArtifact(estate, { jobId: s.job.id }, random).estate;
+    return { estate, party: nextParty };
+  }
   if (raid) {
     const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) && b.result === "victory" ? petXp(p, 20) : p);
     const r = raidOutcome({ ...e, inventory, pets, adventure: undefined }, nextParty, b.result === "victory", raid.who, random, " in open battle");
@@ -261,10 +294,13 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
   const units = b.units.filter((u) => u.side === "party").map((u) => ({ ...u, guard: false, buff: 0, spellDefense: 0, spellSpeed: 0 }));
   const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) ? petXp(p, 20) : p);
   const adventure = say({ ...s, units, battle: undefined, cleared: [...new Set([...s.cleared, b.tile])], completed: s.completed || boss }, `Victory! Recovered ${gold} gold and gained 20 XP${boss ? "; destination cleared." : "."}`);
-  return { estate: { ...e, gold: e.gold + gold, inventory, pets, adventure, journeyProgress: {
+  const won: EstateState = { ...e, gold: e.gold + gold, inventory, pets, adventure, journeyProgress: {
     visited: [...new Set([...(e.journeyProgress?.visited ?? []), s.siteId])],
     cleared: [...new Set([...(e.journeyProgress?.cleared ?? []), ...(boss ? [s.siteId] : [])])],
-  } }, party: nextParty };
+  } };
+  const art = rollArtifact(won, { boss }, random);
+  const estate = art.found && art.estate.adventure ? { ...art.estate, adventure: say(art.estate.adventure, `Among the spoils: ${registries.get("items", art.found)?.name}, a unique artifact!`) } : art.estate;
+  return { estate, party: nextParty };
 }
 export function tameWildPet(e: EstateState): EstateState | string {
   const s = e.adventure;
