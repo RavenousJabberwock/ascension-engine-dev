@@ -5,7 +5,7 @@
     "kind": "consumable",
     "buyPrice": 2500,
     "craftCost": 40,
-    "description": "Teleports the user to their personal recall anchor, inflicting 1–3 days of Severe Strain.",
+    "description": "Teleports the user to their personal recall anchor, inflicting 1\u20133 days of Severe Strain.",
     "sold": true
   },
   {
@@ -16,7 +16,9 @@
     "craftCost": 5,
     "description": "A standard alchemist's brew. Restores a measure of vitality.",
     "sold": true,
-    "battle": { "hp": 15 },
+    "battle": {
+      "hp": 15
+    },
     "use": {
       "cures": "wounded",
       "stress": -5
@@ -29,7 +31,9 @@
     "buyPrice": 35,
     "sold": true,
     "description": "A blue glowcap distillate that restores 20 MP during a journey.",
-    "battle": { "mp": 20 }
+    "battle": {
+      "mp": 20
+    }
   },
   {
     "id": "phoenix-salve",
@@ -38,7 +42,9 @@
     "buyPrice": 80,
     "sold": true,
     "description": "Restores a knocked-out traveller or battle pet with 12 HP.",
-    "battle": { "revive": 12 }
+    "battle": {
+      "revive": 12
+    }
   },
   {
     "id": "biomantic-catalyst",
@@ -257,7 +263,10 @@
     "buyPrice": 18,
     "description": "Crude, but it cuts.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 1 }
+    "equip": {
+      "slot": "hand",
+      "attack": 1
+    }
   },
   {
     "id": "padded-cloth",
@@ -267,7 +276,10 @@
     "buyPrice": 25,
     "description": "Better than nothing. Barely.",
     "sold": true,
-    "equip": { "slot": "armor", "defense": 1 }
+    "equip": {
+      "slot": "armor",
+      "defense": 1
+    }
   },
   {
     "id": "tower-shield",
@@ -277,7 +289,10 @@
     "buyPrice": 160,
     "description": "A wall you can carry.",
     "sold": true,
-    "equip": { "slot": "offHand", "defense": 3 }
+    "equip": {
+      "slot": "offHand",
+      "defense": 3
+    }
   },
   {
     "id": "amulet-of-vigor",
@@ -287,7 +302,10 @@
     "buyPrice": 140,
     "description": "Its wearer tires more slowly.",
     "sold": true,
-    "equip": { "slot": "accessory", "hp": 4 }
+    "equip": {
+      "slot": "accessory",
+      "hp": 4
+    }
   },
   {
     "id": "fine-rapier",
@@ -297,7 +315,10 @@
     "buyPrice": 320,
     "description": "A duellist's blade, light and deadly.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 4 }
+    "equip": {
+      "slot": "hand",
+      "attack": 4
+    }
   },
   {
     "id": "fine-buckler",
@@ -307,7 +328,11 @@
     "buyPrice": 220,
     "description": "Small, quick, and beautifully balanced.",
     "sold": true,
-    "equip": { "slot": "offHand", "defense": 2, "attack": 1 }
+    "equip": {
+      "slot": "offHand",
+      "defense": 2,
+      "attack": 1
+    }
   },
   {
     "id": "fine-chainmail",
@@ -317,7 +342,11 @@
     "buyPrice": 520,
     "description": "Riveted rings of the finest steel.",
     "sold": true,
-    "equip": { "slot": "armor", "defense": 4, "hp": 6 }
+    "equip": {
+      "slot": "armor",
+      "defense": 4,
+      "hp": 6
+    }
   },
   {
     "id": "boots-of-speed",
@@ -327,7 +356,11 @@
     "buyPrice": 400,
     "description": "The wearer's steps blur.",
     "sold": true,
-    "equip": { "slot": "accessory", "attack": 1, "defense": 2 }
+    "equip": {
+      "slot": "accessory",
+      "attack": 1,
+      "defense": 2
+    }
   },
   {
     "id": "vampiric-dagger",
@@ -337,7 +370,11 @@
     "buyPrice": 480,
     "description": "It drinks what it cuts.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 2, "hp": 2 }
+    "equip": {
+      "slot": "hand",
+      "attack": 2,
+      "hp": 2
+    }
   },
   {
     "id": "ring-of-regeneration",
@@ -347,7 +384,10 @@
     "buyPrice": 700,
     "description": "Wounds close beneath its band.",
     "sold": true,
-    "equip": { "slot": "accessory", "hp": 8 }
+    "equip": {
+      "slot": "accessory",
+      "hp": 8
+    }
   },
   {
     "id": "masterwork-warhammer",
@@ -357,7 +397,11 @@
     "buyPrice": 650,
     "description": "A smith's lifetime masterpiece.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 5, "defense": 1 }
+    "equip": {
+      "slot": "hand",
+      "attack": 5,
+      "defense": 1
+    }
   },
   {
     "id": "frostbrand-axe",
@@ -367,7 +411,10 @@
     "buyPrice": 900,
     "description": "Rimed with never-melting ice.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 5 }
+    "equip": {
+      "slot": "hand",
+      "attack": 5
+    }
   },
   {
     "id": "masterwork-plate",
@@ -377,7 +424,11 @@
     "buyPrice": 1200,
     "description": "Articulated steel, fitted like a second skin.",
     "sold": true,
-    "equip": { "slot": "armor", "defense": 6, "hp": 10 }
+    "equip": {
+      "slot": "armor",
+      "defense": 6,
+      "hp": 10
+    }
   },
   {
     "id": "amulet-of-the-magi",
@@ -387,7 +438,11 @@
     "buyPrice": 950,
     "description": "Hums with stored power.",
     "sold": true,
-    "equip": { "slot": "accessory", "attack": 2, "defense": 2 }
+    "equip": {
+      "slot": "accessory",
+      "attack": 2,
+      "defense": 2
+    }
   },
   {
     "id": "dawnbreaker",
@@ -397,7 +452,11 @@
     "buyPrice": 2400,
     "description": "A legendary blade that shines with first light.",
     "sold": true,
-    "equip": { "slot": "hand", "attack": 7, "defense": 2 }
+    "equip": {
+      "slot": "hand",
+      "attack": 7,
+      "defense": 2
+    }
   },
   {
     "id": "aegis-of-dawn",
@@ -407,7 +466,11 @@
     "buyPrice": 1800,
     "description": "No blow has ever marked its face.",
     "sold": true,
-    "equip": { "slot": "offHand", "defense": 5, "hp": 4 }
+    "equip": {
+      "slot": "offHand",
+      "defense": 5,
+      "hp": 4
+    }
   },
   {
     "id": "robe-of-the-archmage",
@@ -417,7 +480,11 @@
     "buyPrice": 2000,
     "description": "Woven from spell-thread and starlight.",
     "sold": true,
-    "equip": { "slot": "armor", "defense": 2, "attack": 3 }
+    "equip": {
+      "slot": "armor",
+      "defense": 2,
+      "attack": 3
+    }
   },
   {
     "id": "tome-frost-nova",
@@ -570,8 +637,13 @@
     "kind": "consumable",
     "buyPrice": 90,
     "description": "Cures every ailment of the flesh.",
-    "battle": { "hp": 40, "mp": 20 },
-    "use": { "cures": "*" }
+    "battle": {
+      "hp": 40,
+      "mp": 20
+    },
+    "use": {
+      "cures": "*"
+    }
   },
   {
     "id": "elixir-of-strength",
@@ -579,7 +651,13 @@
     "kind": "consumable",
     "buyPrice": 70,
     "description": "+2 might for 3 days.",
-    "use": { "buff": { "ability": "might", "amount": 2, "days": 3 } }
+    "use": {
+      "buff": {
+        "ability": "might",
+        "amount": 2,
+        "days": 3
+      }
+    }
   },
   {
     "id": "elixir-of-swiftness",
@@ -587,7 +665,13 @@
     "kind": "consumable",
     "buyPrice": 70,
     "description": "+2 agility for 3 days.",
-    "use": { "buff": { "ability": "agility", "amount": 2, "days": 3 } }
+    "use": {
+      "buff": {
+        "ability": "agility",
+        "amount": 2,
+        "days": 3
+      }
+    }
   },
   {
     "id": "mutagen",
@@ -595,6 +679,215 @@
     "kind": "consumable",
     "buyPrice": 120,
     "description": "+3 vitality for 2 days, but it rattles the nerves.",
-    "use": { "buff": { "ability": "vitality", "amount": 3, "days": 2 }, "stress": 10 }
+    "use": {
+      "buff": {
+        "ability": "vitality",
+        "amount": 3,
+        "days": 2
+      },
+      "stress": 10
+    }
+  },
+  {
+    "id": "crown-of-the-drowned-king",
+    "name": "Crown of the Drowned King",
+    "kind": "accessory",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Salt-crusted gold that whispers tides. Its wearer never fears deep water or death.",
+    "sold": false,
+    "equip": {
+      "slot": "accessory",
+      "defense": 3,
+      "hp": 8
+    },
+    "artifact": {
+      "minClears": 0,
+      "minDay": 1,
+      "chance": 0.03
+    }
+  },
+  {
+    "id": "hourglass-of-borrowed-dawns",
+    "name": "Hourglass of Borrowed Dawns",
+    "kind": "accessory",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "The sand falls upward. Time seems to wait politely for its owner.",
+    "sold": false,
+    "equip": {
+      "slot": "accessory",
+      "attack": 2,
+      "defense": 2,
+      "hp": 4
+    },
+    "artifact": {
+      "minClears": 1,
+      "minDay": 10,
+      "chance": 0.025
+    }
+  },
+  {
+    "id": "the-last-honest-coin",
+    "name": "The Last Honest Coin",
+    "kind": "accessory",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "A copper piece that always lands true. Merchants sweat in its presence.",
+    "sold": false,
+    "equip": {
+      "slot": "accessory",
+      "defense": 1,
+      "hp": 2
+    },
+    "artifact": {
+      "minClears": 0,
+      "minDay": 5,
+      "chance": 0.03
+    }
+  },
+  {
+    "id": "ratking-scepter",
+    "name": "Scepter of the Rat King",
+    "kind": "weapon",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Gnawed bone crowned with a thousand tiny teeth. Vermin bow before it.",
+    "sold": false,
+    "equip": {
+      "slot": "hand",
+      "attack": 5,
+      "defense": 1
+    },
+    "artifact": {
+      "minClears": 0,
+      "minDay": 1,
+      "chance": 0.04,
+      "jobs": [
+        "rat-clearing"
+      ]
+    }
+  },
+  {
+    "id": "heart-of-the-first-forge",
+    "name": "Heart of the First Forge",
+    "kind": "weapon",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "An ember that never cooled, set in a hammer older than kingdoms.",
+    "sold": false,
+    "equip": {
+      "slot": "hand",
+      "attack": 9
+    },
+    "artifact": {
+      "minClears": 3,
+      "minDay": 30,
+      "chance": 0.02,
+      "bossOnly": true
+    }
+  },
+  {
+    "id": "veil-of-the-moonless-night",
+    "name": "Veil of the Moonless Night",
+    "kind": "armor",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Cloth cut from a sky with no stars. Blades slide past what they cannot see.",
+    "sold": false,
+    "equip": {
+      "slot": "armor",
+      "defense": 6,
+      "hp": 4
+    },
+    "artifact": {
+      "minClears": 2,
+      "minDay": 20,
+      "chance": 0.02,
+      "bossOnly": true
+    }
+  },
+  {
+    "id": "mirror-of-the-other-self",
+    "name": "Mirror of the Other Self",
+    "kind": "shield",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Your reflection fights back\u2014on your side, for now.",
+    "sold": false,
+    "equip": {
+      "slot": "offHand",
+      "defense": 6,
+      "attack": 3
+    },
+    "artifact": {
+      "minClears": 5,
+      "minDay": 60,
+      "chance": 0.015,
+      "bossOnly": true
+    }
+  },
+  {
+    "id": "dragonbone-flute",
+    "name": "Dragonbone Flute",
+    "kind": "accessory",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Its single note stirs every beast that hears it into loyal fury.",
+    "sold": false,
+    "equip": {
+      "slot": "accessory",
+      "attack": 4,
+      "hp": 6
+    },
+    "artifact": {
+      "minClears": 4,
+      "minDay": 45,
+      "chance": 0.02
+    }
+  },
+  {
+    "id": "lantern-of-the-night-watch",
+    "name": "Lantern of the First Watch",
+    "kind": "accessory",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "The gate's first guard swore never to sleep. His lantern still keeps that oath.",
+    "sold": false,
+    "equip": {
+      "slot": "accessory",
+      "defense": 4,
+      "hp": 5
+    },
+    "artifact": {
+      "minClears": 0,
+      "minDay": 1,
+      "chance": 0.04,
+      "jobs": [
+        "guard-duty"
+      ]
+    }
+  },
+  {
+    "id": "tankard-of-endless-brawls",
+    "name": "Tankard of Endless Brawls",
+    "kind": "weapon",
+    "grade": "artifact",
+    "buyPrice": 5000,
+    "description": "Dented by a century of tavern fights. Strikes like a mule and is never empty.",
+    "sold": false,
+    "equip": {
+      "slot": "hand",
+      "attack": 4,
+      "hp": 4
+    },
+    "artifact": {
+      "minClears": 0,
+      "minDay": 1,
+      "chance": 0.04,
+      "jobs": [
+        "tavern-shift"
+      ]
+    }
   }
 ]

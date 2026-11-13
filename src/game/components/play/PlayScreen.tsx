@@ -37,7 +37,8 @@ import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
 import { MarketCondition, RegionalNews } from "./RegionalNews";
 import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
-import { startAdventure, resolveBattle, leaveAdventure } from "../../core/adventure";
+import { startAdventure, resolveBattle, leaveAdventure, startJobBattle } from "../../core/adventure";
+import { allArtifacts } from "../../core/artifacts";
 import { Frontier } from "./Frontier";
 import { hireFrontierNpc } from "../../core/frontier";
 import { StockExchange } from "./StockExchange";
@@ -108,8 +109,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const session = estate.adventure;
     const r = resolveBattle(estate, party);
     if (typeof r === "string") return flash(r);
-    const record = session && !session.raid && (r.estate.adventure?.completed || !r.estate.adventure);
+    const record = session && !session.raid && !session.job && (r.estate.adventure?.completed || !r.estate.adventure);
     if (session?.raid) { flash(r.estate.log[0]?.text ?? "The raid is over."); setView("manor"); }
+    if (session?.job) { flash(r.estate.log.slice(0, 2).map((l) => l.text).reverse().join(" ")); setView("jobs"); }
     gameStore.setState({ estate: r.estate, world: record && session ? recordOuting(state.world, session.siteId, estate.day, Boolean(r.estate.adventure?.completed)) : state.world, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
   };
   const returnHome = () => {
@@ -383,6 +385,11 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             </>
           )}
 
+          {view === "jobs" && active && (
+            <Card title="Artifacts of legend" sub="Unique relics turn up rarely after hard-won fights. Bosses, deeper progress and certain town brawls each hide different ones.">
+              <p className="text-xs text-muted-foreground">Found {(estate.artifactsFound ?? []).length} of {allArtifacts().length}{(estate.artifactsFound ?? []).length ? ": " + (estate.artifactsFound ?? []).map((id) => registries.get("items", id)?.name).join(", ") : ""}</p>
+            </Card>
+          )}
           {view === "jobs" && active && registries.all("jobs").map((j) => (
             <Card key={j.id} title={j.name} sub={j.description}>
               <p className="text-xs text-muted-foreground">
@@ -391,6 +398,11 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j["energy"])} onClick={() => apply(doJob(estate, active, j))}>
                 Send {active.name}
               </button>
+              {Boolean(j["battle"]) && (
+                <button type="button" className={`${btn} mt-3 ml-2`} disabled={en(active) < Number(j["energy"]) || Boolean(estate.adventure)} onClick={() => { const next = startJobBattle(estate, active, j.id); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }}>
+                  Fight it out (turn-based, better pay)
+                </button>
+              )}
             </Card>
           ))}
 

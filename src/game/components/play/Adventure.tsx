@@ -42,7 +42,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
   const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles, R: Leaf, H: Sparkles };
   const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", ".": "Path" };
   return <div className="mt-5">
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div>
     {b ? <>
       <div className="relative isolate overflow-hidden rounded-md border border-border">
         {site?.["biome"] && site["biome"] !== "marches" ? <BiomeArt biomeId={String(site["biome"])} className="absolute inset-0 -z-10" /> : <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
