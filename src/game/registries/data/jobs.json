@@ -1,12 +1,137 @@
 [
-  { "id": "rat-clearing", "name": "Clear Rats from a Basement", "description": "A merchant's cellar is overrun. Bring a stick and a strong stomach.", "ability": "might", "difficulty": 9, "payMin": 12, "payMax": 22, "energy": 35, "stress": 8, "loot": "rat-pelt" },
-  { "id": "parcel-delivery", "name": "Deliver Parcels", "description": "Run packages across town before the bells ring noon.", "ability": "agility", "difficulty": 8, "payMin": 8, "payMax": 15, "energy": 25, "stress": 3 },
-  { "id": "repair-work", "name": "Repair Tools & Furniture", "description": "Mend broken carts, chairs and hinges for the townsfolk.", "ability": "intellect", "difficulty": 10, "payMin": 14, "payMax": 24, "energy": 30, "stress": 4 },
-  { "id": "magic-for-hire", "name": "Perform Magic for Hire", "description": "Light lanterns, ward doors, and amaze children at the square.", "ability": "willpower", "difficulty": 12, "payMin": 20, "payMax": 40, "energy": 30, "stress": 6 },
-  { "id": "tavern-shift", "name": "Work a Tavern Shift", "description": "Serve ale, break up fights and smile for tips.", "ability": "charisma", "difficulty": 8, "payMin": 9, "payMax": 18, "energy": 30, "stress": 6 },
-  { "id": "brothel-work", "name": "Work at the Velvet House", "description": "Discreet companionship for paying clients. What happens there stays there.", "ability": "charisma", "difficulty": 11, "payMin": 25, "payMax": 50, "energy": 40, "stress": 14, "fadeToBlack": true },
-  { "id": "dock-labour", "name": "Haul Cargo at the Docks", "description": "Heavy crates, heavier foremen.", "ability": "vitality", "difficulty": 9, "payMin": 11, "payMax": 20, "energy": 40, "stress": 5 },
-  { "id": "scribe-work", "name": "Copy Letters as a Scribe", "description": "Tidy handwriting earns quiet coin at the guild hall.", "ability": "intellect", "difficulty": 9, "payMin": 9, "payMax": 16, "energy": 20, "stress": 2 },
-  { "id": "herb-gathering", "name": "Gather Herbs at the Town Edge", "description": "Forage useful plants along the hedgerows.", "ability": "agility", "difficulty": 7, "payMin": 4, "payMax": 8, "energy": 25, "stress": 1, "loot": "wild-herbs" },
-  { "id": "guard-duty", "name": "Night Watch Guard Duty", "description": "Stand a cold watch at the gate.", "ability": "willpower", "difficulty": 10, "payMin": 13, "payMax": 22, "energy": 35, "stress": 7 }
+  {
+    "id": "rat-clearing",
+    "name": "Clear Rats from a Basement",
+    "description": "A merchant's cellar is overrun. Bring a stick and a strong stomach.",
+    "ability": "might",
+    "difficulty": 9,
+    "payMin": 12,
+    "payMax": 22,
+    "energy": 35,
+    "stress": 8,
+    "loot": "rat-pelt",
+    "battle": {
+      "foes": [
+        "giant-rat",
+        "giant-rat",
+        "giant-rat"
+      ],
+      "intro": "Rats pour from the cellar walls!"
+    }
+  },
+  {
+    "id": "parcel-delivery",
+    "name": "Deliver Parcels",
+    "description": "Run packages across town before the bells ring noon.",
+    "ability": "agility",
+    "difficulty": 8,
+    "payMin": 8,
+    "payMax": 15,
+    "energy": 25,
+    "stress": 3
+  },
+  {
+    "id": "repair-work",
+    "name": "Repair Tools & Furniture",
+    "description": "Mend broken carts, chairs and hinges for the townsfolk.",
+    "ability": "intellect",
+    "difficulty": 10,
+    "payMin": 14,
+    "payMax": 24,
+    "energy": 30,
+    "stress": 4
+  },
+  {
+    "id": "magic-for-hire",
+    "name": "Perform Magic for Hire",
+    "description": "Light lanterns, ward doors, and amaze children at the square.",
+    "ability": "willpower",
+    "difficulty": 12,
+    "payMin": 20,
+    "payMax": 40,
+    "energy": 30,
+    "stress": 6
+  },
+  {
+    "id": "tavern-shift",
+    "name": "Work a Tavern Shift",
+    "description": "Serve ale, break up fights and smile for tips.",
+    "ability": "charisma",
+    "difficulty": 8,
+    "payMin": 9,
+    "payMax": 18,
+    "energy": 30,
+    "stress": 6,
+    "battle": {
+      "foes": [
+        "cutpurse",
+        "bandit"
+      ],
+      "intro": "A brawl erupts across the taproom!"
+    }
+  },
+  {
+    "id": "brothel-work",
+    "name": "Work at the Velvet House",
+    "description": "Discreet companionship for paying clients. What happens there stays there.",
+    "ability": "charisma",
+    "difficulty": 11,
+    "payMin": 25,
+    "payMax": 50,
+    "energy": 40,
+    "stress": 14,
+    "fadeToBlack": true
+  },
+  {
+    "id": "dock-labour",
+    "name": "Haul Cargo at the Docks",
+    "description": "Heavy crates, heavier foremen.",
+    "ability": "vitality",
+    "difficulty": 9,
+    "payMin": 11,
+    "payMax": 20,
+    "energy": 40,
+    "stress": 5
+  },
+  {
+    "id": "scribe-work",
+    "name": "Copy Letters as a Scribe",
+    "description": "Tidy handwriting earns quiet coin at the guild hall.",
+    "ability": "intellect",
+    "difficulty": 9,
+    "payMin": 9,
+    "payMax": 16,
+    "energy": 20,
+    "stress": 2
+  },
+  {
+    "id": "herb-gathering",
+    "name": "Gather Herbs at the Town Edge",
+    "description": "Forage useful plants along the hedgerows.",
+    "ability": "agility",
+    "difficulty": 7,
+    "payMin": 4,
+    "payMax": 8,
+    "energy": 25,
+    "stress": 1,
+    "loot": "wild-herbs"
+  },
+  {
+    "id": "guard-duty",
+    "name": "Night Watch Guard Duty",
+    "description": "Stand a cold watch at the gate.",
+    "ability": "willpower",
+    "difficulty": 10,
+    "payMin": 13,
+    "payMax": 22,
+    "energy": 35,
+    "stress": 7,
+    "battle": {
+      "foes": [
+        "cutpurse",
+        "bandit"
+      ],
+      "intro": "Shadows rush the gate in the dark!"
+    }
+  }
 ]
