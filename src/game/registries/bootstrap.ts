@@ -32,6 +32,7 @@ import titles from "./data/titles.json";
 import rivals from "./data/rivals.json";
 import seasons from "./data/seasons.json";
 import stocks from "./data/stocks.json";
+import bonds from "./data/bonds.json";
 import weather from "./data/weather.json";
 import organizations from "./data/organizations.json";
 
@@ -42,6 +43,7 @@ export function bootstrapRegistries(): void {
   bootstrapped = true;
   registries.load("organizations", organizations as RegistryEntry[]);
   registries.load("stocks", stocks as RegistryEntry[]);
+  registries.load("bonds", bonds as RegistryEntry[]);
   registries.load("quests", quests as RegistryEntry[]);
   registries.load("titles", titles as RegistryEntry[]);
   registries.load("rivals", rivals as RegistryEntry[]);

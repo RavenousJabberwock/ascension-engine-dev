@@ -5,6 +5,7 @@ import type { EstateState } from "../../core/estate";
 import { allStocks, exchangeFor, brokerageFee, tradeShares } from "../../core/exchange";
 import { MarketCondition } from "./RegionalNews";
 import { MarketExports } from "./MarketExports";
+import { CrownBonds } from "./CrownBonds";
 
 export function StockExchange({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
   const stocks = allStocks();
@@ -57,6 +58,7 @@ export function StockExchange({ estate, update }: { estate: EstateState; update:
         </div>
       </div>}
     </div>
+    <CrownBonds estate={estate} update={update} />
     <h3 className="mt-7 border-t border-border pt-4 text-lg text-primary">Broker’s ledger</h3>
     {x.ledger.length === 0 && <p className="mt-2 text-sm text-muted-foreground">No orders recorded.</p>}
     <ul className="mt-2 space-y-2 text-sm">{x.ledger.slice(0, 12).map((entry, i) => <li key={`${entry.day}-${i}`}><span className="mr-2 text-muted-foreground">Day {entry.day}</span>{entry.text}</li>)}</ul>

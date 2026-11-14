@@ -55,7 +55,7 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy, hostile faction standing and faction-driven access to locations.
 - [ ] Separate town shop inventories and regional price spreads with genuine arbitrage.
-- [ ] Bonds, commodities, derivatives, short selling or lending: only the six company stocks currently trade.
+- [ ] Commodities, derivatives, short selling or lending (company stocks and three fixed-term bonds trade).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.
 
