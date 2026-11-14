@@ -7,3 +7,4 @@
 - Follower creation lives in src/game/core/followers.ts; follower types are a JSON registry (golems, familiars, undead, constructs, plants, living spells) producing ordinary Characters with loyalty/obedience 100, gated by lab level, gold, reagents and spare beds.
 - Raids: core/defense.ts rolls at dawn into optional estate.defense.pending; players fight via startRaidBattle (adventure session with `raid` flag) or auto-resolve, and sleeping auto-resolves so raids never linger or duplicate.
 - Rival houses: core/rivals.ts; rival renown derived from day minus saved setbacks in optional estate.rivals.
+- Artifacts: unique items with an `artifact` block in items JSON, rolled by core/artifacts.ts after battle victories and recorded in optional estate.artifactsFound so each drops once per save. Town jobs with a `battle` block can be fought via startJobBattle (adventure session with `job` flag).
