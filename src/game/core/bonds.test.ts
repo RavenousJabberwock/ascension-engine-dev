@@ -23,7 +23,7 @@ describe("bonds", () => {
   });
   it("early redemption returns 90% of principal with no interest", () => {
     const e = r(buyBond(base(), "crown-season", 200));
-    const out = r(redeemBond(e, e.exchange!.bonds![0].id));
+    const out = r(redeemBond(e, e.exchange?.bonds?.[0]?.id ?? 0));
     expect(out.gold).toBe(980);
     expect(typeof redeemBond(out, 1)).toBe("string");
   });
