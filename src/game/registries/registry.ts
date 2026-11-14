@@ -9,6 +9,7 @@ export type RegistryKind =
   | "organizations"
   | "weather"
   | "stocks"
+  | "bonds"
   | "quests"
   | "titles"
   | "rivals"
@@ -70,6 +71,7 @@ class RegistryManager {
     organizations: {},
     weather: {},
     stocks: {},
+    bonds: {},
     quests: {},
     titles: {},
     rivals: {},
