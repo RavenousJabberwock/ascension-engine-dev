@@ -5,7 +5,7 @@ import { activeDecree, advancePolitics, allFactions, conductDiplomacy, councilSe
 import { buyPrice } from "./livingWorld";
 beforeAll(bootstrapRegistries);
 const ok = (e: EstateState | string): EstateState => { if (typeof e === "string") throw new Error(e); return e; };
-const estate = (): EstateState => ({ ...newEstate([]), gold: 500, weather: undefined });
+const estate = (): EstateState => { const e = newEstate([]); delete e.weather; return { ...e, gold: 500 }; };
 const council = (): EstateState => ({ ...estate(), politics: { influence: 60, factions: { cartographers: { standing: 60, allied: true }, arcanists: { standing: 60, allied: true } } } });
 describe("political factions", () => {
   it("includes the five guilds and three additional political factions", () => {
@@ -38,7 +38,7 @@ describe("political factions", () => {
     expect(result.politics?.influence).toBe(0); expect(councilSeats(result)).toBe(1); expect(factionStanding(result, "shadow")).toBe(-15);
   });
   it("rejects opposing alliances in both directions", () => {
-    for (const [a, b] of [["watch", "shadow"], ["shadow", "crown"]]) {
+    for (const [a, b] of [["watch", "shadow"], ["shadow", "crown"]] as const) {
       const e = { ...estate(), politics: { influence: 100, factions: { [a]: { standing: 60, allied: true }, [b]: { standing: 60 } } } };
       expect(conductDiplomacy(e, b, "alliance")).toBe("Withdraw from the opposing alliance first.");
     }

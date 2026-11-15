@@ -35,7 +35,7 @@ export function conductDiplomacy(e: EstateState, id: string, action: "envoy" | "
     gold -= 15; gain = 10; influence += 5;
   } else if (action === "offering") {
     if ((inventory[f.offering] ?? 0) < 3) return "The delegation needs three offering items.";
-    inventory = { ...inventory, [f.offering]: inventory[f.offering] - 3 };
+    inventory = { ...inventory, [f.offering]: (inventory[f.offering] ?? 0) - 3 };
     gain = 15; influence += 8;
   } else if (action === "alliance") {
     if (allied) return "You already have this alliance.";
