@@ -11,6 +11,8 @@
 
 ## Architecture
 
+- Faction diplomacy and council decrees use pure core/politics.ts transitions, JSON factions/decrees, and optional estate.politics; guild quest favor feeds standing without changing guild ranks, and dawn-only grant payments prevent duplicate rewards.
+
 - Seeded frontier generation lives in core/frontier.ts with JSON generation pools; optional estate seed/count fields regenerate namespaced registry content before store notifications, keeping imports, reloads, generated loot, and contracts consistent without saving arbitrary registry overrides.
 
 - Quest definitions live in the quests JSON registry; pure core/quests.ts helpers evaluate optional estate journey history and existing inventory/pets, consuming deliveries and recording claims atomically so saves cannot duplicate rewards.

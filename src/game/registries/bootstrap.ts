@@ -35,12 +35,16 @@ import stocks from "./data/stocks.json";
 import bonds from "./data/bonds.json";
 import weather from "./data/weather.json";
 import organizations from "./data/organizations.json";
+import factions from "./data/factions.json";
+import decrees from "./data/decrees.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("factions", factions as RegistryEntry[]);
+  registries.load("decrees", decrees as RegistryEntry[]);
   registries.load("organizations", organizations as RegistryEntry[]);
   registries.load("stocks", stocks as RegistryEntry[]);
   registries.load("bonds", bonds as RegistryEntry[]);
