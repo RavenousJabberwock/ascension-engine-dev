@@ -1,4 +1,6 @@
 # Current build
+- [ ] Expand political factions with standing, influence, alliances, and council decrees.
+- [ ] Test political rules and verify diplomacy, decrees, and saved progress in play.
 - [x] Add annual seasonal festivals with household choices and a visible calendar.
 - [x] Test festival timing, costs, rewards, and save-safe claiming; verify in play.
 - [x] Audit the original spec and publish an implemented/partial/remaining checklist.
