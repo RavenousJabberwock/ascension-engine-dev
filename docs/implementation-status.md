@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated 9 November 2026. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated 15 November 2026. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -20,6 +20,7 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 - [x] Seeded frontier generation: additional maps, NPCs, hireable companions, graded gear and local contracts restored from saved generation data.
 - [x] Quest journal: acceptance, progress tracking, prerequisite chains, deliveries and one-time rewards; 22 authored quests plus generated contracts.
 - [x] Five organizations with quest-earned favor and positions; seven noble title tiers, household renown and market discounts.
+- [x] Eight political factions with quest-informed standing, envoys, material offerings, influence, incompatible alliances and council seats. Three council decrees grant temporary market relief, estate funding or protection from rival price pressure.
 - [x] Household assignments, bonds, shared activities and mentorship.
 - [x] Marriage, parent/child links, heirs and basic ability/graft/skill inheritance.
 - [x] Daily visitors and household choices; regional news and temporary trade conditions.
@@ -36,7 +37,7 @@ Updated 9 November 2026. “Implemented” means a playable system exists; it do
 ## Partial — playable foundations, more depth needed
 
 - [ ] **Dynasties/genetics:** heirs and family links exist, but no complete genetic model, mutations, ageing, childhood or ruler-death succession. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
-- [ ] **Political power:** favor, guild positions and noble ranks exist; territorial governance, laws, political marriages, rival houses and political succession do not.
+- [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; territorial governance, comprehensive laws, political marriages and succession remain unfinished.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
 - [ ] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings do not yet provide a complete flight/traversal system.

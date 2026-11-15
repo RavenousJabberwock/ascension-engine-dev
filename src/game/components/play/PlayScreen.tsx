@@ -44,9 +44,11 @@ import { hireFrontierNpc } from "../../core/frontier";
 import { StockExchange } from "./StockExchange";
 import { MarketExports } from "./MarketExports";
 import { Organizations } from "./Organizations";
+import { Politics } from "./Politics";
 
-type View = "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "politics", label: "Politics" },
   { id: "exchange", label: "Stock Exchange" },
   { id: "frontier", label: "Frontiers" },
   { id: "quests", label: "Quest Journal" },
@@ -269,6 +271,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}
         {view === "renown" && <RenownView estate={estate} update={setEstate} />}
         {view === "organizations" && <Organizations estate={estate} openQuests={() => setView("quests")} />}
+        {view === "politics" && <Politics estate={estate} update={setEstate} />}
         {view === "market" && <MarketExports estate={estate} />}
         {view === "frontier" && <Frontier estate={estate} party={party} update={setEstate} start={venture} hire={(npc) => {
           const r = hireFrontierNpc(estate, npc, party.length);

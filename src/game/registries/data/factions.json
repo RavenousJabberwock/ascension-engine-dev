@@ -1,0 +1,10 @@
+[
+  { "id": "merchants", "name": "Merchants' League", "description": "Caravan masters seek open roads and a lighter tax burden.", "organization": "merchants", "opponent": "commons", "offering": "trinket" },
+  { "id": "watch", "name": "Town Watch", "description": "The wardens favor law, order and reliable noble patrons.", "organization": "watch", "opponent": "shadow", "offering": "bread-loaf" },
+  { "id": "cartographers", "name": "Marches Cartographers", "description": "Frontier surveyors argue for exploration rather than court extravagance.", "organization": "cartographers", "offering": "bread-loaf" },
+  { "id": "sanctuary", "name": "Sanctuary Circle", "description": "Beast wardens defend wild habitats and the creatures within them.", "organization": "sanctuary", "offering": "wild-herbs" },
+  { "id": "arcanists", "name": "Alchemists' Concord", "description": "Magisters demand freedom to research and a voice in the realm.", "organization": "arcanists", "offering": "glowcap" },
+  { "id": "crown", "name": "Crown Loyalists", "description": "Royal courtiers reward houses that uphold the sovereign's authority.", "opponent": "shadow", "offering": "trinket" },
+  { "id": "commons", "name": "Freeholders' Assembly", "description": "Farmers and town delegates resist the power of wealthy trading houses.", "opponent": "merchants", "offering": "bread-loaf" },
+  { "id": "shadow", "name": "Veiled Syndicate", "description": "Smugglers and informants offer influence beyond the reach of royal law.", "opponent": "watch", "offering": "void-salt" }
+]

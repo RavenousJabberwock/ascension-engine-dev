@@ -16,6 +16,7 @@ import type { FrontierState } from "./frontier";
 import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
 import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
+import { advancePolitics, type PoliticsState } from "./politics";
 
 export interface EstateState {
   /** Unique artifacts already discovered; each drops at most once per save. */
@@ -52,6 +53,7 @@ export interface EstateState {
   /** Manor defence record and the perfect-defence test toggle; optional. */
   defense?: DefenseState;
   rivals?: import("./rivals").RivalsState;
+  politics?: PoliticsState;
   log: { day: number; text: string; fade?: boolean }[];
 }
 
@@ -179,5 +181,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = nextParty;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(raid.estate)))), party: raid.party };
+  return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(advancePolitics(raid.estate))))), party: raid.party };
 }

@@ -1,0 +1,5 @@
+[
+  { "id": "open-markets", "name": "Open Markets Charter", "description": "Council brokers waive levies: all shop prices fall by 5% for ten days.", "marketMultiplier": 0.95, "income": 0, "rivalMultiplier": 1 },
+  { "id": "estate-grant", "name": "Frontier Stewardship Grant", "description": "The council pays your household 8 gold at each of the next ten dawns.", "marketMultiplier": 1, "income": 8, "rivalMultiplier": 1 },
+  { "id": "court-protection", "name": "Court Protection Writ", "description": "Royal arbitration halves rival-house price pressure for ten days.", "marketMultiplier": 1, "income": 0, "rivalMultiplier": 0.5 }
+]
