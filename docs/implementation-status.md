@@ -54,7 +54,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
-- [ ] Full diplomacy, hostile faction standing and faction-driven access to locations.
+- [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [ ] Separate town shop inventories and regional price spreads with genuine arbitrage.
 - [ ] Commodities, derivatives, short selling or lending (company stocks and three fixed-term bonds trade).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
@@ -68,6 +68,8 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Political expansion: 166 tests passed across 32 files, including 12 political rule checks. Played a newly created household through 18 envoys, two alliances, a council grant, its dawn payment and Day 8 reload; phone-width overflow check passed with no page errors. Existing perfect manor defence was used during the playtest.
 
 - 132 tests passed across 27 test files, including festival scheduling, affordability, one-time rewards and JSON save restoration.
 - Browser-verified two-character creation, normal sleep progression to the day-45 Seedfair, purchase costs and goods, one-time claiming, and reload persistence; checked desktop and phone layouts with no horizontal overflow or runtime errors.
