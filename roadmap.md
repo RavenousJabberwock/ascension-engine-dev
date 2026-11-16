@@ -1,6 +1,6 @@
 # Current build
-- [ ] Add an investment tracker with calendar maturity dates, payout schedule and retained investment history.
-- [ ] Test investment accounting and verify purchases, maturity, history and reload in play.
+- [x] Add an investment tracker with calendar maturity dates, payout schedule and retained investment history.
+- [x] Test investment accounting and verify purchases, maturity, history and reload in play.
 - [x] Expand political factions with standing, influence, alliances, and council decrees.
 - [x] Test political rules and verify diplomacy, decrees, and saved progress in play.
 - [x] Add annual seasonal festivals with household choices and a visible calendar.
