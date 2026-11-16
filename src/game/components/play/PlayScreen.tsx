@@ -45,11 +45,13 @@ import { StockExchange } from "./StockExchange";
 import { MarketExports } from "./MarketExports";
 import { Organizations } from "./Organizations";
 import { Politics } from "./Politics";
+import { Investments } from "./Investments";
 
-type View = "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
   { id: "politics", label: "Politics" },
   { id: "exchange", label: "Stock Exchange" },
+  { id: "investments", label: "Investments" },
   { id: "frontier", label: "Frontiers" },
   { id: "quests", label: "Quest Journal" },
   { id: "organizations", label: "Guilds" },
@@ -269,6 +271,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}
+        {view === "investments" && <Investments estate={estate} update={setEstate} openExchange={() => setView("exchange")} />}
         {view === "renown" && <RenownView estate={estate} update={setEstate} />}
         {view === "organizations" && <Organizations estate={estate} openQuests={() => setView("quests")} />}
         {view === "politics" && <Politics estate={estate} update={setEstate} />}
