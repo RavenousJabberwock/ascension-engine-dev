@@ -16,7 +16,11 @@ export interface ExchangeState {
   ledger: { day: number; text: string }[];
   /** Optional so older saves load with no bonds. */
   bonds?: BondHolding[];
+  bondHistory?: BondSettlement[];
+  transactions?: InvestmentTransaction[];
 }
+export interface InvestmentTransaction { day: number; kind: "buy" | "sell" | "dividend"; stockId?: string; quantity?: number; amount: number; profit: number }
+export interface BondSettlement extends BondHolding { settledDay: number; received: number; status: "matured" | "redeemed" }
 export interface Bond extends RegistryEntry { term: number; rate: number; minimum: number }
 export interface BondHolding { id: number; bondId: string; principal: number; boughtDay: number; maturesDay: number; payout: number }
 export const allBonds = () => registries.all<Bond>("bonds");
@@ -68,7 +72,9 @@ export function advanceExchange(e: EstateState): EstateState {
   const ledger = [{ day: e.day, text: `Exchange closes: ${eventId ? registries.get("worldEvents", eventId)?.name : "steady regional trade"}.${dividends ? ` Dividends paid: ${dividends}g.` : ""}` }, ...x.ledger].slice(0, 40);
   const due = (x.bonds ?? []).filter(h => h.maturesDay <= e.day), matured = due.reduce((s, h) => s + h.payout, 0);
   const bondLedger = due.map(h => ({ day: e.day, text: `${registries.get("bonds", h.bondId)?.name ?? "Bond"} matured: ${h.payout}g paid.` }));
-  return { ...e, gold: e.gold + dividends + matured, exchange: { ...x, lastDay: e.day, quotes, pending: {}, seenClears: clears, seenQuests: quests, ledger: [...bondLedger, ...ledger].slice(0, 40), bonds: (x.bonds ?? []).filter(h => h.maturesDay > e.day) } };
+  const settlements: BondSettlement[] = due.map(h => ({ ...h, settledDay: e.day, received: h.payout, status: "matured" }));
+  const dividendTransactions: InvestmentTransaction[] = dividends ? [{ day: e.day, kind: "dividend", amount: dividends, profit: dividends }] : [];
+  return { ...e, gold: e.gold + dividends + matured, exchange: { ...x, lastDay: e.day, quotes, pending: {}, seenClears: clears, seenQuests: quests, ledger: [...bondLedger, ...ledger].slice(0, 40), bonds: (x.bonds ?? []).filter(h => h.maturesDay > e.day), bondHistory: [...settlements, ...(x.bondHistory ?? [])], transactions: [...dividendTransactions, ...(x.transactions ?? [])] } };
 }
 export function tradeShares(e: EstateState, stockId: string, side: "buy" | "sell", quantity: number): EstateState | string {
   if (e.adventure) return "Return to town before trading.";
@@ -82,7 +88,8 @@ export function tradeShares(e: EstateState, stockId: string, side: "buy" | "sell
   if (side === "sell" && held.shares < quantity) return "You do not own that many shares.";
   const position = side === "buy" ? { shares: held.shares + quantity, cost: held.cost + value + fee } : { shares: held.shares - quantity, cost: held.shares === quantity ? 0 : held.cost * (held.shares - quantity) / held.shares };
   const text = `${side === "buy" ? "Bought" : "Sold"} ${quantity} ${s.symbol} shares at ${quote.price}g; brokerage ${fee}g.`;
-  return { ...e, gold: e.gold + (side === "buy" ? -value - fee : value - fee), exchange: { ...x, holdings: { ...x.holdings, [stockId]: position }, ledger: [{ day: e.day, text }, ...x.ledger].slice(0, 40) } };
+  const transaction: InvestmentTransaction = { day: e.day, kind: side, stockId, quantity, amount: side === "buy" ? -value - fee : value - fee, profit: side === "sell" ? value - fee - held.cost * quantity / held.shares : 0 };
+  return { ...e, gold: e.gold + transaction.amount, exchange: { ...x, holdings: { ...x.holdings, [stockId]: position }, ledger: [{ day: e.day, text }, ...x.ledger].slice(0, 40), transactions: [transaction, ...(x.transactions ?? [])] } };
 }
 export function buyBond(e: EstateState, bondId: string, principal: number): EstateState | string {
   if (e.adventure) return "Return to town before trading.";
@@ -91,13 +98,15 @@ export function buyBond(e: EstateState, bondId: string, principal: number): Esta
   if (!Number.isSafeInteger(principal) || principal < b.minimum || principal > 100000) return `Invest ${b.minimum}–100,000 whole gold.`;
   if (e.gold < principal) return "Not enough gold.";
   const x = exchangeFor(e), held = x.bonds ?? [];
-  const h: BondHolding = { id: Math.max(0, ...held.map(o => o.id)) + 1, bondId, principal, boughtDay: e.day, maturesDay: e.day + b.term, payout: bondPayout(b, principal) };
+  const h: BondHolding = { id: Math.max(0, ...held.map(o => o.id), ...(x.bondHistory ?? []).map(o => o.id)) + 1, bondId, principal, boughtDay: e.day, maturesDay: e.day + b.term, payout: bondPayout(b, principal) };
   return { ...e, gold: e.gold - principal, exchange: { ...x, bonds: [...held, h], ledger: [{ day: e.day, text: `Bought ${b.name} for ${principal}g; pays ${h.payout}g on day ${h.maturesDay}.` }, ...x.ledger].slice(0, 40) } };
 }
 export function redeemBond(e: EstateState, holdingId: number): EstateState | string {
   if (e.adventure) return "Return to town before trading.";
   const x = exchangeFor(e), h = (x.bonds ?? []).find(o => o.id === holdingId);
   if (!h) return "You do not hold that bond.";
-  const back = earlyRedemption(h);
-  return { ...e, gold: e.gold + back, exchange: { ...x, bonds: (x.bonds ?? []).filter(o => o.id !== holdingId), ledger: [{ day: e.day, text: `Redeemed ${registries.get("bonds", h.bondId)?.name ?? "bond"} early for ${back}g.` }, ...x.ledger].slice(0, 40) } };
+  const matured = e.day >= h.maturesDay;
+  const back = matured ? h.payout : earlyRedemption(h);
+  const settlement: BondSettlement = { ...h, settledDay: e.day, received: back, status: matured ? "matured" : "redeemed" };
+  return { ...e, gold: e.gold + back, exchange: { ...x, bonds: (x.bonds ?? []).filter(o => o.id !== holdingId), bondHistory: [settlement, ...(x.bondHistory ?? [])], ledger: [{ day: e.day, text: `${registries.get("bonds", h.bondId)?.name ?? "Bond"} ${matured ? "matured" : "redeemed early"}: ${back}g paid.` }, ...x.ledger].slice(0, 40) } };
 }
