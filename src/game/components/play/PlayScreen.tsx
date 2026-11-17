@@ -28,7 +28,7 @@ import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
 import { Workshop } from "./Workshop";
 import { learnSpell, castSpell } from "../../core/magic";
-import { enchantItem, enchantsOn } from "../../core/enchanting";
+import { enchantItem } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
 import { DailyEvent } from "./DailyEvent";
