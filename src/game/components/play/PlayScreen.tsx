@@ -128,7 +128,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const r = recallFromAdventure(estate, party);
     if (typeof r === "string") return flash(r);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
-    flash(r.estate.log[0].text); setView("manor");
+    flash(r.estate.log[0]?.text ?? "Recalled."); setView("manor");
   };
   const sleep = () => {
     if (estate.adventure) return flash("Return to the manor before sleeping.");

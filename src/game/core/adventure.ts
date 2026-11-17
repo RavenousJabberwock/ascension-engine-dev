@@ -360,6 +360,6 @@ export function recallFromAdventure(e: EstateState, party: Character[], random: 
   const nextParty = party.map((c) => !ids.has(c.id) ? c : c.recallAnchorId ? useRecallNexus(c, random).character
     : { ...c, statusEffects: [...c.statusEffects.filter((x) => x.id !== "wounded"), { id: "wounded", name: "Wounded", daysRemaining: 1, blocksStrenuous: true, modifiers: {} }] });
   const where = s.job ? registries.get("jobs", s.job.id)?.name : registries.get("adventures", s.siteId)?.name;
-  return { estate: { ...e, inventory: { ...e.inventory, "recall-nexus": e.inventory["recall-nexus"] - 1 }, adventure: undefined,
+  return { estate: { ...e, inventory: { ...e.inventory, "recall-nexus": (e.inventory["recall-nexus"] ?? 1) - 1 }, adventure: undefined,
     log: [{ day: e.day, text: `Shattered a Recall Nexus and vanished from ${where ?? "the journey"}.` }, ...e.log].slice(0, 60) }, party: nextParty };
 }

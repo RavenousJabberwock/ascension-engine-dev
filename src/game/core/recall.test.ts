@@ -15,7 +15,7 @@ describe("voluntary recall", () => {
     if (typeof r === "string") throw new Error(r);
     expect(r.estate.adventure).toBeUndefined();
     expect(r.estate.inventory["recall-nexus"]).toBe(1);
-    expect(r.party[0].statusEffects.length).toBe(1);
+    expect(r.party[0]?.statusEffects.length).toBe(1);
   });
   it("requires a Recall Nexus", () => { expect(typeof recallFromAdventure(est(0), [ch])).toBe("string"); });
   it("nexus recipe is craftable", () => { expect(registries.get("recipes", "craft-recall-nexus")?.["output"]).toBe("recall-nexus"); });
