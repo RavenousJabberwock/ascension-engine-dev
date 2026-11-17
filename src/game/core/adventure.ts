@@ -349,3 +349,17 @@ export function leaveAdventure(e: EstateState): EstateState | string {
   if (e.adventure.battle) return "Finish the encounter or flee first.";
   return { ...e, adventure: undefined, log: [{ day: e.day, text: `Returned from ${registries.get("adventures", e.adventure.siteId)?.name}${e.adventure.completed ? " after clearing its leader" : ""}.` }, ...e.log].slice(0, 60) };
 }
+/** Voluntary instant recall from any journey situation, including mid-battle (spec: recall freedom).
+ *  Consumes one Recall Nexus; anchored travellers suffer Severe Strain, unanchored ones arrive wounded. */
+export function recallFromAdventure(e: EstateState, party: Character[], random: () => number = Math.random): { estate: EstateState; party: Character[] } | string {
+  const s = e.adventure;
+  if (!s) return "No journey is active.";
+  if (s.raid) return "You are already at the manor.";
+  if ((e.inventory["recall-nexus"] ?? 0) < 1) return "You need a Recall Nexus.";
+  const ids = new Set(s.units.map((u) => u.characterId).filter(Boolean));
+  const nextParty = party.map((c) => !ids.has(c.id) ? c : c.recallAnchorId ? useRecallNexus(c, random).character
+    : { ...c, statusEffects: [...c.statusEffects.filter((x) => x.id !== "wounded"), { id: "wounded", name: "Wounded", daysRemaining: 1, blocksStrenuous: true, modifiers: {} }] });
+  const where = s.job ? registries.get("jobs", s.job.id)?.name : registries.get("adventures", s.siteId)?.name;
+  return { estate: { ...e, inventory: { ...e.inventory, "recall-nexus": e.inventory["recall-nexus"] - 1 }, adventure: undefined,
+    log: [{ day: e.day, text: `Shattered a Recall Nexus and vanished from ${where ?? "the journey"}.` }, ...e.log].slice(0, 60) }, party: nextParty };
+}

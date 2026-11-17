@@ -21,9 +21,9 @@ function EnemyPortrait({ unit }: { unit: BattleUnit }) {
   if (typeof panel !== "number") return <Skull className="h-12 w-12" />;
   return <div className="relative aspect-square w-full overflow-hidden rounded-sm"><img src={enemyArt} alt={unit.name} loading="lazy" width={1024} height={1024} className="absolute max-w-none" style={{ width: "200%", height: "200%", left: `${-(panel % 2) * 100}%`, top: `${-Math.floor(panel / 2) * 100}%` }} /></div>;
 }
-export function Adventure({ estate, party, update, start, resolve, leave, openService }: {
+export function Adventure({ estate, party, update, start, resolve, leave, recall, openService }: {
   estate: EstateState; party: Character[]; update: (e: EstateState | string) => void;
-  start: (site: RegistryEntry) => void; resolve: () => void; leave: () => void;
+  start: (site: RegistryEntry) => void; resolve: () => void; leave: () => void; recall: () => void;
   openService: (view: "market" | "jobs" | "training" | "pets") => void;
 }) {
   const [targetId, setTargetId] = useState<string>("");
@@ -42,7 +42,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, openSe
   const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles, R: Leaf, H: Sparkles };
   const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", ".": "Path" };
   return <div className="mt-5">
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><div className="flex flex-wrap gap-2">{!s.raid && <Button variant="secondary" disabled={!(estate.inventory["recall-nexus"] ?? 0)} onClick={recall}>Recall Nexus ({estate.inventory["recall-nexus"] ?? 0})</Button>}<Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div></div>
     {b ? <>
       <div className="relative isolate overflow-hidden rounded-md border border-border">
         {site?.["biome"] && site["biome"] !== "marches" ? <BiomeArt biomeId={String(site["biome"])} className="absolute inset-0 -z-10" /> : <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />}

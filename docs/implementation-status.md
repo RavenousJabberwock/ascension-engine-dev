@@ -41,7 +41,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
 - [ ] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings do not yet provide a complete flight/traversal system.
-- [ ] **Recall freedom:** automatic defeat rescue works, but voluntary instant recall from any situation, arbitrary tile anchors and a cheap crafting recipe are not complete.
+- [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
 - [ ] **Psychological combat:** morale influences capture and expedition escape behavior; manual battles do not yet implement the full formation-breaking/escape-interruption model.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
 - [ ] **World scale:** authored biomes and seeded frontiers are playable; a unified fully populated procedural continent and connected travel-route simulation remain unfinished.

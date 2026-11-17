@@ -37,7 +37,7 @@ import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
 import { MarketCondition, RegionalNews } from "./RegionalNews";
 import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
-import { startAdventure, resolveBattle, leaveAdventure, startJobBattle } from "../../core/adventure";
+import { startAdventure, resolveBattle, leaveAdventure, recallFromAdventure, startJobBattle } from "../../core/adventure";
 import { allArtifacts } from "../../core/artifacts";
 import { Frontier } from "./Frontier";
 import { hireFrontierNpc } from "../../core/frontier";
@@ -123,6 +123,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const next = leaveAdventure(estate);
     if (typeof next === "string") return flash(next);
     setEstate(next); setView("manor");
+  };
+  const recallHome = () => {
+    const r = recallFromAdventure(estate, party);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    flash(r.estate.log[0].text); setView("manor");
   };
   const sleep = () => {
     if (estate.adventure) return flash("Return to the manor before sleeping.");
@@ -268,7 +274,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         </section>}
         {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
-        {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} openService={setView} />}
+        {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} recall={recallHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}

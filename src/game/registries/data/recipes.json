@@ -4,7 +4,10 @@
     "name": "Mana Draught",
     "description": "Distill glowcap and herbs into bottled arcane reserves.",
     "labLevel": 1,
-    "ingredients": { "glowcap": 1, "wild-herbs": 1 },
+    "ingredients": {
+      "glowcap": 1,
+      "wild-herbs": 1
+    },
     "output": "mana-draught",
     "energy": 20,
     "difficulty": 10
@@ -14,7 +17,10 @@
     "name": "Phoenix Salve",
     "description": "Bind restorative herbs with a spark of captured soul essence.",
     "labLevel": 2,
-    "ingredients": { "soul-shard": 1, "wild-herbs": 2 },
+    "ingredients": {
+      "soul-shard": 1,
+      "wild-herbs": 2
+    },
     "output": "phoenix-salve",
     "energy": 25,
     "difficulty": 12
@@ -126,7 +132,7 @@
   {
     "id": "brew-mutagen",
     "name": "Mutagen",
-    "description": "A seething draught that rewrites the drinker's flesh — briefly.",
+    "description": "A seething draught that rewrites the drinker's flesh \u2014 briefly.",
     "labLevel": 3,
     "ingredients": {
       "biomantic-catalyst": 1,
@@ -135,5 +141,18 @@
     "output": "mutagen",
     "energy": 30,
     "difficulty": 15
+  },
+  {
+    "id": "craft-recall-nexus",
+    "name": "Recall Nexus",
+    "description": "Fold soul shards around a glowcap lattice into a single-use way home.",
+    "labLevel": 2,
+    "ingredients": {
+      "soul-shard": 2,
+      "glowcap": 2
+    },
+    "output": "recall-nexus",
+    "energy": 30,
+    "difficulty": 14
   }
 ]
