@@ -46,6 +46,7 @@ import { MarketExports } from "./MarketExports";
 import { Organizations } from "./Organizations";
 import { Politics } from "./Politics";
 import { Investments } from "./Investments";
+import { ItemDetails } from "./ItemDetails";
 
 type View = "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
@@ -327,7 +328,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 <ul className="space-y-2">
                   {Object.entries(estate.inventory).filter(([id]) => registries.get("items", id)?.["use"]).map(([id, n]) => (
                     <li key={id} className="flex items-center justify-between gap-2 text-sm">
-                      <span title={registries.get("items", id)?.description}>{registries.get("items", id)?.name} ×{n}</span>
+                      <ItemDetails id={id} estate={estate} quantity={n} />
                       <button type="button" className={btn} onClick={() => apply(useItem(estate, active, id))}>Use</button>
                     </li>
                   ))}
@@ -426,9 +427,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <Card title="Merchant stalls" sub="Buy goods and supplies.">
                 <ul className="space-y-2">
                   {registries.all("items").filter((i) => i["sold"]).map((i) => (
-                    <li key={i.id} className="flex items-center justify-between gap-2 text-sm">
-                      <span title={i.description}>{i.name}{i["grade"] ? <span className="ml-1 text-xs text-muted-foreground">· {String(i["grade"])}</span> : null}</span>
-                      <Button variant="secondary" size="sm" disabled={estate.gold < buyPrice(estate, i.id)} onClick={() => setEstate(buy(estate, i.id))} aria-label={`Buy ${i.name} for ${buyPrice(estate, i.id)} gold`}>{buyPrice(estate, i.id)}g</Button>
+                    <li key={i.id} className="flex items-start justify-between gap-3 border-b border-border py-2 text-sm last:border-0">
+                      <ItemDetails id={i.id} estate={estate} />
+                      <Button className="shrink-0" variant="secondary" size="sm" disabled={estate.gold < buyPrice(estate, i.id)} onClick={() => setEstate(buy(estate, i.id))} aria-label={`Buy ${i.name} for ${buyPrice(estate, i.id)} gold`}>{buyPrice(estate, i.id)}g</Button>
                     </li>
                   ))}
                 </ul>
@@ -437,9 +438,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 {Object.keys(estate.inventory).length === 0 && <p className="text-sm text-muted-foreground">Your packs are empty.</p>}
                 <ul className="space-y-2">
                   {Object.entries(estate.inventory).map(([id, n]) => (
-                    <li key={id} className="flex items-center justify-between gap-2 text-sm">
-                      <span>{registries.get("items", id)?.name ?? id} ×{n}</span>
-                      <Button variant="secondary" size="sm" onClick={() => setEstate(sell(estate, id))} aria-label={`Sell ${registries.get("items", id)?.name ?? id} for ${sellPrice(id, estate)} gold`}>Sell {sellPrice(id, estate)}g</Button>
+                    <li key={id} className="flex items-start justify-between gap-3 border-b border-border py-2 text-sm last:border-0">
+                      <ItemDetails id={id} estate={estate} quantity={n} />
+                      <Button className="shrink-0" variant="secondary" size="sm" onClick={() => setEstate(sell(estate, id))} aria-label={`Sell ${registries.get("items", id)?.name ?? id} for ${sellPrice(id, estate)} gold`}>Sell {sellPrice(id, estate)}g</Button>
                     </li>
                   ))}
                 </ul>
@@ -513,7 +514,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                       const options = Object.keys(estate.inventory).filter((id) => { const g = gearOf(id); return g && fits(slot, g); });
                       return (
                         <li key={slot} className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-muted-foreground">{SLOT_LABELS[slot]}: <span className="text-foreground">{worn ? registries.get("items", worn)?.name : "empty"}</span>{worn && enchantsOn(estate, worn).length > 0 && <span className="ml-1 text-xs text-primary">({enchantsOn(estate, worn).map((x) => x.name).join(", ")})</span>}</span>
+                          <div className="min-w-0 flex-1"><p className="text-muted-foreground">{SLOT_LABELS[slot]}{!worn && ": empty"}</p>{worn && <ItemDetails id={worn} estate={estate} />}</div>
                           <span className="flex flex-wrap gap-2">
                             {options.map((id) => (
                               <button key={id} type="button" className={btn} title={registries.get("items", id)?.["description"] as string}

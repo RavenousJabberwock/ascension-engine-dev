@@ -1,4 +1,6 @@
 # Current build
+- [ ] Show shop descriptions and share registry-derived item details across shop, inventory and equipment.
+- [ ] Test shared item resolution and verify buying, inventory descriptions and mobile layout.
 - [x] Add an investment tracker with calendar maturity dates, payout schedule and retained investment history.
 - [x] Test investment accounting and verify purchases, maturity, history and reload in play.
 - [x] Expand political factions with standing, influence, alliances, and council decrees.
