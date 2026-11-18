@@ -38,3 +38,42 @@ export function ageHousehold(oldDay: number, newDay: number, party: Character[])
   });
   return { party: next, notes: [`A new year dawns. The household grows one year older.`, ...notes] };
 }
+
+/** Years a character may live past their natural lifespan before passing away. */
+export const GRACE_YEARS = 3;
+
+/** Picks the heir of `head`: eldest adult child, then spouse, then eldest adult, then anyone. */
+export function chooseHeir(head: Character, others: Character[]): Character | undefined {
+  const byAge = [...others].sort((a, b) => b.age - a.age);
+  return byAge.find((c) => head.kinship.childIds.includes(c.id) && c.age >= 18)
+    ?? byAge.find((c) => head.kinship.spouseIds.includes(c.id))
+    ?? byAge.find((c) => c.age >= 18)
+    ?? byAge[0];
+}
+
+/**
+ * Removes characters who have outlived their lifespan by GRACE_YEARS. The first party
+ * member is the head of house; if they pass, the heir moves to the front. The last
+ * living member never dies so the house always continues.
+ */
+export function resolveDeaths(party: Character[]): { party: Character[]; notes: string[] } {
+  const notes: string[] = [];
+  let living = [...party];
+  for (const c of party) {
+    if (c.age < c.maxLifespan + GRACE_YEARS || living.length <= 1) continue;
+    const wasHead = living[0]?.id === c.id;
+    living = living.filter((x) => x.id !== c.id).map((x) => ({
+      ...x,
+      kinship: { ...x.kinship, spouseIds: x.kinship.spouseIds.filter((id) => id !== c.id) },
+    }));
+    notes.push(`${c.name} has passed away at the age of ${c.age}.`);
+    if (wasHead) {
+      const heir = chooseHeir(c, living);
+      if (heir) {
+        living = [heir, ...living.filter((x) => x.id !== heir.id)];
+        notes.push(`${heir.name} succeeds as head of the house.`);
+      }
+    }
+  }
+  return { party: living, notes };
+}

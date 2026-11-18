@@ -19,3 +19,21 @@ describe("ageing", () => {
     expect(f.statusEffects.find((s) => s.id === "failing-health")?.blocksStrenuous).toBe(true);
   });
 });
+
+import { resolveDeaths } from "./ageing";
+describe("succession", () => {
+  it("passes the house to the eldest adult child when the head dies 3 years past lifespan", () => {
+    const head = { ...createCharacter({ name: "Old" }), age: 83, maxLifespan: 80 };
+    const kid = { ...createCharacter({ name: "Kid" }), age: 30 };
+    const servant = { ...createCharacter({ name: "Sv" }), age: 50 };
+    head.kinship = { ...head.kinship, childIds: [kid.id] };
+    const r = resolveDeaths([head, servant, kid]);
+    expect(r.party.map((c) => c.name)).toEqual(["Kid", "Sv"]);
+  });
+  it("keeps someone alive 2 years past lifespan and never empties the house", () => {
+    const a = { ...createCharacter({ name: "A" }), age: 82, maxLifespan: 80 };
+    expect(resolveDeaths([a]).party).toHaveLength(1);
+    const b = { ...createCharacter({ name: "B" }), age: 99, maxLifespan: 80 };
+    expect(resolveDeaths([b]).party).toHaveLength(1);
+  });
+});

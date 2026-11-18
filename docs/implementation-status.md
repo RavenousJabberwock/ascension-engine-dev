@@ -50,7 +50,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 
 ## Not implemented yet
 
-- [ ] Succession-law evaluation and transfer of territory, titles and vaults on ruler death.
+- [ ] (Partial: elders pass away 3 years past lifespan; eldest adult child, then spouse, inherits headship) Succession-law evaluation and transfer of territory, titles and vaults on ruler death.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.

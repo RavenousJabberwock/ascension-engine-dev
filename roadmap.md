@@ -47,3 +47,4 @@
 - [x] Add derived household renown and noble titles with market discounts.
 - [x] Add a seasonal calendar (derived from day) that shifts market prices.
 - [x] Yearly ageing with Elder and Failing health stages.
+- [x] Death after lifespan and heir succession to head of house.
