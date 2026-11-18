@@ -17,6 +17,7 @@ import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState 
 import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
 import { advancePolitics, type PoliticsState } from "./politics";
+import { ageHousehold } from "./ageing";
 
 export interface EstateState {
   /** Unique artifacts already discovered; each drops at most once per save. */
@@ -178,7 +179,9 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
   // Raiders left waiting overnight are met by the household automatically.
-  let raidParty = nextParty;
+  const aged = ageHousehold(e.day, estate.day, nextParty);
+  for (const n of aged.notes) estate = log(estate, n);
+  let raidParty = aged.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
   return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(advancePolitics(raid.estate))))), party: raid.party };
