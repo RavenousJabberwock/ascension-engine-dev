@@ -1,6 +1,7 @@
 /** Yearly ageing (§ lineage): everyone ages one year when a new calendar year dawns. No save fields. */
 import type { Character, StatusEffect } from "./entities";
 import { seasonYear } from "./seasons";
+import { ADULT_AGE } from "./family";
 
 export const ELDER_FRACTION = 0.8;
 
@@ -12,7 +13,7 @@ export type LifeStage = "young" | "adult" | "elder" | "beyond";
 export function lifeStage(c: Character): LifeStage {
   if (c.age >= c.maxLifespan) return "beyond";
   if (c.age >= c.maxLifespan * ELDER_FRACTION) return "elder";
-  return c.age < 18 ? "young" : "adult";
+  return c.age < ADULT_AGE ? "young" : "adult";
 }
 
 /** Status effects implied by age; replaces any earlier age statuses. */
@@ -43,11 +44,12 @@ export function ageHousehold(oldDay: number, newDay: number, party: Character[])
 export const GRACE_YEARS = 3;
 
 /** Picks the heir of `head`: eldest adult child, then spouse, then eldest adult, then anyone. */
-export function chooseHeir(head: Character, others: Character[]): Character | undefined {
+export function chooseHeir(head: Character, others: Character[], designatedId?: string): Character | undefined {
   const byAge = [...others].sort((a, b) => b.age - a.age);
-  return byAge.find((c) => head.kinship.childIds.includes(c.id) && c.age >= 18)
-    ?? byAge.find((c) => head.kinship.spouseIds.includes(c.id))
-    ?? byAge.find((c) => c.age >= 18)
+  return byAge.find((c) => c.id === designatedId && c.age >= ADULT_AGE)
+    ?? byAge.find((c) => head.kinship.childIds.includes(c.id) && c.age >= ADULT_AGE)
+    ?? byAge.find((c) => head.kinship.spouseIds.includes(c.id) && c.age >= ADULT_AGE)
+    ?? byAge.find((c) => c.age >= ADULT_AGE)
     ?? byAge[0];
 }
 
@@ -56,23 +58,21 @@ export function chooseHeir(head: Character, others: Character[]): Character | un
  * member is the head of house; if they pass, the heir moves to the front. The last
  * living member never dies so the house always continues.
  */
-export function resolveDeaths(party: Character[]): { party: Character[]; notes: string[] } {
+export function resolveDeaths(party: Character[], designatedId?: string): { party: Character[]; notes: string[] } {
   const notes: string[] = [];
-  let living = [...party];
-  for (const c of party) {
-    if (c.age < c.maxLifespan + GRACE_YEARS || living.length <= 1) continue;
-    const wasHead = living[0]?.id === c.id;
-    living = living.filter((x) => x.id !== c.id).map((x) => ({
-      ...x,
-      kinship: { ...x.kinship, spouseIds: x.kinship.spouseIds.filter((id) => id !== c.id) },
-    }));
-    notes.push(`${c.name} has passed away at the age of ${c.age}.`);
-    if (wasHead) {
-      const heir = chooseHeir(c, living);
-      if (heir) {
-        living = [heir, ...living.filter((x) => x.id !== heir.id)];
-        notes.push(`${heir.name} succeeds as head of the house.`);
-      }
+  const due = party.filter((c) => c.age >= c.maxLifespan + GRACE_YEARS);
+  const departed = due.length === party.length ? due.slice(0, -1) : due;
+  const deadIds = new Set(departed.map((c) => c.id));
+  let living = party.filter((c) => !deadIds.has(c.id)).map((c) => ({
+    ...c, kinship: { ...c.kinship, spouseIds: c.kinship.spouseIds.filter((id) => !deadIds.has(id)) },
+  }));
+  for (const c of departed) notes.push(`${c.name} has passed away at the age of ${c.age}.`);
+  const head = party[0];
+  if (head && deadIds.has(head.id)) {
+    const heir = chooseHeir(head, living, designatedId);
+    if (heir) {
+      living = [heir, ...living.filter((c) => c.id !== heir.id)];
+      notes.push(`${heir.name} succeeds as head of the house.`);
     }
   }
   return { party: living, notes };

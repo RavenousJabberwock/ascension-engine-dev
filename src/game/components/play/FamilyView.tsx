@@ -6,6 +6,9 @@ import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, closeKinWarning
 import { Portrait } from "../creation/Portrait";
 import { Button } from "@/components/ui/button";
 import { emptyKinship } from "../../core/lineage";
+import { designateHeir, nextHeir } from "../../core/dynasty";
+import { ADULT_AGE } from "../../core/family";
+import { investmentDate } from "../../core/investments";
 
 export function FamilyView({ state, estate, party, active, flash }: {
   state: AscensionState; estate: EstateState; party: Character[]; active: Character; flash: (m: string) => void;
@@ -15,6 +18,13 @@ export function FamilyView({ state, estate, party, active, flash }: {
   const partner = others.find((c) => c.id === partnerId) ?? others[0];
   const name = (id: string) => state.characters[id]?.name ?? "Departed";
   const k = active.kinship ?? emptyKinship();
+  const head = party[0];
+  const successor = nextHeir(estate, party);
+  const setHeir = (id?: string) => {
+    const next = designateHeir(estate, party, id);
+    if (typeof next === "string") return flash(next);
+    gameStore.setState({ estate: next });
+  };
 
   const wed = () => {
     if (!partner) return;
@@ -41,6 +51,16 @@ export function FamilyView({ state, estate, party, active, flash }: {
 
   return (
     <div className="space-y-6 md:col-span-2">
+      <section className="border-b border-border pb-4 space-y-3">
+        <h3 className="text-primary">House succession</h3>
+        <p className="text-sm break-words">Head of house: {head?.name ?? "—"}</p>
+        <p className="text-sm break-words">Next in line: {successor?.name ?? "No successor"} · {estate.dynasty?.designatedHeirId === successor?.id && successor ? "Chosen heir" : "Bloodline succession"}</p>
+        <select aria-label="Designated heir" className="w-full max-w-sm rounded-md border border-border bg-background px-2 py-1.5 text-sm" value={estate.dynasty?.designatedHeirId ?? ""} onChange={(ev) => setHeir(ev.target.value || undefined)}>
+          <option value="">Bloodline succession</option>
+          {party.filter((c) => c.id !== head?.id && c.age >= ADULT_AGE).map((c) => <option key={c.id} value={c.id}>{c.name} · age {c.age}</option>)}
+        </select>
+        {estate.dynasty?.designatedHeirId && <Button variant="secondary" onClick={() => setHeir()}>Restore bloodline succession</Button>}
+      </section>
       <div className="border-b border-border pb-4">
         <h3 className="text-primary">Bloodline of {active.name}</h3>
         <div className="mt-3 flex gap-4">
@@ -68,6 +88,14 @@ export function FamilyView({ state, estate, party, active, flash }: {
           </div>
         ) : <p className="mt-3 text-sm text-muted-foreground">No one else in the household yet.</p>}
       </div>
+      <section className="border-t border-border pt-4 space-y-3">
+        <h3 className="text-primary">Succession history</h3>
+        {estate.dynasty?.successions.length ? [...estate.dynasty.successions].reverse().map((s) => <div key={`${s.day}-${s.predecessorId}`} className="text-sm break-words"><p>{s.predecessorName} → {s.heirName}</p><p className="text-xs text-muted-foreground">{investmentDate(s.day)}</p></div>) : <p className="text-sm text-muted-foreground">No succession recorded.</p>}
+      </section>
+      <section className="border-t border-border pt-4 space-y-3">
+        <h3 className="text-primary">House memorial</h3>
+        {estate.dynasty?.memorials.length ? [...estate.dynasty.memorials].reverse().map((m) => <div key={m.id} className="text-sm break-words"><p>{m.name} · age {m.age}{m.wasHead ? " · Head of house" : ""}</p><p className="text-xs text-muted-foreground">{investmentDate(m.day)}</p></div>) : <p className="text-sm text-muted-foreground">No departed household members.</p>}
+      </section>
     </div>
   );
 }

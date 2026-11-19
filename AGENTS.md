@@ -11,6 +11,8 @@
 
 ## Architecture
 
+- Dynasty choices and permanent memorials use optional estate.dynasty and pure core/dynasty.ts settlement; sleep must persist returned party order so death and succession survive reload.
+
 - Shop, pack and equipment item details share core/itemDetails.ts and play/ItemDetails.tsx; resolve registry definitions and saved enchantments on display instead of copying properties into inventory or interface-specific lists, so content changes remain consistent.
 
 - Investment tracking derives calendar dates and portfolio totals in core/investments.ts; optional exchange settlement and transaction arrays retain accounting without parsing the capped narrative ledger or breaking older saves.

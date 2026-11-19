@@ -133,7 +133,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const sleep = () => {
     if (estate.adventure) return flash("Return to the manor before sleeping.");
     const r = endDay(estate, party);
-    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    const livingIds = new Set(r.party.map((c) => c.id));
+    const characters = { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) };
+    for (const c of party) {
+      if (!livingIds.has(c.id)) characters[c.id] = { ...c, isPlayer: false, isCompanion: false, equipment: {} };
+    }
+    gameStore.setState({ estate: r.estate, characters, partyIds: r.party.map((c) => c.id) });
     flash(`Day ${r.estate.day} begins.`);
   };
   const chooseEvent = (id: string) => {

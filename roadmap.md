@@ -1,4 +1,6 @@
 # Current build
+- [x] Add chosen heirs and persistent succession/memorial records, preserving older saves.
+- [x] Test and play through designation, succession, and reload on desktop and phone.
 - [x] Show shop descriptions and share registry-derived item details across shop, inventory and equipment.
 - [x] Test shared item resolution and verify buying, inventory descriptions and mobile layout.
 - [x] Add an investment tracker with calendar maturity dates, payout schedule and retained investment history.

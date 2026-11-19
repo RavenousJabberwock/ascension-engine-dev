@@ -9,4 +9,4 @@
 - Rival houses: core/rivals.ts; rival renown derived from day minus saved setbacks in optional estate.rivals.
 - Artifacts: unique items with an `artifact` block in items JSON, rolled by core/artifacts.ts after battle victories and recorded in optional estate.artifactsFound so each drops once per save. Town jobs with a `battle` block can be fought via startJobBattle (adventure session with `job` flag).
 - Bonds: JSON bonds registry; holdings in optional exchange.bonds, paid out by advanceExchange at dawn so maturity never duplicates on reload.
-- Ageing: core/ageing.ts ages the household when endDay crosses a calendar year, adding Elder/Failing health statuses, and resolveDeaths removes members past lifespan + grace years; party[0] is head of house and succession reorders the party, so no save fields.
+- Ageing: core/ageing.ts applies yearly age statuses and resolves deaths as one batch before selecting a surviving heir; core/dynasty.ts records settlement, returns worn gear and clears departed duty/energy records. party[0] is head of house; adulthood uses family.ADULT_AGE.

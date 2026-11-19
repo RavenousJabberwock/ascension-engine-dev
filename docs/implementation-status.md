@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated 15 November 2026. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated 18 November 2026. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -23,6 +23,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 - [x] Eight political factions with quest-informed standing, envoys, material offerings, influence, incompatible alliances and council seats. Three council decrees grant temporary market relief, estate funding or protection from rival price pressure.
 - [x] Household assignments, bonds, shared activities and mentorship.
 - [x] Marriage, parent/child links, heirs and basic ability/graft/skill inheritance.
+- [x] Yearly ageing, elder/failing health stages, lifespan deaths, chosen adult heirs, automatic bloodline succession, permanent succession history and household memorials; surviving heirs retain estate assets and departed gear returns to the pack.
 - [x] Daily visitors and household choices; regional news and temporary trade conditions.
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
@@ -36,7 +37,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 
 ## Partial — playable foundations, more depth needed
 
-- [ ] **Dynasties/genetics:** heirs and family links exist, but no complete genetic model, mutations, ageing, childhood or ruler-death succession. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
+- [ ] **Dynasties/genetics:** family links, basic inheritance, ageing, deaths and chosen-heir succession exist; full genetic modeling and childhood remain unfinished. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
 - [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; territorial governance, comprehensive laws, political marriages and succession remain unfinished.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
@@ -50,7 +51,7 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 
 ## Not implemented yet
 
-- [ ] (Partial: elders pass away 3 years past lifespan; eldest adult child, then spouse, inherits headship) Succession-law evaluation and transfer of territory, titles and vaults on ruler death.
+- [ ] Additional succession laws and territorial inheritance; current chosen-heir/bloodline succession retains existing household wealth, rooms, investments and derived titles.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
@@ -62,12 +63,14 @@ Updated 15 November 2026. “Implemented” means a playable system exists; it d
 
 ## Suggested next milestones
 
-1. Manor defense and rival houses, using the existing party, pets and followers.
+1. Genetic depth and childhood beyond the existing grown-heir system.
 2. Distinct regional markets, caravan routes and trading opportunities.
-3. Ageing, designated heirs and actual dynastic succession.
+3. Territorial governance and broader succession laws.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Dynasty milestone: 190 tests passed across 37 files; played a saved household through chosen-heir designation, Day 361 death/succession, returned equipment, memorial/history, reload and a second dawn without duplicate deaths. Phone-width overflow check passed and no browser errors occurred. Fresh build report: OK.
 
 - Political expansion: 166 tests passed across 32 files, including 12 political rule checks. Played a newly created household through 18 envoys, two alliances, a council grant, its dawn payment and Day 8 reload; phone-width overflow check passed with no page errors. Existing perfect manor defence was used during the playtest.
 
