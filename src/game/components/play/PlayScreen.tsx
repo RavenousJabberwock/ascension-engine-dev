@@ -367,7 +367,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             <>
               <Card title={`Subject: ${active.name}`} sub="Rewrite the raw stuff of a person. Deeper workings need a finer laboratory.">
                 <p className="text-xs text-muted-foreground">
-                  Age {active.age} / may live to {active.maxLifespan} · {active.gender} · {registries.get("races", active.species)?.name}
+                  Age {active.age} / {active.maxLifespan >= 9999 ? "ageless" : `may live to ${active.maxLifespan}`} · {active.gender} · {registries.get("races", active.species)?.name}
                 </p>
                 {active.grafts.length > 0 && (
                   <p className="mt-1 text-xs text-primary">Grafts: {active.grafts.map((g) => g.traitId.replace(/-/g, " ")).join(", ")}</p>

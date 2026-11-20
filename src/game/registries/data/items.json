@@ -5,7 +5,7 @@
     "kind": "consumable",
     "buyPrice": 2500,
     "craftCost": 40,
-    "description": "Teleports the user to their personal recall anchor, inflicting 1\u20133 days of Severe Strain.",
+    "description": "Teleports the user to their personal recall anchor, inflicting 1–3 days of Severe Strain.",
     "sold": true
   },
   {
@@ -813,7 +813,7 @@
     "kind": "shield",
     "grade": "artifact",
     "buyPrice": 5000,
-    "description": "Your reflection fights back\u2014on your side, for now.",
+    "description": "Your reflection fights back—on your side, for now.",
     "sold": false,
     "equip": {
       "slot": "offHand",
@@ -888,6 +888,42 @@
       "jobs": [
         "tavern-shift"
       ]
+    }
+  },
+  {
+    "id": "elixir-longevity",
+    "name": "Elixir of Longevity",
+    "kind": "consumable",
+    "grade": "fine",
+    "buyPrice": 600,
+    "sold": true,
+    "description": "Golden sap distilled from glowcaps. Adds ten years to the drinker's natural span.",
+    "use": {
+      "lifespan": 10
+    }
+  },
+  {
+    "id": "rejuvenation-draught",
+    "name": "Rejuvenation Draught",
+    "kind": "consumable",
+    "grade": "masterwork",
+    "buyPrice": 1500,
+    "sold": true,
+    "description": "Turns back the body's clock by ten years (never younger than adulthood) and clears age ailments.",
+    "use": {
+      "rejuvenate": 10
+    }
+  },
+  {
+    "id": "philosophers-elixir",
+    "name": "Philosopher's Elixir",
+    "kind": "consumable",
+    "grade": "legendary",
+    "buyPrice": 50000,
+    "sold": true,
+    "description": "The alchemists' great work. The drinker stops ageing and will never die of old age.",
+    "use": {
+      "immortal": true
     }
   }
 ]

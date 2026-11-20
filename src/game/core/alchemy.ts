@@ -1,3 +1,7 @@
+import { applyAgeStatus } from "./ageing";
+import { ADULT_AGE } from "./family";
+/** Lifespan treated as immortal (matches undying followers). */
+export const IMMORTAL_LIFESPAN = 9999;
 /**
  * Laboratory alchemy (Spec §3, early tier): brew recipes from inventory and
  * drink consumables. Recipes live in registries/data/recipes.json.
@@ -44,7 +48,7 @@ export function brew(e: EstateState, c: Character, r: RegistryEntry, rand = Math
 export function useItem(e: EstateState, c: Character, itemId: string): Result | string {
   const it = registries.get("items", itemId);
   const use = it?.["use"] as
-    | { cures?: string; stress?: number; energy?: number; buff?: { ability: keyof AbilityScores; amount: number; days: number } }
+    | { cures?: string; stress?: number; energy?: number; lifespan?: number; rejuvenate?: number; immortal?: boolean; buff?: { ability: keyof AbilityScores; amount: number; days: number } }
     | undefined;
   if (!it || !use) return "That can't be used.";
   if ((e.inventory[itemId] ?? 0) < 1) return "None left.";
@@ -67,7 +71,11 @@ export function useItem(e: EstateState, c: Character, itemId: string): Result | 
     psyche: { ...c.psyche, stress: clamp(c.psyche.stress + (use.stress ?? 0)) },
     statusEffects,
   };
+  if (use.lifespan) character.maxLifespan = Math.min(IMMORTAL_LIFESPAN, character.maxLifespan + use.lifespan);
+  if (use.rejuvenate) character.age = Math.max(Math.min(character.age, ADULT_AGE), character.age - use.rejuvenate);
+  if (use.immortal) character.maxLifespan = IMMORTAL_LIFESPAN;
+  const aged = use.lifespan || use.rejuvenate || use.immortal ? applyAgeStatus(character) : character;
   const energy = use.energy ? { ...e.energy, [c.id]: clamp((e.energy[c.id] ?? 0) + use.energy) } : e.energy;
   const message = `${c.name} used a ${it.name}.`;
-  return { estate: addLog({ ...e, inventory: inv, energy }, message), character, message };
+  return { estate: addLog({ ...e, inventory: inv, energy }, message), character: aged, message };
 }

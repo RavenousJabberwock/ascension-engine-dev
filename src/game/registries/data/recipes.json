@@ -132,7 +132,7 @@
   {
     "id": "brew-mutagen",
     "name": "Mutagen",
-    "description": "A seething draught that rewrites the drinker's flesh \u2014 briefly.",
+    "description": "A seething draught that rewrites the drinker's flesh — briefly.",
     "labLevel": 3,
     "ingredients": {
       "biomantic-catalyst": 1,
@@ -154,5 +154,44 @@
     "output": "recall-nexus",
     "energy": 30,
     "difficulty": 14
+  },
+  {
+    "id": "brew-longevity",
+    "name": "Elixir of Longevity",
+    "description": "Slow-distil glowcap sap with a soul shard.",
+    "labLevel": 2,
+    "ingredients": {
+      "glowcap": 3,
+      "soul-shard": 1
+    },
+    "output": "elixir-longevity",
+    "energy": 30,
+    "difficulty": 13
+  },
+  {
+    "id": "brew-rejuvenation",
+    "name": "Rejuvenation Draught",
+    "description": "Bind two Elixirs of Longevity with soul shards.",
+    "labLevel": 2,
+    "ingredients": {
+      "elixir-longevity": 2,
+      "soul-shard": 2
+    },
+    "output": "rejuvenation-draught",
+    "energy": 40,
+    "difficulty": 16
+  },
+  {
+    "id": "brew-philosophers",
+    "name": "Philosopher's Elixir",
+    "description": "The great work: five rejuvenation draughts and a heap of soul shards.",
+    "labLevel": 2,
+    "ingredients": {
+      "rejuvenation-draught": 5,
+      "soul-shard": 10
+    },
+    "output": "philosophers-elixir",
+    "energy": 60,
+    "difficulty": 22
   }
 ]
