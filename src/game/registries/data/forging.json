@@ -1,0 +1,14 @@
+[
+  { "id": "forge-dagger", "name": "Iron Dagger", "output": "iron-dagger", "labLevel": 1, "energy": 20, "gold": 8, "xp": 12, "ingredients": { "clockwork-parts": 1 } },
+  { "id": "forge-jerkin", "name": "Leather Jerkin", "output": "leather-jerkin", "labLevel": 1, "energy": 20, "gold": 10, "xp": 12, "ingredients": { "rat-pelt": 5 } },
+  { "id": "forge-staff", "name": "Apprentice's Staff", "output": "apprentice-staff", "labLevel": 1, "energy": 25, "gold": 12, "xp": 15, "ingredients": { "glowcap": 2, "wild-herbs": 3 } },
+  { "id": "forge-sword", "name": "Steel Longsword", "output": "steel-longsword", "labLevel": 2, "energy": 30, "gold": 25, "xp": 20, "ingredients": { "clockwork-parts": 2 } },
+  { "id": "forge-chain", "name": "Chain Shirt", "output": "chain-shirt", "labLevel": 2, "energy": 30, "gold": 30, "xp": 20, "ingredients": { "clockwork-parts": 3 } },
+  { "id": "forge-ring", "name": "Silver Ring of Fortitude", "output": "ring-of-fortitude", "labLevel": 2, "energy": 30, "gold": 30, "xp": 20, "ingredients": { "silver-dust": 4, "mandrake-root": 2 } },
+  { "id": "forge-rapier", "name": "Fine Rapier", "output": "fine-rapier", "labLevel": 3, "energy": 35, "gold": 40, "xp": 25, "ingredients": { "clockwork-parts": 3, "silver-dust": 2 } },
+  { "id": "forge-vampiric", "name": "Vampiric Dagger", "output": "vampiric-dagger", "labLevel": 3, "energy": 35, "gold": 50, "xp": 25, "ingredients": { "iron-dagger": 1, "dragon-blood": 1, "void-salt": 2 } },
+  { "id": "forge-hammer", "name": "Masterwork Warhammer", "output": "masterwork-warhammer", "labLevel": 4, "energy": 40, "gold": 80, "xp": 30, "ingredients": { "clockwork-parts": 6, "silver-dust": 3 } },
+  { "id": "forge-plate", "name": "Masterwork Plate", "output": "masterwork-plate", "labLevel": 4, "energy": 45, "gold": 120, "xp": 35, "ingredients": { "chain-shirt": 1, "clockwork-parts": 8, "silver-dust": 4 } },
+  { "id": "forge-dawnbreaker", "name": "Dawnbreaker", "output": "dawnbreaker", "labLevel": 5, "energy": 50, "gold": 200, "xp": 40, "ingredients": { "steel-longsword": 1, "elemental-core": 2, "dragon-blood": 3, "silver-dust": 5 } },
+  { "id": "forge-aegis", "name": "Aegis of Dawn", "output": "aegis-of-dawn", "labLevel": 5, "energy": 50, "gold": 150, "xp": 40, "ingredients": { "tower-shield": 1, "elemental-core": 2, "silver-dust": 5 } }
+]

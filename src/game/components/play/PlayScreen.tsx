@@ -47,6 +47,7 @@ import { Organizations } from "./Organizations";
 import { Politics } from "./Politics";
 import { Investments } from "./Investments";
 import { ItemDetails } from "./ItemDetails";
+import { forgeEquipment } from "../../core/forging";
 
 type View = "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
@@ -240,6 +241,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         ["bread-loaf", 5], ["glowcap", 5], ["biomantic-catalyst", 3], ["wild-herbs", 5],
         ["mandrake-root", 5], ["void-salt", 5], ["dragon-blood", 3], ["silver-dust", 5],
         ["soul-shard", 3], ["clockwork-parts", 5], ["living-clay", 3], ["elemental-core", 2],
+        ["rat-pelt", 10],
         ["tome-fireball", 1], ["tome-mend-wounds", 1], ["tome-haste", 1],
       ] as const) inv[id] = (inv[id] ?? 0) + n;
       gameStore.setState({ estate: { ...estate, inventory: inv } });
@@ -313,7 +315,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "town" && <TownMap party={party} estate={estate} venture={venture} openView={(next) => next === "recruit" ? openRecruit() : setView(next)} />}
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
-        {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} />}
+        {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} onForge={(id) => apply(forgeEquipment(estate, active, id))} />}
         {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
         {view === "log" && <RegionalNews estate={estate} />}

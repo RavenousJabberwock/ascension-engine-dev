@@ -37,12 +37,14 @@ import weather from "./data/weather.json";
 import organizations from "./data/organizations.json";
 import factions from "./data/factions.json";
 import decrees from "./data/decrees.json";
+import forging from "./data/forging.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("forging", forging as RegistryEntry[]);
   registries.load("factions", factions as RegistryEntry[]);
   registries.load("decrees", decrees as RegistryEntry[]);
   registries.load("organizations", organizations as RegistryEntry[]);

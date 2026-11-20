@@ -11,6 +11,8 @@
 
 ## Architecture
 
+- Equipment forging uses JSON recipes and pure core/forging.ts; shared eligibility checks keep Workshop costs and transitions consistent.
+
 - Dynasty choices and permanent memorials use optional estate.dynasty and pure core/dynasty.ts settlement; sleep must persist returned party order so death and succession survive reload.
 
 - Shop, pack and equipment item details share core/itemDetails.ts and play/ItemDetails.tsx; resolve registry definitions and saved enchantments on display instead of copying properties into inventory or interface-specific lists, so content changes remain consistent.

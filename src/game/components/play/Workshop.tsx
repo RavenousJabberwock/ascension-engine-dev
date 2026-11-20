@@ -10,6 +10,7 @@ import { enchantMissing, enchantsOn } from "../../core/enchanting";
 import { followerMissing } from "../../core/followers";
 import { partyCapacity } from "../../core/recruitment";
 import { gearOf } from "../../core/equipment";
+import { Forging } from "./Forging";
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
 
@@ -29,9 +30,10 @@ interface Props {
   active: Character;
   onEnchant: (itemId: string, enchantId: string) => void;
   onCreate: (f: RegistryEntry) => void;
+  onForge: (recipeId: string) => void;
 }
 
-export function Workshop({ estate, party, active, onEnchant, onCreate }: Props) {
+export function Workshop({ estate, party, active, onEnchant, onCreate, onForge }: Props) {
   const enchanterEnergy = estate.energy[active.id] ?? 0;
   const equippable = Object.keys(estate.inventory).filter((id) => gearOf(id));
   const [itemId, setItemId] = useState<string | null>(equippable[0] ?? null);
@@ -39,6 +41,8 @@ export function Workshop({ estate, party, active, onEnchant, onCreate }: Props) 
   const lab = estate.rooms["laboratory"] ?? 0;
 
   return (
+    <>
+    <Forging estate={estate} active={active} onForge={onForge} />
     <section className="mt-5 grid gap-4 md:grid-cols-2">
       <Card title="Enchanting" sub={`Imbue gear from the packs with runes. ${active.name} does the work. Laboratory level ${lab}.`}>
         {equippable.length === 0 && <p className="text-sm text-muted-foreground">No enchantable gear in the packs. Buy weapons, armor or accessories at the market.</p>}
@@ -109,5 +113,6 @@ export function Workshop({ estate, party, active, onEnchant, onCreate }: Props) 
         </ul>
       </Card>
     </section>
+    </>
   );
 }
