@@ -16,7 +16,7 @@ export function Forging({ estate, active, onForge }: { estate: EstateState; acti
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div>
           <h2 className="flex items-center gap-2 text-lg text-primary"><Hammer className="size-5" />Equipment forge</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{active.name} · Laboratory level {estate.rooms.laboratory ?? 0} · {available.length} ready to forge</p>
+          <p className="mt-1 text-sm text-muted-foreground">{active.name} · Laboratory level {estate.rooms["laboratory"] ?? 0} · {available.length} ready to forge</p>
         </div>
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <input type="checkbox" checked={availableOnly} onChange={(e) => setAvailableOnly(e.target.checked)} className="accent-primary" />Ready only

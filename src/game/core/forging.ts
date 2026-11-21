@@ -19,7 +19,7 @@ export function forgeBlocked(e: EstateState, c: Character, r: ForgeRecipe): stri
   const output = registries.get("items", r.output);
   if (!output?.["equip"] || output["artifact"]) return "That recipe cannot produce equipment.";
   if (e.adventure) return "Return to the manor before forging.";
-  if ((e.rooms.laboratory ?? 0) < r.labLevel) return `Needs laboratory level ${r.labLevel}.`;
+  if ((e.rooms["laboratory"] ?? 0) < r.labLevel) return `Needs laboratory level ${r.labLevel}.`;
   if (c.statusEffects.some((s) => s.blocksStrenuous)) return `${c.name} needs to recover first.`;
   if ((e.energy[c.id] ?? 0) < r.energy) return `${c.name} is too tired.`;
   if (e.gold < r.gold) return "Not enough gold.";
@@ -27,6 +27,7 @@ export function forgeBlocked(e: EstateState, c: Character, r: ForgeRecipe): stri
   if (missing.length) return `Missing: ${missing.map(([id, n]) => `${n - (e.inventory[id] ?? 0)}× ${registries.get("items", id)?.name ?? id}`).join(", ")}.`;
   // Enchants belong to item IDs, not individual copies: never consume enchanted gear.
   if (Object.keys(r.ingredients).some((id) => e.enchants?.[id]?.length)) return "Use unenchanted materials; runed gear cannot be reforged.";
+  return undefined;
 }
 
 export function forgeEquipment(e: EstateState, c: Character, recipeId: string): Result | string {

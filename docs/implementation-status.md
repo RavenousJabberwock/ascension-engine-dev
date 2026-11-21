@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated 18 November 2026. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the equipment-forging milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -11,6 +11,7 @@ Updated 18 November 2026. “Implemented” means a playable system exists; it d
 - [x] Equipment: slots, extra hand slots for extra arms, five grades, gear bonuses and magical items; 62 authored items.
 - [x] Alchemy and magic: eleven recipes, ten spells, learnable tomes, utility casting, tactical spells, recovery and revival items.
 - [x] Workshop: six enchantments and nine created follower types, including undead, familiars, golems, constructs, plants and living spells.
+- [x] Equipment forge: twelve deterministic recipes for weapons, armor, shields and magical accessories, progressing from laboratory level 1 to 5 and standard through legendary gear. Materials, gold and energy are consumed together; forging earns class XP. Item properties share the shop/equipment resolver. Enchanted ingredients cannot be reforged and unique artifacts cannot be crafted.
 - [x] Biomancy: ability improvements, lifespan changes, stress relief, gender changes and anatomical grafts.
 - [x] World and town maps, searchable atlas, nine biomes and 42 authored adventure destinations: settlements, villages, wilderness, camps and dungeons.
 - [x] Navigable tile exploration with fog of war, resources, shrines, treasure and encounters.
@@ -46,7 +47,7 @@ Updated 18 November 2026. “Implemented” means a playable system exists; it d
 - [ ] **Psychological combat:** morale influences capture and expedition escape behavior; manual battles do not yet implement the full formation-breaking/escape-interruption model.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
 - [ ] **World scale:** authored biomes and seeded frontiers are playable; a unified fully populated procedural continent and connected travel-route simulation remain unfinished.
-- [ ] **Crafting:** brewing/enchanting/follower creation work; a broad equipment forging and recipe-discovery economy is not complete.
+- [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.
 - [ ] **Modding:** registry APIs exist, but there is no player-facing mod manager or sandboxed script-loading workflow.
 
 ## Not implemented yet
@@ -69,6 +70,8 @@ Updated 18 November 2026. “Implemented” means a playable system exists; it d
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Equipment forging: 204 tests passed across 39 files, including ten new crafting checks; fresh build report OK. Created a household, confirmed laboratory locks, supplied test materials through Debug, forged a dagger and longsword, verified exact costs, equipped the sword and reloaded successfully. Ready-only filtering and phone crafting passed with no horizontal overflow or browser errors.
 
 - Dynasty milestone: 190 tests passed across 37 files; played a saved household through chosen-heir designation, Day 361 death/succession, returned equipment, memorial/history, reload and a second dawn without duplicate deaths. Phone-width overflow check passed and no browser errors occurred. Fresh build report: OK.
 

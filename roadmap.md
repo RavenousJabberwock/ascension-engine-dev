@@ -1,6 +1,6 @@
 # Current build
-- [ ] Add registry-driven equipment forging to the Workshop, using existing gear and materials.
-- [ ] Test forging costs and restrictions; verify crafting, equipping, and reload on desktop and phone.
+- [x] Add registry-driven equipment forging to the Workshop, using existing gear and materials.
+- [x] Test forging costs and restrictions; verify crafting, equipping, and reload on desktop and phone.
 - [x] Add chosen heirs and persistent succession/memorial records, preserving older saves.
 - [x] Test and play through designation, succession, and reload on desktop and phone.
 - [x] Show shop descriptions and share registry-derived item details across shop, inventory and equipment.
