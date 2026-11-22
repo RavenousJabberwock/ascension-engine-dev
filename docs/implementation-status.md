@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the equipment-forging milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the regional-caravan-trade milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -29,6 +29,7 @@ Updated for the equipment-forging milestone. “Implemented” means a playable 
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
 - [x] Stock exchange: six company shares, buy/sell orders, brokerage fees, holdings, price history, dividends and a ledger. Quotes react at dawn to events, seasons and player actions.
+- [x] Regional caravan trade: four trading posts with six commodities, distinct bid/ask spreads, limited daily source supply, freight and preparation costs, one-to-three-day deliveries, arrival-day sales, profit estimates and a persistent realized-profit ledger. Regional quote CSV export is available; trade activity also affects stocks.
 - [x] On-demand CSV downloads for shop inventory, market prices, stock quotes and portfolio holdings.
 - [x] Independent character recall anchors on the regional map and automatic Recall Nexus rescue on defeat, with temporary strain.
 - [x] Debug drawer: economy, recovery, status, experience, supplies, laboratory and event controls.
@@ -57,7 +58,7 @@ Updated for the equipment-forging milestone. “Implemented” means a playable 
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
-- [ ] Separate town shop inventories and regional price spreads with genuine arbitrage.
+- [ ] Full town shop inventories and personally escorted trading routes. Regional commodity spreads and contracted caravan arbitrage now work; caravans use reserved cargo, separate from the household pack, and do not yet face ambushes or insurance choices.
 - [ ] Commodities, derivatives, short selling or lending (company stocks and three fixed-term bonds trade).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.
@@ -65,11 +66,13 @@ Updated for the equipment-forging milestone. “Implemented” means a playable 
 ## Suggested next milestones
 
 1. Genetic depth and childhood beyond the existing grown-heir system.
-2. Distinct regional markets, caravan routes and trading opportunities.
+2. Expand regional caravan markets with escorts, route hazards, and trading reputation.
 3. Territorial governance and broader succession laws.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Regional caravan milestone: 218 tests passed across 40 files, including 14 caravan checks; fresh build report OK. Created a household, dispatched five Clockwork Parts from Ironvale to Greenmere for 187g including freight, reloaded while in transit, slept to Day 2, and received 365g (178g net profit). Confirmed one-time settlement after another reload and exported all 24 regional commodity quotes. Desktop and 384px phone layout passed without page errors or horizontal page overflow.
 
 - Equipment forging: 204 tests passed across 39 files, including ten new crafting checks; fresh build report OK. Created a household, confirmed laboratory locks, supplied test materials through Debug, forged a dagger and longsword, verified exact costs, equipped the sword and reloaded successfully. Ready-only filtering and phone crafting passed with no horizontal overflow or browser errors.
 

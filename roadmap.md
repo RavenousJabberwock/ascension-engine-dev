@@ -1,4 +1,6 @@
 # Current build
+- [x] Add four regional markets with limited daily cargo, price comparisons, and saved caravan deliveries.
+- [x] Test trade costs, arrival payouts and reload safety; play a profitable route and check phone layout.
 - [x] Add registry-driven equipment forging to the Workshop, using existing gear and materials.
 - [x] Test forging costs and restrictions; verify crafting, equipping, and reload on desktop and phone.
 - [x] Add chosen heirs and persistent succession/memorial records, preserving older saves.

@@ -1,5 +1,7 @@
 # Core module notes
 
+- Regional cargo uses tradeMarkets JSON and pure core/caravans.ts; optional estate.caravans reserves daily supply and settles deliveries after dawn prices update, removing orders atomically to prevent repeat payouts.
+
 - Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.
 - Magic lives in src/game/core/magic.ts; spells are a JSON registry, tomes teach them via an item's `teaches` field (spell ids live in Character.skills), attack spells add expedition damage, utility spells (cure/calm/buff) cast from the Arcanum tab.

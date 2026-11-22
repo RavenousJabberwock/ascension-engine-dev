@@ -48,9 +48,11 @@ import { Politics } from "./Politics";
 import { Investments } from "./Investments";
 import { ItemDetails } from "./ItemDetails";
 import { forgeEquipment } from "../../core/forging";
+import { Caravans } from "./Caravans";
 
-type View = "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "caravans", label: "Caravan Trade" },
   { id: "politics", label: "Politics" },
   { id: "exchange", label: "Stock Exchange" },
   { id: "investments", label: "Investments" },
@@ -316,6 +318,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
         {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} onForge={(id) => apply(forgeEquipment(estate, active, id))} />}
+        {view === "caravans" && active && <Caravans estate={estate} active={active} update={setEstate} />}
         {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
         {view === "log" && <RegionalNews estate={estate} />}

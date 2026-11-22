@@ -19,8 +19,10 @@ import { resolveRaid, rollRaid, type DefenseState } from "./defense";
 import { advancePolitics, type PoliticsState } from "./politics";
 import { ageHousehold } from "./ageing";
 import { settleDynasty, type DynastyState } from "./dynasty";
+import { advanceCaravans, type CaravanState } from "./caravans";
 
 export interface EstateState {
+  caravans?: CaravanState;
   dynasty?: DynastyState;
   /** Unique artifacts already discovered; each drops at most once per save. */
   artifactsFound?: string[];
@@ -188,5 +190,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: drawDailyEvent(advanceExchange(advanceWeather(advanceRegion(advancePolitics(raid.estate))))), party: raid.party };
+  return { estate: drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(raid.estate)))))), party: raid.party };
 }
