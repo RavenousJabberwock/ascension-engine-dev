@@ -6,6 +6,8 @@
  */
 
 export type RegistryKind =
+  | "territories"
+  | "landPolicies"
   | "tradeMarkets"
   | "forging"
   | "factions"
@@ -72,6 +74,8 @@ export interface ModHook {
 
 class RegistryManager {
   private data: RegistryData = {
+    territories: {},
+    landPolicies: {},
     tradeMarkets: {},
     forging: {},
     factions: {},

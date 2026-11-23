@@ -1,0 +1,5 @@
+[
+  { "id": "greenmere-fields", "name": "Greenmere Fields", "description": "Freeholders offer a fertile valley in return for irrigation and fair stewardship.", "faction": "commons", "standing": 30, "gold": 300, "influence": 20, "income": 10, "upkeep": 2, "upgradeCost": 200, "maxLevel": 3, "resource": "bread-loaf" },
+  { "id": "ironvale-quarry", "name": "Ironvale Quarry", "description": "The Crown leases a weathered quarry whose workshops supply the Marches.", "faction": "crown", "standing": 60, "gold": 600, "influence": 35, "income": 18, "upkeep": 5, "upgradeCost": 350, "maxLevel": 3, "resource": "trinket" },
+  { "id": "silvercross-wharf", "name": "Silvercross Wharf", "description": "League factors grant a river wharf to a patron who can keep cargo moving.", "faction": "merchants", "standing": 60, "gold": 900, "influence": 50, "income": 26, "upkeep": 8, "upgradeCost": 500, "maxLevel": 3, "resource": "wild-herbs" }
+]

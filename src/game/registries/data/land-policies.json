@@ -1,0 +1,5 @@
+[
+  { "id": "stewardship", "name": "Stewardship", "description": "Ordinary dues and a steady hand.", "incomeMultiplier": 1, "unrestChange": -1 },
+  { "id": "relief", "name": "Tax relief", "description": "Lower dues give troubled communities room to recover.", "incomeMultiplier": 0.5, "unrestChange": -5 },
+  { "id": "levy", "name": "Heavy levy", "description": "Extra revenue today at the cost of growing resentment.", "incomeMultiplier": 1.5, "unrestChange": 6 }
+]

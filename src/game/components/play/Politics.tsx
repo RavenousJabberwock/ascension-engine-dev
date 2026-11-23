@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import type { EstateState } from "../../core/estate";
 import { registries } from "../../registries/registry";
 import { activeDecree, allDecrees, allFactions, conductDiplomacy, councilSeats, factionStanding, petitionCouncil, politicsFor, standingLabel } from "../../core/politics";
+import { Governance } from "./Governance";
 
 export function Politics({ estate, update }: { estate: EstateState; update: (e: EstateState | string) => void }) {
   const p = politicsFor(estate), decree = activeDecree(estate), seats = councilSeats(estate);
   return <section className="mt-5 space-y-6">
+    <Governance estate={estate} update={update} />
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
       <h2 className="flex items-center gap-2 text-xl text-primary"><Crown size={22} />The Marches Council</h2>
       <p className="text-sm text-primary">Influence: {p.influence} · Allied seats: {seats}/8</p>
