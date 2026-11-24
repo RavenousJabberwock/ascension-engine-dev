@@ -1,7 +1,7 @@
 # Current build
-- [ ] Add inheritable territorial charters, development, local policies and dawn income/unrest.
-- [ ] Test governance costs, restrictions, unrest, one-time settlement and succession; verify play and reload on phone.
-- [ ] Update the remaining-features checklist for territorial governance.
+- [x] Add inheritable territorial charters, development, local policies and dawn income/unrest.
+- [x] Test governance costs, restrictions, unrest, one-time settlement and succession; verify play and reload on phone.
+- [x] Update the remaining-features checklist for territorial governance.
 - [x] Add four regional markets with limited daily cargo, price comparisons, and saved caravan deliveries.
 - [x] Test trade costs, arrival payouts and reload safety; play a profitable route and check phone layout.
 - [x] Add registry-driven equipment forging to the Workshop, using existing gear and materials.

@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the regional-caravan-trade milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the territorial-governance milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -29,6 +29,7 @@ Updated for the regional-caravan-trade milestone. “Implemented” means a play
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
 - [x] Stock exchange: six company shares, buy/sell orders, brokerage fees, holdings, price history, dividends and a ledger. Quotes react at dawn to events, seasons and player actions.
+- [x] **New:** territorial governance: three hereditary land charters gated by faction standing, influence and gold; development to level 3, stewardship/tax relief/heavy levy policies, unrest strikes, weekly local goods, dawn-only net income and preservation through succession.
 - [x] Regional caravan trade: four trading posts with six commodities, distinct bid/ask spreads, limited daily source supply, freight and preparation costs, one-to-three-day deliveries, arrival-day sales, profit estimates and a persistent realized-profit ledger. Regional quote CSV export is available; trade activity also affects stocks.
 - [x] On-demand CSV downloads for shop inventory, market prices, stock quotes and portfolio holdings.
 - [x] Independent character recall anchors on the regional map and automatic Recall Nexus rescue on defeat, with temporary strain.
@@ -40,7 +41,7 @@ Updated for the regional-caravan-trade milestone. “Implemented” means a play
 ## Partial — playable foundations, more depth needed
 
 - [ ] **Dynasties/genetics:** family links, basic inheritance, ageing, deaths and chosen-heir succession exist; full genetic modeling and childhood remain unfinished. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
-- [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; territorial governance, comprehensive laws, political marriages and succession remain unfinished.
+- [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; comprehensive laws, political marriages and succession remain unfinished.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
 - [ ] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings do not yet provide a complete flight/traversal system.
@@ -53,7 +54,7 @@ Updated for the regional-caravan-trade milestone. “Implemented” means a play
 
 ## Not implemented yet
 
-- [ ] Additional succession laws and territorial inheritance; current chosen-heir/bloodline succession retains existing household wealth, rooms, investments and derived titles.
+- [ ] Additional succession laws and partitioned inheritance; current chosen-heir/bloodline succession retains existing household wealth, rooms, investments, landholdings and derived titles.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
@@ -67,10 +68,12 @@ Updated for the regional-caravan-trade milestone. “Implemented” means a play
 
 1. Genetic depth and childhood beyond the existing grown-heir system.
 2. Expand regional caravan markets with escorts, route hazards, and trading reputation.
-3. Territorial governance and broader succession laws.
+3. Broader succession laws and land-related political events.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Territorial governance: 14 new rule checks plus political and dynasty checks passed; fresh build report OK. Played a new household through claiming Greenmere Fields, a dawn payment, enacting a heavy levy and reload; phone width had no overflow or page errors.
 
 - Regional caravan milestone: 218 tests passed across 40 files, including 14 caravan checks; fresh build report OK. Created a household, dispatched five Clockwork Parts from Ironvale to Greenmere for 187g including freight, reloaded while in transit, slept to Day 2, and received 365g (178g net profit). Confirmed one-time settlement after another reload and exported all 24 regional commodity quotes. Desktop and 384px phone layout passed without page errors or horizontal page overflow.
 
