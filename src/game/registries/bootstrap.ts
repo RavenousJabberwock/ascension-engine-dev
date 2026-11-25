@@ -41,12 +41,14 @@ import forging from "./data/forging.json";
 import tradeMarkets from "./data/trade-markets.json";
 import territories from "./data/territories.json";
 import landPolicies from "./data/land-policies.json";
+import successionLaws from "./data/succession-laws.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("successionLaws", successionLaws as RegistryEntry[]);
   registries.load("territories", territories as RegistryEntry[]);
   registries.load("landPolicies", landPolicies as RegistryEntry[]);
   registries.load("tradeMarkets", tradeMarkets as RegistryEntry[]);

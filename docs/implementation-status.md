@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the territorial-governance milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the succession-laws milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -25,6 +25,7 @@ Updated for the territorial-governance milestone. “Implemented” means a play
 - [x] Household assignments, bonds, shared activities and mentorship.
 - [x] Marriage, parent/child links, heirs and basic ability/graft/skill inheritance.
 - [x] Yearly ageing, elder/failing health stages, lifespan deaths, chosen adult heirs, automatic bloodline succession, permanent succession history and household memorials; surviving heirs retain estate assets and departed gear returns to the pack.
+- [x] Four selectable succession laws: eldest adult child, youngest adult child, household seniority and merit (base intellect + willpower + charisma). Chosen adult heirs override the law; previews and death settlement share selection rules, and succession history records the law used. Old saves default to eldest bloodline and all estate assets remain with the household.
 - [x] Daily visitors and household choices; regional news and temporary trade conditions.
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
@@ -54,7 +55,7 @@ Updated for the territorial-governance milestone. “Implemented” means a play
 
 ## Not implemented yet
 
-- [ ] Additional succession laws and partitioned inheritance; current chosen-heir/bloodline succession retains existing household wealth, rooms, investments, landholdings and derived titles.
+- [ ] Partitioned inheritance and separate cadet households; four succession laws now exist, but household wealth, rooms, investments, landholdings and derived titles remain undivided.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
@@ -68,10 +69,12 @@ Updated for the territorial-governance milestone. “Implemented” means a play
 
 1. Genetic depth and childhood beyond the existing grown-heir system.
 2. Expand regional caravan markets with escorts, route hazards, and trading reputation.
-3. Broader succession laws and land-related political events.
+3. Land-related political events and cadet households with partitioned inheritance.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 
 ## Verification for this update
+
+- Succession laws: 243 tests passed across 42 files, including 11 new law checks; fresh build report OK. Played a saved Day 360 household through youngest-bloodline selection, a chosen-heir override, clearing the override, dawn inheritance, recorded law/memorial, reload and another dawn without duplicate succession. Phone-width overflow check passed with no page errors. Seniority and merit selection are covered by tests, not a full playthrough.
 
 - Territorial governance: 14 new rule checks plus political and dynasty checks passed; fresh build report OK. Played a new household through claiming Greenmere Fields, a dawn payment, enacting a heavy levy and reload; phone width had no overflow or page errors.
 

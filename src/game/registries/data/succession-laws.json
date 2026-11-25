@@ -1,0 +1,6 @@
+[
+  { "id": "eldest-child", "name": "Eldest bloodline", "description": "Eldest adult child, then an adult spouse, then the oldest adult household member.", "mode": "eldest" },
+  { "id": "youngest-child", "name": "Youngest bloodline", "description": "Youngest adult child, then an adult spouse, then the oldest adult household member.", "mode": "youngest" },
+  { "id": "seniority", "name": "Household seniority", "description": "The oldest adult in the household inherits, regardless of bloodline.", "mode": "seniority" },
+  { "id": "merit", "name": "Merit succession", "description": "The adult with the highest combined base intellect, willpower and charisma inherits. Ties favor age, then household order.", "mode": "merit" }
+]

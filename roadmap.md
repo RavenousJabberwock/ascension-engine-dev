@@ -1,4 +1,7 @@
 # Current build
+- [x] Add registry-driven succession laws with chosen-heir overrides and saved history.
+- [x] Test selection, death settlement and old saves; verify succession and reload on phone.
+- [x] Update remaining-features checklist for succession laws.
 - [x] Add inheritable territorial charters, development, local policies and dawn income/unrest.
 - [x] Test governance costs, restrictions, unrest, one-time settlement and succession; verify play and reload on phone.
 - [x] Update the remaining-features checklist for territorial governance.

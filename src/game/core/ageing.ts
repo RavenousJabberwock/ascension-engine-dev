@@ -2,6 +2,7 @@
 import type { Character, StatusEffect } from "./entities";
 import { seasonYear } from "./seasons";
 import { ADULT_AGE } from "./family";
+import { selectSuccessor } from "./succession";
 
 export const ELDER_FRACTION = 0.8;
 
@@ -44,13 +45,8 @@ export function ageHousehold(oldDay: number, newDay: number, party: Character[])
 export const GRACE_YEARS = 3;
 
 /** Picks the heir of `head`: eldest adult child, then spouse, then eldest adult, then anyone. */
-export function chooseHeir(head: Character, others: Character[], designatedId?: string): Character | undefined {
-  const byAge = [...others].sort((a, b) => b.age - a.age);
-  return byAge.find((c) => c.id === designatedId && c.age >= ADULT_AGE)
-    ?? byAge.find((c) => head.kinship.childIds.includes(c.id) && c.age >= ADULT_AGE)
-    ?? byAge.find((c) => head.kinship.spouseIds.includes(c.id) && c.age >= ADULT_AGE)
-    ?? byAge.find((c) => c.age >= ADULT_AGE)
-    ?? byAge[0];
+export function chooseHeir(head: Character, others: Character[], designatedId?: string, lawId?: string): Character | undefined {
+  return selectSuccessor(head, others, designatedId, lawId);
 }
 
 /**
@@ -58,7 +54,7 @@ export function chooseHeir(head: Character, others: Character[], designatedId?: 
  * member is the head of house; if they pass, the heir moves to the front. The last
  * living member never dies so the house always continues.
  */
-export function resolveDeaths(party: Character[], designatedId?: string): { party: Character[]; notes: string[] } {
+export function resolveDeaths(party: Character[], designatedId?: string, lawId?: string): { party: Character[]; notes: string[] } {
   const notes: string[] = [];
   const due = party.filter((c) => c.age >= c.maxLifespan + GRACE_YEARS);
   const departed = due.length === party.length ? due.slice(0, -1) : due;
@@ -69,7 +65,7 @@ export function resolveDeaths(party: Character[], designatedId?: string): { part
   for (const c of departed) notes.push(`${c.name} has passed away at the age of ${c.age}.`);
   const head = party[0];
   if (head && deadIds.has(head.id)) {
-    const heir = chooseHeir(head, living, designatedId);
+    const heir = chooseHeir(head, living, designatedId, lawId);
     if (heir) {
       living = [heir, ...living.filter((c) => c.id !== heir.id)];
       notes.push(`${heir.name} succeeds as head of the house.`);
