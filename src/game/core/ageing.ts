@@ -1,7 +1,7 @@
 /** Yearly ageing (§ lineage): everyone ages one year when a new calendar year dawns. No save fields. */
 import type { Character, StatusEffect } from "./entities";
 import { seasonYear } from "./seasons";
-import { ADULT_AGE } from "./family";
+import { ADULT_AGE, CHILD_STATUS, childStatus } from "./family";
 import { selectSuccessor } from "./succession";
 
 export const ELDER_FRACTION = 0.8;
@@ -19,9 +19,10 @@ export function lifeStage(c: Character): LifeStage {
 
 /** Status effects implied by age; replaces any earlier age statuses. */
 export function applyAgeStatus(c: Character): Character {
-  const rest = c.statusEffects.filter((s) => s.id !== "elder" && s.id !== "failing-health");
+  const wasChild = c.statusEffects.some((s) => s.id === CHILD_STATUS);
+  const rest = c.statusEffects.filter((s) => s.id !== "elder" && s.id !== "failing-health" && s.id !== CHILD_STATUS);
   const stage = lifeStage(c);
-  const extra = stage === "beyond" ? [ELDER, FAILING] : stage === "elder" ? [ELDER] : [];
+  const extra = stage === "beyond" ? [ELDER, FAILING] : stage === "elder" ? [ELDER] : wasChild && c.age < ADULT_AGE ? [childStatus()] : [];
   return { ...c, statusEffects: [...rest, ...extra] };
 }
 
@@ -34,6 +35,7 @@ export function ageHousehold(oldDay: number, newDay: number, party: Character[])
     const before = lifeStage(c);
     const aged = applyAgeStatus({ ...c, age: c.age + years });
     const after = lifeStage(aged);
+    if (before === "young" && after !== "young" && c.statusEffects.some((s) => s.id === CHILD_STATUS)) notes.push(`${c.name} has come of age and may now work and travel.`);
     if (after !== before && after === "elder") notes.push(`${c.name} has become an elder of the house.`);
     if (after !== before && after === "beyond") notes.push(`${c.name} has outlived their natural years; their health is failing.`);
     return aged;

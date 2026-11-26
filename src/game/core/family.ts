@@ -10,6 +10,9 @@ import type { EstateState } from "./estate";
 
 export const MARRIAGE_COST = 50;
 export const HEIR_COST = 120;
+/** Newborns are cheaper but spend their childhood unable to work or fight. */
+export const NEWBORN_COST = 60;
+export const CHILD_STATUS = "childhood";
 export const ADULT_AGE = 16;
 
 const HEIR_NAMES = ["Aric", "Bela", "Corin", "Dara", "Eamon", "Faye", "Gideon", "Hesper", "Ivo", "Juna", "Kael", "Lira"];
@@ -61,10 +64,10 @@ export function marry(e: EstateState, a: Character, b: Character): { estate: Est
   return { estate, a: na, b: nb };
 }
 
-export function heirMissing(e: EstateState, a: Character, b: Character, partySize: number): string | null {
+export function heirMissing(e: EstateState, a: Character, b: Character, partySize: number, newborn = false): string | null {
   if (!kin(a).spouseIds.includes(b.id)) return "They must be wed first.";
   if (partySize >= partyCapacity(e)) return "No spare beds — upgrade the guest room.";
-  if (e.gold < HEIR_COST) return "Not enough gold.";
+  if (e.gold < (newborn ? NEWBORN_COST : HEIR_COST)) return "Not enough gold.";
   return null;
 }
 
@@ -75,8 +78,9 @@ export function raiseHeir(
   b: Character,
   partySize: number,
   random: () => number = Math.random,
+  newborn = false,
 ): { estate: EstateState; child: Character; a: Character; b: Character } | string {
-  const missing = heirMissing(e, a, b, partySize);
+  const missing = heirMissing(e, a, b, partySize, newborn);
   if (missing) return missing;
   const close = areCloseKin(a, b);
   // Compounding weakness: each prior close-kin generation in either parent deepens the penalty.
@@ -92,7 +96,7 @@ export function raiseHeir(
     name: HEIR_NAMES[Math.floor(random() * HEIR_NAMES.length)] ?? "Heir",
     species: from.species,
     gender: random() < 0.5 ? "male" : "female",
-    age: ADULT_AGE,
+    age: newborn ? 0 : ADULT_AGE,
     maxLifespan: Math.round(((a.maxLifespan + b.maxLifespan) / 2) * (close ? Math.max(0.6, 1 - 0.1 * depth) : 1)),
     abilities,
     skills: inherit.skills,
@@ -102,13 +106,19 @@ export function raiseHeir(
     psyche: { personalityTraits: [], alignment: "neutral", morality: "pragmatic", loyalty: 90, obedience: 70, stress: 0, morale: 85 },
   });
   if (close) child.statusEffects = Array.from({ length: depth }, () => ({ id: CLOSE_KIN_STATUS, name: "Close-kin blood", blocksStrenuous: false, modifiers: {} }));
+  if (newborn) child.statusEffects = [...child.statusEffects, childStatus()];
   const siblings = Array.from(new Set([...kin(a).childIds, ...kin(b).childIds]));
   child.kinship = { parentIds: [a.id, b.id], childIds: [], spouseIds: [], siblingIds: siblings };
   const na = { ...a, kinship: { ...kin(a), childIds: [...kin(a).childIds, child.id] } };
   const nb = { ...b, kinship: { ...kin(b), childIds: [...kin(b).childIds, child.id] } };
   const estate = withLog(
-    { ...e, gold: e.gold - HEIR_COST, energy: { ...e.energy, [child.id]: 100 } },
-    `${a.name} and ${b.name} welcomed their heir, ${child.name}.${close ? ` The pure line shows strain (blood depth ${depth}).` : ""}`,
+    { ...e, gold: e.gold - (newborn ? NEWBORN_COST : HEIR_COST), energy: { ...e.energy, [child.id]: 100 } },
+    `${a.name} and ${b.name} welcomed their ${newborn ? "newborn " : ""}heir, ${child.name}.${close ? ` The pure line shows strain (blood depth ${depth}).` : ""}`,
   );
   return { estate, child, a: na, b: nb };
+}
+
+/** Children cannot take strenuous work, battles or journeys until they reach ADULT_AGE. */
+export function childStatus(): StatusEffect {
+  return { id: CHILD_STATUS, name: "Child", blocksStrenuous: true, modifiers: {} };
 }
