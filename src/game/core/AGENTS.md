@@ -1,6 +1,6 @@
 # Core module notes
 
-- Regional cargo uses tradeMarkets JSON and pure core/caravans.ts; optional estate.caravans reserves daily supply and settles deliveries after dawn prices update, removing orders atomically to prevent repeat payouts.
+- Regional cargo uses tradeMarkets JSON and pure core/caravans.ts; optional estate.caravans reserves supply and settles after dawn prices. Dispatch saves ambush losses and premiums so reloads never reroll; settlement removes due orders atomically, includes claims and premiums in profit, and treats legacy missing losses as zero.
 
 - Laboratory alchemy lives in `src/game/core/alchemy.ts` (brew, useItem); recipes are a JSON registry and consumable effects sit in each item's `use` block — new potions need no code.
 - Class progression (xp, mastery, prestige unlocks) lives in `src/game/core/progression.ts`; prestige requirements come from classes.json `requires`.

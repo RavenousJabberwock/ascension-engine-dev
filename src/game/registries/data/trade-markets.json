@@ -1,18 +1,66 @@
 [
   {
-    "id": "manor-crossroads", "name": "Manor Crossroads", "description": "Carters gather beside the old manor road, carrying staples into the Marches.", "mile": 0,
-    "offers": {"bread-loaf": 1, "wild-herbs": 1, "glowcap": 1, "mandrake-root": 1, "silver-dust": 1, "clockwork-parts": 1}, "dailySupply": 20
+    "id": "manor-crossroads",
+    "name": "Manor Crossroads",
+    "description": "Carters gather beside the old manor road, carrying staples into the Marches.",
+    "mile": 0,
+    "offers": {
+      "bread-loaf": 1,
+      "wild-herbs": 1,
+      "glowcap": 1,
+      "mandrake-root": 1,
+      "silver-dust": 1,
+      "clockwork-parts": 1
+    },
+    "dailySupply": 20,
+    "ambushRisk": 0.08
   },
   {
-    "id": "greenmere", "name": "Greenmere Village", "description": "Orchards and marsh gardens produce cheap herbs; imported metalwork is scarce.", "mile": 1,
-    "offers": {"bread-loaf": 0.7, "wild-herbs": 0.6, "glowcap": 0.75, "mandrake-root": 0.65, "silver-dust": 1.5, "clockwork-parts": 1.6}, "dailySupply": 20
+    "id": "greenmere",
+    "name": "Greenmere Village",
+    "description": "Orchards and marsh gardens produce cheap herbs; imported metalwork is scarce.",
+    "mile": 1,
+    "offers": {
+      "bread-loaf": 0.7,
+      "wild-herbs": 0.6,
+      "glowcap": 0.75,
+      "mandrake-root": 0.65,
+      "silver-dust": 1.5,
+      "clockwork-parts": 1.6
+    },
+    "dailySupply": 20,
+    "ambushRisk": 0.12
   },
   {
-    "id": "ironvale", "name": "Ironvale Foundry", "description": "Foundries export gears and silver, while miners pay dearly for food and remedies.", "mile": 2,
-    "offers": {"bread-loaf": 1.7, "wild-herbs": 1.6, "glowcap": 1.5, "mandrake-root": 1.5, "silver-dust": 0.65, "clockwork-parts": 0.65}, "dailySupply": 20
+    "id": "ironvale",
+    "name": "Ironvale Foundry",
+    "description": "Foundries export gears and silver, while miners pay dearly for food and remedies.",
+    "mile": 2,
+    "offers": {
+      "bread-loaf": 1.7,
+      "wild-herbs": 1.6,
+      "glowcap": 1.5,
+      "mandrake-root": 1.5,
+      "silver-dust": 0.65,
+      "clockwork-parts": 0.65
+    },
+    "dailySupply": 20,
+    "ambushRisk": 0.18
   },
   {
-    "id": "moonfen", "name": "Moonfen Enclave", "description": "Fungal gardens supply glowcaps; the enclave's ritualists seek mandrake and moon-silver.", "mile": 3,
-    "offers": {"bread-loaf": 1.4, "wild-herbs": 0.8, "glowcap": 0.55, "mandrake-root": 1.7, "silver-dust": 1.7, "clockwork-parts": 1.3}, "dailySupply": 20
+    "id": "moonfen",
+    "name": "Moonfen Enclave",
+    "description": "Fungal gardens supply glowcaps; the enclave's ritualists seek mandrake and moon-silver.",
+    "mile": 3,
+    "offers": {
+      "bread-loaf": 1.4,
+      "wild-herbs": 0.8,
+      "glowcap": 0.55,
+      "mandrake-root": 1.7,
+      "silver-dust": 1.7,
+      "clockwork-parts": 1.3
+    },
+    "dailySupply": 20,
+    "ambushRisk": 0.25
   }
 ]

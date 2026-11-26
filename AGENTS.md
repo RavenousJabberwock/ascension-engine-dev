@@ -11,7 +11,7 @@
 
 ## Architecture
 
-- Equipment forging uses JSON recipes and pure core/forging.ts; shared eligibility checks keep Workshop costs and transitions consistent.
+- Forging uses JSON recipes and pure core/forging.ts for consistent costs. Caravan risk is registry-driven; core/caravans.ts saves losses and settles claims once to prevent rerolls.
 
 - Dynasty uses estate.dynasty and core/dynasty.ts; registry laws share core/succession.ts for previews/deaths. Chosen heirs override laws; sleep persists party order for reload safety.
 

@@ -3,7 +3,7 @@ import { Download, Truck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
-import { allTradeMarkets, caravanState, caravanRoute, tradeQuote, caravanBlocked, dispatchCaravan, CARAVAN_ENERGY, CARAVAN_LIMIT } from "../../core/caravans";
+import { allTradeMarkets, caravanState, caravanRoute, tradeQuote, caravanBlocked, dispatchCaravan, CARAVAN_ENERGY, CARAVAN_LIMIT, caravanRisk, caravanPremium } from "../../core/caravans";
 import { registries } from "../../registries/registry";
 import { toCsv } from "../../core/marketExports";
 import { deliverFile } from "../../persistence/download";
@@ -18,12 +18,14 @@ export function Caravans({ estate, active, update }: { estate: EstateState; acti
   const [destinationId, setDestination] = useState("greenmere");
   const [itemId, setItem] = useState("clockwork-parts");
   const [quantity, setQuantity] = useState(5);
+  const [insured, setInsured] = useState(false);
   const state = caravanState(estate);
   const items = [...new Set(markets.flatMap(m => Object.keys(m.offers)))];
   const route = caravanRoute(sourceId, destinationId);
   const source = tradeQuote(estate, sourceId, itemId), destination = tradeQuote(estate, destinationId, itemId);
-  const blocked = caravanBlocked(estate, active, sourceId, destinationId, itemId, quantity);
-  const cost = (source?.ask ?? 0) * quantity + (route?.fee ?? 0);
+  const blocked = caravanBlocked(estate, active, sourceId, destinationId, itemId, quantity, insured);
+  const premium = caravanPremium((source?.ask ?? 0) * quantity, insured);
+  const cost = (source?.ask ?? 0) * quantity + (route?.fee ?? 0) + premium;
   const revenue = (destination?.bid ?? 0) * quantity;
   const profit = revenue - cost;
   const exportQuotes = () => {
@@ -65,15 +67,20 @@ export function Caravans({ estate, active, update }: { estate: EstateState; acti
         <label className="min-w-0 text-xs text-muted-foreground">Commodity<select className={`${field} mt-1`} value={itemId} onChange={e => setItem(e.target.value)}>{items.map(id => <option key={id} value={id}>{registries.get("items", id)?.name}</option>)}</select></label>
         <label className="min-w-0 text-xs text-muted-foreground">Cargo units<input className={`${field} mt-1`} type="number" min={1} max={20} step={1} value={Number.isNaN(quantity) ? "" : quantity} onChange={e => setQuantity(e.target.valueAsNumber)} /></label>
       </div>
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
+        <span className="text-destructive">Ambush risk: {Math.round(caravanRisk(sourceId, destinationId) * 100)}% · half the cargo lost, rounded up</span>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={insured} onChange={e => setInsured(e.target.checked)} />Cargo insurance · {premium}g</label>
+        <span className="text-xs text-muted-foreground">Premium: 10% of cargo purchase cost, rounded up. Lost cargo reimbursed at purchase cost; freight and missed profits excluded.</span>
+      </div>
       <div className="mt-4"><ItemDetails id={itemId} estate={estate} /></div>
       {route && source && destination && Number.isSafeInteger(quantity) && quantity > 0 && <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-        <div><dt className="text-xs text-muted-foreground">Cargo + freight</dt><dd className="mt-1 tabular-nums">{cost}g <span className="text-xs text-muted-foreground">({route.fee}g freight)</span></dd></div>
+        <div><dt className="text-xs text-muted-foreground">Cargo + freight + insurance</dt><dd className="mt-1 tabular-nums">{cost}g <span className="text-xs text-muted-foreground">({route.fee}g freight)</span></dd></div>
         <div><dt className="text-xs text-muted-foreground">Arrival</dt><dd className="mt-1">Day {estate.day + route.days} · {route.days} {route.days === 1 ? "day" : "days"}</dd></div>
-        <div><dt className="text-xs text-muted-foreground">Estimated sale · arrival-day price</dt><dd className="mt-1 tabular-nums">{revenue}g</dd></div>
-        <div><dt className="text-xs text-muted-foreground">Estimated net profit</dt><dd className={`mt-1 tabular-nums ${profit >= 0 ? "text-primary" : "text-destructive"}`}>{profit >= 0 ? "+" : ""}{profit}g</dd></div>
+        <div><dt className="text-xs text-muted-foreground">Estimated sale · safe arrival</dt><dd className="mt-1 tabular-nums">{revenue}g</dd></div>
+        <div><dt className="text-xs text-muted-foreground">Estimated net · safe arrival</dt><dd className={`mt-1 tabular-nums ${profit >= 0 ? "text-primary" : "text-destructive"}`}>{profit >= 0 ? "+" : ""}{profit}g</dd></div>
       </dl>}
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button disabled={Boolean(blocked)} onClick={() => update(dispatchCaravan(estate, active, sourceId, destinationId, itemId, quantity))}><Truck />Dispatch caravan</Button>
+        <Button disabled={Boolean(blocked)} onClick={() => update(dispatchCaravan(estate, active, sourceId, destinationId, itemId, quantity, insured))}><Truck />Dispatch caravan</Button>
         <span className="text-xs text-muted-foreground">{active.name} · {CARAVAN_ENERGY} preparation energy · {state.orders.length}/{CARAVAN_LIMIT} caravans on the road</span>
       </div>
       {blocked && <p role="status" className="mt-2 text-sm text-muted-foreground">{blocked}</p>}
@@ -85,13 +92,14 @@ export function Caravans({ estate, active, update }: { estate: EstateState; acti
         <p className="text-xs text-muted-foreground">Caravan #{o.id} · arrives Day {o.arrivesDay}</p>
         <div className="mt-2"><ItemDetails id={o.itemId} quantity={o.quantity} estate={estate} /></div>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{marketName(o.sourceId)}<ArrowRight size={14} />{marketName(o.destinationId)}</p>
-        <p className="mt-2 text-sm">{o.cost + o.fee}g committed · estimated sale {o.expectedRevenue}g</p>
+        <p className="mt-2 text-sm">{o.cost + o.fee + (o.insurancePremium ?? 0)}g committed · estimated sale {o.expectedRevenue}g</p>
+        <p className="mt-2 text-xs text-muted-foreground">{Math.round((o.risk ?? 0) * 100)}% ambush risk · {(o.insurancePremium ?? 0) > 0 ? `insured (${o.insurancePremium}g premium)` : "uninsured"}</p>
       </article>)}</div>}
     </section>
     <section className="border-t border-border pt-6">
       <h2 className="text-xl text-primary">Trade ledger <span className="text-sm text-muted-foreground">· realized net {state.history.reduce((sum, o) => sum + o.profit, 0)}g</span></h2>
       {state.history.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No completed deliveries.</p> : <ul className="mt-3 divide-y divide-border">{state.history.map(o => <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
-        <div><p>#{o.id} · {o.quantity}× {registries.get("items", o.itemId)?.name}</p><p className="text-xs text-muted-foreground">Day {o.settledDay} · {marketName(o.destinationId)} · sold {o.revenue}g · cost {o.cost + o.fee}g</p></div>
+        <div><p>#{o.id} · {o.quantity}× {registries.get("items", o.itemId)?.name}</p><p className="text-xs text-muted-foreground">Day {o.settledDay} · {marketName(o.destinationId)} · sold {o.revenue}g · cost {o.cost + o.fee + (o.insurancePremium ?? 0)}g</p><p className="text-xs text-muted-foreground">{(o.lostUnits ?? 0) > 0 ? `Ambushed · ${o.lostUnits} units lost` : "Safe arrival"} · insurance paid {o.reimbursement ?? 0}g</p></div>
         <span className={`tabular-nums ${o.profit >= 0 ? "text-primary" : "text-destructive"}`}>{o.profit >= 0 ? "+" : ""}{o.profit}g net</span>
       </li>)}</ul>}
     </section>

@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the succession-laws milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the caravan-protection milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -31,6 +31,7 @@ Updated for the succession-laws milestone. “Implemented” means a playable sy
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
 - [x] Stock exchange: six company shares, buy/sell orders, brokerage fees, holdings, price history, dividends and a ledger. Quotes react at dawn to events, seasons and player actions.
 - [x] **New:** territorial governance: three hereditary land charters gated by faction standing, influence and gold; development to level 3, stewardship/tax relief/heavy levy policies, unrest strikes, weekly local goods, dawn-only net income and preservation through succession.
+- [x] Caravan protection: route risks of 8–25%, saved ambush outcomes, half-cargo losses rounded up, and optional insurance costing 10% of cargo purchase cost rounded up. Claims reimburse lost cargo at purchase cost, excluding freight and missed profit. Older in-transit orders remain risk-free; the trade ledger includes premiums and claims.
 - [x] Regional caravan trade: four trading posts with six commodities, distinct bid/ask spreads, limited daily source supply, freight and preparation costs, one-to-three-day deliveries, arrival-day sales, profit estimates and a persistent realized-profit ledger. Regional quote CSV export is available; trade activity also affects stocks.
 - [x] On-demand CSV downloads for shop inventory, market prices, stock quotes and portfolio holdings.
 - [x] Independent character recall anchors on the regional map and automatic Recall Nexus rescue on defeat, with temporary strain.
@@ -60,7 +61,7 @@ Updated for the succession-laws milestone. “Implemented” means a playable sy
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
-- [ ] Full town shop inventories and personally escorted trading routes. Regional commodity spreads and contracted caravan arbitrage now work; caravans use reserved cargo, separate from the household pack, and do not yet face ambushes or insurance choices.
+- [ ] Full town shop inventories and personally escorted trading routes. Regional commodity spreads and contracted caravan arbitrage now work; caravans use reserved cargo, separate from the household pack, and now face ambushes with optional insurance; personally escorted missions remain unfinished.
 - [ ] Commodities, derivatives, short selling or lending (company stocks and three fixed-term bonds trade).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.

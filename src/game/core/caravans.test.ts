@@ -2,19 +2,72 @@ import { describe, expect, it } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { buildCharacter, defaultDraft } from "./creation";
 import { endDay, newEstate, type EstateState } from "./estate";
-import { advanceCaravans, allTradeMarkets, caravanBlocked, caravanRoute, dispatchCaravan, tradeQuote } from "./caravans";
+import { advanceCaravans, allTradeMarkets, caravanBlocked, caravanRoute, caravanRisk, caravanPremium, dispatchCaravan, tradeQuote } from "./caravans";
 
 bootstrapRegistries();
 const c = buildCharacter({ ...defaultDraft("avatar"), name: "Trader" }, "avatar");
 // No weather or regional condition; day 1 retains the existing spring material discount.
 const estate = (): EstateState => { const { weather: _, ...e } = newEstate([c.id]); return { ...e, gold: 2000 }; };
 const dispatch = (e: EstateState, quantity = 5) => {
-  const result = dispatchCaravan(e, c, "ironvale", "greenmere", "clockwork-parts", quantity);
+  const result = dispatchCaravan(e, c, "ironvale", "greenmere", "clockwork-parts", quantity, false, () => 0.99);
   if (typeof result === "string") throw new Error(result);
   return result;
 };
 
 describe("regional caravans", () => {
+  const protectedDispatch = (insured: boolean, roll: number) => {
+    const result = dispatchCaravan(estate(), c, "ironvale", "greenmere", "clockwork-parts", 5, insured, () => roll);
+    if (typeof result === "string") throw new Error(result);
+    return result;
+  };
+  it("uses the greater endpoint risk from registered trading posts", () => {
+    expect(caravanRisk("manor-crossroads", "greenmere")).toBe(0.12);
+    expect(caravanRisk("ironvale", "greenmere")).toBe(0.18);
+    expect(caravanRisk("ironvale", "moonfen")).toBe(0.25);
+  });
+  it("charges a rounded-up 10 percent premium only when insured", () => {
+    expect(caravanPremium(175, true)).toBe(18);
+    expect(caravanPremium(175, false)).toBe(0);
+    const sent = protectedDispatch(true, 0.99);
+    expect(sent.gold).toBe(1795);
+    expect(sent.caravans?.orders[0]?.insurancePremium).toBe(18);
+  });
+  it("requires enough gold for premium as well as freight", () => {
+    expect(caravanBlocked({ ...estate(), gold: 204 }, c, "ironvale", "greenmere", "clockwork-parts", 5, true)).toBe("Not enough gold including insurance.");
+  });
+  it("loses half the cargo rounded up on an uninsured ambush", () => {
+    const sent = protectedDispatch(false, 0);
+    expect(sent.caravans?.orders[0]?.lostUnits).toBe(3);
+    const result = advanceCaravans({ ...sent, day: 2 });
+    expect(result.caravans?.history[0]).toMatchObject({ revenue: 146, reimbursement: 0, profit: -41 });
+    expect(result.gold).toBe(1959);
+  });
+  it("reimburses lost purchase cost, not freight or foregone sale profit", () => {
+    const sent = protectedDispatch(true, 0);
+    const result = advanceCaravans({ ...sent, day: 2 });
+    expect(result.caravans?.history[0]).toMatchObject({ revenue: 146, reimbursement: 105, profit: 46 });
+    expect(result.gold).toBe(2046);
+  });
+  it("retains ambush and insurance through reload and ordinary dawn without duplicate claims", () => {
+    const sent = protectedDispatch(true, 0);
+    const loaded = JSON.parse(JSON.stringify(sent)) as EstateState;
+    const dawn = endDay({ ...loaded, defense: { perfect: true } }, [c]).estate;
+    expect(dawn.caravans?.history[0]).toMatchObject({ lostUnits: 3, reimbursement: 105, insurancePremium: 18 });
+    const reloaded = JSON.parse(JSON.stringify(dawn)) as EstateState;
+    expect(advanceCaravans(reloaded)).toBe(reloaded);
+  });
+  it("keeps already dispatched legacy cargo safe without insurance charges", () => {
+    const sent = dispatch(estate());
+    const o = sent.caravans?.orders[0];
+    if (!o || !sent.caravans) throw new Error("Missing caravan");
+    const { risk: _, lostUnits: __, insurancePremium: ___, ...legacy } = o;
+    const result = advanceCaravans({ ...sent, day: 2, caravans: { ...sent.caravans, orders: [legacy] } });
+    expect(result.gold).toBe(2178);
+    expect(result.caravans?.history[0]).toMatchObject({ revenue: 365, reimbursement: 0, profit: 178 });
+  });
+  it("does not ambush a roll at the risk boundary", () => {
+    expect(protectedDispatch(false, 0.18).caravans?.orders[0]?.lostUnits).toBe(0);
+  });
   it("offers four markets with distinct bid/ask prices", () => {
     expect(allTradeMarkets()).toHaveLength(4);
     expect(tradeQuote(estate(), "ironvale", "clockwork-parts")).toEqual({ ask: 35, bid: 29, supply: 20 });
