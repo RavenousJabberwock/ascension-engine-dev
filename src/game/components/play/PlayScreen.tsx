@@ -49,6 +49,7 @@ import { Investments } from "./Investments";
 import { ItemDetails } from "./ItemDetails";
 import { forgeEquipment } from "../../core/forging";
 import { Caravans } from "./Caravans";
+import { HomeChatter } from "./HomeChatter";
 
 type View = "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
@@ -322,6 +323,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
         {view === "log" && <RegionalNews estate={estate} />}
+        {(view === "manor" || view === "bonds") && !estate.adventure && <HomeChatter estate={estate} party={party} update={setEstate} />}
 
         <section className="mt-5 grid gap-4 md:grid-cols-2">
           {view === "manor" && registries.all("rooms").map((r) => {

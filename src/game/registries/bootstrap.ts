@@ -42,12 +42,14 @@ import tradeMarkets from "./data/trade-markets.json";
 import territories from "./data/territories.json";
 import landPolicies from "./data/land-policies.json";
 import successionLaws from "./data/succession-laws.json";
+import chatter from "./data/chatter.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("chatter", chatter as RegistryEntry[]);
   registries.load("successionLaws", successionLaws as RegistryEntry[]);
   registries.load("territories", territories as RegistryEntry[]);
   registries.load("landPolicies", landPolicies as RegistryEntry[]);

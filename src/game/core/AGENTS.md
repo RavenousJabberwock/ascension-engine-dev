@@ -1,4 +1,5 @@
 # Core module notes
+- Chatter uses JSON dialogue pools and pure core/chatter.ts; home conversations and per-turn battle speech markers persist without changing economy, affinity or combat stats, so reloads cannot repeat a limited interaction.
 
 - Regional cargo uses tradeMarkets JSON and pure core/caravans.ts; optional estate.caravans reserves supply and settles after dawn prices. Dispatch saves ambush losses and premiums so reloads never reroll; settlement removes due orders atomically, includes claims and premiums in profit, and treats legacy missing losses as zero.
 

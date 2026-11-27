@@ -21,8 +21,10 @@ import { ageHousehold } from "./ageing";
 import { settleDynasty, type DynastyState } from "./dynasty";
 import { advanceCaravans, type CaravanState } from "./caravans";
 import { advanceGovernance, type GovernanceState } from "./governance";
+import { homeChatter, type ChatterState } from "./chatter";
 
 export interface EstateState {
+  chatter?: ChatterState;
   governance?: GovernanceState;
   caravans?: CaravanState;
   dynasty?: DynastyState;
@@ -192,5 +194,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))), party: raid.party };
+  return { estate: homeChatter(drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))), raid.party), party: raid.party };
 }

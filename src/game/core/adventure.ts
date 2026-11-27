@@ -11,6 +11,7 @@ import { knownSpells, spellEffect } from "./magic";
 import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
+import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -18,7 +19,7 @@ export interface BattleUnit {
   guard: boolean; buff: number; element: string; morale: number; spells: string[];
   spellDefense?: number; spellSpeed?: number;
 }
-export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: number; round: number; result: "active" | "victory" | "defeat" | "fled"; log: string[]; tile: string }
+export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: number; round: number; result: "active" | "victory" | "defeat" | "fled"; log: string[]; tile: string; lastSpeechTurn?: string }
 export interface AdventureState {
   siteId: string; x: number; y: number; seen: string[]; cleared: string[]; units: BattleUnit[];
   battle?: TurnBattle | undefined; messages: string[]; completed: boolean;
@@ -174,9 +175,27 @@ function enemyTurns(b: TurnBattle, random: () => number) {
     const actor = currentActor(b); if (!actor || actor.side === "party") break;
     const targets = b.units.filter((u) => u.side === "party" && u.hp > 0);
     const target = targets[Math.min(targets.length - 1, Math.floor(random() * targets.length))];
-    if (target) damage(b, actor, target, actor.attack, random);
+    if (target) {
+      battleBanter(b, actor, "enemy", target);
+      damage(b, actor, target, actor.attack, random);
+      if (target.hp > 0 && target.hp <= target.maxHp / 3) battleBanter(b, target, "hurt");
+    }
     nextTurn(b);
   }
+}
+/** Spoken commands are flavour only: one per acting unit's turn, without spending that turn. */
+export function battleSpeak(e: EstateState, tone: BattleSpeech, targetId: string): EstateState | string {
+  const s = e.adventure, original = s?.battle;
+  if (!s || !original || original.result !== "active") return "No active battle.";
+  const actor = currentActor(original);
+  if (!actor || actor.side !== "party" || actor.hp <= 0 || actor.petId) return "A standing household member must be acting.";
+  if (!["taunt", "rally", "warning"].includes(tone)) return "Unknown battlefield comment.";
+  if (original.lastSpeechTurn === speechTurnKey(original, actor)) return "Already spoken this turn.";
+  const target = original.units.find((u) => u.id === targetId && u.hp > 0);
+  if (!target || (tone === "taunt" ? target.side !== "enemy" : target.side !== "party" || target.id === actor.id)) return tone === "taunt" ? "Choose a standing enemy." : "Choose another standing ally.";
+  const battle = { ...original, log: [...original.log], lastSpeechTurn: speechTurnKey(original, actor) };
+  battleBanter(battle, actor, tone, target);
+  return { ...e, adventure: { ...s, battle } };
 }
 export function battleAction(e: EstateState, action: BattleAction, random: () => number = Math.random): EstateState | string {
   const s = e.adventure, original = s?.battle;
@@ -248,7 +267,10 @@ export function battleAction(e: EstateState, action: BattleAction, random: () =>
     }
     actor.mp -= cost; logBattle(b, `${actor.name} casts ${spell.name}.`);
   }
-  nextTurn(b); enemyTurns(b, random);
+  if (["attack", "guard", "spell", "item"].includes(action.kind)) battleBanter(b, actor, action.kind, target);
+  nextTurn(b);
+  if (b.result === "victory") battleBanter(b, actor, "victory");
+  enemyTurns(b, random);
   return { ...e, inventory, prisoners, adventure: { ...s, battle: b } };
 }
 export function resolveBattle(e: EstateState, party: Character[], random: () => number = Math.random): { estate: EstateState; party: Character[] } | string {
@@ -274,7 +296,8 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     const pay = won ? max + Math.floor(random() * 6) : Math.floor(min / 3);
     if (won && job?.["loot"]) inventory[String(job["loot"])] = (inventory[String(job["loot"])] ?? 0) + 1;
     const pets = e.pets?.map((p) => won && b.units.some((u) => u.petId === p.id) ? petXp(p, 15) : p);
-    const worker = party.find((c) => c.id === s.job!.characterId);
+    const workerId = s.job.characterId;
+    const worker = party.find((c) => c.id === workerId);
     let estate: EstateState = { ...e, gold: e.gold + pay, inventory, pets, adventure: undefined,
       log: [{ day: e.day, text: won ? `${worker?.name} fought through "${job?.name}" and earned ${pay} gold.` : `${worker?.name} was beaten during "${job?.name}" and got only ${pay} gold.` }, ...e.log].slice(0, 60) };
     if (won) estate = rollArtifact(estate, { jobId: s.job.id }, random).estate;

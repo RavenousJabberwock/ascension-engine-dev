@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User, Leaf } from "lucide-react";
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User, Leaf, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import battleArt from "@/assets/battle-courtyard.jpg";
 import enemyArt from "@/assets/battle-enemies.jpg";
@@ -12,6 +12,8 @@ import { spellEffect } from "../../core/magic";
 import { Portrait } from "../creation/Portrait";
 import { PetPortrait } from "./PetSanctuary";
 import { WorldAtlas, BiomeArt } from "./WorldAtlas";
+import { battleSpeak } from "../../core/adventure";
+import { speechTurnKey } from "../../core/chatter";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
   return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" ? <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}{unit.spellDefense ? " · Stoneskin" : ""}{unit.spellSpeed ? " · Haste" : ""}</p> : <p className="mt-1 text-muted-foreground">Morale {unit.morale}</p>}</div>;
@@ -36,6 +38,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
   const allies = b?.units.filter((u) => u.side === "party") ?? s.units;
   const target = enemies.find((u) => u.id === targetId && u.hp > 0) ?? enemies.find((u) => u.hp > 0);
   const ally = allies.find((u) => u.id === allyId) ?? allies.find((u) => u.id === actor?.id) ?? allies.find((u) => u.hp > 0);
+  const spokenAlly = ally?.id !== actor?.id && ally && ally.hp > 0 ? ally : allies.find((u) => u.id !== actor?.id && u.hp > 0);
   const supplies = Object.entries(estate.inventory).filter(([id, n]) => n > 0 && battleItemEffect(id));
   const visible = new Set(visibleTiles(s));
   const tile = grid[s.y]?.[s.x];
@@ -65,6 +68,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
         <Button variant="outline" onClick={() => update(battleAction(estate, { kind: "flee" }))}><DoorOpen />Flee</Button>
         {actor.spells.map((id) => { const spell = registries.get("spells", id); if (!spell) return null; return <Button key={id} variant="secondary" disabled={actor.mp < Number(spell["energy"])} onClick={() => update(battleAction(estate, { kind: "spell", spellId: id, targetId: spellEffect(spell).kind === "attack" ? target?.id : ally?.id }))}><Sparkles />{spell.name} · {String(spell["energy"])} MP</Button>; })}
       </div></div> : <Button className="mt-4" onClick={resolve}>{b.result === "victory" ? "Collect rewards and continue" : "Return to the manor"}<ArrowRight /></Button>}
+      {b.result === "active" && actor?.side === "party" && !actor.petId && <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Battlefield chatter"><Button variant="outline" size="sm" disabled={!target || b.lastSpeechTurn === speechTurnKey(b, actor)} onClick={() => target && update(battleSpeak(estate, "taunt", target.id))}><MessageCircle />Taunt enemy</Button><Button variant="outline" size="sm" disabled={!spokenAlly || b.lastSpeechTurn === speechTurnKey(b, actor)} onClick={() => spokenAlly && update(battleSpeak(estate, "rally", spokenAlly.id))}><MessageCircle />Rally ally</Button><Button variant="outline" size="sm" disabled={!spokenAlly || b.lastSpeechTurn === speechTurnKey(b, actor)} onClick={() => spokenAlly && update(battleSpeak(estate, "warning", spokenAlly.id))}><MessageCircle />Warn ally</Button></div>}
       <ol aria-label="Battle log" aria-live="polite" className="mt-4 max-h-48 space-y-1 overflow-y-auto text-sm">{b.log.map((text, i) => <li key={i} className={i === 0 ? "text-primary" : "text-muted-foreground"}>{text}</li>)}</ol>
     </> : <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_220px]">
       <div>

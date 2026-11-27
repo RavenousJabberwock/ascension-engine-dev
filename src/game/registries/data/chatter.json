@@ -1,0 +1,20 @@
+[
+  {"id":"home-ordinary","name":"Hearthside plans","context":"home","tone":"ordinary","lines":["{listener}, shall we mend that draughty window before our next adventure?","Only if you promise not to call a hole in the roof a skylight again."]},
+  {"id":"home-supper","name":"Kitchen mischief","context":"home","tone":"ordinary","lines":["{listener}, who took the last slice of bread?","I would blame the familiar, but it has a remarkably convincing alibi."]},
+  {"id":"home-trusted","name":"Trusted company","context":"home","tone":"trusted","lines":["Whatever waits beyond those gates, {listener}, I am glad we face it together.","Then save me a place by the fire when we return."]},
+  {"id":"home-wounded","name":"Recovery by the fire","context":"home","tone":"wounded","lines":["I may need a quiet day, {listener}. That last fight left its mark.","Sit by the hearth. The house can spare you until you heal."]},
+  {"id":"home-stressed","name":"A restless evening","context":"home","tone":"stressed","lines":["{listener}, do you ever stop hearing the battle after it ends?","Sometimes. Stay a while; you do not have to keep watch alone."]},
+  {"id":"home-child","name":"A young adventurer","context":"home","tone":"child","lines":["{listener}, when I grow up, can I sail to an island with dragons?","Learn your letters first. Even dragon islands have very complicated maps."]},
+  {"id":"attack-blade","name":"A challenge","context":"battle","tone":"attack","lines":["{target}, your guard has more holes than our roof!"]},
+  {"id":"attack-resolve","name":"Stand aside","context":"battle","tone":"attack","lines":["Stand aside, {target}. We are leaving here together."]},
+  {"id":"guard","name":"Covering the line","context":"battle","tone":"guard","lines":["Behind me! I will hold this line."]},
+  {"id":"spell","name":"Arcane warning","context":"battle","tone":"spell","lines":["Keep clear of the spellwork!"]},
+  {"id":"item","name":"Field medicine","context":"battle","tone":"item","lines":["Hold still, {target}. We still need you."]},
+  {"id":"enemy","name":"Enemy jeer","context":"battle","tone":"enemy","lines":["{target}, you should have stayed by your little hearth!"]},
+  {"id":"enemy-jeer","name":"Enemy challenge","context":"battle","tone":"enemy","lines":["Is that all your household can muster, {target}?"]},
+  {"id":"hurt","name":"Under pressure","context":"battle","tone":"hurt","lines":["I am still standing! Do not leave me exposed!"]},
+  {"id":"victory","name":"After the clash","context":"battle","tone":"victory","lines":["Count everyone before we lower our weapons."]},
+  {"id":"taunt","name":"Taunt","context":"battle","tone":"taunt","lines":["{target}, I have met scarier things in the manor pantry!"]},
+  {"id":"rally","name":"Rally","context":"battle","tone":"rally","lines":["{target}, stay with me. We finish this together!"]},
+  {"id":"warning","name":"Warn ally","context":"battle","tone":"warning","lines":["{target}, watch your flank! Keep your eyes on their weapons."]}
+]

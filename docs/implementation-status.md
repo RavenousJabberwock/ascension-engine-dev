@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the caravan-protection milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the household and battlefield chatter milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -23,6 +23,7 @@ Updated for the caravan-protection milestone. “Implemented” means a playable
 - [x] Five organizations with quest-earned favor and positions; seven noble title tiers, household renown and market discounts.
 - [x] Eight political factions with quest-informed standing, envoys, material offerings, influence, incompatible alliances and council seats. Three council decrees grant temporary market relief, estate funding or protection from rival price pressure.
 - [x] Household assignments, bonds, shared activities and mentorship.
+- [x] Contextual household conversations at the hearth, saved daily history and automatic dawn chatter. Battle participants exchange attack/guard/spell remarks, enemy jeers and low-health warnings; household actors can taunt enemies, rally allies or warn allies once per turn without spending the turn or changing stats.
 - [x] Marriage, parent/child links, heirs and basic ability/graft/skill inheritance.
 - [x] Yearly ageing, elder/failing health stages, lifespan deaths, chosen adult heirs, automatic bloodline succession, permanent succession history and household memorials; surviving heirs retain estate assets and departed gear returns to the pack.
 - [x] Four selectable succession laws: eldest adult child, youngest adult child, household seniority and merit (base intellect + willpower + charisma). Chosen adult heirs override the law; previews and death settlement share selection rules, and succession history records the law used. Old saves default to eldest bloodline and all estate assets remain with the household.
@@ -50,7 +51,7 @@ Updated for the caravan-protection milestone. “Implemented” means a playable
 - [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
 - [ ] **Psychological combat:** morale influences capture and expedition escape behavior; manual battles do not yet implement the full formation-breaking/escape-interruption model.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
-- [ ] **World scale:** authored biomes and seeded frontiers are playable; a unified fully populated procedural continent and connected travel-route simulation remain unfinished.
+- [ ] **World scale:** authored biomes and seeded frontiers are playable; a connected procedural world spanning multiple continents and islands remains unfinished. Planned travel includes sea vessels between ports and islands, and airships between distant destinations; these are not yet playable.
 - [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.
 - [ ] **Modding:** registry APIs exist, but there is no player-facing mod manager or sandboxed script-loading workflow.
 
@@ -72,6 +73,7 @@ Updated for the caravan-protection milestone. “Implemented” means a playable
 2. Expand regional caravan markets with escorts, route hazards, and trading reputation.
 3. Land-related political events and cadet households with partitioned inheritance.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
+5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
 
