@@ -2,7 +2,7 @@
  * Household lineage (Spec §4): marriage and heirs. Pure functions; heirs are
  * ordinary Characters whose kinship links live on the existing records.
  */
-import { createCharacter, type AbilityScores, type Character } from "./entities";
+import { createCharacter, type AbilityScores, type Character, type StatusEffect } from "./entities";
 import { ABILITY_KEYS } from "./creation";
 import { crossoverTraits, emptyKinship } from "./lineage";
 import { partyCapacity } from "./recruitment";

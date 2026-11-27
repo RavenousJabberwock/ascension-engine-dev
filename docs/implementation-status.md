@@ -42,7 +42,7 @@ Updated for the caravan-protection milestone. “Implemented” means a playable
 
 ## Partial — playable foundations, more depth needed
 
-- [ ] **Dynasties/genetics:** family links, basic inheritance, ageing, deaths and chosen-heir succession exist; full genetic modeling and childhood remain unfinished. Heirs currently join grown; close-kin unions are allowed (pure lines) with compounding heir weakness.
+- [ ] **Dynasties/genetics:** family links, basic inheritance, ageing, deaths and chosen-heir succession exist; newborn heirs now grow up yearly (child status until 16); full genetic modeling remains unfinished; close-kin unions are allowed (pure lines) with compounding heir weakness.
 - [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; comprehensive laws, political marriages and succession remain unfinished.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.

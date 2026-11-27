@@ -2,7 +2,7 @@ import { useState } from "react";
 import { gameStore, type AscensionState } from "../../state/store";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
-import { HEIR_COST, MARRIAGE_COST, heirMissing, marriageMissing, closeKinWarning, kinBloodDepth, marry, raiseHeir, linkHeirSiblings } from "../../core/family";
+import { HEIR_COST, NEWBORN_COST, MARRIAGE_COST, heirMissing, marriageMissing, closeKinWarning, kinBloodDepth, marry, raiseHeir, linkHeirSiblings } from "../../core/family";
 import { Portrait } from "../creation/Portrait";
 import { Button } from "@/components/ui/button";
 import { emptyKinship } from "../../core/lineage";
@@ -35,9 +35,9 @@ export function FamilyView({ state, estate, party, active, flash }: {
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } });
     flash(`${active.name} and ${partner.name} are wed.`);
   };
-  const heir = () => {
+  const heir = (newborn = false) => {
     if (!partner) return;
-    const r = raiseHeir(estate, active, partner, party.length);
+    const r = raiseHeir(estate, active, partner, party.length, Math.random, newborn);
     if (typeof r === "string") return flash(r);
     gameStore.setState({
       estate: r.estate,
@@ -95,7 +95,8 @@ export function FamilyView({ state, estate, party, active, flash }: {
               {others.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <Button variant="secondary" onClick={wed} disabled={Boolean(marriageMissing(estate, active, partner))} title={marriageMissing(estate, active, partner) ?? ""}>Wed ({MARRIAGE_COST}g)</Button>
-            <Button variant="secondary" onClick={heir} disabled={Boolean(heirMissing(estate, active, partner, party.length))} title={heirMissing(estate, active, partner, party.length) ?? ""}>Raise an heir ({HEIR_COST}g)</Button>
+            <Button variant="secondary" onClick={() => heir()} disabled={Boolean(heirMissing(estate, active, partner, party.length))} title={heirMissing(estate, active, partner, party.length) ?? ""}>Raise a grown heir ({HEIR_COST}g)</Button>
+            <Button variant="secondary" onClick={() => heir(true)} disabled={Boolean(heirMissing(estate, active, partner, party.length, true))} title={heirMissing(estate, active, partner, party.length, true) ?? "A baby who grows up yearly and can work from age 16"}>Welcome a newborn ({NEWBORN_COST}g)</Button>
             {closeKinWarning(active, partner) && <p className="w-full text-xs text-destructive">{closeKinWarning(active, partner)}</p>}
             <span className="text-xs text-muted-foreground">{marriageMissing(estate, active, partner) ?? ""} {k.spouseIds.includes(partner.id) ? heirMissing(estate, active, partner, party.length) ?? "" : ""}</span>
           </div>

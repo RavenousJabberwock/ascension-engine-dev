@@ -13,3 +13,4 @@
 - Bonds: JSON bonds registry; holdings in optional exchange.bonds, paid out by advanceExchange at dawn so maturity never duplicates on reload.
 - Longevity consumables use item `use` lifespan/rejuvenate/immortal fields; immortality sets maxLifespan to IMMORTAL_LIFESPAN so no new save field.
 - Ageing: core/ageing.ts applies yearly age statuses and resolves deaths as one batch before selecting a surviving heir; core/dynasty.ts records settlement, returns worn gear and clears departed duty/energy records. party[0] is head of house; adulthood uses family.ADULT_AGE.
+- Childhood: newborn heirs carry a strenuous-blocking Child status that applyAgeStatus keeps until ADULT_AGE, so no save field is needed.

@@ -1,4 +1,5 @@
 # Current build
+- [x] Add newborn heirs with yearly childhood and coming of age; tested.
 - [x] Add saved caravan ambush outcomes, optional insurance and complete profit accounting.
 - [x] Test risk, premiums, reimbursements and old saves; verify dispatch, arrival and reload on phone.
 - [x] Update remaining-features checklist for caravan protection.
