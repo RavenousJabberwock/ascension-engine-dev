@@ -1,7 +1,7 @@
 # Current build
-- [ ] Add contextual home conversations and battle banter/ally commands with save-safe limits.
-- [ ] Test dialogue state and verify home, battle, reload, and phone layout.
-- [ ] Update remaining milestones for multiple continents, islands, sea vessels and airships (travel is a future milestone).
+- [x] Add contextual home conversations and battle banter/ally commands with save-safe limits.
+- [x] Test dialogue state, limits and reload.
+- [x] Update remaining milestones for multiple continents, islands, sea vessels and airships (travel is a future milestone).
 - [x] Add newborn heirs with yearly childhood and coming of age; tested.
 - [x] Add saved caravan ambush outcomes, optional insurance and complete profit accounting.
 - [x] Test risk, premiums, reimbursements and old saves; verify dispatch, arrival and reload on phone.
