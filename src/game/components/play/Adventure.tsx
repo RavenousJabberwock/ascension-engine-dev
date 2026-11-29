@@ -14,6 +14,7 @@ import { PetPortrait } from "./PetSanctuary";
 import { WorldAtlas, BiomeArt } from "./WorldAtlas";
 import { battleSpeak } from "../../core/adventure";
 import { speechTurnKey } from "../../core/chatter";
+import { travelFor, HOME_REGION } from "../../core/travel";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
   return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" ? <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}{unit.spellDefense ? " · Stoneskin" : ""}{unit.spellSpeed ? " · Haste" : ""}</p> : <p className="mt-1 text-muted-foreground">Morale {unit.morale}</p>}</div>;
@@ -31,7 +32,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
   const [targetId, setTargetId] = useState<string>("");
   const [allyId, setAllyId] = useState<string>("");
   const s = estate.adventure;
-  if (!s) return <WorldAtlas estate={estate} party={party} start={start} />;
+  if (!s) return <WorldAtlas estate={estate} party={party} start={start} update={update} />;
   const site = registries.get("adventures", s.siteId), grid = adventureGrid(s), b = s.battle;
   const actor = b ? currentActor(b) : undefined;
   const enemies = b?.units.filter((u) => u.side === "enemy") ?? [];
@@ -45,7 +46,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
   const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles, R: Leaf, H: Sparkles };
   const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", ".": "Path" };
   return <div className="mt-5">
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><div className="flex flex-wrap gap-2">{!s.raid && <Button variant="secondary" disabled={!(estate.inventory["recall-nexus"] ?? 0)} onClick={recall}>Recall Nexus ({estate.inventory["recall-nexus"] ?? 0})</Button>}<Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />Return to manor</Button></div></div>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><div className="flex flex-wrap gap-2">{!s.raid && <Button variant="secondary" disabled={!(estate.inventory["recall-nexus"] ?? 0)} onClick={recall}>Recall Nexus ({estate.inventory["recall-nexus"] ?? 0})</Button>}<Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />{travelFor(estate).regionId === HOME_REGION ? "Return to manor" : "Return to port"}</Button></div></div>
     {b ? <>
       <div className="relative isolate overflow-hidden rounded-md border border-border">
         {site?.["biome"] && site["biome"] !== "marches" ? <BiomeArt biomeId={String(site["biome"])} className="absolute inset-0 -z-10" /> : <img src={battleArt} width={1536} height={1024} alt="An ivy-covered ruined courtyard beneath the mountains" className="absolute inset-0 -z-10 h-full w-full object-cover" />}

@@ -12,6 +12,7 @@ import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
 import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
+import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -99,6 +100,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   if (e.adventure) return "Return from your current journey first.";
   const site = registries.get("adventures", siteId);
   if (!site) return "That destination is not mapped.";
+  const blocked = destinationBlocked(e, site); if (blocked) return blocked;
   const cost = Number(site["energy"]), fit = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost).slice(0, 4);
   if (!fit.length) return "Nobody is rested and healthy enough to travel.";
   const energy = { ...e.energy };
@@ -195,6 +197,7 @@ export function battleSpeak(e: EstateState, tone: BattleSpeech, targetId: string
   if (!target || (tone === "taunt" ? target.side !== "enemy" : target.side !== "party" || target.id === actor.id)) return tone === "taunt" ? "Choose a standing enemy." : "Choose another standing ally.";
   const battle = { ...original, log: [...original.log], lastSpeechTurn: speechTurnKey(original, actor) };
   battleBanter(battle, actor, tone, target);
+  battleBanter(battle, target, target.side === "enemy" ? "retort" : "reply", actor);
   return { ...e, adventure: { ...s, battle } };
 }
 export function battleAction(e: EstateState, action: BattleAction, random: () => number = Math.random): EstateState | string {
@@ -383,6 +386,6 @@ export function recallFromAdventure(e: EstateState, party: Character[], random: 
   const nextParty = party.map((c) => !ids.has(c.id) ? c : c.recallAnchorId ? useRecallNexus(c, random).character
     : { ...c, statusEffects: [...c.statusEffects.filter((x) => x.id !== "wounded"), { id: "wounded", name: "Wounded", daysRemaining: 1, blocksStrenuous: true, modifiers: {} }] });
   const where = s.job ? registries.get("jobs", s.job.id)?.name : registries.get("adventures", s.siteId)?.name;
-  return { estate: { ...e, inventory: { ...e.inventory, "recall-nexus": (e.inventory["recall-nexus"] ?? 1) - 1 }, adventure: undefined,
+  return { estate: { ...e, travel: { ...travelFor(e), regionId: HOME_REGION }, inventory: { ...e.inventory, "recall-nexus": (e.inventory["recall-nexus"] ?? 1) - 1 }, adventure: undefined,
     log: [{ day: e.day, text: `Shattered a Recall Nexus and vanished from ${where ?? "the journey"}.` }, ...e.log].slice(0, 60) }, party: nextParty };
 }

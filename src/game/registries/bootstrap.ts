@@ -43,12 +43,17 @@ import territories from "./data/territories.json";
 import landPolicies from "./data/land-policies.json";
 import successionLaws from "./data/succession-laws.json";
 import chatter from "./data/chatter.json";
+import travelRegions from "./data/travel-regions.json";
+import passages from "./data/passages.json";
+import overseasAdventures from "./data/overseas-adventures.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("travelRegions", travelRegions as RegistryEntry[]);
+  registries.load("passages", passages as RegistryEntry[]);
   registries.load("chatter", chatter as RegistryEntry[]);
   registries.load("successionLaws", successionLaws as RegistryEntry[]);
   registries.load("territories", territories as RegistryEntry[]);
@@ -67,6 +72,7 @@ export function bootstrapRegistries(): void {
   registries.load("socialActivities", socialActivities as RegistryEntry[]);
   registries.load("biomes", biomes as RegistryEntry[]);
   registries.load("adventures", adventures as RegistryEntry[]);
+  registries.load("adventures", overseasAdventures as RegistryEntry[]);
   registries.load("pets", pets as RegistryEntry[]);
   registries.load("races", races as RegistryEntry[]);
   registries.load("items", items as RegistryEntry[]);

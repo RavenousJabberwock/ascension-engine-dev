@@ -50,6 +50,7 @@ import { ItemDetails } from "./ItemDetails";
 import { forgeEquipment } from "../../core/forging";
 import { Caravans } from "./Caravans";
 import { HomeChatter } from "./HomeChatter";
+import { HOME_REGION, travelFor } from "../../core/travel";
 
 type View = "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
@@ -126,7 +127,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const returnHome = () => {
     const next = leaveAdventure(estate);
     if (typeof next === "string") return flash(next);
-    setEstate(next); setView("manor");
+    setEstate(next); setView(travelFor(next).regionId === HOME_REGION ? "manor" : "adventure");
   };
   const recallHome = () => {
     const r = recallFromAdventure(estate, party);
@@ -262,7 +263,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={() => setDebugOpen((o) => !o)}>Debug</Button>
-            <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={sleep}>Sleep until morning</Button>
+            <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={sleep}>{travelFor(estate).voyage ? "Continue passage until morning" : "Sleep until morning"}</Button>
           </div>
         </header>
         <nav className="mt-5 flex flex-wrap gap-2">

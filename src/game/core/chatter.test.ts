@@ -51,7 +51,7 @@ describe("household chatter", () => {
 describe("battlefield chatter", () => {
   it("lets allies issue comments and enemies be taunted without consuming a turn or changing combat stats", () => {
     const e = encounter(), spoken = valid(battleSpeak(e, "taunt", "enemy-0"));
-    expect(spoken.adventure?.battle?.log.length).toBe((e.adventure?.battle?.log.length ?? 0) + 1);
+    expect(spoken.adventure?.battle?.log.length).toBe((e.adventure?.battle?.log.length ?? 0) + 2);
     expect(spoken.adventure?.battle?.units).toEqual(e.adventure?.battle?.units);
     expect(spoken.adventure?.battle?.cursor).toBe(0);
     expect(spoken.inventory).toEqual(e.inventory);

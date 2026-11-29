@@ -1,0 +1,6 @@
+[
+  {"id":"mainland","name":"The Hearthlands","kind":"continent","biome":"marches","description":"The manor, the Marches and the familiar roads of the starting continent."},
+  {"id":"tideglass","name":"Tideglass Isles","kind":"islands","biome":"coast","description":"Pearl-bright islands, free ports and drowned temples beyond the western sea."},
+  {"id":"sunreach","name":"Sunreach","kind":"continent","biome":"desert","description":"An overseas continent of oasis cities and ancient observatories."},
+  {"id":"cloudspire","name":"Cloudspire Island","kind":"island","biome":"alpine","description":"A high volcanic island whose cliff-top docks welcome airships above the clouds."}
+]
