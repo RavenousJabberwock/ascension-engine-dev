@@ -1,20 +1,505 @@
 [
-  {"id":"home-ordinary","name":"Hearthside plans","context":"home","tone":"ordinary","lines":["{listener}, shall we mend that draughty window before our next adventure?","Only if you promise not to call a hole in the roof a skylight again."]},
-  {"id":"home-supper","name":"Kitchen mischief","context":"home","tone":"ordinary","lines":["{listener}, who took the last slice of bread?","I would blame the familiar, but it has a remarkably convincing alibi."]},
-  {"id":"home-trusted","name":"Trusted company","context":"home","tone":"trusted","lines":["Whatever waits beyond those gates, {listener}, I am glad we face it together.","Then save me a place by the fire when we return."]},
-  {"id":"home-wounded","name":"Recovery by the fire","context":"home","tone":"wounded","lines":["I may need a quiet day, {listener}. That last fight left its mark.","Sit by the hearth. The house can spare you until you heal."]},
-  {"id":"home-stressed","name":"A restless evening","context":"home","tone":"stressed","lines":["{listener}, do you ever stop hearing the battle after it ends?","Sometimes. Stay a while; you do not have to keep watch alone."]},
-  {"id":"home-child","name":"A young adventurer","context":"home","tone":"child","lines":["{listener}, when I grow up, can I sail to an island with dragons?","Learn your letters first. Even dragon islands have very complicated maps."]},
-  {"id":"attack-blade","name":"A challenge","context":"battle","tone":"attack","lines":["{target}, your guard has more holes than our roof!"]},
-  {"id":"attack-resolve","name":"Stand aside","context":"battle","tone":"attack","lines":["Stand aside, {target}. We are leaving here together."]},
-  {"id":"guard","name":"Covering the line","context":"battle","tone":"guard","lines":["Behind me! I will hold this line."]},
-  {"id":"spell","name":"Arcane warning","context":"battle","tone":"spell","lines":["Keep clear of the spellwork!"]},
-  {"id":"item","name":"Field medicine","context":"battle","tone":"item","lines":["Hold still, {target}. We still need you."]},
-  {"id":"enemy","name":"Enemy jeer","context":"battle","tone":"enemy","lines":["{target}, you should have stayed by your little hearth!"]},
-  {"id":"enemy-jeer","name":"Enemy challenge","context":"battle","tone":"enemy","lines":["Is that all your household can muster, {target}?"]},
-  {"id":"hurt","name":"Under pressure","context":"battle","tone":"hurt","lines":["I am still standing! Do not leave me exposed!"]},
-  {"id":"victory","name":"After the clash","context":"battle","tone":"victory","lines":["Count everyone before we lower our weapons."]},
-  {"id":"taunt","name":"Taunt","context":"battle","tone":"taunt","lines":["{target}, I have met scarier things in the manor pantry!"]},
-  {"id":"rally","name":"Rally","context":"battle","tone":"rally","lines":["{target}, stay with me. We finish this together!"]},
-  {"id":"warning","name":"Warn ally","context":"battle","tone":"warning","lines":["{target}, watch your flank! Keep your eyes on their weapons."]}
+ {
+  "id": "home-ordinary",
+  "name": "Hearthside plans",
+  "context": "home",
+  "tone": "ordinary",
+  "lines": [
+   "{listener}, shall we mend that draughty window before our next adventure?",
+   "Only if you promise not to call a hole in the roof a skylight again."
+  ]
+ },
+ {
+  "id": "home-supper",
+  "name": "Kitchen mischief",
+  "context": "home",
+  "tone": "ordinary",
+  "lines": [
+   "{listener}, who took the last slice of bread?",
+   "I would blame the familiar, but it has a remarkably convincing alibi."
+  ]
+ },
+ {
+  "id": "home-trusted",
+  "name": "Trusted company",
+  "context": "home",
+  "tone": "trusted",
+  "lines": [
+   "Whatever waits beyond those gates, {listener}, I am glad we face it together.",
+   "Then save me a place by the fire when we return."
+  ]
+ },
+ {
+  "id": "home-wounded",
+  "name": "Recovery by the fire",
+  "context": "home",
+  "tone": "wounded",
+  "lines": [
+   "I may need a quiet day, {listener}. That last fight left its mark.",
+   "Sit by the hearth. The house can spare you until you heal."
+  ]
+ },
+ {
+  "id": "home-stressed",
+  "name": "A restless evening",
+  "context": "home",
+  "tone": "stressed",
+  "lines": [
+   "{listener}, do you ever stop hearing the battle after it ends?",
+   "Sometimes. Stay a while; you do not have to keep watch alone."
+  ]
+ },
+ {
+  "id": "home-child",
+  "name": "A young adventurer",
+  "context": "home",
+  "tone": "child",
+  "lines": [
+   "{listener}, when I grow up, can I sail to an island with dragons?",
+   "Learn your letters first. Even dragon islands have very complicated maps."
+  ]
+ },
+ {
+  "id": "attack-blade",
+  "name": "A challenge",
+  "context": "battle",
+  "tone": "attack",
+  "lines": [
+   "{target}, your guard has more holes than our roof!"
+  ]
+ },
+ {
+  "id": "attack-resolve",
+  "name": "Stand aside",
+  "context": "battle",
+  "tone": "attack",
+  "lines": [
+   "Stand aside, {target}. We are leaving here together."
+  ]
+ },
+ {
+  "id": "guard",
+  "name": "Covering the line",
+  "context": "battle",
+  "tone": "guard",
+  "lines": [
+   "Behind me! I will hold this line."
+  ]
+ },
+ {
+  "id": "spell",
+  "name": "Arcane warning",
+  "context": "battle",
+  "tone": "spell",
+  "lines": [
+   "Keep clear of the spellwork!"
+  ]
+ },
+ {
+  "id": "item",
+  "name": "Field medicine",
+  "context": "battle",
+  "tone": "item",
+  "lines": [
+   "Hold still, {target}. We still need you."
+  ]
+ },
+ {
+  "id": "enemy",
+  "name": "Enemy jeer",
+  "context": "battle",
+  "tone": "enemy",
+  "lines": [
+   "{target}, you should have stayed by your little hearth!"
+  ]
+ },
+ {
+  "id": "enemy-jeer",
+  "name": "Enemy challenge",
+  "context": "battle",
+  "tone": "enemy",
+  "lines": [
+   "Is that all your household can muster, {target}?"
+  ]
+ },
+ {
+  "id": "hurt",
+  "name": "Under pressure",
+  "context": "battle",
+  "tone": "hurt",
+  "lines": [
+   "I am still standing! Do not leave me exposed!"
+  ]
+ },
+ {
+  "id": "victory",
+  "name": "After the clash",
+  "context": "battle",
+  "tone": "victory",
+  "lines": [
+   "Count everyone before we lower our weapons."
+  ]
+ },
+ {
+  "id": "taunt",
+  "name": "Taunt",
+  "context": "battle",
+  "tone": "taunt",
+  "lines": [
+   "{target}, I have met scarier things in the manor pantry!"
+  ]
+ },
+ {
+  "id": "rally",
+  "name": "Rally",
+  "context": "battle",
+  "tone": "rally",
+  "lines": [
+   "{target}, stay with me. We finish this together!"
+  ]
+ },
+ {
+  "id": "warning",
+  "name": "Warn ally",
+  "context": "battle",
+  "tone": "warning",
+  "lines": [
+   "{target}, watch your flank! Keep your eyes on their weapons."
+  ]
+ },
+ {
+  "id": "home-roof",
+  "name": "Rain check",
+  "context": "home",
+  "tone": "ordinary",
+  "lines": [
+   "{listener}, the roof only leaks when it rains. That is progress.",
+   "So does a sieve. Shall we try actual tiles tomorrow?"
+  ]
+ },
+ {
+  "id": "home-garden",
+  "name": "Garden mystery",
+  "context": "home",
+  "tone": "ordinary",
+  "lines": [
+   "I planted herbs, {listener}. Something has planted teeth beside them.",
+   "Ask the laboratory before you water anything that growls."
+  ]
+ },
+ {
+  "id": "home-trust-watch",
+  "name": "Quiet watch",
+  "context": "home",
+  "tone": "trusted",
+  "lines": [
+   "You can sleep, {listener}. I know the sound of every door in this house.",
+   "Then wake me if one opens. You need not carry the whole watch."
+  ]
+ },
+ {
+  "id": "home-wounded-story",
+  "name": "A useful scar",
+  "context": "home",
+  "tone": "wounded",
+  "lines": [
+   "{listener}, remind me never to parry with my ribs again.",
+   "I have written it down, under lessons that should not need repeating."
+  ]
+ },
+ {
+  "id": "home-stress-tea",
+  "name": "One quiet cup",
+  "context": "home",
+  "tone": "stressed",
+  "lines": [
+   "There is too much to mend, {listener}. I hardly know where to start.",
+   "Start with this cup. The broken things will still be here after tea."
+  ]
+ },
+ {
+  "id": "home-child-stars",
+  "name": "Small astronomer",
+  "context": "home",
+  "tone": "child",
+  "lines": [
+   "{listener}, could an airship catch a star?",
+   "Not quite. But you can learn their names before we sail beneath them."
+  ]
+ },
+ {
+  "id": "home-spouses",
+  "name": "Shared hearth",
+  "context": "home",
+  "tone": "spouses",
+  "lines": [
+   "{listener}, we have acquired rather more adventures than furniture.",
+   "Then we shall tell the stories standing up. I would choose this house again."
+  ]
+ },
+ {
+  "id": "home-mischief",
+  "name": "Questionable repairs",
+  "context": "home",
+  "tone": "mischief",
+  "lines": [
+   "{listener}, strictly speaking, no rule forbids a secret tunnel beneath the pantry.",
+   "Strictly speaking, the pantry is already becoming one."
+  ]
+ },
+ {
+  "id": "home-travel-map",
+  "name": "Unrolled chart",
+  "context": "home",
+  "tone": "travel",
+  "lines": [
+   "{listener}, sea passage or airship? The horizon is getting impatient.",
+   "Sea passage. I want a deck that does not fall through clouds.",
+   "Then I shall pack the maps. You pack the courage."
+  ]
+ },
+ {
+  "id": "home-travel-bag",
+  "name": "Packing debate",
+  "context": "home",
+  "tone": "travel",
+  "lines": [
+   "Have you packed for the islands, {listener}?",
+   "Two knives, one map, and enough bread to negotiate with anything hungry."
+  ]
+ },
+ {
+  "id": "home-family",
+  "name": "House traditions",
+  "context": "home",
+  "tone": "family",
+  "lines": [
+   "{listener}, what should the next generation remember about this house?",
+   "That there was always a place at the table, even after a terrible day."
+  ]
+ },
+ {
+  "id": "home-family-stories",
+  "name": "Family stories",
+  "context": "home",
+  "tone": "family",
+  "lines": [
+   "One day our heirs will ask how we began, {listener}.",
+   "Tell them about the roof. Otherwise they will think the gold came easily."
+  ]
+ },
+ {
+  "id": "home-crafting",
+  "name": "Workshop smoke",
+  "context": "home",
+  "tone": "crafting",
+  "lines": [
+   "{listener}, the last brew changed colour. Is that a good sign?",
+   "Only if it stops changing before someone drinks it."
+  ]
+ },
+ {
+  "id": "home-crafting-sword",
+  "name": "Honest workmanship",
+  "context": "home",
+  "tone": "crafting",
+  "lines": [
+   "I would like to forge something that lasts, {listener}.",
+   "Start with a blade. We can attempt an immortal saucepan later."
+  ]
+ },
+ {
+  "id": "home-voyage",
+  "name": "On the open deck",
+  "context": "home",
+  "tone": "voyage",
+  "lines": [
+   "{listener}, somewhere beyond that horizon lies {region}.",
+   "And somewhere behind us lies a bed that is not moving.",
+   "You will miss this view when we get there."
+  ]
+ },
+ {
+  "id": "home-voyage-chart",
+  "name": "Passenger chart",
+  "context": "home",
+  "tone": "voyage",
+  "lines": [
+   "The captain says we are on course for {region}, {listener}.",
+   "Good. I have been pretending to understand the chart for an hour."
+  ]
+ },
+ {
+  "id": "home-away",
+  "name": "Far from the hearth",
+  "context": "home",
+  "tone": "away",
+  "lines": [
+   "{listener}, the evening light is different here in {region}.",
+   "So is the bread. Let us bring home both a recipe and a story."
+  ]
+ },
+ {
+  "id": "home-away-road",
+  "name": "Foreign roads",
+  "context": "home",
+  "tone": "away",
+  "lines": [
+   "I wonder what they call travellers like us here, {listener}.",
+   "Hopefully customers, until we have learned the local customs."
+  ]
+ },
+ {
+  "id": "attack-footwork",
+  "name": "Footwork",
+  "context": "battle",
+  "tone": "attack",
+  "lines": [
+   "{target}, try keeping up!"
+  ]
+ },
+ {
+  "id": "guard-steady",
+  "name": "Steady line",
+  "context": "battle",
+  "tone": "guard",
+  "lines": [
+   "Hold the line. No heroics without a way back!"
+  ]
+ },
+ {
+  "id": "spell-distance",
+  "name": "Spell distance",
+  "context": "battle",
+  "tone": "spell",
+  "lines": [
+   "Give me room. This spell has never respected personal space."
+  ]
+ },
+ {
+  "id": "item-breathe",
+  "name": "Breathe first",
+  "context": "battle",
+  "tone": "item",
+  "lines": [
+   "{target}, breathe. Swallow. Then complain."
+  ]
+ },
+ {
+  "id": "enemy-toll",
+  "name": "Enemy threat",
+  "context": "battle",
+  "tone": "enemy",
+  "lines": [
+   "{target}, this road has a toll. Your purse or your pride!"
+  ]
+ },
+ {
+  "id": "desperate",
+  "name": "Breaking resolve",
+  "context": "battle",
+  "tone": "desperate",
+  "lines": [
+   "Stay back! I have not lost yet!"
+  ]
+ },
+ {
+  "id": "hurt-cover",
+  "name": "Ask for cover",
+  "context": "battle",
+  "tone": "hurt",
+  "lines": [
+   "Cover me! I need a moment, not a memorial!"
+  ]
+ },
+ {
+  "id": "victory-breath",
+  "name": "Victory breath",
+  "context": "battle",
+  "tone": "victory",
+  "lines": [
+   "Everyone breathing? Good. Treasure can wait."
+  ]
+ },
+ {
+  "id": "taunt-boast",
+  "name": "Empty boasting",
+  "context": "battle",
+  "tone": "taunt",
+  "lines": [
+   "{target}, do you practise those threats in a mirror?"
+  ]
+ },
+ {
+  "id": "rally-watch",
+  "name": "Watching an ally",
+  "context": "battle",
+  "tone": "rally",
+  "lines": [
+   "{target}, I have your back. Take the opening!"
+  ]
+ },
+ {
+  "id": "warning-step",
+  "name": "Call the strike",
+  "context": "battle",
+  "tone": "warning",
+  "lines": [
+   "{target}, step left! They are winding up!"
+  ]
+ },
+ {
+  "id": "retort",
+  "name": "Enemy retort",
+  "context": "battle",
+  "tone": "retort",
+  "lines": [
+   "Keep talking, {target}. It will not save you!"
+  ]
+ },
+ {
+  "id": "retort-house",
+  "name": "Mocking reply",
+  "context": "battle",
+  "tone": "retort",
+  "lines": [
+   "{target}, I will hang that clever tongue over your manor gate!"
+  ]
+ },
+ {
+  "id": "reply",
+  "name": "Ally acknowledgment",
+  "context": "battle",
+  "tone": "reply",
+  "lines": [
+   "Heard you, {target}. Moving now!"
+  ]
+ },
+ {
+  "id": "reply-steady",
+  "name": "Ally assurance",
+  "context": "battle",
+  "tone": "reply",
+  "lines": [
+   "With you, {target}. We hold together."
+  ]
+ },
+ {
+  "id": "pet",
+  "name": "Pet battle cry",
+  "context": "battle",
+  "tone": "pet",
+  "lines": [
+   "*lets out a fierce battle cry*"
+  ]
+ },
+ {
+  "id": "pet-ready",
+  "name": "Pet response",
+  "context": "battle",
+  "tone": "pet",
+  "lines": [
+   "*bristles and squares up beside the household*"
+  ]
+ }
 ]

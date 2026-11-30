@@ -32,7 +32,7 @@ describe("expanded world", () => {
   it("provides diverse biomes with all four playable destination types and valid content references", () => {
     expect(registries.all("biomes").map((b) => b.id)).toEqual(expect.arrayContaining(["desert", "alpine", "coast", "wetland", "volcanic", "prairie", "underground", "verdant"]));
     for (const biome of registries.all("biomes").filter((b) => b.id !== "marches")) {
-      expect(atlasDestinations(biome.id).map((s) => s["kind"])).toEqual(["settlement","wilderness","camp","dungeon"]);
+      expect(atlasDestinations(biome.id).filter((s) => !s["continent"]).map((s) => s["kind"])).toEqual(["settlement","wilderness","camp","dungeon"]);
       for (const site of atlasDestinations(biome.id)) {
         expect(typeof startAdventure(newEstate(party.map((c) => c.id)), party, site.id)).toBe("object");
         for (const id of (site["enemies"] as string[])) expect(registries.get("enemies", id)).toBeDefined();
