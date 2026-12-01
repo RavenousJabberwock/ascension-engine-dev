@@ -84,4 +84,28 @@ describe("tactical battle recovery", () => {
     expect(healed.inventory["minor-healing-draught"]).toBe(1);
     expect(useTravelItem(low, "minor-healing-draught", companion.id)).toBe("That ally needs a revival item.");
   });
+});describe("battle morale", () => {
+  function withEnemies(e: EstateState, patch: (u: import("./adventure").BattleUnit) => import("./adventure").BattleUnit) {
+    const s = e.adventure, b = s?.battle; if (!s || !b) throw Error();
+    return { ...e, adventure: { ...s, battle: { ...b, units: b.units.map((u) => u.side === "enemy" ? patch(u) : u) } } };
+  }
+  it("a broken enemy flees on its turn and counts as defeated", () => {
+    const e = valid(battleAction(withEnemies(fight(), (u) => ({ ...u, morale: 0 })), { kind: "guard" }, () => 0));
+    const b = e.adventure?.battle;
+    if (b?.result === "active") { const e2 = valid(battleAction(e, { kind: "guard" }, () => 0)); expect(e2.adventure?.battle?.result).toBe("victory"); }
+    else expect(b?.result).toBe("victory");
+  });
+  it("leaders never flee", () => {
+    let e: EstateState = withEnemies(fight(), (u) => ({ ...u, morale: 0, leader: true }));
+    e = valid(battleAction(e, { kind: "guard" }, () => 0));
+    e = valid(battleAction(e, { kind: "guard" }, () => 0));
+    expect(e.adventure?.battle?.units.filter((u) => u.side === "enemy" && u.fled)).toHaveLength(0);
+  });
+  it("knocking out a foe shakes the morale of the others", () => {
+    const e = withEnemies(fight(), (u) => u.id === "enemy-0" ? { ...u, hp: 1 } : { ...u, morale: 50 });
+    const actor = currentActor(e.adventure.battle);
+    const after = valid(battleAction(e, { kind: "attack", targetId: "enemy-0" }, () => 0));
+    expect(actor?.side).toBe("party");
+    expect(after.adventure?.battle?.units.find((u) => u.id === "enemy-1")?.morale).toBe(50 - 15);
+  });
 });

@@ -1,4 +1,5 @@
 # Current build
+- [x] Add battle morale: shaken enemies flee, fallen allies shake the rest, leaders stand firm; tested.
 - [x] Add saved sea-vessel and airship passages connecting overseas regions and new destinations.
 - [x] Expand contextual dialogue, home topics, battle replies and pet chatter without stat effects.
 - [x] Test travel and dialogue rules; play passages, exploration and reload on desktop and phone.

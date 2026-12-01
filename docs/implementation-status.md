@@ -49,7 +49,7 @@ Updated for the household and battlefield chatter milestone. “Implemented” m
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
 - [ ] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings do not yet provide a complete flight/traversal system.
 - [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
-- [ ] **Psychological combat:** morale influences capture and expedition escape behavior; manual battles do not yet implement the full formation-breaking/escape-interruption model.
+- [~] **Psychological combat:** shaken enemies flee manual battles and fallen foes shake the rest (leaders stand firm); formation breaking and interrupted escapes remain.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
 - [ ] **World scale:** four lands are playable (Hearthlands, Tideglass Isles, Sunreach, Cloudspire Island) with eight ship/airship passages, saved fares, dawn arrivals, free homebound berths and six overseas destinations. Still unfinished: procedurally populated continents, port-gated caravans and vessel ownership.
 - [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.

@@ -19,6 +19,8 @@ export interface BattleUnit {
   hp: number; maxHp: number; mp: number; maxMp: number; attack: number; defense: number; speed: number;
   guard: boolean; buff: number; element: string; morale: number; spells: string[];
   spellDefense?: number; spellSpeed?: number;
+  /** Leaders never break; routed foes leave the field (hp 0) and cannot be captured or looted. */
+  leader?: true; fled?: true;
 }
 export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: number; round: number; result: "active" | "victory" | "defeat" | "fled"; log: string[]; tile: string; lastSpeechTurn?: string }
 export interface AdventureState {
@@ -122,7 +124,7 @@ function encounter(s: AdventureState, boss: boolean): AdventureState {
     const t = registries.get("enemies", id); if (!t) return [];
     const hp = Number(t["hp"]) + (boss ? 8 : 0);
     return [{ id: `enemy-${i}`, enemyId: id, name: `${t.name}${boss ? " · Leader" : ""}`, side: "enemy", hp, maxHp: hp, mp: 0, maxMp: 0,
-      attack: Number(t["power"]), defense: boss ? 2 : 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [] }];
+      attack: Number(t["power"]), defense: boss ? 2 : 0, speed: 6 + i, guard: false, buff: 0, element: String(t["element"] ?? "neutral"), morale: Number(t["morale"]), spells: [], ...(boss ? { leader: true as const } : {}) }];
   });
   const units = [...s.units.map((u) => ({ ...u, guard: false, buff: 0 })), ...enemies];
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
@@ -170,11 +172,22 @@ function damage(b: TurnBattle, actor: BattleUnit, target: BattleUnit, power: num
   const hit = Math.max(1, Math.floor((power + actor.buff + Math.floor(random() * 3) - target.defense - (target.spellDefense ?? 0)) * (target.guard ? 0.5 : 1)));
   target.hp = Math.max(0, target.hp - hit); target.morale = Math.max(0, target.morale - hit * 2);
   logBattle(b, `${actor.name} hits ${target.name} for ${hit} damage${target.hp === 0 ? " — knocked out!" : "."}`);
+  if (target.hp === 0 && target.side === "enemy") {
+    for (const foe of b.units) if (foe.side === "enemy" && foe.hp > 0) foe.morale = Math.max(0, foe.morale - FALLEN_ALLY_MORALE);
+  }
 }
+/** Enemies at or below this morale flee on their turn instead of attacking. */
+export const ROUT_MORALE = 10;
+export const FALLEN_ALLY_MORALE = 15;
 function enemyTurns(b: TurnBattle, random: () => number) {
   // A bounded loop prevents malformed imported orders from locking the UI.
   for (let i = 0; i < b.order.length && b.result === "active"; i++) {
     const actor = currentActor(b); if (!actor || actor.side === "party") break;
+    if (!actor.leader && actor.morale <= ROUT_MORALE) {
+      actor.hp = 0; actor.fled = true;
+      logBattle(b, `${actor.name}'s nerve breaks — they flee the battle!`);
+      nextTurn(b); continue;
+    }
     const targets = b.units.filter((u) => u.side === "party" && u.hp > 0);
     const target = targets[Math.min(targets.length - 1, Math.floor(random() * targets.length))];
     if (target) {
