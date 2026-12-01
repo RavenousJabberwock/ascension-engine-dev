@@ -51,7 +51,7 @@ Updated for the household and battlefield chatter milestone. “Implemented” m
 - [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
 - [ ] **Psychological combat:** morale influences capture and expedition escape behavior; manual battles do not yet implement the full formation-breaking/escape-interruption model.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
-- [ ] **World scale:** authored biomes and seeded frontiers are playable; a connected procedural world spanning multiple continents and islands remains unfinished. Planned travel includes sea vessels between ports and islands, and airships between distant destinations; these are not yet playable.
+- [ ] **World scale:** four lands are playable (Hearthlands, Tideglass Isles, Sunreach, Cloudspire Island) with eight ship/airship passages, saved fares, dawn arrivals, free homebound berths and six overseas destinations. Still unfinished: procedurally populated continents, port-gated caravans and vessel ownership.
 - [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.
 - [ ] **Modding:** registry APIs exist, but there is no player-facing mod manager or sandboxed script-loading workflow.
 
@@ -76,6 +76,8 @@ Updated for the household and battlefield chatter milestone. “Implemented” m
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Travel and chatter: 265 tests passed; played a voyage to Tideglass Isles, reload mid-passage, arrival, overseas exploration and travel conversations; phone width fit.
 
 - Succession laws: 243 tests passed across 42 files, including 11 new law checks; fresh build report OK. Played a saved Day 360 household through youngest-bloodline selection, a chosen-heir override, clearing the override, dawn inheritance, recorded law/memorial, reload and another dawn without duplicate succession. Phone-width overflow check passed with no page errors. Seniority and merit selection are covered by tests, not a full playthrough.
 

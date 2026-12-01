@@ -1,8 +1,8 @@
 # Current build
-- [ ] Add saved sea-vessel and airship passages connecting overseas regions and new destinations.
-- [ ] Expand contextual dialogue, home topics, battle replies and pet chatter without stat effects.
-- [ ] Test travel and dialogue rules; play passages, exploration and reload on desktop and phone.
-- [ ] Update remaining milestones and verification notes.
+- [x] Add saved sea-vessel and airship passages connecting overseas regions and new destinations.
+- [x] Expand contextual dialogue, home topics, battle replies and pet chatter without stat effects.
+- [x] Test travel and dialogue rules; play passages, exploration and reload on desktop and phone.
+- [x] Update remaining milestones and verification notes.
 - [x] Add contextual home conversations and battle banter/ally commands with save-safe limits.
 - [x] Test dialogue state, limits and reload.
 - [x] Update remaining milestones for multiple continents, islands, sea vessels and airships (travel is a future milestone).

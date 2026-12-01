@@ -16,7 +16,7 @@ export function BiomeArt({ biomeId, className = "aspect-[3/2]" }: { biomeId: str
   return <div className={`relative overflow-hidden ${className}`}><img src={biomeArt} alt={biome?.name ?? "Manor Marches"} width={1536} height={1024} loading="lazy" className="absolute max-w-none" style={{ width: "400%", height: "200%", left: `${-(panel % 4) * 100}%`, top: `${-Math.floor(panel / 4) * 100}%` }} /></div>;
 }
 
-export function WorldAtlas({ estate, party, start, update }: { estate: EstateState; party: Character[]; start: (site: RegistryEntry) => void; update: (e: EstateState | string) => void }) {
+export function WorldAtlas({ estate, party, start, update }: { estate: EstateState; party: Character[]; start: (site: RegistryEntry) => void; update?: (e: EstateState | string) => void }) {
   const [biomeId, setBiomeId] = useState("all");
   const [kind, setKind] = useState("all");
   const [search, setSearch] = useState("");
@@ -25,7 +25,7 @@ export function WorldAtlas({ estate, party, start, update }: { estate: EstateSta
   const selected = registries.get("biomes", biomeId);
   return <section className="mt-5 min-w-0">
     <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"><div><h2 className="flex items-center gap-2 text-2xl text-primary"><Compass />World Atlas</h2><p className="mt-1 text-sm text-muted-foreground">{biomes.length} regions · {registries.all("adventures").length} destinations</p></div><label className="relative w-full sm:w-72"><Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" /><Input aria-label="Search destinations" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search destinations…" className="pl-9" /></label></header>
-    <Passages estate={estate} update={update} />
+    {update && <Passages estate={estate} update={update} />}
     <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">Continent or island<select aria-label="Continent or island" value={continent} onChange={(e) => setContinent(e.target.value)} className="max-w-full rounded-md border border-input bg-background p-2 text-foreground"><option value="all">All lands</option>{registries.all("travelRegions").map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
     <div className="my-4 flex flex-wrap gap-2" aria-label="Biome regions"><Button size="sm" variant={biomeId === "all" ? "default" : "outline"} aria-pressed={biomeId === "all"} onClick={() => setBiomeId("all")}>All regions</Button>{biomes.map((b) => <Button key={b.id} size="sm" className="h-auto min-h-8 whitespace-normal" variant={biomeId === b.id ? "default" : "outline"} aria-pressed={biomeId === b.id} onClick={() => setBiomeId(b.id)}>{b.name}</Button>)}</div>
     {selected && <div className="mb-5 grid items-center gap-4 border-y border-border py-4 sm:grid-cols-[240px_1fr]"><BiomeArt biomeId={selected.id} className="aspect-[3/2] w-full" /><div><h3 className="text-xl text-primary">{selected.name}</h3><p className="mt-2 text-muted-foreground">{selected.description}</p></div></div>}

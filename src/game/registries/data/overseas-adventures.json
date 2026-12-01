@@ -1,8 +1,161 @@
 [
-  {"id":"lantern-quay","name":"Lantern Quay","continent":"tideglass","biome":"coast","kind":"settlement","energy":20,"gold":10,"description":"A lantern-lined island port with an inn, a noticeboard and a pet keeper.","grid":["#########","#S..I..M#","#.#.#.#.#","#J..P..T#","#########"],"enemies":["bandit"],"boss":"bandit","pet":"mossturtle"},
-  {"id":"drowned-bell","name":"Temple of the Drowned Bell","continent":"tideglass","biome":"coast","kind":"dungeon","energy":35,"gold":25,"description":"Tidal halls conceal pirate plunder and a bell that rings beneath the waves.","grid":["#########","#S.E...B#","#.#.#.#.#","#C..H..R#","#########"],"enemies":["bandit","cutpurse"],"boss":"bandit","chestItem":"soul-shard","forage":{"wild-herbs":2}},
-  {"id":"sunreach-oasis","name":"Mirrorglass Oasis","continent":"sunreach","biome":"desert","kind":"settlement","energy":20,"gold":12,"description":"An oasis city of mirrored towers, quiet courtyards and wandering tutors.","grid":["#########","#S..I..M#","#.#.#.#.#","#J..T..H#","#########"],"enemies":["bandit"],"boss":"bandit"},
-  {"id":"sunreach-observatory","name":"The Buried Observatory","continent":"sunreach","biome":"desert","kind":"dungeon","energy":45,"gold":35,"description":"Raiders occupy a sand-filled observatory beneath a broken celestial clock.","grid":["#########","#S.E...B#","#.#.#.#.#","#C..R..H#","#########"],"enemies":["kobold","hobgoblin"],"boss":"hobgoblin","chestItem":"glowcap","forage":{"soul-shard":1}},
-  {"id":"cloudspire-docks","name":"Cloudspire High Docks","continent":"cloudspire","biome":"alpine","kind":"settlement","energy":20,"gold":12,"description":"Airship crews share cliff-top inns with scholars of the upper winds.","grid":["#########","#S..I..M#","#.#.#.#.#","#J..T..H#","#########"],"enemies":["bandit"],"boss":"bandit"},
-  {"id":"stormglass-aerie","name":"Stormglass Aerie","continent":"cloudspire","biome":"alpine","kind":"wilderness","energy":40,"gold":30,"description":"A ruined signal tower rises over an aerie seized by raiders.","grid":["#########","#S.E...B#","#.#.#.#.#","#C..H..R#","#########"],"enemies":["goblin","hobgoblin"],"boss":"hobgoblin","chestItem":"glowcap","forage":{"glowcap":2}}
+ {
+  "id": "lantern-quay",
+  "name": "Lantern Quay",
+  "continent": "tideglass",
+  "biome": "coast",
+  "kind": "settlement",
+  "energy": 20,
+  "gold": 10,
+  "description": "A lantern-lined island port with an inn, a noticeboard and a pet keeper.",
+  "grid": [
+   "#########",
+   "#S..I..M#",
+   "#.#.#.#.#",
+   "#J..P..T#",
+   "#########"
+  ],
+  "enemies": [
+   "bandit"
+  ],
+  "boss": "bandit",
+  "pet": "mossturtle",
+  "forage": {
+   "wild-herbs": 1
+  },
+  "chestItem": "minor-healing-draught"
+ },
+ {
+  "id": "drowned-bell",
+  "name": "Temple of the Drowned Bell",
+  "continent": "tideglass",
+  "biome": "coast",
+  "kind": "dungeon",
+  "energy": 35,
+  "gold": 25,
+  "description": "Tidal halls conceal pirate plunder and a bell that rings beneath the waves.",
+  "grid": [
+   "#########",
+   "#S.E...B#",
+   "#.#.#.#.#",
+   "#C..H..R#",
+   "#########"
+  ],
+  "enemies": [
+   "bandit",
+   "cutpurse"
+  ],
+  "boss": "bandit",
+  "chestItem": "soul-shard",
+  "forage": {
+   "wild-herbs": 2
+  },
+  "pet": "mossturtle"
+ },
+ {
+  "id": "sunreach-oasis",
+  "name": "Mirrorglass Oasis",
+  "continent": "sunreach",
+  "biome": "desert",
+  "kind": "settlement",
+  "energy": 20,
+  "gold": 12,
+  "description": "An oasis city of mirrored towers, quiet courtyards and wandering tutors.",
+  "grid": [
+   "#########",
+   "#S..I..M#",
+   "#.#.#.#.#",
+   "#J..T..H#",
+   "#########"
+  ],
+  "enemies": [
+   "bandit"
+  ],
+  "boss": "bandit",
+  "forage": {
+   "wild-herbs": 1
+  },
+  "chestItem": "minor-healing-draught",
+  "pet": "emberfox"
+ },
+ {
+  "id": "sunreach-observatory",
+  "name": "The Buried Observatory",
+  "continent": "sunreach",
+  "biome": "desert",
+  "kind": "dungeon",
+  "energy": 45,
+  "gold": 35,
+  "description": "Raiders occupy a sand-filled observatory beneath a broken celestial clock.",
+  "grid": [
+   "#########",
+   "#S.E...B#",
+   "#.#.#.#.#",
+   "#C..R..H#",
+   "#########"
+  ],
+  "enemies": [
+   "kobold",
+   "hobgoblin"
+  ],
+  "boss": "hobgoblin",
+  "chestItem": "glowcap",
+  "forage": {
+   "soul-shard": 1
+  },
+  "pet": "emberfox"
+ },
+ {
+  "id": "cloudspire-docks",
+  "name": "Cloudspire High Docks",
+  "continent": "cloudspire",
+  "biome": "alpine",
+  "kind": "settlement",
+  "energy": 20,
+  "gold": 12,
+  "description": "Airship crews share cliff-top inns with scholars of the upper winds.",
+  "grid": [
+   "#########",
+   "#S..I..M#",
+   "#.#.#.#.#",
+   "#J..T..H#",
+   "#########"
+  ],
+  "enemies": [
+   "bandit"
+  ],
+  "boss": "bandit",
+  "forage": {
+   "wild-herbs": 1
+  },
+  "chestItem": "minor-healing-draught",
+  "pet": "moonmoth"
+ },
+ {
+  "id": "stormglass-aerie",
+  "name": "Stormglass Aerie",
+  "continent": "cloudspire",
+  "biome": "alpine",
+  "kind": "wilderness",
+  "energy": 40,
+  "gold": 30,
+  "description": "A ruined signal tower rises over an aerie seized by raiders.",
+  "grid": [
+   "#########",
+   "#S.E...B#",
+   "#.#.#.#.#",
+   "#C..H..R#",
+   "#########"
+  ],
+  "enemies": [
+   "goblin",
+   "hobgoblin"
+  ],
+  "boss": "hobgoblin",
+  "chestItem": "glowcap",
+  "forage": {
+   "glowcap": 2
+  },
+  "pet": "moonmoth"
+ }
 ]
