@@ -39,6 +39,13 @@ export const coord = (x: number, y: number) => `${x},${y}`;
 export function canFly(c: Pick<Character, "species" | "grafts">): boolean {
   return c.grafts.some((g) => g.effects["flight"] === true) || registries.get("races", c.species)?.["flight"] === true;
 }
+/** Winged travellers carry the party overland: a healthy flyer with energy to spare cuts each traveller's journey cost by a quarter (rounded up). */
+export const FLIGHT_COST_RATE = 0.75;
+export function journeyCost(e: EstateState, party: Character[], site: { [key: string]: unknown }): { cost: number; flyer?: Character } {
+  const base = Number(site["energy"]), reduced = Math.ceil(base * FLIGHT_COST_RATE);
+  const flyer = party.find((c) => canFly(c) && canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= reduced);
+  return flyer && reduced < base ? { cost: reduced, flyer } : { cost: base };
+}
 export const partyFlies = (s: AdventureState) => s.units.some((u) => u.side === "party" && u.flies);
 export function adventureGrid(s: AdventureState): string[] { return (registries.get("adventures", s.siteId)?.["grid"] as string[] | undefined) ?? []; }
 export function visibleTiles(s: AdventureState): string[] {
@@ -110,14 +117,16 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   const site = registries.get("adventures", siteId);
   if (!site) return "That destination is not mapped.";
   const blocked = destinationBlocked(e, site); if (blocked) return blocked;
-  const cost = Number(site["energy"]), fit = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost).slice(0, 4);
+  const { cost, flyer } = journeyCost(e, party, site);
+  const able = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost);
+  const fit = (flyer ? [flyer, ...able.filter((c) => c.id !== flyer.id)] : able).slice(0, 4);
   if (!fit.length) return "Nobody is rested and healthy enough to travel.";
   const energy = { ...e.energy };
   for (const c of fit) energy[c.id] = (energy[c.id] ?? 0) - cost;
   const units = partyUnits(e, fit);
   const grid = site["grid"] as string[], y = grid.findIndex((r) => r.includes("S")), x = grid[y]?.indexOf("S") ?? -1;
   if (x < 0 || y < 0) return "This map has no entrance.";
-  const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [`Arrived at ${site.name}.`], completed: false });
+  const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [flyer ? `${flyer.name} flew the party to ${site.name}, saving energy.` : `Arrived at ${site.name}.`], completed: false });
   return { ...e, energy, adventure: session, journeyProgress: {
     visited: [...new Set([...(e.journeyProgress?.visited ?? []), siteId])],
     cleared: e.journeyProgress?.cleared ?? [],

@@ -47,7 +47,7 @@ Updated for the household and battlefield chatter milestone. “Implemented” m
 - [ ] **Political power:** favor, guild positions, noble ranks, rival houses, faction alliances and council decrees exist; comprehensive laws, political marriages and succession remain unfinished.
 - [ ] **Organic role paths:** class mastery and registered prestige requirements work, but emergent Monarch/Dictator/Holy Figure/Merchant Baron paths are not a complete system.
 - [ ] **Character rewriting:** existing biomancy is a subset; species changes, broad skill removal/editing, personality, alignment, orientation and loyalty/obedience rewriting remain unfinished.
-- [~] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings and winged species fly the party over journey chasms (no overland travel speed-up yet).
+- [~] **Graft mechanics:** extra arms affect slots and hardened skin affects defense; wings and winged species fly the party over journey chasms and cut overland journey energy by a quarter.
 - [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
 - [~] **Psychological combat:** shaken enemies flee manual battles and fallen foes shake the rest (leaders stand firm); formation breaking and interrupted escapes remain.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.

@@ -1,4 +1,5 @@
 # Current build
+- [x] Winged travellers cut journey energy costs by a quarter; shown in the atlas; tested.
 - [x] Add chasms on journeys that winged travellers (fairy, seraph, harpy, wing graft) can fly the party across; tested.
 - [x] Add battle morale: shaken enemies flee, fallen allies shake the rest, leaders stand firm; tested.
 - [x] Add saved sea-vessel and airship passages connecting overseas regions and new destinations.

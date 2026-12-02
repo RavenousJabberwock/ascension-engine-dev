@@ -18,3 +18,4 @@
 - Childhood: newborn heirs carry a strenuous-blocking Child status that applyAgeStatus keeps until ADULT_AGE, so no save field is needed.
 - Battle morale: non-leader enemies at or below ROUT_MORALE flee on their turn (hp 0 + fled flag, counted as defeated); a fallen foe lowers the others' morale. Optional unit fields keep mid-battle saves loadable.
 - Flight: chasm tiles ("~") in adventure grids need a party unit with `flies`, set from wing-graft `flight` effects or races JSON `flight`; optional unit field keeps old saves loadable.
+- Flying overland: journeyCost gives a healthy flyer's party a quarter-off energy cost and leads the party with the flyer, so atlas display and journey start always agree.

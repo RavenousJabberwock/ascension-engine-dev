@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { createCharacter } from "./entities";
 import { newEstate, type EstateState } from "./estate";
-import { startAdventure, moveAdventure, canFly } from "./adventure";
+import { startAdventure, moveAdventure, canFly, journeyCost } from "./adventure";
 
 bootstrapRegistries();
 const valid = (v: EstateState | string): EstateState => { if (typeof v === "string") throw new Error(v); return v; };
@@ -24,5 +24,12 @@ describe("flight over chasms", () => {
     const winged = valid(moveAdventure(toChasmEdge([createCharacter({ name: "A", species: "human" }), createCharacter({ name: "Wren", species: "harpy" })]), 1, 0));
     expect(winged.adventure?.x).toBe(4);
     expect(winged.adventure?.messages[0]).toMatch(/Wren flies/);
+  });
+  it("a winged traveller cuts each traveller's journey energy by a quarter, rounded up", () => {
+    const party = [createCharacter({ name: "A", species: "human" }), createCharacter({ name: "Wren", species: "harpy" })];
+    const e = valid(startAdventure(newEstate(party.map((c) => c.id)), party, "old-road"));
+    expect(journeyCost(newEstate([]), [party[0]!], { energy: 40 }).cost).toBe(40);
+    for (const c of party) expect(e.energy[c.id]).toBe(100 - 30);
+    expect(e.adventure?.units[0]?.name).toBe("Wren");
   });
 });
