@@ -17,3 +17,4 @@
 - Ageing: core/ageing.ts applies yearly age statuses and resolves deaths as one batch before selecting a surviving heir; core/dynasty.ts records settlement, returns worn gear and clears departed duty/energy records. party[0] is head of house; adulthood uses family.ADULT_AGE.
 - Childhood: newborn heirs carry a strenuous-blocking Child status that applyAgeStatus keeps until ADULT_AGE, so no save field is needed.
 - Battle morale: non-leader enemies at or below ROUT_MORALE flee on their turn (hp 0 + fled flag, counted as defeated); a fallen foe lowers the others' morale. Optional unit fields keep mid-battle saves loadable.
+- Flight: chasm tiles ("~") in adventure grids need a party unit with `flies`, set from wing-graft `flight` effects or races JSON `flight`; optional unit field keeps old saves loadable.

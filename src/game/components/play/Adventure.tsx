@@ -6,7 +6,7 @@ import enemyArt from "@/assets/battle-enemies.jpg";
 import { registries, type RegistryEntry } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import type { Character } from "../../core/entities";
-import { adventureGrid, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, useAdventureLandmark, visibleTiles, type BattleUnit } from "../../core/adventure";
+import { adventureGrid, partyFlies, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, useAdventureLandmark, visibleTiles, type BattleUnit } from "../../core/adventure";
 import { battleItem, battleItemEffect, recoveryMissing, recoveryLabel } from "../../core/battleItems";
 import { spellEffect } from "../../core/magic";
 import { Portrait } from "../creation/Portrait";
@@ -44,7 +44,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
   const visible = new Set(visibleTiles(s));
   const tile = grid[s.y]?.[s.x];
   const icons: Record<string, typeof Swords> = { S: DoorOpen, E: Swords, B: Skull, C: Package, P: PawPrint, I: BedDouble, M: Store, J: ScrollText, T: Sparkles, R: Leaf, H: Sparkles };
-  const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", ".": "Path" };
+  const labels: Record<string, string> = { S: "Entrance", E: "Encounter", B: "Leader", C: "Treasure", P: "Wild pet", I: "Inn", M: "Market", J: "Noticeboard", T: "Tutor", R: "Foraging", H: "Shrine", "#": "Wall", "~": "Chasm", ".": "Path" };
   return <div className="mt-5">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl text-primary">{s.raid ? `Defending the manor · ${s.raid.who}` : s.job ? `Town job · ${registries.get("jobs", s.job.id)?.name}` : site?.name} {s.completed && <span className="text-sm">· Cleared</span>}</h2><div className="flex flex-wrap gap-2">{!s.raid && <Button variant="secondary" disabled={!(estate.inventory["recall-nexus"] ?? 0)} onClick={recall}>Recall Nexus ({estate.inventory["recall-nexus"] ?? 0})</Button>}<Button variant="outline" disabled={Boolean(b)} onClick={leave}><DoorOpen />{travelFor(estate).regionId === HOME_REGION ? "Return to manor" : "Return to port"}</Button></div></div>
     {b ? <>
@@ -77,7 +77,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
         <div className="grid w-full max-w-2xl gap-1 bg-background" role="group" aria-label="Dungeon map" style={{ aspectRatio: `${grid[0]?.length ?? 9}/${grid.length || 7}`, gridTemplateColumns: `repeat(${grid[0]?.length ?? 9}, minmax(0, 1fr))` }}>{grid.flatMap((row, y) => [...row].map((t, x) => {
           const key = coord(x, y), here = x === s.x && y === s.y, seen = s.seen.includes(key), lit = visible.has(key), cleared = s.cleared.includes(key), adjacent = Math.abs(x - s.x) + Math.abs(y - s.y) === 1;
           const Icon = here ? MapPin : !cleared ? icons[t] : undefined;
-          return <Button key={key} variant={here ? "default" : "secondary"} aria-label={seen ? `${labels[t] ?? "Path"} ${x},${y}${here ? " · Party" : ""}` : "Unexplored"} title={seen ? labels[t] : "Unexplored"} disabled={!seen || !adjacent || t === "#"} onClick={() => update(moveAdventure(estate, x - s.x, y - s.y))} className={`h-full min-h-0 w-full min-w-0 rounded-sm p-0 disabled:opacity-100 ${!seen ? "bg-background border border-border" : t === "#" ? "bg-muted" : !lit ? "opacity-40" : ""}`}>{seen && Icon && <Icon className="h-5 w-5 sm:h-7 sm:w-7" />}</Button>;
+          return <Button key={key} variant={here ? "default" : "secondary"} aria-label={seen ? `${labels[t] ?? "Path"} ${x},${y}${here ? " · Party" : ""}` : "Unexplored"} title={seen ? labels[t] : "Unexplored"} disabled={!seen || !adjacent || t === "#" || (t === "~" && !partyFlies(s))} onClick={() => update(moveAdventure(estate, x - s.x, y - s.y))} className={`h-full min-h-0 w-full min-w-0 rounded-sm p-0 disabled:opacity-100 ${!seen ? "bg-background border border-border" : t === "#" ? "bg-muted" : t === "~" ? "bg-sky-950/60" : !lit ? "opacity-40" : ""}`}>{seen && Icon && <Icon className="h-5 w-5 sm:h-7 sm:w-7" />}</Button>;
         }))}</div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">{Object.entries(icons).map(([key, Icon]) => <span key={key} className="flex items-center gap-1"><Icon className="h-3 w-3" />{labels[key]}</span>)}</div>
       </div>

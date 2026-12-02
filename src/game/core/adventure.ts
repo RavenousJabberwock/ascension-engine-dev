@@ -21,6 +21,8 @@ export interface BattleUnit {
   spellDefense?: number; spellSpeed?: number;
   /** Leaders never break; routed foes leave the field (hp 0) and cannot be captured or looted. */
   leader?: true; fled?: true;
+  /** Winged travellers let the party cross chasm tiles ("~"). */
+  flies?: true;
 }
 export interface TurnBattle { units: BattleUnit[]; order: string[]; cursor: number; round: number; result: "active" | "victory" | "defeat" | "fled"; log: string[]; tile: string; lastSpeechTurn?: string }
 export interface AdventureState {
@@ -33,6 +35,11 @@ export interface AdventureState {
 }
 export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string | undefined; spellId?: string | undefined; itemId?: string | undefined };
 export const coord = (x: number, y: number) => `${x},${y}`;
+/** Flight comes from a graft with a flight effect or a species flagged `flight` in the races registry. */
+export function canFly(c: Pick<Character, "species" | "grafts">): boolean {
+  return c.grafts.some((g) => g.effects["flight"] === true) || registries.get("races", c.species)?.["flight"] === true;
+}
+export const partyFlies = (s: AdventureState) => s.units.some((u) => u.side === "party" && u.flies);
 export function adventureGrid(s: AdventureState): string[] { return (registries.get("adventures", s.siteId)?.["grid"] as string[] | undefined) ?? []; }
 export function visibleTiles(s: AdventureState): string[] {
   const grid = adventureGrid(s), visible: string[] = [];
@@ -50,7 +57,7 @@ export function partyUnits(e: EstateState, fit: Character[]): BattleUnit[] {
     const hp = Math.max(10, 12 + score("vitality") + g.hp), mp = 10 + score("intellect");
     return { id: c.id, name: c.name, characterId: c.id, side: "party", hp, maxHp: hp, mp, maxMp: mp,
       attack: Math.max(3, 5 + Math.floor((Math.max(score("might"), score("agility")) - 10) / 2) + g.attack), defense: g.defense,
-      speed: score("agility"), guard: false, buff: 0, element: "neutral", morale: c.psyche.morale, spells: knownSpells(c).map((s) => s.id) };
+      speed: score("agility"), guard: false, buff: 0, element: "neutral", morale: c.psyche.morale, spells: knownSpells(c).map((s) => s.id), ...(canFly(c) ? { flies: true as const } : {}) };
   });
   const pet = e.pets?.find((p) => p.id === e.activePetId);
   if (pet) {
@@ -139,7 +146,9 @@ export function moveAdventure(e: EstateState, dx: number, dy: number): EstateSta
   if (Math.abs(dx) + Math.abs(dy) !== 1) return "Move one adjacent tile at a time.";
   const x = s.x + dx, y = s.y + dy, tile = adventureGrid(s)[y]?.[x];
   if (!tile || tile === "#") return "A wall blocks the way.";
+  if (tile === "~" && !partyFlies(s)) return "A chasm blocks the way — only a winged traveller could carry the party across.";
   let next = reveal({ ...s, x, y });
+  if (tile === "~" && s.units.some((u) => u.side === "party" && u.flies)) next = say(next, `${s.units.find((u) => u.side === "party" && u.flies)?.name} flies the party across the chasm.`);
   const key = coord(x, y);
   if (!s.cleared.includes(key)) {
     if (tile === "E" || tile === "B") next = encounter(next, tile === "B");
