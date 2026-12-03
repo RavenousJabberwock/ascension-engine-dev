@@ -28,3 +28,11 @@ describe("storage", () => {
     expect(makeCamp(r)).toMatch(/already/);
   });
 });
+import { journeyCost } from "./adventure";
+describe("mounts", () => {
+  it("each stables level cuts journey energy by 10%", () => {
+    const e = { ...base(), rooms: { ...base().rooms, stables: 2 } };
+    expect(journeyCost(e, [], { energy: 40 })).toMatchObject({ cost: 32, mounted: true });
+    expect(journeyCost(base(), [], { energy: 40 }).cost).toBe(40);
+  });
+});

@@ -44,10 +44,14 @@ export function canFly(c: Pick<Character, "species" | "grafts">): boolean {
 }
 /** Winged travellers carry the party overland: a healthy flyer with energy to spare cuts each traveller's journey cost by a quarter (rounded up). */
 export const FLIGHT_COST_RATE = 0.75;
-export function journeyCost(e: EstateState, party: Character[], site: { [key: string]: unknown }): { cost: number; flyer?: Character } {
-  const base = Number(site["energy"]), reduced = Math.ceil(base * FLIGHT_COST_RATE);
+/** Stabled mounts carry the party: each stables level cuts journey energy by 10% (stacks with flight). */
+export const MOUNT_RATE_PER_LEVEL = 0.1;
+export function journeyCost(e: EstateState, party: Character[], site: { [key: string]: unknown }): { cost: number; flyer?: Character; mounted?: boolean } {
+  const base = Number(site["energy"]), mount = 1 - MOUNT_RATE_PER_LEVEL * (e.rooms["stables"] ?? 0);
+  const ridden = Math.ceil(base * mount), reduced = Math.ceil(base * mount * FLIGHT_COST_RATE);
+  const mounted = ridden < base;
   const flyer = party.find((c) => canFly(c) && canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= reduced);
-  return flyer && reduced < base ? { cost: reduced, flyer } : { cost: base };
+  return flyer && reduced < ridden ? { cost: reduced, flyer, mounted } : { cost: ridden, mounted };
 }
 export const partyFlies = (s: AdventureState) => s.units.some((u) => u.side === "party" && u.flies);
 export function adventureGrid(s: AdventureState): string[] { return (registries.get("adventures", s.siteId)?.["grid"] as string[] | undefined) ?? []; }
@@ -121,7 +125,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   if (!site) return "That destination is not mapped.";
   const blocked = destinationBlocked(e, site); if (blocked) return blocked;
   if (overloaded(e)) return "Your packs are overfull. Sell or use items before setting out.";
-  const { cost, flyer } = journeyCost(e, party, site);
+  const { cost, flyer, mounted } = journeyCost(e, party, site);
   const able = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost);
   const fit = (flyer ? [flyer, ...able.filter((c) => c.id !== flyer.id)] : able).slice(0, 4);
   if (!fit.length) return "Nobody is rested and healthy enough to travel.";
@@ -130,7 +134,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   const units = partyUnits(e, fit);
   const grid = site["grid"] as string[], y = grid.findIndex((r) => r.includes("S")), x = grid[y]?.indexOf("S") ?? -1;
   if (x < 0 || y < 0) return "This map has no entrance.";
-  const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [flyer ? `${flyer.name} flew the party to ${site.name}, saving energy.` : `Arrived at ${site.name}.`], completed: false });
+  const session = reveal({ siteId, x, y, seen: [], cleared: [], units, messages: [flyer ? `${flyer.name} flew the party to ${site.name}, saving energy.` : mounted ? `Rode from the stables to ${site.name}.` : `Arrived at ${site.name}.`], completed: false });
   return { ...e, energy, adventure: session, journeyProgress: {
     visited: [...new Set([...(e.journeyProgress?.visited ?? []), siteId])],
     cleared: e.journeyProgress?.cleared ?? [],

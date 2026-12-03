@@ -37,7 +37,7 @@
     "maxLevel": 3,
     "baseCost": 250,
     "upkeep": 2,
-    "effect": "Unlocks mounts (coming later)"
+    "effect": "Mounts: -10% journey energy per level"
   },
   {
     "id": "kennels",
