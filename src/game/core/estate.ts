@@ -23,6 +23,7 @@ import { advanceCaravans, type CaravanState } from "./caravans";
 import { advanceGovernance, type GovernanceState } from "./governance";
 import { homeChatter, type ChatterState } from "./chatter";
 import { advanceTravel, type TravelState } from "./travel";
+import { storeBlocked } from "./storage";
 
 export interface EstateState {
   travel?: TravelState;
@@ -134,6 +135,7 @@ export function buy(e: EstateState, itemId: string): EstateState | string {
   const it = registries.get("items", itemId);
   const price = buyPrice(e, itemId);
   if (!it || e.gold < price) return "Not enough gold.";
+  const full = storeBlocked(e, itemId); if (full) return full;
   const next = recordExchangeAction({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, String(it.kind));
   return log(recordExchangeAction(next, "trade"), `Bought ${it.name} for ${price} gold.`);
 }

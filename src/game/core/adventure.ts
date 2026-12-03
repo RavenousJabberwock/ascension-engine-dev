@@ -12,6 +12,7 @@ import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
 import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
+import { bestTent, overloaded } from "./storage";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
 
 export interface BattleUnit {
@@ -32,6 +33,8 @@ export interface AdventureState {
   raid?: { who: string } | undefined;
   /** Set when this session is a turn-based town job. */
   job?: { id: string; characterId: string } | undefined;
+  /** Set once a tent has been pitched this journey. */
+  camped?: boolean | undefined;
 }
 export type BattleAction = { kind: "attack" | "guard" | "flee" | "pet" | "capture" | "item" | "spell"; targetId?: string | undefined; spellId?: string | undefined; itemId?: string | undefined };
 export const coord = (x: number, y: number) => `${x},${y}`;
@@ -117,6 +120,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   const site = registries.get("adventures", siteId);
   if (!site) return "That destination is not mapped.";
   const blocked = destinationBlocked(e, site); if (blocked) return blocked;
+  if (overloaded(e)) return "Your packs are overfull. Sell or use items before setting out.";
   const { cost, flyer } = journeyCost(e, party, site);
   const able = party.filter((c) => canPerformStrenuous(c) && (e.energy[c.id] ?? 0) >= cost);
   const fit = (flyer ? [flyer, ...able.filter((c) => c.id !== flyer.id)] : able).slice(0, 4);
@@ -373,6 +377,14 @@ export function restAtInn(e: EstateState): EstateState | string {
   if (!s || s.battle || adventureGrid(s)[s.y]?.[s.x] !== "I") return "You must be at an inn.";
   if (e.gold < 10) return "A stay costs 10 gold.";
   return { ...e, gold: e.gold - 10, adventure: say({ ...s, units: s.units.map((u) => ({ ...u, hp: u.maxHp, mp: u.maxMp })) }, "Rested at the inn. HP and MP restored.") };
+}
+export function makeCamp(e: EstateState): EstateState | string {
+  const s = e.adventure;
+  if (!s || s.raid || s.job) return "You can only camp on a journey.";
+  if (s.battle) return "Finish your encounter first.";
+  if (s.camped) return "You have already camped on this journey.";
+  const tent = bestTent(e); if (!tent) return "You need a tent to make camp.";
+  return { ...e, adventure: say({ ...s, camped: true, units: s.units.map((u) => u.side === "party" && u.hp > 0 ? { ...u, hp: Math.min(u.maxHp, u.hp + tent.hp), mp: Math.min(u.maxMp, u.mp + tent.mp) } : u) }, `Pitched the ${tent.name} and rested.`) };
 }
 export function useAdventureLandmark(e: EstateState): EstateState | string {
   const s = e.adventure;

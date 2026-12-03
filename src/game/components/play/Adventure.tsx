@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User, Leaf, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Swords, Shield, DoorOpen, Skull, Package, PawPrint, BedDouble, Store, ScrollText, Sparkles, MapPin, User, Leaf, MessageCircle, Tent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import battleArt from "@/assets/battle-courtyard.jpg";
 import enemyArt from "@/assets/battle-enemies.jpg";
 import { registries, type RegistryEntry } from "../../registries/registry";
 import type { EstateState } from "../../core/estate";
 import type { Character } from "../../core/entities";
-import { adventureGrid, partyFlies, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, useTravelItem, useAdventureLandmark, visibleTiles, type BattleUnit } from "../../core/adventure";
+import { bestTent } from "../../core/storage";
+import { adventureGrid, partyFlies, coord, currentActor, moveAdventure, battleAction, tameWildPet, restAtInn, makeCamp, useTravelItem, useAdventureLandmark, visibleTiles, type BattleUnit } from "../../core/adventure";
 import { battleItem, battleItemEffect, recoveryMissing, recoveryLabel } from "../../core/battleItems";
 import { spellEffect } from "../../core/magic";
 import { Portrait } from "../creation/Portrait";
@@ -85,6 +86,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
         <div className="mt-4 space-y-2">{tile === "P" && site?.["kind"] !== "settlement" && !s.cleared.includes(coord(s.x, s.y)) && <><PetPortrait speciesId={String(site?.["pet"])} name="Wild creature" /><Button disabled={(estate.inventory["bread-loaf"] ?? 0) < 1} onClick={() => update(tameWildPet(estate))}><PawPrint />Befriend · 1 bread</Button></>}
           {tile === "P" && site?.["kind"] === "settlement" && <Button onClick={() => openService("pets")}><PawPrint />Visit pet trainer</Button>}
           {(tile === "R" || tile === "H") && <Button disabled={s.cleared.includes(coord(s.x, s.y))} onClick={() => update(useAdventureLandmark(estate))}>{tile === "R" ? <Leaf /> : <Sparkles />}{s.cleared.includes(coord(s.x, s.y)) ? "Landmark spent" : tile === "R" ? "Gather reagents" : "Receive shrine blessing"}</Button>}
+          {!estate.adventure?.raid && !estate.adventure?.job && bestTent(estate) && <Button variant="secondary" disabled={Boolean(estate.adventure?.camped)} onClick={() => update(makeCamp(estate))}><Tent />{estate.adventure?.camped ? "Camped" : `Make camp · ${bestTent(estate)?.name}`}</Button>}
           {tile === "I" && <Button disabled={estate.gold < 10} onClick={() => update(restAtInn(estate))}><BedDouble />Rest · 10g</Button>}
           {tile === "M" && <Button onClick={() => openService("market")}><Store />Browse local market</Button>}
           {tile === "J" && <Button onClick={() => openService("jobs")}><ScrollText />Local jobs</Button>}

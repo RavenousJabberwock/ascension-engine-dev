@@ -23,6 +23,7 @@ import { FamilyView } from "./FamilyView";
 import { HouseholdBonds } from "./HouseholdBonds";
 import { QuestJournal } from "./QuestJournal";
 import { RenownView } from "./RenownView";
+import { itemsCarried, overloaded, packCapacity } from "../../core/storage";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
@@ -453,7 +454,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                   ))}
                 </ul>
               </Card>
-              <Card title="Sell your goods" sub="Traders pay half today's price, rounded down; minimum 1g.">
+              <Card title="Sell your goods" sub={`Traders pay half today's price, rounded down; minimum 1g. Packs: ${itemsCarried(estate)} / ${packCapacity(estate)} carried.${overloaded(estate) ? " Overfull: you can't set out on journeys." : ""}`}>
                 {Object.keys(estate.inventory).length === 0 && <p className="text-sm text-muted-foreground">Your packs are empty.</p>}
                 <ul className="space-y-2">
                   {Object.entries(estate.inventory).map(([id, n]) => (

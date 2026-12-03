@@ -1,10 +1,92 @@
 [
-  { "id": "master-bedroom", "name": "Master Bedroom", "description": "Barely fits you and one companion. Better beds mean better rest.", "startLevel": 1, "maxLevel": 5, "baseCost": 120, "upkeep": 1, "effect": "+8 energy recovered per level each night" },
-  { "id": "guest-room", "name": "Guest Room", "description": "A single draughty room. Each level houses one more resident.", "startLevel": 1, "maxLevel": 6, "baseCost": 90, "upkeep": 1, "effect": "+1 resident capacity per level" },
-  { "id": "kitchen", "name": "Kitchen", "description": "A cramped hearth. Warm meals ease the mind.", "startLevel": 1, "maxLevel": 5, "baseCost": 100, "upkeep": 1, "effect": "-3 stress per level each night" },
-  { "id": "stables", "name": "Stables", "description": "House mounts for faster travel.", "startLevel": 0, "maxLevel": 3, "baseCost": 250, "upkeep": 2, "effect": "Unlocks mounts (coming later)" },
-  { "id": "kennels", "name": "Kennels", "description": "Pens for hounds, beasts and captives awaiting sale.", "startLevel": 0, "maxLevel": 3, "baseCost": 200, "upkeep": 2, "effect": "+3 captive capacity per level (cellar holds 1)" },
-  { "id": "laboratory", "name": "Laboratory", "description": "Alembics, reagents and the first steps toward biomancy.", "startLevel": 0, "maxLevel": 5, "baseCost": 400, "upkeep": 3, "effect": "Unlocks alchemy and biomancy" },
-  { "id": "crop-farm", "name": "Crop Farm", "description": "Tilled fields behind the manor.", "startLevel": 0, "maxLevel": 5, "baseCost": 180, "upkeep": 1, "effect": "+6 gold per level each day" },
-  { "id": "pasture", "name": "Animal Pasture", "description": "Grazing land for livestock.", "startLevel": 0, "maxLevel": 5, "baseCost": 220, "upkeep": 1, "effect": "+8 gold per level each day" }
+  {
+    "id": "master-bedroom",
+    "name": "Master Bedroom",
+    "description": "Barely fits you and one companion. Better beds mean better rest.",
+    "startLevel": 1,
+    "maxLevel": 5,
+    "baseCost": 120,
+    "upkeep": 1,
+    "effect": "+8 energy recovered per level each night"
+  },
+  {
+    "id": "guest-room",
+    "name": "Guest Room",
+    "description": "A single draughty room. Each level houses one more resident.",
+    "startLevel": 1,
+    "maxLevel": 6,
+    "baseCost": 90,
+    "upkeep": 1,
+    "effect": "+1 resident capacity per level"
+  },
+  {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "description": "A cramped hearth. Warm meals ease the mind.",
+    "startLevel": 1,
+    "maxLevel": 5,
+    "baseCost": 100,
+    "upkeep": 1,
+    "effect": "-3 stress per level each night"
+  },
+  {
+    "id": "stables",
+    "name": "Stables",
+    "description": "House mounts for faster travel.",
+    "startLevel": 0,
+    "maxLevel": 3,
+    "baseCost": 250,
+    "upkeep": 2,
+    "effect": "Unlocks mounts (coming later)"
+  },
+  {
+    "id": "kennels",
+    "name": "Kennels",
+    "description": "Pens for hounds, beasts and captives awaiting sale.",
+    "startLevel": 0,
+    "maxLevel": 3,
+    "baseCost": 200,
+    "upkeep": 2,
+    "effect": "+3 captive capacity per level (cellar holds 1)"
+  },
+  {
+    "id": "laboratory",
+    "name": "Laboratory",
+    "description": "Alembics, reagents and the first steps toward biomancy.",
+    "startLevel": 0,
+    "maxLevel": 5,
+    "baseCost": 400,
+    "upkeep": 3,
+    "effect": "Unlocks alchemy and biomancy"
+  },
+  {
+    "id": "crop-farm",
+    "name": "Crop Farm",
+    "description": "Tilled fields behind the manor.",
+    "startLevel": 0,
+    "maxLevel": 5,
+    "baseCost": 180,
+    "upkeep": 1,
+    "effect": "+6 gold per level each day"
+  },
+  {
+    "id": "pasture",
+    "name": "Animal Pasture",
+    "description": "Grazing land for livestock.",
+    "startLevel": 0,
+    "maxLevel": 5,
+    "baseCost": 220,
+    "upkeep": 1,
+    "effect": "+8 gold per level each day"
+  },
+  {
+    "id": "storeroom",
+    "name": "Storeroom",
+    "description": "Shelves and chests for household goods.",
+    "startLevel": 0,
+    "maxLevel": 4,
+    "baseCost": 150,
+    "upkeep": 1,
+    "effect": "+25 carrying space per level"
+  }
 ]
