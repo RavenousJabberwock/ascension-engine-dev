@@ -28,6 +28,7 @@ import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../
 import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
 import { Workshop } from "./Workshop";
+import { FocusGame } from "./FocusGame";
 import { learnSpell, castSpell } from "../../core/magic";
 import { enchantItem } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
@@ -103,6 +104,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
 
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2500); };
   const setEstate = (e: EstateState | string) => (typeof e === "string" ? flash(e) : gameStore.setState({ estate: e }));
+  const [focusJob, setFocusJob] = useState<string | null>(null);
   const apply = (r: Result | string) => {
     if (typeof r === "string") return flash(r);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.character.id]: r.character } });
@@ -425,6 +427,14 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j["energy"])} onClick={() => apply(doJob(estate, active, j))}>
                 Send {active.name}
               </button>
+              <button type="button" className={`${btn} mt-3 ml-2`} disabled={en(active) < Number(j["energy"])} onClick={() => setFocusJob(j.id)}>
+                Do it by hand (mini-game)
+              </button>
+              {focusJob === j.id && (
+                <FocusGame ability={String(j["ability"])} base={jobChance(active, j)}
+                  onCancel={() => setFocusJob(null)}
+                  onDone={(bonus) => { setFocusJob(null); apply(doJob(estate, active, j, bonus)); }} />
+              )}
               {Boolean(j["battle"]) && (
                 <button type="button" className={`${btn} mt-3 ml-2`} disabled={en(active) < Number(j["energy"]) || Boolean(estate.adventure)} onClick={() => { const next = startJobBattle(estate, active, j.id); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }}>
                   Fight it out (turn-based, better pay)

@@ -100,10 +100,11 @@ export function jobChance(c: Character, job: RegistryEntry): number {
   return clamp(Math.round(((21 - need) / 20) * 100), 5, 95);
 }
 
-export function doJob(e: EstateState, c: Character, job: RegistryEntry): Result | string {
+export function doJob(e: EstateState, c: Character, job: RegistryEntry, bonus = 0): Result | string {
   const cost = Number(job["energy"]);
   if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
-  const ok = roll(100) <= jobChance(c, job);
+  const chance = bonus > 0 ? Math.min(99, jobChance(c, job) + bonus) : jobChance(c, job);
+  const ok = roll(100) <= chance;
   const min = Number(job["payMin"]), max = Number(job["payMax"]);
   const pay = ok ? min + roll(max - min + 1) - 1 : Math.floor(min / 3);
   let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - cost } };

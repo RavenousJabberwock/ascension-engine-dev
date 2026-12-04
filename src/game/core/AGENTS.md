@@ -20,3 +20,4 @@
 - Flight: chasm tiles ("~") in adventure grids need a party unit with `flies`, set from wing-graft `flight` effects or races JSON `flight`; optional unit field keeps old saves loadable.
 - Journey cost: journeyCost applies stables mounts (-10%/level) then a healthy flyer's quarter-off; atlas and journey start both use it so they always agree.
 - Storage: core/storage.ts derives carry space from base + item `storage` blocks + storeroom room level; buying respects space, loot may overfill but blocks new journeys. Tents (`camp` blocks) restore once per journey via optional adventure.camped.
+- Mini-games: optional, skippable timing games score via pure core/minigames.ts and only add a capped bonus to existing rolls (doJob bonus param), so automatic play stays fully viable and no save field is needed.
