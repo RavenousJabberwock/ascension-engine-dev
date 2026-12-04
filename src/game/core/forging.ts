@@ -2,6 +2,7 @@ import { registries, type RegistryEntry } from "../registries/registry";
 import type { Character } from "./entities";
 import type { EstateState, Result } from "./estate";
 import { gainClassXp } from "./progression";
+import { challengeXp } from "./minigames";
 
 export interface ForgeRecipe extends RegistryEntry {
   output: string;
@@ -30,7 +31,7 @@ export function forgeBlocked(e: EstateState, c: Character, r: ForgeRecipe): stri
   return undefined;
 }
 
-export function forgeEquipment(e: EstateState, c: Character, recipeId: string): Result | string {
+export function forgeEquipment(e: EstateState, c: Character, recipeId: string, bonus = 0): Result | string {
   const recipe = registries.get<ForgeRecipe>("forging", recipeId);
   if (!recipe) return "Unknown forging recipe.";
   const blocked = forgeBlocked(e, c, recipe);
@@ -50,6 +51,6 @@ export function forgeEquipment(e: EstateState, c: Character, recipeId: string): 
       energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - recipe.energy },
       log: [{ day: e.day, text: message }, ...e.log].slice(0, 60),
     },
-    character: gainClassXp(c, recipe.xp), message,
+    character: gainClassXp(c, recipe.xp + challengeXp(bonus)), message,
   };
 }

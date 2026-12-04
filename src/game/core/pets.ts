@@ -1,5 +1,6 @@
 import { registries } from "../registries/registry";
 import type { EstateState } from "./estate";
+import { challengeXp } from "./minigames";
 
 export interface BattlePet { id: string; speciesId: string; name: string; level: number; xp: number; evolved: boolean }
 export const petTemplate = (p: BattlePet) => registries.get("pets", p.speciesId);
@@ -22,12 +23,12 @@ export function addPet(e: EstateState, speciesId: string, starter = false): Esta
   const p: BattlePet = { id: crypto.randomUUID(), speciesId, name: t.name, level: 1, xp: 0, evolved: false };
   return { ...e, pets: [...(e.pets ?? []), p], activePetId: e.activePetId ?? p.id, log: [{ day: e.day, text: `${p.name} joined your pet sanctuary.` }, ...e.log].slice(0, 60) };
 }
-export function trainPet(e: EstateState, id: string): EstateState | string {
+export function trainPet(e: EstateState, id: string, bonus = 0): EstateState | string {
   const p = e.pets?.find((p) => p.id === id);
   if (!p) return "No such pet.";
   if (e.adventure) return "Return home before training.";
   if (e.gold < 15) return "Training costs 15 gold.";
-  return { ...e, gold: e.gold - 15, pets: e.pets?.map((x) => x.id === id ? petXp(x, 15) : x) };
+  return { ...e, gold: e.gold - 15, pets: e.pets?.map((x) => x.id === id ? petXp(x, 15 + challengeXp(bonus)) : x) };
 }
 export function evolvePet(e: EstateState, id: string): EstateState | string {
   const p = e.pets?.find((p) => p.id === id);

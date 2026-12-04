@@ -1,4 +1,6 @@
 # Current build
+- [ ] Expand optional challenges to brewing, forging, shopping, character training and pet drills.
+- [ ] Keep normal actions, skip/cancel, relaxed timing and an untimed alternative; test rewards and verify play.
 - [x] Winged travellers cut journey energy costs by a quarter; shown in the atlas; tested.
 - [x] Add chasms on journeys that winged travellers (fairy, seraph, harpy, wing graft) can fly the party across; tested.
 - [x] Add battle morale: shaken enemies flee, fallen allies shake the rest, leaders stand firm; tested.

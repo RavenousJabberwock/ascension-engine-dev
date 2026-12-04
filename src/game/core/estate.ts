@@ -24,6 +24,7 @@ import { advanceGovernance, type GovernanceState } from "./governance";
 import { homeChatter, type ChatterState } from "./chatter";
 import { advanceTravel, type TravelState } from "./travel";
 import { storeBlocked } from "./storage";
+import { challengePrice, challengeXp } from "./minigames";
 
 export interface EstateState {
   travel?: TravelState;
@@ -121,20 +122,20 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry, bonus = 
 export const trainCost = (score: number) => 10 + Math.max(0, score - 8) * 8;
 export const TRAIN_ENERGY = 40;
 
-export function train(e: EstateState, c: Character, key: keyof AbilityScores): Result | string {
+export function train(e: EstateState, c: Character, key: keyof AbilityScores, bonus = 0): Result | string {
   const cost = trainCost(c.abilities[key]);
   if (e.gold < cost) return "Not enough gold.";
   if ((e.energy[c.id] ?? 0) < TRAIN_ENERGY) return `${c.name} is too tired to train.`;
   if (c.abilities[key] >= 20) return "Already at mortal peak.";
-  const character = gainClassXp({ ...c, abilities: { ...c.abilities, [key]: c.abilities[key] + 1 } }, 10);
+  const character = gainClassXp({ ...c, abilities: { ...c.abilities, [key]: c.abilities[key] + 1 } }, 10 + challengeXp(bonus));
   const message = `${c.name} trained ${key} to ${character.abilities[key]}.`;
   const estate = log({ ...e, gold: e.gold - cost, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - TRAIN_ENERGY } }, message);
   return { estate, character, message };
 }
 
-export function buy(e: EstateState, itemId: string): EstateState | string {
+export function buy(e: EstateState, itemId: string, bonus = 0): EstateState | string {
   const it = registries.get("items", itemId);
-  const price = buyPrice(e, itemId);
+  const price = challengePrice(buyPrice(e, itemId), bonus);
   if (!it || e.gold < price) return "Not enough gold.";
   const full = storeBlocked(e, itemId); if (full) return full;
   const next = recordExchangeAction({ ...e, gold: e.gold - price, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 } }, String(it.kind));

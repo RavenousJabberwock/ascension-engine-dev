@@ -16,3 +16,7 @@ export function boostedChance(base: number, bonus: number): number {
 
 /** Is a marker position (0-100) inside a target zone centred at `center` with half-width `half`? */
 export const inZone = (pos: number, center: number, half: number) => Math.abs(pos - center) <= half;
+
+/** Small rewards never replace the underlying activity or its requirements. */
+export const challengeXp = (bonus = 0) => Math.floor(Math.max(0, Math.min(25, bonus)) / 5);
+export const challengePrice = (price: number, bonus = 0) => Math.max(1, price - Math.floor(price * Math.max(0, Math.min(25, bonus)) / 250));

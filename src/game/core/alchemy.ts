@@ -9,6 +9,7 @@ export const IMMORTAL_LIFESPAN = 9999;
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { AbilityScores, Character } from "./entities";
 import type { EstateState, Result } from "./estate";
+import { boostedChance } from "./minigames";
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 const addLog = (e: EstateState, text: string): EstateState => ({ ...e, log: [{ day: e.day, text }, ...e.log].slice(0, 60) });
@@ -25,7 +26,7 @@ export function missingFor(e: EstateState, r: RegistryEntry): string[] {
   return Object.entries(ing).filter(([id, n]) => (e.inventory[id] ?? 0) < n).map(([id]) => registries.get("items", id)?.name ?? id);
 }
 
-export function brew(e: EstateState, c: Character, r: RegistryEntry, rand = Math.random): Result | string {
+export function brew(e: EstateState, c: Character, r: RegistryEntry, rand = Math.random, bonus = 0): Result | string {
   if ((e.rooms["laboratory"] ?? 0) < Number(r["labLevel"])) return `Needs a level ${String(r["labLevel"])} laboratory.`;
   const cost = Number(r["energy"]);
   if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
@@ -36,7 +37,7 @@ export function brew(e: EstateState, c: Character, r: RegistryEntry, rand = Math
     inv[id] = (inv[id] ?? 0) - n;
     if (inv[id] <= 0) delete inv[id];
   }
-  const ok = rand() * 100 < brewChance(c, r);
+  const ok = rand() * 100 < boostedChance(brewChance(c, r), bonus);
   const out = String(r["output"]);
   if (ok) inv[out] = (inv[out] ?? 0) + 1;
   const message = ok ? `${c.name} brewed a ${r.name}.` : `${c.name}'s ${r.name} curdled — ingredients lost.`;
