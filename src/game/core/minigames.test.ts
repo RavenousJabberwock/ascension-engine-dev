@@ -1,7 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { boostedChance, focusBonus, inZone } from "./minigames";
+import { boostedChance, challengePrice, challengeXp, focusBonus, inZone } from "./minigames";
 
 describe("focus mini-game", () => {
+  it("skipping or not playing awards no XP bonus or discount", () => {
+    expect(challengeXp()).toBe(0);
+    expect(challengePrice(100)).toBe(100);
+    expect(challengeXp(0)).toBe(0);
+    expect(challengePrice(100, 0)).toBe(100);
+  });
+  it("caps extra experience at five", () => {
+    expect(challengeXp(25)).toBe(5);
+    expect(challengeXp(100)).toBe(5);
+    expect(challengeXp(-10)).toBe(0);
+  });
+  it("caps haggling at ten percent and never makes a purchase free", () => {
+    expect(challengePrice(100, 25)).toBe(90);
+    expect(challengePrice(100, 100)).toBe(90);
+    expect(challengePrice(15, 25)).toBe(14);
+    expect(challengePrice(1, 25)).toBe(1);
+  });
   it("gives 8 per hit and 25 for a perfect run", () => {
     expect(focusBonus(0)).toBe(0);
     expect(focusBonus(2)).toBe(16);

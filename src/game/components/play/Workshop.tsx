@@ -30,7 +30,7 @@ interface Props {
   active: Character;
   onEnchant: (itemId: string, enchantId: string) => void;
   onCreate: (f: RegistryEntry) => void;
-  onForge: (recipeId: string) => void;
+  onForge: (recipeId: string, bonus?: number) => void;
 }
 
 export function Workshop({ estate, party, active, onEnchant, onCreate, onForge }: Props) {

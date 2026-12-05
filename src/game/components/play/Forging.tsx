@@ -6,8 +6,9 @@ import type { Character } from "../../core/entities";
 import { forgeBlocked, forgeRecipes } from "../../core/forging";
 import { registries } from "../../registries/registry";
 import { ItemDetails } from "./ItemDetails";
+import { OptionalChallenge } from "./OptionalChallenge";
 
-export function Forging({ estate, active, onForge }: { estate: EstateState; active: Character; onForge: (id: string) => void }) {
+export function Forging({ estate, active, onForge }: { estate: EstateState; active: Character; onForge: (id: string, bonus?: number) => void }) {
   const [availableOnly, setAvailableOnly] = useState(false);
   const recipes = forgeRecipes();
   const available = recipes.filter((r) => !forgeBlocked(estate, active, r));
@@ -36,6 +37,7 @@ export function Forging({ estate, active, onForge }: { estate: EstateState; acti
                 <p className="text-xs text-muted-foreground">{blocked ?? "Materials ready"}</p>
                 <Button variant="secondary" size="sm" className="shrink-0" disabled={Boolean(blocked)} aria-label={`Forge ${registries.get("items", r.output)?.name ?? r.name}`} onClick={() => onForge(r.id)}><Hammer className="size-4" />Forge</Button>
               </div>
+              <div className="mt-3"><OptionalChallenge title="Hammer rhythm" ability="might" reward="Up to +5 class XP; same materials and cost" disabled={Boolean(blocked)} onDone={(bonus) => onForge(r.id, bonus)} /></div>
             </article>
           );
         })}

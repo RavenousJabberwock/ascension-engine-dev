@@ -29,6 +29,7 @@ import { Assignments } from "./Assignments";
 import { Magic } from "./Magic";
 import { Workshop } from "./Workshop";
 import { FocusGame } from "./FocusGame";
+import { OptionalChallenge } from "./OptionalChallenge";
 import { learnSpell, castSpell } from "../../core/magic";
 import { enchantItem } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
@@ -322,7 +323,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "town" && <TownMap party={party} estate={estate} venture={venture} openView={(next) => next === "recruit" ? openRecruit() : setView(next)} />}
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
-        {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} onForge={(id) => apply(forgeEquipment(estate, active, id))} />}
+        {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} onForge={(id, bonus) => apply(forgeEquipment(estate, active, id, bonus))} />}
         {view === "caravans" && active && <Caravans estate={estate} active={active} update={setEstate} />}
         {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
@@ -366,6 +367,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                     <button type="button" className={`${btn} mt-3`} disabled={locked || missing.length > 0 || en(active) < Number(r["energy"])} onClick={() => apply(brew(estate, active, r))}>
                       {locked ? `Needs laboratory Lv ${String(r["labLevel"])}` : `Brew with ${active.name}`}
                     </button>
+                    <div className="mt-2"><OptionalChallenge title="Alchemy focus" reward="Up to +25% brewing chance, capped at 99%" disabled={locked || missing.length > 0 || en(active) < Number(r["energy"])} onDone={(bonus) => apply(brew(estate, active, r, Math.random, bonus))} /></div>
                   </Card>
                 );
               })}
@@ -459,7 +461,10 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                   {registries.all("items").filter((i) => i["sold"]).map((i) => (
                     <li key={i.id} className="flex items-start justify-between gap-3 border-b border-border py-2 text-sm last:border-0">
                       <ItemDetails id={i.id} estate={estate} />
-                      <Button className="shrink-0" variant="secondary" size="sm" disabled={estate.gold < buyPrice(estate, i.id)} onClick={() => setEstate(buy(estate, i.id))} aria-label={`Buy ${i.name} for ${buyPrice(estate, i.id)} gold`}>{buyPrice(estate, i.id)}g</Button>
+                      <div className="flex shrink-0 flex-col items-end gap-2">
+                        <Button variant="secondary" size="sm" disabled={estate.gold < buyPrice(estate, i.id)} onClick={() => setEstate(buy(estate, i.id))} aria-label={`Buy ${i.name} for ${buyPrice(estate, i.id)} gold`}>{buyPrice(estate, i.id)}g</Button>
+                        <OptionalChallenge title="Haggle" ability="charisma" reward="Up to 10% off this purchase; rounded down, minimum price 1g" disabled={estate.gold < buyPrice(estate, i.id)} onDone={(bonus) => setEstate(buy(estate, i.id, bonus))} />
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -570,6 +575,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                 onClick={() => apply(train(estate, active, k))}>
                 Train · {trainCost(active.abilities[k])}g
               </button>
+              <div className="mt-2"><OptionalChallenge title="Training drill" ability={k} reward="Up to +5 class XP; same training cost" disabled={estate.gold < trainCost(active.abilities[k]) || en(active) < TRAIN_ENERGY || active.abilities[k] >= 20} onDone={(bonus) => apply(train(estate, active, k, bonus))} /></div>
             </Card>
           ))}
         </section>
