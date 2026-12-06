@@ -1,4 +1,6 @@
 # Current build
+- [x] Add invitation-only tavern tables, optional challenges and underworld demands after conspicuous winnings.
+- [x] Test invitation limits, winnings, collections and saves; 295 checks pass, build clean; played invitation, jackpot, demand, settlement, reload and town entrance; phone layout fits.
 - [x] Expand optional challenges to brewing, forging, shopping, character training and pet drills.
 - [x] Keep normal actions, skip/cancel, relaxed timing and an untimed alternative; 286 checks pass; verified purchases, crafting, drills, reload and phone layout.
 - [x] Winged travellers cut journey energy costs by a quarter; shown in the atlas; tested.

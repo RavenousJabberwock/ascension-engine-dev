@@ -9,7 +9,7 @@ import type { WorldMap } from "../../core/world";
 import { riskLabel, setRecallAnchor } from "../../core/expedition";
 import { WorldAtlas } from "./WorldAtlas";
 
-export type TownView = "manor" | "town" | "recruit" | "jobs" | "market" | "training" | "guild";
+export type TownView = "tavern" | "manor" | "town" | "recruit" | "jobs" | "market" | "training" | "guild";
 const serviceNames: Record<string, string> = { jobs: "Town Jobs", market: "Market", training: "Training Hall", guild: "Guild Hall" };
 
 export function RegionMap({ party, estate, world, venture, openView, updateCharacter }: {

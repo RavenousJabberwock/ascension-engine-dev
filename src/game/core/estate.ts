@@ -25,8 +25,10 @@ import { homeChatter, type ChatterState } from "./chatter";
 import { advanceTravel, type TravelState } from "./travel";
 import { storeBlocked } from "./storage";
 import { challengePrice, challengeXp } from "./minigames";
+import { advanceTavern, type TavernState } from "./tavern";
 
 export interface EstateState {
+  tavern?: TavernState;
   travel?: TravelState;
   chatter?: ChatterState;
   governance?: GovernanceState;
@@ -200,5 +202,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: homeChatter(advanceTravel(drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))), raid.party), party: raid.party };
+  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))), raid.party)), party: raid.party };
 }

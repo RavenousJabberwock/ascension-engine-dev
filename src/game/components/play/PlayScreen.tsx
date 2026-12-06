@@ -54,9 +54,11 @@ import { forgeEquipment } from "../../core/forging";
 import { Caravans } from "./Caravans";
 import { HomeChatter } from "./HomeChatter";
 import { HOME_REGION, travelFor } from "../../core/travel";
+import { TavernBackRoom, TavernNotice } from "./TavernBackRoom";
 
-type View = "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "tavern", label: "Tavern Back Room" },
   { id: "caravans", label: "Caravan Trade" },
   { id: "politics", label: "Politics" },
   { id: "exchange", label: "Stock Exchange" },
@@ -288,6 +290,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           </div>
         </section>}
         {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
+        {!estate.adventure && view !== "tavern" && <TavernNotice estate={estate} open={() => setView("tavern")} />}
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} recall={recallHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
@@ -297,6 +300,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "renown" && <RenownView estate={estate} update={setEstate} />}
         {view === "organizations" && <Organizations estate={estate} openQuests={() => setView("quests")} />}
         {view === "politics" && <Politics estate={estate} update={setEstate} />}
+        {view === "tavern" && active && <TavernBackRoom estate={estate} active={active} update={setEstate} />}
         {view === "market" && <MarketExports estate={estate} />}
         {view === "frontier" && <Frontier estate={estate} party={party} update={setEstate} start={venture} hire={(npc) => {
           const r = hireFrontierNpc(estate, npc, party.length);
@@ -305,7 +309,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           flash(`${npc.name} joined the household.`);
         }} />}
 
-        {["jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
+        {["tavern", "jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
         {view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">

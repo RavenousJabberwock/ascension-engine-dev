@@ -46,12 +46,14 @@ import chatter from "./data/chatter.json";
 import travelRegions from "./data/travel-regions.json";
 import passages from "./data/passages.json";
 import overseasAdventures from "./data/overseas-adventures.json";
+import tavern from "./data/tavern.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("tavern", tavern as RegistryEntry[]);
   registries.load("travelRegions", travelRegions as RegistryEntry[]);
   registries.load("passages", passages as RegistryEntry[]);
   registries.load("chatter", chatter as RegistryEntry[]);

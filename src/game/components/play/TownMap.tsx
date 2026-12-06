@@ -47,7 +47,7 @@ export function TownMap({ party, estate, openView, venture }: {
           <p className="mt-3 text-sm">{riskLabel(ready, location)} · {cost} energy per traveller · {String(location["goldMin"])}–{String(location["goldMax"])}g recovered</p>
           <p className="mt-2 text-sm text-muted-foreground">Travellers: {ready.length ? ready.map((c) => c.name).join(", ") : "Nobody is rested and healthy enough."}</p>
           <Button className="mt-4" disabled={ready.length === 0} onClick={() => venture(location)}><Swords />{String(site["action"])}</Button>
-        </> : <Button className="mt-4" onClick={() => openView(site["view"] as TownView)}>{String(site["action"])}<ArrowRight /></Button>}
+        </> : <div className="mt-4 flex flex-wrap gap-2"><Button onClick={() => openView(site["view"] as TownView)}>{String(site["action"])}<ArrowRight /></Button>{site.id === "hiring-tavern" && <Button variant="outline" onClick={() => openView("tavern")}><Beer />Visit the back room</Button>}</div>}
       </div>}
     </div>
   );

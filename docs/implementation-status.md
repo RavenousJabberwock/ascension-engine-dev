@@ -1,9 +1,10 @@
 # Ascension Forge — implementation checklist
 
-Updated for the household and battlefield chatter milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the invitation-only tavern milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
+- [x] Invitation-only tavern back room: occasional saved dawn invitations, three limited wagers, rare 3,000g payouts, optional relaxed/untimed table-reading challenges, retained gambling history and underworld attention. Repeated wins or 500g accumulated profit trigger a repayment demand; pay voluntarily or accept a capped purse seizure and seven-day ban. All stakes use fictional gold, not real money.
 - [x] Two-character Awakening: customizable avatar and loyal starting companion; generated portraits and custom image uploads.
 - [x] Character content: 66 species, 22 backgrounds, 29 classes across base/prestige/exclusive categories, and 36 bonus/flaw traits. One starting bonus; a second requires a flaw.
 - [x] Manor management: starting rooms, eight room types, construction/upgrades, beds, energy, daily recovery, income and upkeep.
@@ -76,6 +77,8 @@ Updated for the household and battlefield chatter milestone. “Implemented” m
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Tavern: 295 game checks pass; fresh build report OK. Played a created household through a dawn invitation, normal wager, forced test jackpot, collector demand, repayment, reload and the town-map entrance. Phone-width overflow check passed with no page errors. Deadline collection and repeated-win escalation are covered by tests.
 
 - Travel and chatter: 265 tests passed; played a voyage to Tideglass Isles, reload mid-passage, arrival, overseas exploration and travel conversations; phone width fit.
 
