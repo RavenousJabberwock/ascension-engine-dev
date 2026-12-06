@@ -14,6 +14,7 @@ import { Portrait } from "../creation/Portrait";
 import { PetPortrait } from "./PetSanctuary";
 import { WorldAtlas, BiomeArt } from "./WorldAtlas";
 import { battleSpeak } from "../../core/adventure";
+import { OptionalChallenge } from "./OptionalChallenge";
 import { speechTurnKey } from "../../core/chatter";
 import { travelFor, HOME_REGION } from "../../core/travel";
 
@@ -86,6 +87,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
         <div className="mt-4 space-y-2">{tile === "P" && site?.["kind"] !== "settlement" && !s.cleared.includes(coord(s.x, s.y)) && <><PetPortrait speciesId={String(site?.["pet"])} name="Wild creature" /><Button disabled={(estate.inventory["bread-loaf"] ?? 0) < 1} onClick={() => update(tameWildPet(estate))}><PawPrint />Befriend · 1 bread</Button></>}
           {tile === "P" && site?.["kind"] === "settlement" && <Button onClick={() => openService("pets")}><PawPrint />Visit pet trainer</Button>}
           {(tile === "R" || tile === "H") && <Button disabled={s.cleared.includes(coord(s.x, s.y))} onClick={() => update(useAdventureLandmark(estate))}>{tile === "R" ? <Leaf /> : <Sparkles />}{s.cleared.includes(coord(s.x, s.y)) ? "Landmark spent" : tile === "R" ? "Gather reagents" : "Receive shrine blessing"}</Button>}
+          {tile === "R" && !s.cleared.includes(coord(s.x, s.y)) && <OptionalChallenge title="Careful foraging" ability="perception" reward="Up to 2 extra reagents" onDone={(bonus) => update(useAdventureLandmark(estate, bonus))} />}
           {!estate.adventure?.raid && !estate.adventure?.job && bestTent(estate) && <Button variant="secondary" disabled={Boolean(estate.adventure?.camped)} onClick={() => update(makeCamp(estate))}><Tent />{estate.adventure?.camped ? "Camped" : `Make camp · ${bestTent(estate)?.name}`}</Button>}
           {tile === "I" && <Button disabled={estate.gold < 10} onClick={() => update(restAtInn(estate))}><BedDouble />Rest · 10g</Button>}
           {tile === "M" && <Button onClick={() => openService("market")}><Store />Browse local market</Button>}

@@ -20,3 +20,6 @@ export const inZone = (pos: number, center: number, half: number) => Math.abs(po
 /** Small rewards never replace the underlying activity or its requirements. */
 export const challengeXp = (bonus = 0) => Math.floor(Math.max(0, Math.min(25, bonus)) / 5);
 export const challengePrice = (price: number, bonus = 0) => Math.max(1, price - Math.floor(price * Math.max(0, Math.min(25, bonus)) / 250));
+
+/** Optional careful-foraging challenge: extra reagents at a gathering site (max +2). */
+export function forageExtra(bonus: number): number { return bonus >= 25 ? 2 : bonus >= 8 ? 1 : 0; }

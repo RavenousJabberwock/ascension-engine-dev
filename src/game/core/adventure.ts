@@ -13,6 +13,7 @@ import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
 import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
 import { bestTent, overloaded } from "./storage";
+import { forageExtra } from "./minigames";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
 
 export interface BattleUnit {
@@ -382,15 +383,24 @@ export function restAtInn(e: EstateState): EstateState | string {
   if (e.gold < 10) return "A stay costs 10 gold.";
   return { ...e, gold: e.gold - 10, adventure: say({ ...s, units: s.units.map((u) => ({ ...u, hp: u.maxHp, mp: u.maxMp })) }, "Rested at the inn. HP and MP restored.") };
 }
-export function makeCamp(e: EstateState): EstateState | string {
+export const CAMP_AMBUSH_CHANCE = 0.25;
+export function makeCamp(e: EstateState, random: () => number = Math.random): EstateState | string {
   const s = e.adventure;
   if (!s || s.raid || s.job) return "You can only camp on a journey.";
   if (s.battle) return "Finish your encounter first.";
   if (s.camped) return "You have already camped on this journey.";
   const tent = bestTent(e); if (!tent) return "You need a tent to make camp.";
-  return { ...e, adventure: say({ ...s, camped: true, units: s.units.map((u) => u.side === "party" && u.hp > 0 ? { ...u, hp: Math.min(u.maxHp, u.hp + tent.hp), mp: Math.min(u.maxMp, u.mp + tent.mp) } : u) }, `Pitched the ${tent.name} and rested.`) };
+  const rested = say({ ...s, camped: true, units: s.units.map((u) => u.side === "party" && u.hp > 0 ? { ...u, hp: Math.min(u.maxHp, u.hp + tent.hp), mp: Math.min(u.maxMp, u.mp + tent.mp) } : u) }, `Pitched the ${tent.name} and rested.`);
+  // Night ambush only on open ground, never in settlements or on unspent landmarks (victory clears the tile).
+  const tile = adventureGrid(s)[s.y]?.[s.x], key = coord(s.x, s.y);
+  const open = tile === "." || s.cleared.includes(key);
+  if (open && registries.get("adventures", s.siteId)?.["kind"] !== "settlement" && random() < CAMP_AMBUSH_CHANCE) {
+    const fight = encounter(say(rested, "Night raiders strike the camp!"), false);
+    if (fight.battle) return { ...e, adventure: fight };
+  }
+  return { ...e, adventure: rested };
 }
-export function useAdventureLandmark(e: EstateState): EstateState | string {
+export function useAdventureLandmark(e: EstateState, bonus = 0): EstateState | string {
   const s = e.adventure;
   if (!s || s.battle) return "Finish your encounter first.";
   const tile = adventureGrid(s)[s.y]?.[s.x], key = coord(s.x, s.y);
@@ -399,7 +409,9 @@ export function useAdventureLandmark(e: EstateState): EstateState | string {
   const site = registries.get("adventures", s.siteId);
   const adventure = { ...s, cleared: [...s.cleared, key] };
   if (tile === "R") {
-    const resources = (site?.["forage"] as Record<string, number> | undefined) ?? { "wild-herbs": 2 };
+    const base = (site?.["forage"] as Record<string, number> | undefined) ?? { "wild-herbs": 2 };
+    const extra = forageExtra(bonus), first = Object.keys(base)[0];
+    const resources = first && extra ? { ...base, [first]: (base[first] ?? 0) + extra } : base;
     const inventory = { ...e.inventory };
     for (const [id, count] of Object.entries(resources)) inventory[id] = (inventory[id] ?? 0) + count;
     const rewards = Object.entries(resources).map(([id, n]) => `${n} ${registries.get("items", id)?.name ?? id}`).join(", ");
