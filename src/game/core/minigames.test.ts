@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { boostedChance, challengePrice, challengeXp, focusBonus, inZone } from "./minigames";
+import { boostedChance, challengePrice, challengeXp, focusBonus, inZone, forageExtra } from "./minigames";
 
 describe("focus mini-game", () => {
+  it("foraging stays optional and awards at most two extra reagents", () => {
+    expect(forageExtra(0)).toBe(0);
+    expect(forageExtra(8)).toBe(1);
+    expect(forageExtra(25)).toBe(2);
+    expect(forageExtra(100)).toBe(2);
+  });
   it("skipping or not playing awards no XP bonus or discount", () => {
     expect(challengeXp()).toBe(0);
     expect(challengePrice(100)).toBe(100);

@@ -1,4 +1,6 @@
 # Current build
+- [x] Add wilderness campsite battles and optional foraging challenges, retaining ordinary gathering.
+- [x] Test camp safety, saved encounters, capped rewards and one-time gathering; 301 checks pass, build clean; played camp ambush, victory settlement, reload, skipped and untimed foraging; phone layout fits.
 - [x] Add invitation-only tavern tables, optional challenges and underworld demands after conspicuous winnings.
 - [x] Test invitation limits, winnings, collections and saves; 295 checks pass, build clean; played invitation, jackpot, demand, settlement, reload and town entrance; phone layout fits.
 - [x] Expand optional challenges to brewing, forging, shopping, character training and pet drills.

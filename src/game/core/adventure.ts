@@ -142,7 +142,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   } };
 }
 export const currentActor = (b: TurnBattle): BattleUnit | undefined => b.units.find((u) => u.id === b.order[b.cursor]);
-function encounter(s: AdventureState, boss: boolean): AdventureState {
+function encounter(s: AdventureState, boss: boolean, random: () => number = Math.random): AdventureState {
   const site = registries.get("adventures", s.siteId);
   const ids = boss ? [String(site?.["boss"])] : (site?.["enemies"] as string[] | undefined)?.slice(0, 2) ?? [];
   const enemies = ids.flatMap((id, i): BattleUnit[] => {
@@ -155,7 +155,7 @@ function encounter(s: AdventureState, boss: boolean): AdventureState {
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
   const battle: TurnBattle = { units, order, cursor: Math.max(0, order.findIndex((id) => units.some((u) => u.id === id && u.hp > 0))), round: 1, result: "active", tile: coord(s.x, s.y), log: [boss ? "The leader blocks your path!" : "Enemies approach!"] };
   finishCheck(battle);
-  enemyTurns(battle, Math.random);
+  enemyTurns(battle, random);
   return { ...s, battle };
 }
 export function moveAdventure(e: EstateState, dx: number, dy: number): EstateState | string {
@@ -391,12 +391,12 @@ export function makeCamp(e: EstateState, random: () => number = Math.random): Es
   if (s.camped) return "You have already camped on this journey.";
   const tent = bestTent(e); if (!tent) return "You need a tent to make camp.";
   const rested = say({ ...s, camped: true, units: s.units.map((u) => u.side === "party" && u.hp > 0 ? { ...u, hp: Math.min(u.maxHp, u.hp + tent.hp), mp: Math.min(u.maxMp, u.mp + tent.mp) } : u) }, `Pitched the ${tent.name} and rested.`);
-  // Night ambush only on open ground, never in settlements or on unspent landmarks (victory clears the tile).
-  const tile = adventureGrid(s)[s.y]?.[s.x], key = coord(s.x, s.y);
-  const open = tile === "." || s.cleared.includes(key);
-  if (open && registries.get("adventures", s.siteId)?.["kind"] !== "settlement" && random() < CAMP_AMBUSH_CHANCE) {
-    const fight = encounter(say(rested, "Night raiders strike the camp!"), false);
-    if (fight.battle) return { ...e, adventure: fight };
+  // Only ordinary ground: victory must never consume a landmark or pay a leader reward twice.
+  const tile = adventureGrid(s)[s.y]?.[s.x], site = registries.get("adventures", s.siteId);
+  const enemies = site?.["enemies"] as string[] | undefined;
+  if (tile === "." && site?.["kind"] !== "settlement" && enemies?.some((id) => registries.get("enemies", id)) && random() < CAMP_AMBUSH_CHANCE) {
+    const fight = encounter(say(rested, "Night raiders strike the camp!"), false, random);
+    if (fight.battle) return { ...e, adventure: { ...fight, battle: { ...fight.battle, log: ["Night raiders strike the camp!", ...fight.battle.log] } } };
   }
   return { ...e, adventure: rested };
 }

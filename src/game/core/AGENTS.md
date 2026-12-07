@@ -1,4 +1,5 @@
 # Core module notes
+- Campsite ambushes reuse adventure turn battles only on ordinary ground; restored units and the camp-used marker save with the encounter, preventing reload rerolls and duplicate leader rewards. Gathering challenges use existing landmark claims, so skipping preserves normal rewards and claims remain one-time.
 - Tavern invitations, table balance and dialogue use tavern JSON and pure core/tavern.ts; optional estate.tavern saves dawn checks, finite wagers, winnings and collector claims so reloads never repeat settlements. Challenges only offer a capped optional advantage to normal wagers.
 - Chatter uses JSON dialogue pools and pure core/chatter.ts; home conversations and per-turn battle speech markers persist without changing economy, affinity or combat stats, so reloads cannot repeat a limited interaction.
 - Passenger travel uses JSON travelRegions/passages and core/travel.ts; paid fares and arrival dates persist in optional estate.travel, dawn settles once, and adventure starts enforce the current region. Household services remain remotely managed; return berths prevent stranding.
