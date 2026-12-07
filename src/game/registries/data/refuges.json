@@ -1,0 +1,9 @@
+[
+  {
+    "id": "stillwater-refuge", "name": "Stillwater Sanctuary", "hidden": true,
+    "description": "An abandoned sanctuary sheltered beneath a ring of windless cliffs. Its ancient wards keep intruders and storms beyond the threshold.",
+    "continent": "cloudspire", "biome": "alpine", "kind": "settlement", "energy": 60, "gold": 0,
+    "grid": ["#########", "#S......#", "#.......#", "#.......#", "#########"],
+    "enemies": [], "discovery": { "siteId": "stormglass-aerie", "x": 7, "y": 3 }, "claimCost": 0
+  }
+]
