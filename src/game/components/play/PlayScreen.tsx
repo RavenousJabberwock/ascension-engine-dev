@@ -55,9 +55,11 @@ import { Caravans } from "./Caravans";
 import { HomeChatter } from "./HomeChatter";
 import { HOME_REGION, travelFor } from "../../core/travel";
 import { TavernBackRoom, TavernNotice } from "./TavernBackRoom";
+import { Farming } from "./Farming";
 
-type View = "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "farming", label: "Farming" },
   { id: "tavern", label: "Tavern Back Room" },
   { id: "caravans", label: "Caravan Trade" },
   { id: "politics", label: "Politics" },
@@ -297,6 +299,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}
         {view === "investments" && <Investments estate={estate} update={setEstate} openExchange={() => setView("exchange")} />}
+        {view === "farming" && <Farming estate={estate} update={setEstate} />}
         {view === "renown" && <RenownView estate={estate} update={setEstate} />}
         {view === "organizations" && <Organizations estate={estate} openQuests={() => setView("quests")} />}
         {view === "politics" && <Politics estate={estate} update={setEstate} />}

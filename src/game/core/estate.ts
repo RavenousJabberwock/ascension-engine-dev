@@ -26,8 +26,12 @@ import { advanceTravel, type TravelState } from "./travel";
 import { storeBlocked } from "./storage";
 import { challengePrice, challengeXp } from "./minigames";
 import { advanceTavern, type TavernState } from "./tavern";
+import { advanceFarming, type FarmingState } from "./farming";
+import type { RefugeState } from "./refuge";
 
 export interface EstateState {
+  farming?: FarmingState;
+  refuge?: RefugeState;
   tavern?: TavernState;
   travel?: TravelState;
   chatter?: ChatterState;
@@ -194,6 +198,7 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   }));
   let estate: EstateState = { ...e, day: e.day + 1, energy, gold: Math.max(0, e.gold + net) };
   estate = log(estate, `Day ${estate.day} dawns. Manor ${net >= 0 ? "earned" : "cost"} ${Math.abs(net)} gold overnight.`);
+  estate = advanceFarming(estate);
   // Raiders left waiting overnight are met by the household automatically.
   const aged = ageHousehold(e.day, estate.day, nextParty);
   for (const n of aged.notes) estate = log(estate, n);

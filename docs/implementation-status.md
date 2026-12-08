@@ -1,8 +1,11 @@
 # Ascension Forge — implementation checklist
 
-Updated for the invitation-only tavern milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the hidden refuge and farming milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
+
+- [x] Hidden overseas sanctuary: discovered only by reaching a particular wilderness trail, then shown in the atlas. Claim it on arrival for free, repeatable full health/magic/energy recovery without ambushes. Returning still requires passage to its island and journey energy; staying does not advance the calendar.
+- [x] Farming investments: 16 livestock, fruit, vegetable and commercial-crop options, including flax for linen, jute, cotton and tobacco. Farm/pasture levels each provide two investment plots; saved production cycles, daily running costs, separate harvest storage, event/season/weather-sensitive sales quotes and investment/sales ledger. Existing manor farm income is retained.
 
 - [x] Invitation-only tavern back room: occasional saved dawn invitations, three limited wagers, rare 3,000g payouts, optional relaxed/untimed table-reading challenges, retained gambling history and underworld attention. Repeated wins or 500g accumulated profit trigger a repayment demand; pay voluntarily or accept a capped purse seizure and seven-day ban. All stakes use fictional gold, not real money.
 - [x] Two-character Awakening: customizable avatar and loyal starting companion; generated portraits and custom image uploads.
@@ -77,6 +80,8 @@ Updated for the invitation-only tavern milestone. “Implemented” means a play
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Refuge and farming: 313 game checks passed, fresh build OK. Played new-household farming construction, hens and flax investments, two dawns, egg sales and reload; boarded an airship, discovered the hidden trail, reached and claimed the sanctuary, rested repeatedly, and retained the claim after reload. Phone farming and sanctuary layouts fit. All other crop definitions are covered by registry/rule checks rather than individual playthroughs.
 
 - Tavern: 295 game checks pass; fresh build report OK. Played a created household through a dawn invitation, normal wager, forced test jackpot, collector demand, repayment, reload and the town-map entrance. Phone-width overflow check passed with no page errors. Deadline collection and repeated-win escalation are covered by tests.
 

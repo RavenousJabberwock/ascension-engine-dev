@@ -1,4 +1,6 @@
 # Core module notes
+- Farming uses farms JSON and pure core/farming.ts; optional estate.farming keeps plots, separate harvest stock, investment accounting and dawn markers to prevent repeated yields or sales.
+- Hidden refuges are adventures JSON discovered at authored exploration coordinates through core/refuge.ts; atlas and journey starts share discovery gates, and claimed sessions provide safe recovery without advancing dawn or rolling ambushes.
 - Campsite ambushes reuse adventure turn battles only on ordinary ground; restored units and the camp-used marker save with the encounter, preventing reload rerolls and duplicate leader rewards. Gathering challenges use existing landmark claims, so skipping preserves normal rewards and claims remain one-time.
 - Tavern invitations, table balance and dialogue use tavern JSON and pure core/tavern.ts; optional estate.tavern saves dawn checks, finite wagers, winnings and collector claims so reloads never repeat settlements. Challenges only offer a capped optional advantage to normal wagers.
 - Chatter uses JSON dialogue pools and pure core/chatter.ts; home conversations and per-turn battle speech markers persist without changing economy, affinity or combat stats, so reloads cannot repeat a limited interaction.

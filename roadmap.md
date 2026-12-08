@@ -1,7 +1,7 @@
 # Current build
-- [ ] Add a distant refuge hidden until exploration, with saved claiming and safe recovery.
-- [ ] Add livestock, fruit, vegetables and trade-crop investments, harvest sales and saved accounting.
-- [ ] Test rules, play discovery/claim/rest and farm production/sales/reload, and check phone layout.
+- [x] Add a distant refuge hidden until exploration, with saved claiming and safe recovery.
+- [x] Add livestock, fruit, vegetables and trade-crop investments, harvest sales and saved accounting.
+- [x] Test rules and play discovery/claim/rest, farm production/sales/reload and phone layout; 313 checks pass, build clean.
 - [x] Add wilderness campsite battles and optional foraging challenges, retaining ordinary gathering.
 - [x] Test camp safety, saved encounters, capped rewards and one-time gathering; 301 checks pass, build clean; played camp ambush, victory settlement, reload, skipped and untimed foraging; phone layout fits.
 - [x] Add invitation-only tavern tables, optional challenges and underworld demands after conspicuous winnings.

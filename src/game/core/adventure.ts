@@ -15,6 +15,7 @@ import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
 import { bestTent, overloaded } from "./storage";
 import { forageExtra } from "./minigames";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
+import { discoverRefuge, refugeKnown, atRefuge, restAtRefuge } from "./refuge";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -124,6 +125,7 @@ export function startAdventure(e: EstateState, party: Character[], siteId: strin
   if (e.adventure) return "Return from your current journey first.";
   const site = registries.get("adventures", siteId);
   if (!site) return "That destination is not mapped.";
+  if (!refugeKnown(e, site)) return "That destination has not been discovered.";
   const blocked = destinationBlocked(e, site); if (blocked) return blocked;
   if (overloaded(e)) return "Your packs are overfull. Sell or use items before setting out.";
   const { cost, flyer, mounted } = journeyCost(e, party, site);
@@ -176,7 +178,7 @@ export function moveAdventure(e: EstateState, dx: number, dy: number): EstateSta
       return { ...e, gold: e.gold + 10, inventory: { ...e.inventory, [itemId]: (e.inventory[itemId] ?? 0) + 1 }, adventure: next };
     }
   }
-  return { ...e, adventure: next };
+  return discoverRefuge({ ...e, adventure: next });
 }
 function logBattle(b: TurnBattle, text: string) { b.log = [text, ...b.log].slice(0, 25); }
 function finishCheck(b: TurnBattle) {
@@ -386,6 +388,7 @@ export function restAtInn(e: EstateState): EstateState | string {
 export const CAMP_AMBUSH_CHANCE = 0.25;
 export function makeCamp(e: EstateState, random: () => number = Math.random): EstateState | string {
   const s = e.adventure;
+  if (atRefuge(e)) return restAtRefuge(e);
   if (!s || s.raid || s.job) return "You can only camp on a journey.";
   if (s.battle) return "Finish your encounter first.";
   if (s.camped) return "You have already camped on this journey.";

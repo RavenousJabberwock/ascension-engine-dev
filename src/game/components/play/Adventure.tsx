@@ -17,6 +17,7 @@ import { battleSpeak } from "../../core/adventure";
 import { OptionalChallenge } from "./OptionalChallenge";
 import { speechTurnKey } from "../../core/chatter";
 import { travelFor, HOME_REGION } from "../../core/travel";
+import { atRefuge, claimRefuge, restAtRefuge } from "../../core/refuge";
 
 function Vitals({ unit }: { unit: BattleUnit }) {
   return <div className="mt-1 text-xs"><div className="flex justify-between gap-2"><span>HP</span><span>{unit.hp}/{unit.maxHp}</span></div><div className="h-1.5 overflow-hidden rounded bg-secondary"><div className="h-full bg-primary" style={{ width: `${unit.hp / unit.maxHp * 100}%` }} /></div>{unit.side === "party" ? <p className="mt-1 text-muted-foreground">MP {unit.mp}/{unit.maxMp}{unit.guard ? " · Guarding" : ""}{unit.spellDefense ? " · Stoneskin" : ""}{unit.spellSpeed ? " · Haste" : ""}</p> : <p className="mt-1 text-muted-foreground">Morale {unit.morale}</p>}</div>;
@@ -89,6 +90,7 @@ export function Adventure({ estate, party, update, start, resolve, leave, recall
           {(tile === "R" || tile === "H") && <Button disabled={s.cleared.includes(coord(s.x, s.y))} onClick={() => update(useAdventureLandmark(estate))}>{tile === "R" ? <Leaf /> : <Sparkles />}{s.cleared.includes(coord(s.x, s.y)) ? "Landmark spent" : tile === "R" ? "Gather reagents" : "Receive shrine blessing"}</Button>}
           {tile === "R" && !s.cleared.includes(coord(s.x, s.y)) && <OptionalChallenge title="Careful foraging" ability="perception" reward="Up to 2 extra reagents" onDone={(bonus) => update(useAdventureLandmark(estate, bonus))} />}
           {!estate.adventure?.raid && !estate.adventure?.job && bestTent(estate) && <><Button variant="secondary" disabled={Boolean(estate.adventure?.camped)} onClick={() => update(makeCamp(estate))}><Tent />{estate.adventure?.camped ? "Camped" : `Make camp · ${bestTent(estate)?.name}`}</Button>{!s.camped && tile === "." && site?.["kind"] !== "settlement" && <p className="text-xs text-muted-foreground">Exposed campsite · 25% ambush risk after resting.</p>}</>}
+          {atRefuge(estate) && <div className="space-y-2 border-y border-border py-3"><p className="text-sm text-primary">{estate.refuge?.claimed.includes(s.siteId) ? "Your sanctuary · ancient wards intact" : "Unclaimed sanctuary"}</p>{estate.refuge?.claimed.includes(s.siteId) ? <><Button onClick={() => update(restAtRefuge(estate))}><BedDouble />Rest safely · free</Button><p className="text-xs text-muted-foreground">Full health, magic and energy. No ambushes within the wards.</p></> : <Button onClick={() => update(claimRefuge(estate))}><Shield />Claim sanctuary</Button>}</div>}
           {tile === "I" && <Button disabled={estate.gold < 10} onClick={() => update(restAtInn(estate))}><BedDouble />Rest · 10g</Button>}
           {tile === "M" && <Button onClick={() => openService("market")}><Store />Browse local market</Button>}
           {tile === "J" && <Button onClick={() => openService("jobs")}><ScrollText />Local jobs</Button>}
