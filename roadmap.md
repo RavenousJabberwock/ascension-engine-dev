@@ -1,4 +1,5 @@
 # Current build
+- [x] Add moneylender loans on the Exchange: fee, daily interest, due-day collection, default ban; tested.
 - [x] Add a distant refuge hidden until exploration, with saved claiming and safe recovery.
 - [x] Add livestock, fruit, vegetables and trade-crop investments, harvest sales and saved accounting.
 - [x] Test rules and play discovery/claim/rest, farm production/sales/reload and phone layout; 313 checks pass, build clean.

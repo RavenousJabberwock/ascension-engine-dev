@@ -13,6 +13,7 @@ import type { AdventureState } from "./adventure";
 import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
+import { advanceLending, type LendingState } from "./lending";
 import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
 import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
@@ -41,6 +42,8 @@ export interface EstateState {
   /** Unique artifacts already discovered; each drops at most once per save. */
   artifactsFound?: string[];
   exchange?: ExchangeState;
+  /** Optional moneylender state; absent in older saves. */
+  lending?: LendingState;
   frontier?: FrontierState;
   quests?: Record<string, { acceptedDay: number; claimedDay?: number }>;
   journeyProgress?: { visited: string[]; cleared: string[] };
@@ -207,5 +210,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))), raid.party)), party: raid.party };
+  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))))), raid.party)), party: raid.party };
 }
