@@ -7,6 +7,7 @@ import { MarketCondition } from "./RegionalNews";
 import { MarketExports } from "./MarketExports";
 import { CrownBonds } from "./CrownBonds";
 import { Moneylender } from "./Moneylender";
+import { openShort, coverShort, shortsOf, SHORT_MARGIN, MARGIN_CALL } from "../../core/shorts";
 
 export function StockExchange({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
   const stocks = allStocks();
@@ -55,6 +56,12 @@ export function StockExchange({ estate, update }: { estate: EstateState; update:
           <p className="mt-2 text-xs text-muted-foreground">Brokerage: 1%, minimum 1g · {valid ? `${brokerageFee(value)}g on this order` : "Enter whole shares"}</p>
           <div className="mt-3 flex flex-wrap gap-2"><Button disabled={!valid || estate.gold < value + brokerageFee(value)} onClick={() => update(tradeShares(estate, selected, "buy", quantity))}>Buy · {value + brokerageFee(value)}g</Button><Button variant="secondary" disabled={!valid || (held?.shares ?? 0) < quantity} onClick={() => update(tradeShares(estate, selected, "sell", quantity))}>Sell · {Math.max(0, value - brokerageFee(value))}g</Button></div>
           <p className="mt-3 text-sm">Owned: {held?.shares ?? 0} · Cost basis: {Math.round(held?.cost ?? 0)}g</p>
+          <div className="mt-4 border-t border-border pt-3">
+            <h4 className="text-sm text-primary">Short selling</h4>
+            <p className="mt-1 text-xs text-muted-foreground">Sell borrowed shares now and buy them back later. Posts {SHORT_MARGIN * 100}% collateral; small daily borrowing fee and any dividends are owed; the broker buys back automatically at dawn if the price reaches {MARGIN_CALL}× your entry.</p>
+            <div className="mt-2 flex flex-wrap gap-2"><Button variant="outline" disabled={!valid || estate.gold < Math.ceil(value * SHORT_MARGIN) + brokerageFee(value)} onClick={() => update(openShort(estate, selected, quantity))}>Short · {Math.ceil(value * SHORT_MARGIN) + brokerageFee(value)}g collateral</Button><Button variant="outline" disabled={!valid || (shortsOf(estate)[selected]?.shares ?? 0) < quantity} onClick={() => update(coverShort(estate, selected, quantity))}>Buy back</Button></div>
+            {(() => { const p = shortsOf(estate)[selected]; return p ? <p className="mt-2 text-sm">Shorted: {p.shares} at {Math.round(p.entry)}g · {(p.entry - quote.price) >= 0 ? "+" : ""}{Math.round((p.entry - quote.price) * p.shares)}g · forced buy-back at {Math.ceil(p.entry * MARGIN_CALL)}g</p> : null; })()}
+          </div>
           <p className="mt-2 text-sm text-muted-foreground">{stock.dividend ? `${stock.dividend}g per share every seventh day` : "Growth company · no dividend"}</p>
         </div>
       </div>}

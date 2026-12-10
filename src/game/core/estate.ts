@@ -14,6 +14,7 @@ import type { BattlePet } from "./pets";
 import type { HouseholdBond } from "./social";
 import type { FrontierState } from "./frontier";
 import { advanceLending, type LendingState } from "./lending";
+import { settleShorts } from "./shorts";
 import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState } from "./exchange";
 import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
@@ -182,6 +183,13 @@ export function dailyIncome(e: EstateState): number {
 }
 
 /** Sleep: restore energy, ease stress, apply upkeep/income, tick status effects. */
+/** Shorts settle once per dawn; shortsDay guards reloads. */
+function settleShortsOnce(e: EstateState): EstateState {
+  const x = e.exchange;
+  if (!x?.shorts || (x.shortsDay ?? 0) >= e.day) return e;
+  const out = settleShorts(e);
+  return { ...out, exchange: { ...out.exchange!, shortsDay: e.day } };
+}
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
   if (e.adventure) return { estate: e, party };
   e = { ...e, exchange: exchangeFor(e) };
@@ -210,5 +218,5 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))))), raid.party)), party: raid.party };
+  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))))), raid.party)), party: raid.party };
 }

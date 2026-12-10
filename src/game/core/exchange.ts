@@ -18,6 +18,9 @@ export interface ExchangeState {
   bonds?: BondHolding[];
   bondHistory?: BondSettlement[];
   transactions?: InvestmentTransaction[];
+  /** Optional short positions; older saves have none. */
+  shorts?: Record<string, import("./shorts").ShortPosition>;
+  shortsDay?: number;
 }
 export interface InvestmentTransaction { day: number; kind: "buy" | "sell" | "dividend"; stockId?: string; quantity?: number; amount: number; profit: number }
 export interface BondSettlement extends BondHolding { settledDay: number; received: number; status: "matured" | "redeemed" }
