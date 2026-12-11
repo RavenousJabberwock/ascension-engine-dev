@@ -40,7 +40,7 @@ import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
 import { MarketCondition, RegionalNews } from "./RegionalNews";
 import { Adventure } from "./Adventure";
 import { PetSanctuary } from "./PetSanctuary";
-import { startAdventure, resolveBattle, leaveAdventure, recallFromAdventure, startJobBattle } from "../../core/adventure";
+import { startAdventure, resolveBattle, leaveAdventure, recallFromAdventure, startJobBattle, startCaravanBattle } from "../../core/adventure";
 import { allArtifacts } from "../../core/artifacts";
 import { Frontier } from "./Frontier";
 import { hireFrontierNpc } from "../../core/frontier";
@@ -127,9 +127,10 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     const session = estate.adventure;
     const r = resolveBattle(estate, party);
     if (typeof r === "string") return flash(r);
-    const record = session && !session.raid && !session.job && (r.estate.adventure?.completed || !r.estate.adventure);
+    const record = session && !session.raid && !session.job && !session.caravan && (r.estate.adventure?.completed || !r.estate.adventure);
     if (session?.raid) { flash(r.estate.log[0]?.text ?? "The raid is over."); setView("manor"); }
     if (session?.job) { flash(r.estate.log.slice(0, 2).map((l) => l.text).reverse().join(" ")); setView("jobs"); }
+    if (session?.caravan) { flash(r.estate.log[0]?.text ?? "The caravan is settled."); setView("caravans"); }
     gameStore.setState({ estate: r.estate, world: record && session ? recordOuting(state.world, session.siteId, estate.day, Boolean(r.estate.adventure?.completed)) : state.world, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
   };
   const returnHome = () => {
@@ -293,7 +294,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         </section>}
         {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
         {!estate.adventure && view !== "tavern" && <TavernNotice estate={estate} open={() => setView("tavern")} />}
-        {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
+        {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.caravan ? "the caravan ambush" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} recall={recallHome} openService={setView} />}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
@@ -331,7 +332,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}
         {view === "workshop" && active && <Workshop estate={estate} party={party} active={active} onEnchant={doEnchant} onCreate={shapeFollower} onForge={(id, bonus) => apply(forgeEquipment(estate, active, id, bonus))} />}
-        {view === "caravans" && active && <Caravans estate={estate} active={active} update={setEstate} />}
+        {view === "caravans" && active && <Caravans estate={estate} active={active} update={setEstate} defend={(orderId) => { const next = startCaravanBattle(estate, party, orderId); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }} />}
         {view === "bonds" && active && <HouseholdBonds estate={estate} party={party} active={active} flash={flash} apply={(r) => gameStore.setState({ estate: r.estate, characters: { ...state.characters, [r.a.id]: r.a, [r.b.id]: r.b } })} />}
         {(view === "market" || view === "log") && <MarketCondition estate={estate} />}
         {view === "log" && <RegionalNews estate={estate} />}

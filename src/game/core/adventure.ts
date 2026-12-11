@@ -16,6 +16,7 @@ import { bestTent, overloaded } from "./storage";
 import { forageExtra } from "./minigames";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
 import { discoverRefuge, refugeKnown, atRefuge, restAtRefuge } from "./refuge";
+import { settleEscortedCaravan } from "./caravans";
 
 export interface BattleUnit {
   id: string; name: string; side: "party" | "enemy"; characterId?: string; petId?: string; enemyId?: string;
@@ -35,6 +36,8 @@ export interface AdventureState {
   raid?: { who: string } | undefined;
   /** Set when this session is a turn-based town job. */
   job?: { id: string; characterId: string } | undefined;
+  /** Set when a household escort is defending a due caravan ambush. */
+  caravan?: { orderId: number } | undefined;
   /** Set once a tent has been pitched this journey. */
   camped?: boolean | undefined;
 }
@@ -97,6 +100,21 @@ export function startRaidBattle(e: EstateState, party: Character[]): EstateState
   const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: "manor", log: [`The ${pending.who} storms the gates!`] };
   finishCheck(battle); enemyTurns(battle, Math.random);
   return { ...e, adventure: { siteId: "manor", x: 0, y: 0, seen: [], cleared: [], units: units.filter((u) => u.side === "party"), battle, messages: [], completed: false, raid: { who: pending.who } } };
+}
+/** Starts the saved ambush for an escorted caravan. Victory preserves every cargo unit. */
+export function startCaravanBattle(e: EstateState, party: Character[], orderId: number): EstateState | string {
+  const order = e.caravans?.orders.find(o => o.id === orderId && o.ambushPending);
+  if (!order) return "That caravan has no ambush awaiting defence.";
+  if (e.adventure) return "Return from your current journey first.";
+  const escort = party.find(c => c.id === order.escortId);
+  if (!escort) return "The appointed escort is no longer in the household.";
+  if (!canPerformStrenuous(escort)) return `${escort.name} is not fit to defend the caravan.`;
+  const enemies = foeUnits(order.foes?.length ? order.foes : ["bandit", "cutpurse"], 1 + e.day / 250);
+  const units = [...partyUnits(e, [escort]), ...enemies];
+  const orderOfBattle = [...units].sort((a, b) => b.speed - a.speed).map(u => u.id);
+  const battle: TurnBattle = { units, order: orderOfBattle, cursor: 0, round: 1, result: "active", tile: `caravan-${order.id}`, log: [`Raiders attack caravan #${order.id}! ${escort.name} moves to protect the cargo.`] };
+  finishCheck(battle); enemyTurns(battle, Math.random);
+  return { ...e, adventure: { siteId: "caravan", x: 0, y: 0, seen: [], cleared: [], units: units.filter(u => u.side === "party"), battle, messages: [], completed: false, caravan: { orderId: order.id } } };
 }
 function foeUnits(ids: string[], scale: number): BattleUnit[] {
   return ids.flatMap((id, i): BattleUnit[] => {
@@ -335,6 +353,13 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     }
     return b.result === "victory" ? gainClassXp(next, 20) : next;
   });
+  if (s.caravan) {
+    const won = b.result === "victory";
+    const pets = e.pets?.map(p => won && b.units.some(u => u.petId === p.id) ? petXp(p, 20) : p);
+    const settled = settleEscortedCaravan({ ...e, inventory, pets, adventure: undefined }, s.caravan.orderId, won ? "victory" : b.result === "fled" ? "yield" : "defeat");
+    if (typeof settled === "string") return settled;
+    return { estate: settled, party: nextParty };
+  }
   if (s.job) {
     const job = registries.get("jobs", s.job.id), won = b.result === "victory";
     const min = Number(job?.["payMin"] ?? 0), max = Number(job?.["payMax"] ?? 0);
@@ -389,7 +414,7 @@ export const CAMP_AMBUSH_CHANCE = 0.25;
 export function makeCamp(e: EstateState, random: () => number = Math.random): EstateState | string {
   const s = e.adventure;
   if (atRefuge(e)) return restAtRefuge(e);
-  if (!s || s.raid || s.job) return "You can only camp on a journey.";
+  if (!s || s.raid || s.job || s.caravan) return "You can only camp on a journey.";
   if (s.battle) return "Finish your encounter first.";
   if (s.camped) return "You have already camped on this journey.";
   const tent = bestTent(e); if (!tent) return "You need a tent to make camp.";
@@ -447,7 +472,13 @@ export function recallFromAdventure(e: EstateState, party: Character[], random: 
   const ids = new Set(s.units.map((u) => u.characterId).filter(Boolean));
   const nextParty = party.map((c) => !ids.has(c.id) ? c : c.recallAnchorId ? useRecallNexus(c, random).character
     : { ...c, statusEffects: [...c.statusEffects.filter((x) => x.id !== "wounded"), { id: "wounded", name: "Wounded", daysRemaining: 1, blocksStrenuous: true, modifiers: {} }] });
-  const where = s.job ? registries.get("jobs", s.job.id)?.name : registries.get("adventures", s.siteId)?.name;
-  return { estate: { ...e, travel: { ...travelFor(e), regionId: HOME_REGION }, inventory: { ...e.inventory, "recall-nexus": (e.inventory["recall-nexus"] ?? 1) - 1 }, adventure: undefined,
-    log: [{ day: e.day, text: `Shattered a Recall Nexus and vanished from ${where ?? "the journey"}.` }, ...e.log].slice(0, 60) }, party: nextParty };
+  const where = s.caravan ? `caravan #${s.caravan.orderId}` : s.job ? registries.get("jobs", s.job.id)?.name : registries.get("adventures", s.siteId)?.name;
+  let estate: EstateState = { ...e, travel: { ...travelFor(e), regionId: HOME_REGION }, inventory: { ...e.inventory, "recall-nexus": (e.inventory["recall-nexus"] ?? 1) - 1 }, adventure: undefined,
+    log: [{ day: e.day, text: `Shattered a Recall Nexus and vanished from ${where ?? "the journey"}.` }, ...e.log].slice(0, 60) };
+  if (s.caravan) {
+    const settled = settleEscortedCaravan(estate, s.caravan.orderId, "yield");
+    if (typeof settled === "string") return settled;
+    estate = settled;
+  }
+  return { estate, party: nextParty };
 }
