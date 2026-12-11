@@ -1,4 +1,5 @@
 # Current build
+- [x] Add short selling on the Exchange: 50% collateral, daily borrow fee, dividends owed, dawn margin call at 1.5× entry; tested.
 - [x] Add moneylender loans on the Exchange: fee, daily interest, due-day collection, default ban; tested.
 - [x] Make loan interest depend on a credit score from renown, repaid loans and defaults; tested.
 - [x] Add a distant refuge hidden until exploration, with saved claiming and safe recovery.

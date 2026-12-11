@@ -67,7 +67,7 @@ Updated for the hidden refuge and farming milestone. “Implemented” means a p
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [ ] Full town shop inventories and personally escorted trading routes. Regional commodity spreads and contracted caravan arbitrage now work; caravans use reserved cargo, separate from the household pack, and now face ambushes with optional insurance; personally escorted missions remain unfinished.
-- [ ] Commodities, derivatives and short selling (company stocks, three fixed-term bonds and moneylender loans work).
+- [ ] Commodities and derivatives (company stocks, short selling with collateral and margin calls, three fixed-term bonds and moneylender loans work).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.
 
