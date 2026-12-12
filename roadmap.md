@@ -1,91 +1,10 @@
-# Current build
-- [x] Add optional personal caravan escorts with saved arrival ambushes and turn-based cargo defence.
-- [x] Test escort energy, battle victory/defeat/yield, insurance, reload safety and ordinary unescorted trade.
-- [x] Verify escort dispatch, battle settlement and phone layout in play; update the implementation checklist.
-- [x] Add short selling on the Exchange: 50% collateral, daily borrow fee, dividends owed, dawn margin call at 1.5× entry; tested.
-- [x] Add moneylender loans on the Exchange: fee, daily interest, due-day collection, default ban; tested.
-- [x] Make loan interest depend on a credit score from renown, repaid loans and defaults; tested.
-- [x] Add a distant refuge hidden until exploration, with saved claiming and safe recovery.
-- [x] Add livestock, fruit, vegetables and trade-crop investments, harvest sales and saved accounting.
-- [x] Test rules and play discovery/claim/rest, farm production/sales/reload and phone layout; 313 checks pass, build clean.
-- [x] Add wilderness campsite battles and optional foraging challenges, retaining ordinary gathering.
-- [x] Test camp safety, saved encounters, capped rewards and one-time gathering; 301 checks pass, build clean; played camp ambush, victory settlement, reload, skipped and untimed foraging; phone layout fits.
-- [x] Add invitation-only tavern tables, optional challenges and underworld demands after conspicuous winnings.
-- [x] Test invitation limits, winnings, collections and saves; 295 checks pass, build clean; played invitation, jackpot, demand, settlement, reload and town entrance; phone layout fits.
-- [x] Expand optional challenges to brewing, forging, shopping, character training and pet drills.
-- [x] Keep normal actions, skip/cancel, relaxed timing and an untimed alternative; 286 checks pass; verified purchases, crafting, drills, reload and phone layout.
-- [x] Winged travellers cut journey energy costs by a quarter; shown in the atlas; tested.
-- [x] Add chasms on journeys that winged travellers (fairy, seraph, harpy, wing graft) can fly the party across; tested.
-- [x] Add battle morale: shaken enemies flee, fallen allies shake the rest, leaders stand firm; tested.
-- [x] Add saved sea-vessel and airship passages connecting overseas regions and new destinations.
-- [x] Expand contextual dialogue, home topics, battle replies and pet chatter without stat effects.
-- [x] Test travel and dialogue rules; play passages, exploration and reload on desktop and phone.
-- [x] Update remaining milestones and verification notes.
-- [x] Add contextual home conversations and battle banter/ally commands with save-safe limits.
-- [x] Test dialogue state, limits and reload.
-- [x] Update remaining milestones for multiple continents, islands, sea vessels and airships (travel is a future milestone).
-- [x] Add newborn heirs with yearly childhood and coming of age; tested.
-- [x] Add saved caravan ambush outcomes, optional insurance and complete profit accounting.
-- [x] Test risk, premiums, reimbursements and old saves; verify dispatch, arrival and reload on phone.
-- [x] Update remaining-features checklist for caravan protection.
-- [x] Add registry-driven succession laws with chosen-heir overrides and saved history.
-- [x] Test selection, death settlement and old saves; verify succession and reload on phone.
-- [x] Update remaining-features checklist for succession laws.
-- [x] Add inheritable territorial charters, development, local policies and dawn income/unrest.
-- [x] Test governance costs, restrictions, unrest, one-time settlement and succession; verify play and reload on phone.
-- [x] Update the remaining-features checklist for territorial governance.
-- [x] Add four regional markets with limited daily cargo, price comparisons, and saved caravan deliveries.
-- [x] Test trade costs, arrival payouts and reload safety; play a profitable route and check phone layout.
-- [x] Add registry-driven equipment forging to the Workshop, using existing gear and materials.
-- [x] Test forging costs and restrictions; verify crafting, equipping, and reload on desktop and phone.
-- [x] Add chosen heirs and persistent succession/memorial records, preserving older saves.
-- [x] Test and play through designation, succession, and reload on desktop and phone.
-- [x] Show shop descriptions and share registry-derived item details across shop, inventory and equipment.
-- [x] Test shared item resolution and verify buying, inventory descriptions and mobile layout.
-- [x] Add an investment tracker with calendar maturity dates, payout schedule and retained investment history.
-- [x] Test investment accounting and verify purchases, maturity, history and reload in play.
-- [x] Expand political factions with standing, influence, alliances, and council decrees.
-- [x] Test political rules and verify diplomacy, decrees, and saved progress in play.
-- [x] Add annual seasonal festivals with household choices and a visible calendar.
-- [x] Test festival timing, costs, rewards, and save-safe claiming; verify in play.
-- [x] Audit the original spec and publish an implemented/partial/remaining checklist.
-- [x] Answer which securities trade and whether arbitrage exists.
-- [x] Add organization favor, positions, and guild quest chains alongside noble titles.
-- [x] Add on-demand shop inventory, market pricing, and securities CSV exports.
-- [x] Test guild reward rules and verify advancement, saved progress, and downloads in play.
-- [x] Extend seasons to 90 days and test calendar boundaries.
-- [x] Add a saved stock exchange with event/action-driven quotes, trading, dividends and price history.
-- [x] Verify trades, daily updates and reload in play.
-- [x] Add saved, seeded frontier generation for NPCs, contracts, equipment, and navigable destinations.
-- [x] Verify generated rewards, recruiting, dungeon navigation, and reload in play.
-- [x] Add a saved quest journal with regional exploration, boss contracts, deliveries, and pet goals.
-- [x] Verify acceptance, progress, reward claiming, and reload in play.
-- [x] Expand the world into multiple biomes with settlements, wilderness, camps, and dungeons.
-- [x] Add a searchable regional atlas, biome artwork, new foes and wild pets.
-- [x] Add foraging and shrines; verify new journeys and saved progress.
-- [x] Add distinct tactical spell effects and registry-driven healing, mana, and revival items.
-- [x] Add a travelling satchel and verify battle recovery, saves, and narrow-screen controls.
-- [x] Add navigable dungeons, additional settlements, and bandit camps.
-- [x] Add manual turn-based battles with party commands, spells, items, and saved progress.
-- [x] Add battle-pet taming, training, evolution, and battle participation.
-- [x] Test adventure rules and verify exploration, combat, pets, and reload in the game.
-- [x] Add daily regional news and temporary market conditions with save compatibility.
-- [x] Add market/news displays and condition testing controls; verify buying, selling, and reload.
-- [x] Add daily household events, choices, and visitor outcomes.
-- [x] Add event testing controls and verify choices survive saves.
-- [x] Add an illustrated town map linked to existing services and the regional map.
-- [x] Verify town navigation, a town service, and narrow-screen layout.
-- [x] Equipment grades + more gear and magic items (items.json).
-- [x] Magic system: spells registry, tomes teach spells, utility casting, battle spells boost expeditions.
-- [x] Alchemy expansion: new reagents, buff/cure-all potions, higher-tier recipes.
-- [x] Enchanting: enchants registry, apply to gear via laboratory, gearBonus includes enchants.
-- [x] Follower creation: golems, familiars, summons, undead, constructs, plant hulks, living spells.
-- [x] UI: Arcanum (magic) and Workshop (enchanting + followers) tabs; debug supplies update.
-- [x] Tests for magic, enchanting, followers; typecheck; browser verification.
-- [x] Add a Family tab with marriage, heirs and bloodline view.
-- [x] Add saved household bonds, shared activities, and class mentorship.
-- [x] Verify family links, shared activity limits, mentorship, and saved progress in play.
-- [x] Add derived household renown and noble titles with market discounts.
-- [x] Add a seasonal calendar (derived from day) that shifts market prices.
-- [x] Yearly ageing with Elder and Failing health stages.
-- [x] Death after lifespan and heir succession to head of house.
+# Current milestone — feature inventory and financial overview
+
+- [x] Review earlier to-do entries and identify a small integration gap.
+- [x] Create docs/feature-inventory.md with playable, partial and planned scope; save the standing milestone-update requirement.
+- [x] Add loan debt, estimated maturity repayment, short positions, obligations and net financial value to Investments without changing settlements.
+- [x] Correct stale checklist counts and distinguish physical commodities from missing exchange derivatives.
+- [ ] Run accounting tests and the full suite; confirm a fresh error-free build/typecheck.
+- [ ] Play the financial overview, reload and phone layout; update inventory verification.
+
+Future priorities are tracked in docs/feature-inventory.md; no unfinished earlier task was found in the reviewed to-do entries.

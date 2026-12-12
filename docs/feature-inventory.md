@@ -1,0 +1,104 @@
+# Ascension Forge — ongoing feature inventory
+
+Last updated: 12 December 2026 · Investment exposure and inventory milestone.
+
+This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
+
+## Character and household
+
+| Feature | Status | Current scope / limits |
+| --- | --- | --- |
+| Two-character Awakening | Playable | Customizable head of house and loyal companion; species, background, class, abilities, appearance and biography. |
+| Starting traits | Playable | One bonus; a second requires a flaw. |
+| Portraits | Playable | Generated portraits and downscaled uploads embedded in saves. |
+| Class progression | Playable | XP, mastery, base/prestige/exclusive requirements; organic political role paths remain partial. |
+| Manor | Playable | Starting rooms, expansion, beds, daily energy, recovery, income and upkeep. |
+| Recruitment and created followers | Playable | Daily recruits, frontier NPCs and laboratory-created familiars, undead, constructs, plants and living spells. |
+| Assignments and relationships | Playable | Household duties, bonds, shared activities and mentorship. |
+| Home and battle chatter | Playable | Saved contextual conversations, replies, enemy jeers, warnings and free once-per-turn commands; no stat effects. |
+| Family and genetics | Partial | Marriage, newborn/grown heirs, links and basic ability/skill/graft inheritance. Close kin allowed with compounding weakness; full genetic modeling remains. |
+| Childhood | Partial | Annual ageing and strenuous-action restrictions until adulthood; deeper childhood activities remain. |
+| Ageing and longevity | Playable | Elder/failing-health stages, lifespan deaths, longevity/rejuvenation/immortality consumables. |
+| Succession and memorials | Playable | Chosen heirs, four laws, shared selection previews, persistent history, gear recovery and estate inheritance. |
+| Cadet households / partitioned inheritance | Planned | Wealth and estate assets currently remain undivided. |
+| Biomancy | Partial | Abilities, lifespan, stress, gender and grafts; broad species, psyche and skill rewriting remains. |
+
+## Exploration and combat
+
+| Feature | Status | Current scope / limits |
+| --- | --- | --- |
+| World and town maps | Playable | Town services, regional map, searchable biome atlas. |
+| Navigable adventures | Playable | Fog of war, tiles, resources, shrines, treasure and saved encounters. |
+| Turn battles | Playable | Attack, guard, tactical spells, items, flee, capture, pets and mid-battle saves. |
+| Town battles and manor defence | Playable | Selected job battles, dawn raids, manual defence or auto-resolution. |
+| Morale | Partial | Ordinary foes flee when shaken and fallen foes shake allies; formation disruption remains. |
+| Battle pets | Playable | Taming, training, evolution and battle participation, separate from household followers. |
+| Artifacts | Playable | Rare progress/location-gated drops, unique per save. |
+| Flight and mounts | Playable | Winged travellers cross chasms and reduce journey energy; stables reduce costs too. |
+| Storage and camping | Playable | Carry limits, magic bags, storerooms, journey tents and once-per-journey recovery; wilderness campsite ambushes. Loot may overfill. |
+| Hidden sanctuary | Playable | Overseas trail discovery, local claiming and repeatable safe rest; no remote teleport or calendar advance. |
+| Recall Nexus | Playable | Personal anchors, emergency rescue, voluntary journey/battle retreat and crafting recipe. |
+| Procedural frontiers | Playable | Seeded locations, NPCs, contracts and equipment regenerated safely from saves. |
+| Overseas passages | Partial | Four lands, paid ship/airship travel, saved arrivals and free return berths. Vessel ownership and fully procedural continents remain. |
+
+## Economy, crafting and politics
+
+| Feature | Status | Current scope / limits |
+| --- | --- | --- |
+| Town jobs and market | Playable | Ten jobs, shopping/selling, training and captive sales. Shared registry-derived item details. |
+| Equipment | Playable | Five grades, equipment slots, extra-arm slots, gear bonuses and magic items. |
+| Alchemy and magic | Playable | Brewing, tomes, ten spells, tactical effects, healing/mana/revival and longevity treatments. |
+| Enchanting and forging | Partial | Enchantments and twelve gear recipes; discovery, dedicated smithing and broader materials remain. |
+| Farming | Playable | Livestock, fruit, vegetables, flax/linen, jute, cotton and tobacco investments; upkeep, harvest stock, sales and ledger. |
+| Seasons, weather and festivals | Playable | Four 90-day seasons, saved weather/market effects, annual festivals and protected reward claims. |
+| Stock exchange | Playable | Six company shares, brokerage, event/action-driven quotes, dividends, history and holdings. |
+| Bonds | Playable | Three fixed-term securities, maturity dates, dawn payouts and early-redemption penalties. |
+| Moneylender and credit | Playable | One loan, standing/reputation/repayment credit score, locked variable rate, repayments, due collection and defaults. |
+| Short selling | Playable | Broker-held proceeds/collateral, buy-back, daily fees, owed dividends and dawn margin calls. Recorded returns are not a complete audit of all short costs. |
+| Investments overview | Playable | Shares, bond schedule/history, current loan debt, projected due amount, short equity/fees/risk, separate obligations and estimated net financial value. Not total estate wealth or spendable cash. |
+| Regional caravans | Partial | Four posts, commodity spreads, limited daily supply, freight, saved deliveries and realized profits. Independent settlement economies and more hazards remain. |
+| Caravan protection | Playable | Saved ambush losses, optional insurance, personal escort battles; victory saves cargo, other outcomes settle stored losses/claims once. |
+| Tavern back room | Playable | Invitations, limited fictional-gold wagers, rare jackpots, optional table reading, underworld attention, demands and bans. |
+| Quests and organizations | Playable | Authored chains/generated contracts, favor, positions and protected claims. |
+| Titles and rivals | Playable | Renown-based titles/discounts, three growing rival houses, rumor schemes and price pressure. |
+| Political factions | Partial | Standing, envoys, offerings, influence, incompatible alliances, council seats/decrees. Broad laws, political marriages and access gates remain. |
+| Territorial governance | Playable | Three hereditary charters, development, policies, unrest, income and weekly goods. |
+| Commodities derivatives | Planned | Physical caravan commodities already trade; exchange commodity contracts/options/futures do not. |
+| Autonomous living world | Planned | News/conditions exist; independent NPC life cycles, town economies, wars and off-screen dynasties are not complete. |
+
+## Accessibility, persistence and tooling
+
+| Feature | Status | Current scope / limits |
+| --- | --- | --- |
+| Optional mini-games | Playable | Jobs, shopping, training, brewing, forging, pet drills, foraging and tavern tables. Always optional; normal actions, skip/cancel and relaxed/untimed choices retain progression. |
+| CSV exports | Playable | Shop inventory, market pricing, stock quotes/holdings/history and regional trade quotes. |
+| Saves | Playable | Browser autosave/continue and self-contained JSON import/export; no cross-device account sync. |
+| Debug drawer | Playable | Gold, recovery, status, XP, supplies, laboratory/events and persistent perfect manor defence toggle. |
+| Data-driven content | Playable | JSON registries, pure game transitions and internal mod-injection hooks. |
+| Player-facing mod manager | Planned | No complete mod-management or sandboxed scripting interface. |
+| Cloud saves / multiplayer | Planned | No account-backed save sync or multiplayer system. |
+| Release hardening | Partial | Automated rules and milestone playtests; final balance, broad accessibility/performance review and long campaigns remain. |
+
+## Authored content snapshot
+
+Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions and 8 passages. Counts measure definitions, not final balance or unique generated content.
+
+## Remaining priorities
+
+1. Deepen childhood/genetic inheritance without prohibiting close-kin dynasties.
+2. Add cadet households, partitioned inheritance and land-related political events.
+3. Expand trade reputation, route hazards and port-connected caravans.
+4. Add vessel ownership and richer islands/continents beyond fixed passenger routes.
+5. Extend diplomacy, political marriages and independent faction/NPC economies.
+6. Expand recipe discovery, character rewriting and a player-facing mod manager.
+7. Treat cloud saves/multiplayer and release-wide balance/accessibility as separate larger milestones.
+
+These are future priorities, not work still running or promises of completion in this milestone.
+
+## Latest milestone and verification
+
+- Reviewed the to-do list: earlier listed tasks were marked complete; several checklist counts and category labels were stale.
+- Added loan and short exposure to Investments without changing borrowing, trading or settlement rules.
+- Created this inventory and saved the requirement to update it at every completed build/milestone.
+- Verification pending: automated tests, fresh type/build check, desktop/phone Investments playtest and reload.
+- Prior escorted-caravan milestone reported 330 passing checks and a saved-ambush victory/reload playtest; that is historical verification, not a new check of every feature above.

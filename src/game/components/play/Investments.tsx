@@ -22,6 +22,21 @@ export function Investments({ estate, update, openExchange }: { estate: EstateSt
     <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-border py-5 lg:grid-cols-5">
       {[["Invested value", gold(p.investedValue)], ["Treasury", gold(estate.gold)], ["Unrealised share gain", signed(p.unrealized)], ["Recorded realised return", signed(p.realized)], ["Interest at maturity", gold(p.bondInterest)]].map(([label, value]) => <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words font-mono text-lg">{value}</dd></div>)}
     </dl>
+    <h3 className="mt-6 text-lg text-primary">Debt & short exposure</h3>
+    <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      {[["Loan owed now", gold(p.debt)], ["Short equity estimate", gold(p.shortEquity)], ["Net financial value", gold(p.financialNetValue)]].map(([label, value]) => <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words font-mono text-lg">{value}</dd></div>)}
+    </dl>
+    <p className="mt-2 text-xs text-muted-foreground">Net financial value includes treasury, shares, bond principal and remaining short equity, less current loan debt. It excludes property, farm stock, future interest and closing fees; it is not spendable gold. Short equity uses current quotes, with broker proceeds counted only after subtracting buy-back value.</p>
+    {estate.lending?.loan ? <p className="mt-3 text-sm">Loan interest: +{gold(p.loanDailyInterest)} per dawn · estimated amount due {gold(p.loanDueEstimate)} if you make no repayments.</p> : <p className="mt-3 text-sm text-muted-foreground">No outstanding loan.</p>}
+    {p.shorts.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No open short positions.</p> : <div className="mt-3 grid gap-3 md:grid-cols-2">{p.shorts.map(s => <article key={s.id} className="min-w-0 rounded-md border border-border p-3 text-sm">
+      <h4 className="text-primary">{s.name} · {s.symbol}</h4>
+      <p className="mt-2">{s.shares} borrowed shares · entry {gold(s.entry)} · quote {gold(s.price)}</p>
+      <p>Broker-held funds {gold(s.locked)} · buy-back value {gold(s.coverValue)} · equity estimate {gold(s.equity)}</p>
+      <p className="mt-1 text-muted-foreground">Borrow fee {gold(s.dailyFee)} per dawn · dividends owed {gold(s.dividendOwed)} on dividend days.</p>
+      {s.marginRisk && <p className="mt-2 text-destructive">Margin-call risk at current quote; the broker checks again at dawn.</p>}
+    </article>)}</div>}
+    <h3 className="mt-6 text-lg text-primary">Upcoming obligations</h3>
+    {p.obligations.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No scheduled obligations.</p> : <ol className="mt-3 divide-y divide-border">{p.obligations.map(s => <li key={s.label} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><div><p>{s.label}</p><p className="mt-1 text-xs text-muted-foreground">{investmentDate(s.day)} · {Math.max(0, s.day - estate.day)} days remaining</p></div><strong className="font-mono">{gold(s.amount)}</strong></li>)}</ol>}
     <h3 className="mt-6 flex items-center gap-2 text-lg text-primary"><CalendarClock size={19} />Upcoming payouts</h3>
     {p.schedule.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No scheduled payouts.</p> : <ol className="mt-3 divide-y divide-border">{p.schedule.map((s, i) => <li key={`${s.day}-${i}`} className="flex flex-wrap justify-between gap-2 py-3 text-sm">
       <div><p>{s.kind === "bond" ? bondName(s.label) : s.label}</p><p className="mt-1 text-xs text-muted-foreground">{investmentDate(s.day)} · {Math.max(0, s.day - estate.day)} days remaining</p></div><strong className="font-mono text-primary">{gold(s.amount)}</strong>

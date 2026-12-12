@@ -1,4 +1,5 @@
 # Core module notes
+- Investment exposure is derived in core/investments.ts from saved loans and shorts without settlement side effects; broker-held funds are valued net of buy-back costs and upcoming obligations remain separate from payouts to avoid overstating wealth.
 - Farming uses farms JSON and pure core/farming.ts; optional estate.farming keeps plots, separate harvest stock, investment accounting and dawn markers to prevent repeated yields or sales.
 - Hidden refuges are adventures JSON discovered at authored exploration coordinates through core/refuge.ts; atlas and journey starts share discovery gates, and claimed sessions provide safe recovery without advancing dawn or rolling ambushes.
 - Campsite ambushes reuse adventure turn battles only on ordinary ground; restored units and the camp-used marker save with the encounter, preventing reload rerolls and duplicate leader rewards. Gathering challenges use existing landmark claims, so skipping preserves normal rewards and claims remain one-time.

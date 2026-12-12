@@ -1,5 +1,7 @@
 import type { EstateState } from "./estate";
 import { allStocks, exchangeFor } from "./exchange";
+import { dailyInterest } from "./lending";
+import { MARGIN_CALL, SHORT_BORROW_RATE } from "./shorts";
 import { SEASON_LENGTH, seasonFor, seasonYear } from "./seasons";
 
 export function investmentDate(day: number): string {
@@ -23,5 +25,27 @@ export function investmentSummary(e: EstateState) {
   const schedule = bonds.map(h => ({ day: h.maturesDay, amount: h.payout, label: h.bondId, kind: "bond" as "bond" | "dividend" }));
   if (dividends) schedule.push({ day: dividendDay, amount: dividends, label: "Share dividends", kind: "dividend" });
   schedule.sort((a, b) => a.day - b.day);
-  return { stocks, bonds, stockValue, principal, bondInterest, realized, unrealized: stocks.reduce((sum, s) => sum + s.unrealized, 0), dividends, dividendDay, schedule, investedValue: stockValue + principal };
+  const shorts = Object.entries(x.shorts ?? {}).map(([id, position]) => {
+    const stock = allStocks().find(s => s.id === id);
+    const price = x.quotes[id]?.price ?? position.entry;
+    const coverValue = price * position.shares;
+    return { id, name: stock?.name ?? id, symbol: stock?.symbol ?? id, ...position, price, coverValue,
+      equity: Math.max(0, Math.floor(position.locked - coverValue)),
+      dailyFee: Math.ceil(position.entry * position.shares * SHORT_BORROW_RATE),
+      dividendOwed: position.shares * (stock?.dividend ?? 0),
+      marginRisk: price >= position.entry * MARGIN_CALL || position.locked <= coverValue };
+  });
+  const shortEquity = shorts.reduce((sum, s) => sum + s.equity, 0);
+  const loan = e.lending?.loan;
+  const debt = loan?.owed ?? 0;
+  const loanDailyInterest = loan ? dailyInterest(loan.principal, loan.rate) : 0;
+  const loanDueEstimate = loan ? debt + Math.max(0, loan.dueDay - loan.lastDay) * loanDailyInterest : 0;
+  const shortDividends = shorts.reduce((sum, s) => sum + s.dividendOwed, 0);
+  const obligations = [] as { day: number; amount: number; label: string }[];
+  if (loan) obligations.push({ day: loan.dueDay, amount: loanDueEstimate, label: "Moneylender repayment (estimated)" });
+  if (shortDividends) obligations.push({ day: dividendDay, amount: shortDividends, label: "Short dividends owed to lenders" });
+  obligations.sort((a, b) => a.day - b.day);
+  return { stocks, bonds, stockValue, principal, bondInterest, realized, unrealized: stocks.reduce((sum, s) => sum + s.unrealized, 0), dividends, dividendDay, schedule, investedValue: stockValue + principal,
+    shorts, shortEquity, debt, loanDailyInterest, loanDueEstimate, obligations,
+    financialNetValue: e.gold + stockValue + principal + shortEquity - debt };
 }

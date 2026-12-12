@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the escorted-caravan milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the investment-exposure milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -10,10 +10,10 @@ Updated for the escorted-caravan milestone. “Implemented” means a playable s
 - [x] Invitation-only tavern back room: occasional saved dawn invitations, three limited wagers, rare 3,000g payouts, optional relaxed/untimed table-reading challenges, retained gambling history and underworld attention. Repeated wins or 500g accumulated profit trigger a repayment demand; pay voluntarily or accept a capped purse seizure and seven-day ban. All stakes use fictional gold, not real money.
 - [x] Two-character Awakening: customizable avatar and loyal starting companion; generated portraits and custom image uploads.
 - [x] Character content: 66 species, 22 backgrounds, 29 classes across base/prestige/exclusive categories, and 36 bonus/flaw traits. One starting bonus; a second requires a flaw.
-- [x] Manor management: starting rooms, eight room types, construction/upgrades, beds, energy, daily recovery, income and upkeep.
+- [x] Manor management: starting rooms, nine room types, construction/upgrades, beds, energy, daily recovery, income and upkeep.
 - [x] Town economy: ten odd jobs, buying/selling, recruitment, ability training, class experience, mastery and prestige requirements.
-- [x] Equipment: slots, extra hand slots for extra arms, five grades, gear bonuses and magical items; 62 authored items.
-- [x] Alchemy and magic: eleven recipes, ten spells, learnable tomes, utility casting, tactical spells, recovery and revival items.
+- [x] Equipment: slots, extra hand slots for extra arms, five grades, gear bonuses and magical items; 79 authored items.
+- [x] Alchemy and magic: fifteen recipes, ten spells, learnable tomes, utility casting, tactical spells, recovery and revival items.
 - [x] Workshop: six enchantments and nine created follower types, including undead, familiars, golems, constructs, plants and living spells.
 - [x] Equipment forge: twelve deterministic recipes for weapons, armor, shields and magical accessories, progressing from laboratory level 1 to 5 and standard through legendary gear. Materials, gold and energy are consumed together; forging earns class XP. Item properties share the shop/equipment resolver. Enchanted ingredients cannot be reforged and unique artifacts cannot be crafted.
 - [x] Biomancy: ability improvements, lifespan changes, stress relief, gender changes and anatomical grafts.
@@ -33,11 +33,14 @@ Updated for the escorted-caravan milestone. “Implemented” means a playable s
 - [x] Four selectable succession laws: eldest adult child, youngest adult child, household seniority and merit (base intellect + willpower + charisma). Chosen adult heirs override the law; previews and death settlement share selection rules, and succession history records the law used. Old saves default to eldest bloodline and all estate assets remain with the household.
 - [x] Daily visitors and household choices; regional news and temporary trade conditions.
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
-- [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
+- [x] four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
 - [x] Stock exchange: six company shares, buy/sell orders, brokerage fees, holdings, price history, dividends and a ledger. Quotes react at dawn to events, seasons and player actions.
-- [x] **New:** territorial governance: three hereditary land charters gated by faction standing, influence and gold; development to level 3, stewardship/tax relief/heavy levy policies, unrest strikes, weekly local goods, dawn-only net income and preservation through succession.
+- [x] territorial governance: three hereditary land charters gated by faction standing, influence and gold; development to level 3, stewardship/tax relief/heavy levy policies, unrest strikes, weekly local goods, dawn-only net income and preservation through succession.
 - [x] Caravan protection: route risks of 8–25%, saved ambush outcomes, half-cargo losses rounded up, and optional insurance costing 10% of cargo purchase cost rounded up. Claims reimburse lost cargo at purchase cost, excluding freight and missed profit. Older in-transit orders remain risk-free; the trade ledger includes premiums and claims. A household member can personally escort for 20 extra energy; an ambushed escorted order waits at arrival for a saved turn battle. Victory preserves all cargo, while defeat, fleeing, yielding or Recall Nexus retreat keeps the predetermined losses and insurance claim.
 - [x] Regional caravan trade: four trading posts with six commodities, distinct bid/ask spreads, limited daily source supply, freight and preparation costs, one-to-three-day deliveries, arrival-day sales, profit estimates and a persistent realized-profit ledger. Regional quote CSV export is available; trade activity also affects stocks.
+- [x] Investment exposure: current loan debt and locked-rate maturity estimate, short positions with net broker equity, fees and margin risk, separate upcoming obligations and estimated net financial value; no settlement behavior changes.
+- [x] Moneylender credit-based loans and collateralized short selling with daily fees, dividend obligations and dawn margin calls.
+- [x] Storage bags, storerooms, journey tents, optional campsite ambushes and optional skippable mini-games across jobs, shopping, training, crafting, pets, foraging and tavern tables.
 - [x] On-demand CSV downloads for shop inventory, market prices, stock quotes and portfolio holdings.
 - [x] Independent character recall anchors on the regional map and automatic Recall Nexus rescue on defeat, with temporary strain.
 - [x] Debug drawer: economy, recovery, status, experience, supplies, laboratory and event controls.
@@ -67,7 +70,7 @@ Updated for the escorted-caravan milestone. “Implemented” means a playable s
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [~] Town shops and trading routes: regional commodity spreads, contracted arbitrage, reserved cargo, insurance and personally escorted turn-battle defences work. Fully independent town shop stock and additional route hazards remain unfinished.
-- [ ] Commodities and derivatives (company stocks, short selling with collateral and margin calls, three fixed-term bonds and moneylender loans work).
+- [ ] Exchange commodity contracts and derivatives (physical caravan commodities, company stocks, short selling with collateral and margin calls, three fixed-term bonds and credit-based moneylender loans work).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.
 
