@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the hidden refuge and farming milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the escorted-caravan milestone. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -36,7 +36,7 @@ Updated for the hidden refuge and farming milestone. “Implemented” means a p
 - [x] **New:** four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
 - [x] Stock exchange: six company shares, buy/sell orders, brokerage fees, holdings, price history, dividends and a ledger. Quotes react at dawn to events, seasons and player actions.
 - [x] **New:** territorial governance: three hereditary land charters gated by faction standing, influence and gold; development to level 3, stewardship/tax relief/heavy levy policies, unrest strikes, weekly local goods, dawn-only net income and preservation through succession.
-- [x] Caravan protection: route risks of 8–25%, saved ambush outcomes, half-cargo losses rounded up, and optional insurance costing 10% of cargo purchase cost rounded up. Claims reimburse lost cargo at purchase cost, excluding freight and missed profit. Older in-transit orders remain risk-free; the trade ledger includes premiums and claims.
+- [x] Caravan protection: route risks of 8–25%, saved ambush outcomes, half-cargo losses rounded up, and optional insurance costing 10% of cargo purchase cost rounded up. Claims reimburse lost cargo at purchase cost, excluding freight and missed profit. Older in-transit orders remain risk-free; the trade ledger includes premiums and claims. A household member can personally escort for 20 extra energy; an ambushed escorted order waits at arrival for a saved turn battle. Victory preserves all cargo, while defeat, fleeing, yielding or Recall Nexus retreat keeps the predetermined losses and insurance claim.
 - [x] Regional caravan trade: four trading posts with six commodities, distinct bid/ask spreads, limited daily source supply, freight and preparation costs, one-to-three-day deliveries, arrival-day sales, profit estimates and a persistent realized-profit ledger. Regional quote CSV export is available; trade activity also affects stocks.
 - [x] On-demand CSV downloads for shop inventory, market prices, stock quotes and portfolio holdings.
 - [x] Independent character recall anchors on the regional map and automatic Recall Nexus rescue on defeat, with temporary strain.
@@ -66,7 +66,7 @@ Updated for the hidden refuge and farming milestone. “Implemented” means a p
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
-- [ ] Full town shop inventories and personally escorted trading routes. Regional commodity spreads and contracted caravan arbitrage now work; caravans use reserved cargo, separate from the household pack, and now face ambushes with optional insurance; personally escorted missions remain unfinished.
+- [~] Town shops and trading routes: regional commodity spreads, contracted arbitrage, reserved cargo, insurance and personally escorted turn-battle defences work. Fully independent town shop stock and additional route hazards remain unfinished.
 - [ ] Commodities and derivatives (company stocks, short selling with collateral and margin calls, three fixed-term bonds and moneylender loans work).
 - [ ] Cloud accounts, cross-device saves and multiplayer; saves currently stay in the browser or exported files.
 - [ ] Final balancing, extensive narrative/dialogue content and release-wide accessibility/performance testing.
@@ -74,12 +74,14 @@ Updated for the hidden refuge and farming milestone. “Implemented” means a p
 ## Suggested next milestones
 
 1. Genetic depth and childhood beyond the existing grown-heir system.
-2. Expand regional caravan markets with escorts, route hazards, and trading reputation.
+2. Expand regional caravan markets with additional route hazards and trading reputation.
 3. Land-related political events and cadet households with partitioned inheritance.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Escorted caravans: 330 checks across 56 files passed, fresh build OK. Played a new household through an insured personal escort, forced test ambush, saved-order reload, turn-based victory and full-cargo sale; another reload retained one settlement with no repeated ambush. Phone-width overflow check passed at 390px with no page errors. Defeat, yielding, Recall Nexus retreat, energy limits and insurance accounting are covered by rule tests.
 
 - Refuge and farming: 313 game checks passed, fresh build OK. Played new-household farming construction, hens and flax investments, two dawns, egg sales and reload; boarded an airship, discovered the hidden trail, reached and claimed the sanctuary, rested repeatedly, and retained the claim after reload. Phone farming and sanctuary layouts fit. All other crop definitions are covered by registry/rule checks rather than individual playthroughs.
 

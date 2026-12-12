@@ -1,7 +1,7 @@
 # Current build
-- [ ] Add optional personal caravan escorts with saved arrival ambushes and turn-based cargo defence.
-- [ ] Test escort energy, battle victory/defeat/yield, insurance, reload safety and ordinary unescorted trade.
-- [ ] Verify escort dispatch, battle settlement and phone layout in play; update the implementation checklist.
+- [x] Add optional personal caravan escorts with saved arrival ambushes and turn-based cargo defence.
+- [x] Test escort energy, battle victory/defeat/yield, insurance, reload safety and ordinary unescorted trade.
+- [x] Verify escort dispatch, battle settlement and phone layout in play; update the implementation checklist.
 - [x] Add short selling on the Exchange: 50% collateral, daily borrow fee, dividends owed, dawn margin call at 1.5× entry; tested.
 - [x] Add moneylender loans on the Exchange: fee, daily interest, due-day collection, default ban; tested.
 - [x] Make loan interest depend on a credit score from renown, repaid loans and defaults; tested.

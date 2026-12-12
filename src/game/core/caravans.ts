@@ -107,7 +107,7 @@ export function advanceCaravans(e: EstateState): EstateState {
   if (!e.caravans) return e;
   const arrivals = e.caravans.orders.filter(o => o.arrivesDay <= e.day && !o.ambushPending);
   if (!arrivals.length) return e;
-  const challenged = arrivals.filter(o => o.escortId && (o.lostUnits ?? 0) > 0);
+  const challenged = arrivals.filter(o => o.escortId && !o.escortOutcome && (o.lostUnits ?? 0) > 0);
   const challengedIds = new Set(challenged.map(o => o.id));
   const due = arrivals.filter(o => !challengedIds.has(o.id));
   const settlements = due.map(o => {
@@ -136,6 +136,6 @@ export function settleEscortedCaravan(e: EstateState, orderId: number, outcome: 
   const order = e.caravans?.orders.find(o => o.id === orderId && o.ambushPending);
   if (!order) return "That caravan has no ambush awaiting resolution.";
   const { ambushPending: _, ...pending } = order;
-  const resolved: CaravanOrder = { ...pending, lostUnits: outcome === "victory" ? 0 : order.lostUnits, escortOutcome: outcome };
+  const resolved: CaravanOrder = { ...pending, lostUnits: outcome === "victory" ? 0 : order.lostUnits ?? 0, escortOutcome: outcome };
   return advanceCaravans({ ...e, caravans: { ...e.caravans!, orders: e.caravans!.orders.map(o => o.id === orderId ? resolved : o) } });
 }

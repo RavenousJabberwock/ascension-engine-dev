@@ -20,7 +20,8 @@ describe("personally escorted caravans", () => {
   it("charges 20 extra energy and saves the escort and predetermined ambush band", () => {
     const e = sent();
     expect(e.energy[c.id]).toBe(100 - 20 - CARAVAN_ESCORT_ENERGY);
-    expect(e.caravans?.orders[0]).toMatchObject({ escortId: c.id, lostUnits: 3, foes: ["bandit", "cutpurse"], ambushPending: undefined });
+    expect(e.caravans?.orders[0]).toMatchObject({ escortId: c.id, lostUnits: 3, foes: ["bandit", "cutpurse"] });
+    expect(e.caravans?.orders[0]?.ambushPending).toBeUndefined();
     expect(caravanBlocked({ ...estate(), energy: { [c.id]: 39 } }, c, "ironvale", "greenmere", "clockwork-parts", 1, false, true)).toBe("Roadwarden needs 40 energy to prepare and escort cargo.");
   });
 
