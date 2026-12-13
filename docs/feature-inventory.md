@@ -100,5 +100,5 @@ These are future priorities, not work still running or promises of completion in
 - Reviewed the to-do list: earlier listed tasks were marked complete; several checklist counts and category labels were stale.
 - Added loan and short exposure to Investments without changing borrowing, trading or settlement rules.
 - Created this inventory and saved the requirement to update it at every completed build/milestone.
-- Verification pending: automated tests, fresh type/build check, desktop/phone Investments playtest and reload.
+- Verification: 333 checks across 56 files passed, including three new investment exposure checks; fresh build OK. Played a prepared household with a 100g loan and two-share short on desktop, confirmed debt, short equity, obligations and net value after reload, and checked 390px phone width without overflow or page errors.
 - Prior escorted-caravan milestone reported 330 passing checks and a saved-ambush victory/reload playtest; that is historical verification, not a new check of every feature above.
