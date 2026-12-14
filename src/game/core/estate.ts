@@ -30,8 +30,11 @@ import { challengePrice, challengeXp } from "./minigames";
 import { advanceTavern, type TavernState } from "./tavern";
 import { advanceFarming, type FarmingState } from "./farming";
 import type { RefugeState } from "./refuge";
+import { runModScripts, type ModScriptState } from "./mods";
 
 export interface EstateState {
+  /** Dawn guard for declarative mod scripts; optional for older saves. */
+  modScripts?: ModScriptState;
   farming?: FarmingState;
   refuge?: RefugeState;
   tavern?: TavernState;
@@ -121,12 +124,14 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry, bonus = 
   let next: EstateState = { ...e, gold: e.gold + pay, energy: { ...e.energy, [c.id]: (e.energy[c.id] ?? 0) - cost } };
   if (ok && job["loot"]) next.inventory = { ...next.inventory, [String(job["loot"])]: (next.inventory[String(job["loot"])] ?? 0) + 1 };
   const stress = Number(job["stress"]) + (ok ? 0 : 5);
-  const character = gainClassXp({ ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } }, ok ? 20 : 8);
+  let character = gainClassXp({ ...c, psyche: { ...c.psyche, stress: clamp(c.psyche.stress + stress) } }, ok ? 20 : 8);
   const message = ok
     ? `${c.name} completed "${job.name}" and earned ${pay} gold.`
     : `${c.name} botched "${job.name}" and got only ${pay} gold.`;
   next = log(ok ? recordExchangeAction(next, "job") : next, message, Boolean(job["fadeToBlack"]));
-  return { estate: next, character, fade: Boolean(job["fadeToBlack"]), message };
+  const scripted = runModScripts("onJobComplete", next, [character]);
+  character = scripted.party[0] ?? character;
+  return { estate: scripted.estate, character, fade: Boolean(job["fadeToBlack"]), message };
 }
 
 export const trainCost = (score: number) => 10 + Math.max(0, score - 8) * 8;
@@ -218,5 +223,6 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  return { estate: advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))))), raid.party)), party: raid.party };
+  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))))), raid.party));
+  return runModScripts("onDawn", dawn, raid.party);
 }

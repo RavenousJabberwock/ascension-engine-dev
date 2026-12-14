@@ -30,11 +30,17 @@ export interface CaravanState {
   history: CaravanSettlement[];
   supplyDay: number;
   reserved: Record<string, number>;
+  /** Completed-delivery standing by trading post; optional for older saves. */
+  reputation?: Record<string, number>;
 }
 export const CARAVAN_ENERGY = 20;
 export const CARAVAN_ESCORT_ENERGY = 20;
 export const CARAVAN_LIMIT = 3;
 export const allTradeMarkets = () => registries.all<TradeMarket>("tradeMarkets");
+export const TRADE_RANK_NAMES = ["Outsider", "Known", "Trusted", "Preferred", "Partner", "Factor"] as const;
+export const tradeReputation = (e: EstateState, marketId: string): number => caravanState(e).reputation?.[marketId] ?? 0;
+export const tradeRank = (e: EstateState, marketId: string): number => Math.min(5, Math.floor(tradeReputation(e, marketId) / 3));
+export const tradeRankName = (e: EstateState, marketId: string): string => TRADE_RANK_NAMES[tradeRank(e, marketId)] ?? "Outsider";
 export const caravanState = (e: EstateState): CaravanState => e.caravans ?? {
   nextId: 1, orders: [], history: [], supplyDay: e.day, reserved: {},
 };
@@ -44,8 +50,9 @@ export function tradeQuote(e: EstateState, marketId: string, itemId: string) {
   if (!market || multiplier === undefined || !registries.get("items", itemId)) return undefined;
   const ask = Math.max(1, Math.round(buyPrice(e, itemId) * multiplier));
   const state = caravanState(e);
+  const rank = tradeRank(e, marketId);
   const used = state.supplyDay === e.day ? state.reserved[`${marketId}:${itemId}`] ?? 0 : 0;
-  return { ask, bid: Math.max(1, Math.floor(ask * 0.85)), supply: Math.max(0, market.dailySupply - used) };
+  return { ask, bid: Math.max(1, Math.floor(ask * 0.85 * (1 + rank * 0.01))), supply: Math.max(0, market.dailySupply + rank * 2 - used) };
 }
 export function caravanRoute(sourceId: string, destinationId: string) {
   const source = registries.get<TradeMarket>("tradeMarkets", sourceId);
@@ -120,11 +127,16 @@ export function advanceCaravans(e: EstateState): EstateState {
     ...challenged.map(o => ({ day: e.day, text: `Caravan #${o.id}: raiders block the road! ${o.lostUnits} cargo units are at risk unless the escort drives them off.` })),
     ...settlements.map(o => ({ day: e.day, text: `Caravan #${o.id}: ${o.escortOutcome === "victory" ? "escort repelled the ambush; " : (o.lostUnits ?? 0) > 0 ? `ambushed, ${o.lostUnits} cargo units lost; ` : "safe arrival; "}sold for ${o.revenue}g, insurance paid ${o.reimbursement}g (${o.profit >= 0 ? "+" : ""}${o.profit}g net after all costs).` })),
   ];
+  const reputation = { ...e.caravans.reputation };
+  for (const order of settlements) {
+    reputation[order.sourceId] = (reputation[order.sourceId] ?? 0) + 1;
+    reputation[order.destinationId] = (reputation[order.destinationId] ?? 0) + 1;
+  }
   const next: EstateState = { ...e,
     gold: e.gold + settlements.reduce((sum, o) => sum + o.revenue + o.reimbursement, 0),
     caravans: { ...e.caravans,
       orders: e.caravans.orders.flatMap(o => challengedIds.has(o.id) ? [{ ...o, ambushPending: true }] : arrivals.some(a => a.id === o.id) ? [] : [o]),
-      history: [...settlements, ...e.caravans.history],
+      history: [...settlements, ...e.caravans.history], reputation,
     },
     log: [...messages, ...e.log].slice(0, 60),
   };

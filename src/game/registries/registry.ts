@@ -52,6 +52,30 @@ export type RegistryKind =
   | "followers"
   | "enemies";
 
+export const REGISTRY_KINDS: readonly RegistryKind[] = [
+  "farms", "tavern", "travelRegions", "passages", "chatter", "territories", "landPolicies",
+  "tradeMarkets", "forging", "factions", "decrees", "organizations", "weather", "stocks", "bonds",
+  "quests", "titles", "rivals", "seasons", "socialActivities", "biomes", "adventures", "pets",
+  "worldEvents", "townSites", "assignments", "mapSites", "races", "recipes", "biomancy", "items",
+  "events", "tiles", "successionLaws", "skills", "backgrounds", "classes", "traits", "jobs", "rooms",
+  "locations", "spells", "enchants", "followers", "enemies",
+];
+
+export type ModScriptEvent = "onDawn" | "onJobComplete" | "onBattleVictory";
+export type ModScriptAction =
+  | { type: "addGold"; amount: number }
+  | { type: "addItem"; itemId: string; quantity: number }
+  | { type: "restoreEnergy"; amount: number }
+  | { type: "changeStress"; amount: number }
+  | { type: "chronicle"; text: string };
+export interface ModScriptDefinition {
+  id: string;
+  event: ModScriptEvent;
+  actions: ModScriptAction[];
+  modId?: string;
+  modName?: string;
+}
+
 export interface RegistryEntry {
   id: string;
   name: string;
@@ -121,6 +145,8 @@ class RegistryManager {
     spells: {}, enchants: {}, followers: {},
   };
   private hooks: ModHook[] = [];
+  private modEntries: { kind: RegistryKind; id: string }[] = [];
+  private scripts: ModScriptDefinition[] = [];
 
   load(kind: RegistryKind, entries: RegistryEntry[]): void {
     for (const entry of entries) this.data[kind][entry.id] = entry;
@@ -129,6 +155,21 @@ class RegistryManager {
   removePrefix(kind: RegistryKind, prefix: string): void {
     for (const id of Object.keys(this.data[kind])) if (id.startsWith(prefix)) delete this.data[kind][id];
   }
+
+  /** Player mods only add namespaced entries; base definitions cannot be overwritten. */
+  loadMod(kind: RegistryKind, entries: RegistryEntry[]): void {
+    this.load(kind, entries);
+    for (const entry of entries) this.modEntries.push({ kind, id: entry.id });
+  }
+
+  clearMods(): void {
+    for (const { kind, id } of this.modEntries) delete this.data[kind][id];
+    this.modEntries = [];
+    this.scripts = [];
+  }
+
+  registerScript(script: ModScriptDefinition): void { this.scripts.push(script); }
+  scriptsFor(event: ModScriptEvent): ModScriptDefinition[] { return this.scripts.filter((script) => script.event === event); }
 
   get<T extends RegistryEntry>(kind: RegistryKind, id: string): T | undefined {
     return this.data[kind][id] as T | undefined;

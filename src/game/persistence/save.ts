@@ -8,6 +8,7 @@ import type { GameState } from "../engine/types";
 import type { Character } from "../core/entities";
 import type { WorldMap } from "../core/world";
 import type { EstateState } from "../core/estate";
+import type { ModPack } from "../core/mods";
 
 export interface SaveFile {
   version: 1;
@@ -18,6 +19,8 @@ export interface SaveFile {
   simDay: number;
   partyIds?: string[];
   estate?: EstateState | null;
+  /** Enabled packs travel with exported saves so their content can be restored. */
+  mods?: ModPack[];
 }
 
 const STORAGE_KEY = "ascension-engine-save";
@@ -27,7 +30,7 @@ export function buildSaveFile(
   characters: Character[],
   world: WorldMap | null,
   simDay: number,
-  extra: { partyIds?: string[]; estate?: EstateState | null } = {},
+  extra: { partyIds?: string[]; estate?: EstateState | null; mods?: ModPack[] } = {},
 ): SaveFile {
   return {
     version: 1,

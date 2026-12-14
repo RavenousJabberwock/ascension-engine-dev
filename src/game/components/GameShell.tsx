@@ -5,6 +5,9 @@ import { CharacterCreation } from "./creation/CharacterCreation";
 import { PlayScreen } from "./play/PlayScreen";
 import { newEstate } from "../core/estate";
 import { loadFromBrowser, type SaveFile } from "../persistence/save";
+import { adoptModPacks, loadModLibrary } from "../core/mods";
+import { ModManager } from "./play/ModManager";
+import { Button } from "@/components/ui/button";
 
 bootstrapRegistries();
 
@@ -14,15 +17,23 @@ export function GameShell() {
   const phase = state.game.phase;
   const setPhase = (p: typeof phase) => gameStore.setState({ game: { ...state.game, phase: p } });
   const [saved, setSaved] = useState<SaveFile | null>(null);
+  const [modsReady, setModsReady] = useState(false);
+  const [modsOpen, setModsOpen] = useState(false);
+  useEffect(() => { loadModLibrary(); setModsReady(true); }, []);
   useEffect(() => { try { setSaved(loadFromBrowser()); } catch { setSaved(null); } }, [phase]);
   const resume = () => {
     if (!saved?.estate || !saved.partyIds) return;
+    adoptModPacks(saved.mods);
     gameStore.setState({
       game: { ...saved.gameState, phase: "playing" },
       characters: Object.fromEntries(saved.characters.map((c) => [c.id, c])),
       partyIds: saved.partyIds, world: saved.world, simDay: saved.simDay, estate: saved.estate,
     });
   };
+
+  if (!modsReady) return <main className="flex min-h-screen items-center justify-center bg-background px-6 text-center text-muted-foreground"><p>Loading Ascension Forge and installed mods…</p></main>;
+
+  if (modsOpen) return <main className="min-h-screen bg-background px-4 py-8 sm:px-8"><div className="mx-auto max-w-5xl"><Button variant="outline" onClick={() => setModsOpen(false)}>Back to title</Button><div className="mt-6"><ModManager /></div></div></main>;
 
   if (phase === "creation") {
     return (
@@ -62,6 +73,7 @@ export function GameShell() {
           Continue · Day {saved.estate.day}
         </button>
       )}
+      <Button variant="ghost" className="mt-5" onClick={() => setModsOpen(true)}>Mods & scripts</Button>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { battleItem, recoveryMissing, recoverUnit } from "./battleItems";
 import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
 import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
+import { runModScripts } from "./mods";
 import { bestTent, overloaded } from "./storage";
 import { forageExtra } from "./minigames";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
@@ -336,6 +337,10 @@ export function battleAction(e: EstateState, action: BattleAction, random: () =>
   enemyTurns(b, random);
   return { ...e, inventory, prisoners, adventure: { ...s, battle: b } };
 }
+function battleVictoryMods(e: EstateState, party: Character[], won: boolean) {
+  return won ? runModScripts("onBattleVictory", e, party) : { estate: e, party };
+}
+
 export function resolveBattle(e: EstateState, party: Character[], random: () => number = Math.random): { estate: EstateState; party: Character[] } | string {
   const s = e.adventure, b = s?.battle;
   if (!s || !b || b.result === "active") return "Finish the battle first.";
@@ -358,7 +363,7 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     const pets = e.pets?.map(p => won && b.units.some(u => u.petId === p.id) ? petXp(p, 20) : p);
     const settled = settleEscortedCaravan({ ...e, inventory, pets, adventure: undefined }, s.caravan.orderId, won ? "victory" : b.result === "fled" ? "yield" : "defeat");
     if (typeof settled === "string") return settled;
-    return { estate: settled, party: nextParty };
+    return battleVictoryMods(settled, nextParty, won);
   }
   if (s.job) {
     const job = registries.get("jobs", s.job.id), won = b.result === "victory";
@@ -371,12 +376,14 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     let estate: EstateState = { ...e, gold: e.gold + pay, inventory, pets, adventure: undefined,
       log: [{ day: e.day, text: won ? `${worker?.name} fought through "${job?.name}" and earned ${pay} gold.` : `${worker?.name} was beaten during "${job?.name}" and got only ${pay} gold.` }, ...e.log].slice(0, 60) };
     if (won) estate = rollArtifact(estate, { jobId: s.job.id }, random).estate;
-    return { estate, party: nextParty };
+    let scripted = battleVictoryMods(estate, nextParty, won);
+    scripted = runModScripts("onJobComplete", scripted.estate, scripted.party);
+    return scripted;
   }
   if (raid) {
     const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) && b.result === "victory" ? petXp(p, 20) : p);
     const r = raidOutcome({ ...e, inventory, pets, adventure: undefined }, nextParty, b.result === "victory", raid.who, random, " in open battle");
-    return r;
+    return battleVictoryMods(r.estate, r.party, b.result === "victory");
   }
   if (b.result !== "victory") {
     return { estate: { ...e, inventory, adventure: undefined, log: [{ day: e.day, text: `${b.result === "fled" ? "Retreated" : "Driven back"} from ${registries.get("adventures", s.siteId)?.name}.` }, ...e.log].slice(0, 60) }, party: nextParty };
@@ -392,7 +399,7 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
   } };
   const art = rollArtifact(won, { boss }, random);
   const estate = art.found && art.estate.adventure ? { ...art.estate, adventure: say(art.estate.adventure, `Among the spoils: ${registries.get("items", art.found)?.name}, a unique artifact!`) } : art.estate;
-  return { estate, party: nextParty };
+  return battleVictoryMods(estate, nextParty, true);
 }
 export function tameWildPet(e: EstateState): EstateState | string {
   const s = e.adventure;

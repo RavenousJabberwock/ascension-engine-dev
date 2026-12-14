@@ -1,10 +1,7 @@
-# Current milestone — feature inventory and financial overview
+# Current milestone — safe mods, scripts and trade reputation
 
-- [x] Review earlier to-do entries and identify a small integration gap.
-- [x] Create docs/feature-inventory.md with playable, partial and planned scope; save the standing milestone-update requirement.
-- [x] Add loan debt, estimated maturity repayment, short positions, obligations and net financial value to Investments without changing settlements.
-- [x] Correct stale checklist counts and distinguish physical commodities from missing exchange derivatives.
-- [x] Run accounting tests and the full suite; confirm a fresh error-free build/typecheck.
-- [x] Play the financial overview, reload and phone layout; update inventory verification.
-
-Future priorities are tracked in docs/feature-inventory.md; no unfinished earlier task was found in the reviewed to-do entries.
+- [ ] Add validated JSON mod packs with namespaced content and declarative dawn/job/battle scripts; never evaluate imported JavaScript.
+- [ ] Add a Mod Workshop for importing, enabling, disabling, removing and downloading an example pack.
+- [ ] Persist the mod library and include active packs in save exports/imports.
+- [ ] Add trading-post reputation and small bid/supply benefits from completed caravans.
+- [ ] Add rule tests, run the full suite/typecheck, play the workflows on desktop/phone, and update the feature inventory.

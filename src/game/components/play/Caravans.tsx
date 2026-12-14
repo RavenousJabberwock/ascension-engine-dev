@@ -3,7 +3,7 @@ import { Download, Truck, ArrowRight, Shield, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
-import { allTradeMarkets, caravanState, caravanRoute, tradeQuote, caravanBlocked, dispatchCaravan, CARAVAN_ENERGY, CARAVAN_ESCORT_ENERGY, CARAVAN_LIMIT, caravanRisk, caravanPremium, settleEscortedCaravan } from "../../core/caravans";
+import { allTradeMarkets, caravanState, caravanRoute, tradeQuote, caravanBlocked, dispatchCaravan, CARAVAN_ENERGY, CARAVAN_ESCORT_ENERGY, CARAVAN_LIMIT, caravanRisk, caravanPremium, settleEscortedCaravan, tradeRank, tradeRankName, tradeReputation } from "../../core/caravans";
 import { registries } from "../../registries/registry";
 import { toCsv } from "../../core/marketExports";
 import { deliverFile } from "../../persistence/download";
@@ -47,6 +47,8 @@ export function Caravans({ estate, active, update, defend }: { estate: EstateSta
       <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {markets.map(m => <div key={m.id} className="border-l-2 border-primary/40 pl-3">
           <h3 className="text-foreground">{m.name}</h3><p className="mt-1 text-xs text-muted-foreground">{m.description}</p>
+          <p className="mt-2 text-xs text-primary">{tradeRankName(estate, m.id)} · {tradeReputation(estate, m.id)} completed deliveries</p>
+          <p className="mt-1 text-xs text-muted-foreground">Every 3 deliveries raises your rank: +1% bids and +2 daily supply per rank, up to rank 5.</p>
         </div>)}
       </div>
       <div className="mt-4 overflow-x-auto rounded-md border border-border">

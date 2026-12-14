@@ -56,9 +56,12 @@ import { HomeChatter } from "./HomeChatter";
 import { HOME_REGION, travelFor } from "../../core/travel";
 import { TavernBackRoom, TavernNotice } from "./TavernBackRoom";
 import { Farming } from "./Farming";
+import { ModManager } from "./ModManager";
+import { adoptModPacks, enabledModPacks } from "../../core/mods";
 
-type View = "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "mods" | "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "mods", label: "Mod Workshop" },
   { id: "farming", label: "Farming" },
   { id: "tavern", label: "Tavern Back Room" },
   { id: "caravans", label: "Caravan Trade" },
@@ -104,7 +107,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
 
   // Autosave to the browser whenever the game changes.
   useEffect(() => {
-    saveToBrowser(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate }));
+    saveToBrowser(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate, mods: enabledModPacks() }));
   }, [state, estate]);
 
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2500); };
@@ -161,11 +164,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
     flash(r.message);
   };
-  const exportSave = () => downloadSave(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate }));
+  const exportSave = () => downloadSave(buildSaveFile(state.game, Object.values(state.characters), state.world, estate.day, { partyIds: state.partyIds, estate, mods: enabledModPacks() }));
   const importSave = async (f: File) => {
     try {
       const s = importFromJson(await f.text());
       if (!s.estate || !s.partyIds) throw new Error("bad");
+      adoptModPacks(s.mods);
       gameStore.setState({ game: s.gameState, characters: Object.fromEntries(s.characters.map((c) => [c.id, c])), partyIds: s.partyIds, world: s.world, estate: s.estate, simDay: s.simDay });
       flash("Save loaded.");
     } catch { flash("That file isn't a valid save."); }
@@ -284,6 +288,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           ))}
         </nav>
 
+        {view === "mods" && <div className="mt-6"><ModManager onChanged={() => gameStore.setState({ estate })} /></div>}
         {!estate.adventure && estate.defense?.pending && <section className="mt-4 rounded-md border border-destructive bg-card p-4" aria-live="polite">
           <h2 className="text-lg text-primary">Raiders at the gates!</h2>
           <p className="mt-1 text-sm text-muted-foreground">A {estate.defense.pending.who} ({estate.defense.pending.foes.length} foes) threatens the manor. Fight them turn by turn, or let the household hold the walls on its own. If you sleep, the household meets them alone.</p>
@@ -315,7 +320,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
 
         {["tavern", "jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
-        {view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && (
+        {view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && view !== "mods" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
