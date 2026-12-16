@@ -25,6 +25,11 @@ describe("safe mod packs and scripts", () => {
     expect(() => validateModPack({ ...EXAMPLE_MOD, scripts: [{ id: "bad", event: "onDawn", actions: [{ type: "runCode", code: "alert(1)" }] }] })).toThrow(/Unknown script action/);
     expect(() => validateModPack({ ...EXAMPLE_MOD, registries: { items: [{ id: "bad", name: "Bad", constructor: {} }] } })).toThrow(/Unsafe mod field/);
   });
+  it("rejects malformed content fields before a pack reaches gameplay", () => {
+    expect(() => validateModPack({ ...EXAMPLE_MOD, registries: { jobs: [{ id: "broken-job", name: "Broken job" }] } })).toThrow(/needs/);
+    expect(() => validateModPack({ ...EXAMPLE_MOD, registries: { items: [{ id: "broken-item", name: "Broken item", kind: "trinket", buyPrice: "free" }] } })).toThrow(/wrong field type/);
+    expect(() => validateModPack({ ...EXAMPLE_MOD, registries: { items: [EXAMPLE_MOD.registries?.items?.[0], EXAMPLE_MOD.registries?.items?.[0]] } })).toThrow(/duplicate entry ids/);
+  });
   it("runs bounded dawn actions once and restores party energy and stress", () => {
     applyModLibrary([{ pack: EXAMPLE_MOD, enabled: true }, { pack: { ...EXAMPLE_MOD, id: "rest-script", name: "Rest Script", registries: {}, scripts: [{ id: "rest", event: "onDawn", actions: [{ type: "restoreEnergy", amount: 30 }, { type: "changeStress", amount: -10 }] }] }, enabled: true }]);
     const e = { ...newEstate([c.id]), day: 2, gold: 10, energy: { [c.id]: 50 } };
@@ -59,6 +64,20 @@ describe("safe mod packs and scripts", () => {
     const result = doJob(newEstate([c.id]), c, job);
     if (typeof result === "string") throw new Error(result);
     expect(result.estate.gold).toBe(41);
+  });
+  it("restores exactly the enabled save packs without enabling unrelated mods", () => {
+    applyModLibrary([{ pack: EXAMPLE_MOD, enabled: true }]);
+    adoptModPacks([]);
+    expect(enabledModPacks()).toEqual([]);
+    expect(registries.get("items", "hearthshire-gift:lucky-charm")).toBeUndefined();
+    adoptModPacks([EXAMPLE_MOD]);
+    expect(enabledModPacks()).toHaveLength(1);
+  });
+  it("does not erase other household members' energy when a job restores its worker", () => {
+    const pack: ModPack = { ...EXAMPLE_MOD, registries: {}, scripts: [{ id: "rest", event: "onJobComplete", actions: [{ type: "restoreEnergy", amount: 10 }] }] };
+    applyModLibrary([{ pack, enabled: true }]);
+    const e = { ...newEstate([c.id]), energy: { [c.id]: 30, companion: 70 } };
+    expect(runModScripts("onJobComplete", e, [c]).estate.energy).toEqual({ [c.id]: 40, companion: 70 });
   });
   it("fires dawn scripts once through the complete dawn chain", () => {
     const e: EstateState = { ...newEstate([c.id]), defense: { perfect: true } };

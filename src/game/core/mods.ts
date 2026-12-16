@@ -49,6 +49,32 @@ function safeJson(value: unknown, depth = 0): void {
   }
 }
 
+/** Match the bundled content's field shapes, without copying balance values into UI code. */
+function validateContentShape(value: unknown, examples: unknown[], label: string): void {
+  if (!examples.length) return;
+  const shape = (v: unknown) => Array.isArray(v) ? "array" : v === null ? "null" : typeof v;
+  const matching = examples.filter(v => shape(v) === shape(value));
+  if (!matching.length) throw new Error(`${label} has the wrong field type.`);
+  if (Array.isArray(value)) {
+    const members = matching.flatMap(v => Array.isArray(v) ? v : []);
+    for (const child of value) validateContentShape(child, members, `${label} entry`);
+    return;
+  }
+  const obj = record(value);
+  if (!obj) return;
+  const samples = matching.map(record).filter((v): v is Record<string, unknown> => Boolean(v));
+  const first = samples[0];
+  if (!first) return;
+  for (const key of Object.keys(first)) {
+    if (key === "description" || key === "sold") continue;
+    if (samples.every(sample => key in sample) && !(key in obj)) throw new Error(`${label} needs ${key}.`);
+  }
+  for (const [key, child] of Object.entries(obj)) {
+    const values = samples.filter(sample => key in sample).map(sample => sample[key]);
+    validateContentShape(child, values, `${label}.${key}`);
+  }
+}
+
 function action(value: unknown): ModScriptAction {
   const obj = record(value);
   if (!obj) throw new Error("Every script action must be an object.");
@@ -64,6 +90,7 @@ function action(value: unknown): ModScriptAction {
 
 export function validateModPack(value: unknown): ModPack {
   safeJson(value);
+  if ((JSON.stringify(value)?.length ?? 0) > 500_000) throw new Error("Mod files must be smaller than 500 KB.");
   const obj = record(value);
   if (!obj || obj["format"] !== MOD_FORMAT || obj["formatVersion"] !== 1) throw new Error(`Expected ${MOD_FORMAT}, formatVersion 1.`);
   const pack: ModPack = {
@@ -83,9 +110,13 @@ export function validateModPack(value: unknown): ModPack {
       const entries = rawEntries.map((raw) => {
         const entry = record(raw);
         if (!entry) throw new Error(`${kind} entries must be objects.`);
+        const bundled = registries.all(kind as RegistryKind).filter(e => !e.id.includes(":"));
+        const sameKind = bundled.filter(e => e.kind === entry["kind"]);
+        validateContentShape(entry, sameKind.length ? sameKind : bundled, `${kind} content`);
         entryCount += 1;
         return { ...entry, id: id(entry["id"], `${kind} entry id`), name: text(entry["name"], `${kind} entry name`, 100), ...(entry["description"] !== undefined ? { description: text(entry["description"], "Entry description", 1000) } : {}) } as RegistryEntry;
       });
+      if (new Set(entries.map(e => e.id)).size !== entries.length) throw new Error(`${kind} contains duplicate entry ids.`);
       registriesOut[kind as RegistryKind] = entries;
     }
     pack.registries = registriesOut;
@@ -112,6 +143,8 @@ export function parseModPack(json: string): ModPack {
 }
 
 export function applyModLibrary(next: InstalledMod[]): void {
+  if (next.length > 50) throw new Error("Install at most 50 mod packs.");
+  if (new Set(next.map(m => m.pack.id)).size !== next.length) throw new Error("Duplicate mod ids are not allowed.");
   library = next.map((installed) => ({ pack: validateModPack(installed.pack), enabled: installed.enabled }));
   registries.clearMods();
   for (const installed of library) {
@@ -128,9 +161,11 @@ export function getModLibrary(): InstalledMod[] { return library; }
 export const enabledModPacks = (): ModPack[] => library.filter((m) => m.enabled).map((m) => m.pack);
 
 function persist(next: InstalledMod[]): InstalledMod[] {
-  applyModLibrary(next);
-  if (typeof localStorage !== "undefined") localStorage.setItem(MOD_STORAGE_KEY, JSON.stringify(next));
-  return next;
+  if (next.length > 50) throw new Error("Install at most 50 mod packs.");
+  const validated = next.map(m => ({ pack: validateModPack(m.pack), enabled: m.enabled }));
+  if (typeof localStorage !== "undefined") localStorage.setItem(MOD_STORAGE_KEY, JSON.stringify(validated));
+  applyModLibrary(validated);
+  return validated;
 }
 export function loadModLibrary(): InstalledMod[] {
   if (typeof localStorage === "undefined") return library;
@@ -163,9 +198,10 @@ export function removeMod(modId: string): InstalledMod[] {
   return persist(library.filter((m) => m.pack.id !== modId));
 }
 export function adoptModPacks(packs: ModPack[] | undefined): InstalledMod[] {
-  if (!packs?.length) { applyModLibrary(library); return library; }
-  const valid = packs.slice(0, 50).map(validateModPack);
-  const adopted = new Map(library.map((m) => [m.pack.id, m] as const));
+  if (packs === undefined) { applyModLibrary(library); return library; }
+  if (!Array.isArray(packs) || packs.length > 50) throw new Error("A save can contain at most 50 mod packs.");
+  const valid = packs.map(validateModPack);
+  const adopted = new Map(library.map((m) => [m.pack.id, { ...m, enabled: false }] as const));
   for (const pack of valid) adopted.set(pack.id, { pack, enabled: true });
   return persist([...adopted.values()]);
 }
@@ -179,7 +215,7 @@ export function runModScripts(event: ModScriptEvent, estate: EstateState, party:
     for (const act of script.actions) {
       if (act.type === "addGold") next = { ...next, gold: Math.max(0, next.gold + act.amount) };
       if (act.type === "addItem" && registries.get("items", act.itemId)) next = { ...next, inventory: { ...next.inventory, [act.itemId]: (next.inventory[act.itemId] ?? 0) + act.quantity } };
-      if (act.type === "restoreEnergy") next = { ...next, energy: Object.fromEntries(characters.map((c) => [c.id, Math.min(100, (next.energy[c.id] ?? 0) + act.amount)])) };
+      if (act.type === "restoreEnergy") next = { ...next, energy: { ...next.energy, ...Object.fromEntries(characters.map((c) => [c.id, Math.min(100, (next.energy[c.id] ?? 0) + act.amount)])) } };
       if (act.type === "changeStress") characters = characters.map((c) => ({ ...c, psyche: { ...c.psyche, stress: Math.max(0, Math.min(100, c.psyche.stress + act.amount)) } }));
       if (act.type === "chronicle") next = { ...next, log: [{ day: next.day, text: `${script.modName ?? "Mod"}: ${act.text}` }, ...next.log].slice(0, 60) };
     }

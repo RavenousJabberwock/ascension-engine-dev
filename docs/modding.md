@@ -1,0 +1,70 @@
+# Ascension Forge — mod pack authoring
+
+Open **Mods & scripts** at the title screen or **Mod Workshop** in a household. Download the example, edit its JSON, and import it. Packs are local to the browser; enabled packs travel inside exported saves. Keep a backup save before changing packs.
+
+## Version 1 format
+
+```json
+{
+  "format": "ascension-forge-mod",
+  "formatVersion": 1,
+  "id": "village-gifts",
+  "name": "Village Gifts",
+  "version": "1.0.0",
+  "description": "A village rewards its friends.",
+  "registries": {
+    "items": [{
+      "id": "river-charm",
+      "name": "River Charm",
+      "kind": "trinket",
+      "buyPrice": 20,
+      "sold": true,
+      "description": "A polished stone on a red cord."
+    }]
+  },
+  "scripts": [{
+    "id": "morning-gift",
+    "event": "onDawn",
+    "actions": [
+      { "type": "addGold", "amount": 5 },
+      { "type": "chronicle", "text": "The village sends its thanks." }
+    ]
+  }]
+}
+```
+
+## Content and references
+
+- Mod and entry ids use lowercase letters, numbers and hyphens (up to 40 characters).
+- Entry ids gain the pack prefix: `village-gifts:river-charm`. Base entries cannot be replaced through the player-facing importer.
+- Other fields remain ordinary game content. References must use a complete mod id (`village-gifts:river-charm`) or an existing base id (`bread-loaf`). References are not automatically rewritten.
+- Registry names use the game's existing names, such as `items`, `jobs`, `events`, `adventures`, `quests`, `races`, `classes`, `recipes`, `forging`, `chatter`, `enemies` and `travelRegions`. Use the matching bundled JSON as a field-format reference. Import checks field types and common required fields against bundled entries; balance and cross-reference correctness remain the author's responsibility.
+- A pack may contain at most 200 entries, with at most 100 in any one registry. Duplicate entry ids within a registry are rejected.
+- An imported pack with an existing pack id replaces that pack's definition while retaining its enabled/disabled choice.
+- Disabling/removing a pack removes its definitions and script hooks, not existing saved characters, quantities or history. Re-enable/reinstall it before continuing activities dependent on that content.
+
+## Declarative scripting
+
+This is a small interpreted action language, **not JavaScript**. No `eval`, code loading, network access, browser storage access, loops or arbitrary object mutation is available to imported scripts.
+
+| Event | When it runs |
+| --- | --- |
+| `onDawn` | After the ordinary household dawn chain; a saved day marker prevents re-running the same dawn. |
+| `onJobComplete` | After an automatic town job, including failed outcomes, or a settled town-job battle. |
+| `onBattleVictory` | During victory settlement for journey, camp, job, manor-defence and caravan battles. Defeat/retreat does not trigger it. |
+
+| Action | Fields and limits |
+| --- | --- |
+| `addGold` | `amount`: integer −5,000 to 5,000; purse never drops below zero. |
+| `addItem` | `itemId`: complete item id; `quantity`: integer 1–20. Unknown items are skipped. Loot may overfill the pack, as with ordinary battle loot. |
+| `restoreEnergy` | `amount`: integer 1–100; participating characters gain energy, capped at 100. A town job affects its worker rather than erasing other energy records. |
+| `changeStress` | `amount`: integer −50 to 50; participating characters' stress stays within 0–100. |
+| `chronicle` | `text`: 1–240 characters; the pack name prefixes the Chronicle message. |
+
+Each pack allows at most 50 scripts, each with 1–20 actions. Packs are limited to 500,000 JSON characters and the library to 50 packs. Actions are applied in pack/script order. Multiple actions can stack; these limits are safety bounds, not balanced rewards.
+
+## Saves and current limits
+
+Enabled packs are embedded in exports/autosaves. Importing or continuing a save restores its explicit enabled-pack set before gameplay, keeping unrelated installed packs disabled. Older saves without a pack list use the current browser library. Packs are independent of the generated-frontier restoration system.
+
+There is no dependency resolver, load-order editor, remote mod marketplace, arbitrary JavaScript sandbox, migration engine or graphical content editor in this milestone. Test your pack in a spare household and retain both its JSON and a pre-mod save. Imported content is not sent to an external service.

@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the investment-exposure milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the Mod Workshop and trading-post reputation milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -60,7 +60,7 @@ Updated for the investment-exposure milestone. The maintained inventory is [feat
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
 - [ ] **World scale:** four lands are playable (Hearthlands, Tideglass Isles, Sunreach, Cloudspire Island) with eight ship/airship passages, saved fares, dawn arrivals, free homebound berths and six overseas destinations. Still unfinished: procedurally populated continents, port-gated caravans and vessel ownership.
 - [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.
-- [ ] **Modding:** registry APIs exist, but there is no player-facing mod manager or sandboxed script-loading workflow.
+- [x] **Modding:** player-facing Mod Workshop imports/enables/disables/removes namespaced JSON packs, with an example download and declarative dawn/job/victory scripts. Enabled packs travel in saves. Arbitrary JavaScript, dependency management and a full editor are intentionally not included; see [modding.md](modding.md).
 
 ## Not implemented yet
 
@@ -77,12 +77,14 @@ Updated for the investment-exposure milestone. The maintained inventory is [feat
 ## Suggested next milestones
 
 1. Genetic depth and childhood beyond the existing grown-heir system.
-2. Expand regional caravan markets with additional route hazards and trading reputation.
+2. Expand regional caravan markets with additional route hazards and port connections; trading-post reputation now works.
 3. Land-related political events and cadet households with partitioned inheritance.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Mod Workshop/trade ranks: played example download/import, invalid script rejection, item purchase, disabling/enabling, dawn rewards, exported-save reload and fresh-browser save import. Three settled shipments earned Known rank; the phone layout fit without browser errors. Automated checks also cover job/victory script hooks, exact enabled-pack restoration and other household members' energy. Final test/build totals are maintained in the ongoing inventory.
 
 - Escorted caravans: 330 checks across 56 files passed, fresh build OK. Played a new household through an insured personal escort, forced test ambush, saved-order reload, turn-based victory and full-cargo sale; another reload retained one settlement with no repeated ambush. Phone-width overflow check passed at 390px with no page errors. Defeat, yielding, Recall Nexus retreat, energy limits and insurance accounting are covered by rule tests.
 

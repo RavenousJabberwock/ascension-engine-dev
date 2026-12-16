@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated: 12 December 2026 · Investment exposure and inventory milestone.
+Last updated for the Mod Workshop and trading-post reputation milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -56,7 +56,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Moneylender and credit | Playable | One loan, standing/reputation/repayment credit score, locked variable rate, repayments, due collection and defaults. |
 | Short selling | Playable | Broker-held proceeds/collateral, buy-back, daily fees, owed dividends and dawn margin calls. Recorded returns are not a complete audit of all short costs. |
 | Investments overview | Playable | Shares, bond schedule/history, current loan debt, projected due amount, short equity/fees/risk, separate obligations and estimated net financial value. Not total estate wealth or spendable cash. |
-| Regional caravans | Partial | Four posts, commodity spreads, limited daily supply, freight, saved deliveries and realized profits. Independent settlement economies and more hazards remain. |
+| Regional caravans | Partial | Four posts, commodity spreads, limited daily supply, freight, saved deliveries and realized profits. Completed deliveries earn endpoint reputation; every three grants +1% bids and +2 supply, up to five ranks. Independent settlement economies, ports and more hazards remain. |
 | Caravan protection | Playable | Saved ambush losses, optional insurance, personal escort battles; victory saves cargo, other outcomes settle stored losses/claims once. |
 | Tavern back room | Playable | Invitations, limited fictional-gold wagers, rare jackpots, optional table reading, underworld attention, demands and bans. |
 | Quests and organizations | Playable | Authored chains/generated contracts, favor, positions and protected claims. |
@@ -75,7 +75,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Saves | Playable | Browser autosave/continue and self-contained JSON import/export; no cross-device account sync. |
 | Debug drawer | Playable | Gold, recovery, status, XP, supplies, laboratory/events and persistent perfect manor defence toggle. |
 | Data-driven content | Playable | JSON registries, pure game transitions and internal mod-injection hooks. |
-| Player-facing mod manager | Planned | No complete mod-management or sandboxed scripting interface. |
+| Mod Workshop and scripting | Playable | Import, enable, disable and remove namespaced JSON packs at the title screen or in-game; downloadable example. Bounded declarative dawn/job/battle-victory actions, content-shape checks and portable enabled packs in saves. No arbitrary JavaScript, dependency resolver or mod editor. See [modding.md](modding.md). |
 | Cloud saves / multiplayer | Planned | No account-backed save sync or multiplayer system. |
 | Release hardening | Partial | Automated rules and milestone playtests; final balance, broad accessibility/performance review and long campaigns remain. |
 
@@ -87,18 +87,28 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 
 1. Deepen childhood/genetic inheritance without prohibiting close-kin dynasties.
 2. Add cadet households, partitioned inheritance and land-related political events.
-3. Expand trade reputation, route hazards and port-connected caravans.
+3. Expand route hazards and port-connected caravans beyond the implemented trade reputation ranks.
 4. Add vessel ownership and richer islands/continents beyond fixed passenger routes.
 5. Extend diplomacy, political marriages and independent faction/NPC economies.
-6. Expand recipe discovery, character rewriting and a player-facing mod manager.
+6. Expand recipe discovery, character rewriting and mod authoring/dependency tools beyond the implemented manager.
 7. Treat cloud saves/multiplayer and release-wide balance/accessibility as separate larger milestones.
 
 These are future priorities, not work still running or promises of completion in this milestone.
 
-## Latest milestone and verification
+## Previous investment-exposure milestone (historical verification)
 
 - Reviewed the to-do list: earlier listed tasks were marked complete; several checklist counts and category labels were stale.
 - Added loan and short exposure to Investments without changing borrowing, trading or settlement rules.
 - Created this inventory and saved the requirement to update it at every completed build/milestone.
 - Verification: 333 checks across 56 files passed, including three new investment exposure checks; fresh build OK. Played a prepared household with a 100g loan and two-share short on desktop, confirmed debt, short equity, obligations and net value after reload, and checked 390px phone width without overflow or page errors.
 - Prior escorted-caravan milestone reported 330 passing checks and a saved-ambush victory/reload playtest; that is historical verification, not a new check of every feature above.
+
+
+## Latest milestone and verification
+
+- Added title-screen and in-game Mod Workshop, JSON pack import/toggles/removal, a downloadable example and namespaced content. Registry field shapes and bounded script actions are checked before installation; arbitrary JavaScript is not evaluated.
+- Added dawn, completed-job and battle-victory script events. Dawn uses a saved once-per-day guard; job and battle hooks run in existing atomic transitions. Worker-only energy recovery preserves the rest of the household.
+- Active packs are embedded in exports and restored before gameplay. A save's explicit enabled-pack list disables unrelated installed packs, while older saves without that field keep the local library. Disabled inventory is retained but its definitions require re-enabling the pack.
+- Added trading-post standing from completed deliveries at both endpoints, with Known/Trusted/Preferred/Partner/Factor ranks, +1% bid prices and +2 daily supply per rank, capped at rank 5. Rank benefits apply to later quotations, not retroactively to the same settlement batch. Rates and names are implementation choices.
+- Live verification: downloaded/imported the example, rejected an unsafe action, bought its item, toggled it off/on, checked dawn dialogue, exported and continued a save, and imported that save into a separate browser with no installed mods. Three caravans reached Known rank; the 390px Mod Workshop fit without horizontal overflow or browser errors. Job and battle-victory scripts are covered by automated integration checks rather than a manual battle playthrough.
+- Final regression and build verification are recorded after the completion check.
