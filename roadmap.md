@@ -4,4 +4,6 @@
 - [x] Add a Mod Workshop for importing, enabling, disabling, removing and downloading an example pack.
 - [x] Persist the mod library and include active packs in save exports/imports.
 - [x] Add trading-post reputation and small bid/supply benefits from completed caravans.
-- [ ] Add rule tests, run the full suite/typecheck, play the workflows on desktop/phone, and update the feature inventory.
+- [x] Add rule tests, run the full suite/typecheck, play the workflows on desktop/phone, and update the feature inventory.
+
+No unfinished task remains in this milestone. Larger future priorities are maintained in docs/feature-inventory.md.

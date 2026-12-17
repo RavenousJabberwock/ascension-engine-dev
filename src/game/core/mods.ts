@@ -201,7 +201,7 @@ export function adoptModPacks(packs: ModPack[] | undefined): InstalledMod[] {
   if (packs === undefined) { applyModLibrary(library); return library; }
   if (!Array.isArray(packs) || packs.length > 50) throw new Error("A save can contain at most 50 mod packs.");
   const valid = packs.map(validateModPack);
-  const adopted = new Map(library.map((m) => [m.pack.id, { ...m, enabled: false }] as const));
+  const adopted = new Map<string, InstalledMod>(library.map((m) => [m.pack.id, { ...m, enabled: false }]));
   for (const pack of valid) adopted.set(pack.id, { pack, enabled: true });
   return persist([...adopted.values()]);
 }
