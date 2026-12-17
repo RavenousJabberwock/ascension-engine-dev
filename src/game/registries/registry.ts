@@ -6,6 +6,8 @@
  */
 
 export type RegistryKind =
+  | "vessels"
+  | "deeds"
   | "farms"
   | "tavern"
   | "travelRegions"
@@ -53,7 +55,7 @@ export type RegistryKind =
   | "enemies";
 
 export const REGISTRY_KINDS: readonly RegistryKind[] = [
-  "farms", "tavern", "travelRegions", "passages", "chatter", "territories", "landPolicies",
+  "vessels", "deeds", "farms", "tavern", "travelRegions", "passages", "chatter", "territories", "landPolicies",
   "tradeMarkets", "forging", "factions", "decrees", "organizations", "weather", "stocks", "bonds",
   "quests", "titles", "rivals", "seasons", "socialActivities", "biomes", "adventures", "pets",
   "worldEvents", "townSites", "assignments", "mapSites", "races", "recipes", "biomancy", "items",
@@ -103,6 +105,8 @@ export interface ModHook {
 
 class RegistryManager {
   private data: RegistryData = {
+    vessels: {},
+    deeds: {},
     farms: {},
     tavern: {},
     travelRegions: {},

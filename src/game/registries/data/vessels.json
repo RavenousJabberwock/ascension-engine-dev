@@ -1,0 +1,5 @@
+[
+  {"id":"harbour-sloop","name":"Harbour Sloop","kind":"ship","price":1200,"crew":10,"daysSaved":1,"description":"A nimble single-master with a small hired crew. Quick enough to shave a day off any sea crossing."},
+  {"id":"deepwater-galleon","name":"Deepwater Galleon","kind":"ship","price":4500,"crew":25,"daysSaved":2,"description":"Three masts, a full crew and a hull built for open ocean. The fastest way to cross the sea under your own colours."},
+  {"id":"sky-skiff","name":"Aether Skiff","kind":"airship","price":3200,"crew":15,"daysSaved":0,"description":"A small aether-lifted skiff. Airship crossings already take a single day, so it saves you the fare rather than time."}
+]

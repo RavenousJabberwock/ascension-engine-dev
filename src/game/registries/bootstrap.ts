@@ -49,12 +49,16 @@ import overseasAdventures from "./data/overseas-adventures.json";
 import tavern from "./data/tavern.json";
 import farms from "./data/farms.json";
 import refuges from "./data/refuges.json";
+import vessels from "./data/vessels.json";
+import deeds from "./data/deeds.json";
 
 let bootstrapped = false;
 
 export function bootstrapRegistries(): void {
   if (bootstrapped) return;
   bootstrapped = true;
+  registries.load("vessels", vessels as RegistryEntry[]);
+  registries.load("deeds", deeds as RegistryEntry[]);
   registries.load("farms", farms as RegistryEntry[]);
   registries.load("adventures", refuges as RegistryEntry[]);
   registries.load("tavern", tavern as RegistryEntry[]);

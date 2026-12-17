@@ -33,6 +33,8 @@ import type { RefugeState } from "./refuge";
 import { runModScripts, type ModScriptState } from "./mods";
 
 export interface EstateState {
+  /** Owned ships and airships; optional for older saves. */
+  fleet?: import("./vessels").FleetState;
   /** Dawn guard for declarative mod scripts; optional for older saves. */
   modScripts?: ModScriptState;
   farming?: FarmingState;
