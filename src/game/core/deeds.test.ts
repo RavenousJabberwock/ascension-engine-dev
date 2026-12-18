@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { createCharacter } from "./entities";
 import { newEstate, type EstateState } from "./estate";
-import { allDeeds, deedProgress, deedsEarned } from "./deeds";
+import { allDeeds, deedMetrics, deedProgress, deedsEarned } from "./deeds";
 import { buyVessel } from "./vessels";
 
 bootstrapRegistries();
@@ -29,6 +29,19 @@ describe("deeds", () => {
   it("every authored deed uses a known metric and a positive goal", () => {
     const zero = deedProgress(fresh(), party);
     expect(allDeeds().length).toBeGreaterThan(20);
-    for (const p of zero) { expect(p.deed.goal).toBeGreaterThan(0); expect(Number.isFinite(p.value)).toBe(true); }
+    const metrics = deedMetrics(fresh(), party);
+    for (const p of zero) { expect(p.deed.goal).toBeGreaterThan(0); expect(Object.hasOwn(metrics, p.deed.metric)).toBe(true); expect(Number.isFinite(p.value)).toBe(true); }
+  });
+  it("counts overseas lands without counting the mainland or repeated visits", () => {
+    const e = { ...fresh(), travel: { regionId: "tideglass", visited: ["mainland", "tideglass", "tideglass"], history: [] } };
+    expect(deedMetrics(e, party)["overseas"]).toBe(1);
+    expect(deedsEarned(e, party)).toContain("far-shores");
+    expect(deedsEarned(e, party)).not.toContain("world-traveller");
+  });
+  it("current-state goals become unfinished when a value falls, without paying any reward", () => {
+    const e = { ...fresh(), gold: 1000 };
+    expect(deedsEarned(e, party)).toContain("comfortable");
+    expect(e.gold).toBe(1000);
+    expect(deedsEarned({ ...e, gold: 999 }, party)).not.toContain("comfortable");
   });
 });

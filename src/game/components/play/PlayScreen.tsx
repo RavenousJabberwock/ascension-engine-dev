@@ -23,6 +23,7 @@ import { FamilyView } from "./FamilyView";
 import { HouseholdBonds } from "./HouseholdBonds";
 import { QuestJournal } from "./QuestJournal";
 import { RenownView } from "./RenownView";
+import { Deeds, DeedNotice } from "./Deeds";
 import { itemsCarried, overloaded, packCapacity } from "../../core/storage";
 import { generateRecruit, hireRecruit, partyCapacity, recruitCost } from "../../core/recruitment";
 import { Assignments } from "./Assignments";
@@ -59,7 +60,7 @@ import { Farming } from "./Farming";
 import { ModManager } from "./ModManager";
 import { adoptModPacks, enabledModPacks } from "../../core/mods";
 
-type View = "mods" | "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type View = "deeds" | "mods" | "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
 const VIEWS: { id: View; label: string }[] = [
   { id: "mods", label: "Mod Workshop" },
   { id: "farming", label: "Farming" },
@@ -72,6 +73,7 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "quests", label: "Quest Journal" },
   { id: "organizations", label: "Guilds" },
   { id: "renown", label: "Titles & Renown" },
+  { id: "deeds", label: "Deeds" },
   { id: "bonds", label: "Household" },
   { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
   { id: "assignments", label: "Assignments" },
@@ -289,6 +291,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         </nav>
 
         {view === "mods" && <div className="mt-6"><ModManager onChanged={() => gameStore.setState({ estate })} /></div>}
+        <DeedNotice estate={estate} party={party} open={() => setView("deeds")} />
+        {view === "deeds" && <Deeds estate={estate} party={party} />}
         {!estate.adventure && estate.defense?.pending && <section className="mt-4 rounded-md border border-destructive bg-card p-4" aria-live="polite">
           <h2 className="text-lg text-primary">Raiders at the gates!</h2>
           <p className="mt-1 text-sm text-muted-foreground">A {estate.defense.pending.who} ({estate.defense.pending.foes.length} foes) threatens the manor. Fight them turn by turn, or let the household hold the walls on its own. If you sleep, the household meets them alone.</p>
@@ -332,7 +336,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           </div>
         )}
 
-        {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
+        {view === "map" && <RegionMap party={party} estate={estate} world={state.world} venture={venture} openView={setView} update={setEstate} updateCharacter={(c) => { gameStore.setState({ characters: { ...state.characters, [c.id]: c } }); flash(`Anchor bound for ${c.name}.`); }} />}
         {view === "town" && <TownMap party={party} estate={estate} venture={venture} openView={(next) => next === "recruit" ? openRecruit() : setView(next)} />}
         {view === "assignments" && <Assignments estate={estate} party={party} update={setEstate} />}
         {view === "magic" && active && <Magic estate={estate} party={party} active={active} onLearn={study} onCast={cast} />}

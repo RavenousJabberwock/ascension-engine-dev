@@ -12,9 +12,10 @@ import { WorldAtlas } from "./WorldAtlas";
 export type TownView = "tavern" | "manor" | "town" | "recruit" | "jobs" | "market" | "training" | "guild";
 const serviceNames: Record<string, string> = { jobs: "Town Jobs", market: "Market", training: "Training Hall", guild: "Guild Hall" };
 
-export function RegionMap({ party, estate, world, venture, openView, updateCharacter }: {
+export function RegionMap({ party, estate, world, venture, openView, updateCharacter, update }: {
   party: Character[]; estate: EstateState; world: WorldMap | null;
   venture: (location: RegistryEntry) => void; openView: (view: TownView) => void; updateCharacter: (c: Character) => void;
+  update: (e: EstateState | string) => void;
 }) {
   const sites = registries.all("mapSites");
   const [selectedId, setSelectedId] = useState("manor");
@@ -29,7 +30,7 @@ export function RegionMap({ party, estate, world, venture, openView, updateChara
   return (
     <div className="mt-5">
       <div className="mb-4 flex gap-2"><Button variant={atlas ? "outline" : "default"} aria-pressed={!atlas} onClick={() => setAtlas(false)}>Home region</Button><Button variant={atlas ? "default" : "outline"} aria-pressed={atlas} onClick={() => setAtlas(true)}>World Atlas</Button></div>
-      {atlas ? <WorldAtlas party={party} estate={estate} start={venture} /> : <>
+      {atlas ? <WorldAtlas party={party} estate={estate} start={venture} update={update} /> : <>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg text-primary">The Manor Marches</h2>
         <span className="text-sm text-muted-foreground">Home: Your Manor · Day {estate.day}</span>

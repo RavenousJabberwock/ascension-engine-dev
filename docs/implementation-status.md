@@ -47,6 +47,8 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 - [x] Browser autosave, continuation and editable JSON save import/export.
 - [x] Abstract fade-to-black handling for discreet events; no explicit visuals.
 - [x] Data-driven JSON content registries and internal mod-injection hooks.
+- [x] Owned fleet: three commissionable ships/airships, custom naming and departure counts, shared owned fares/timing on existing passages; free return berths remain free.
+- [x] Book of Deeds: 29 optional goals, current progress, unfinished filter and dismissible session notices; no rewards, permanent claims or activity gates.
 
 ## Partial — playable foundations, more depth needed
 
@@ -58,7 +60,7 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 - [x] **Recall freedom:** voluntary instant recall from any journey or battle by using a Recall Nexus, and a laboratory recipe (2 soul shards + 2 glowcap) to craft them cheaply.
 - [~] **Psychological combat:** shaken enemies flee manual battles and fallen foes shake the rest (leaders stand firm); formation breaking and interrupted escapes remain.
 - [ ] **Living world:** dawn events, market shifts, weather and stocks work; autonomous NPC schedules, independent settlement economies, faction conflict and off-screen dynasty simulation do not.
-- [ ] **World scale:** four lands are playable (Hearthlands, Tideglass Isles, Sunreach, Cloudspire Island) with eight ship/airship passages, saved fares, dawn arrivals, free homebound berths and six overseas destinations. Still unfinished: procedurally populated continents, port-gated caravans and vessel ownership.
+- [ ] **World scale:** four lands are playable (Hearthlands, Tideglass Isles, Sunreach, Cloudspire Island) with eight ship/airship passages, saved fares, dawn arrivals, free homebound berths and six overseas destinations. Owned sea vessels and airships now save fares/crew wages, reduce crossing times and retain custom names/voyage counts. Still unfinished: procedurally populated continents, port-gated caravans and free-roaming sailing.
 - [ ] **Crafting:** brewing/enchanting/follower creation and twelve equipment-forging recipes work; recipe discovery, dedicated smithing facilities, and a broader material economy remain unfinished.
 - [x] **Modding:** player-facing Mod Workshop imports/enables/disables/removes namespaced JSON packs, with an example download and declarative dawn/job/victory scripts. Enabled packs travel in saves. Arbitrary JavaScript, dependency management and a full editor are intentionally not included; see [modding.md](modding.md).
 

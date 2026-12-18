@@ -1,9 +1,10 @@
-# Current milestone — safe mods, scripts and trade reputation
+# Current milestone — owned vessels and the Book of Deeds
 
-- [x] Add validated JSON mod packs with namespaced content and declarative dawn/job/battle scripts; never evaluate imported JavaScript.
-- [x] Add a Mod Workshop for importing, enabling, disabling, removing and downloading an example pack.
-- [x] Persist the mod library and include active packs in save exports/imports.
-- [x] Add trading-post reputation and small bid/supply benefits from completed caravans.
-- [x] Add rule tests, run the full suite/typecheck, play the workflows on desktop/phone, and update the feature inventory.
+- [x] Add three ownable ships/airships, commissioning, names and voyage counts.
+- [x] Share owned-vessel fares and crossing lengths between passage previews, checks and saved departures; preserve free return berths.
+- [x] Make fleet/passages available from both atlas entry points.
+- [x] Add data-driven optional campaign deeds and dismissible session notices without rewards or progression gates.
+- [ ] Run the full suite, check the build, and play commissioning, travel, reload and deeds on desktop/phone.
+- [ ] Update the ongoing feature inventory and implementation checklist with verified scope and limits.
 
-No unfinished task remains in this milestone. Larger future priorities are maintained in docs/feature-inventory.md.
+The earlier Mod Workshop/trade-reputation milestone is complete. Larger future priorities are maintained in docs/feature-inventory.md.

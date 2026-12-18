@@ -47,4 +47,24 @@ describe("owned vessels", () => {
     expect(renameVessel(owned, "sky-skiff", "   ")).toBe("A vessel needs a name.");
     expect(typeof renameVessel(owned, "sky-skiff", "x".repeat(31))).toBe("string");
   });
+  it("keeps owned voyages intact through reload and settles arrival only once", () => {
+    const sailing = ok(boardPassage(ok(buyVessel(fresh(), "harbour-sloop")), "pearl-cutter"));
+    const restored = JSON.parse(JSON.stringify(sailing)) as EstateState;
+    const arrived = sleep(restored);
+    expect(travelFor(arrived).regionId).toBe("tideglass");
+    expect(fleetFor(arrived).owned["harbour-sloop"]?.voyages).toBe(1);
+    expect(travelFor(sleep(arrived)).history).toHaveLength(1);
+    expect(fleetFor(sleep(arrived)).owned["harbour-sloop"]?.voyages).toBe(1);
+  });
+  it("keeps legacy public passages unchanged with an empty fleet", () => {
+    const e = fresh();
+    expect(fleetFor(e)).toEqual({ owned: {} });
+    expect(passageTerms(e, { kind: "ship", fare: 40, days: 2 })).toEqual({ fare: 40, days: 2 });
+  });
+  it("uses the faster owned ship and makes airship travel cheaper", () => {
+    const ships = ok(buyVessel(ok(buyVessel(fresh(), "harbour-sloop")), "deepwater-galleon"));
+    expect(passageTerms(ships, { kind: "ship", fare: 90, days: 4 })).toMatchObject({ fare: 25, days: 2, vessel: { id: "deepwater-galleon" } });
+    const airship = ok(buyVessel(fresh(), "sky-skiff"));
+    expect(passageTerms(airship, { kind: "airship", fare: 140, days: 1 })).toMatchObject({ fare: 15, days: 1 });
+  });
 });

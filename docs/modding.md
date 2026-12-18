@@ -38,7 +38,7 @@ Open **Mods & scripts** at the title screen or **Mod Workshop** in a household. 
 - Mod and entry ids use lowercase letters, numbers and hyphens (up to 40 characters).
 - Entry ids gain the pack prefix: `village-gifts:river-charm`. Base entries cannot be replaced through the player-facing importer.
 - Other fields remain ordinary game content. References must use a complete mod id (`village-gifts:river-charm`) or an existing base id (`bread-loaf`). References are not automatically rewritten.
-- Registry names use the game's existing names, such as `items`, `jobs`, `events`, `adventures`, `quests`, `races`, `classes`, `recipes`, `forging`, `chatter`, `enemies` and `travelRegions`. Use the matching bundled JSON as a field-format reference. Import checks field types and common required fields against bundled entries; balance and cross-reference correctness remain the author's responsibility.
+- Registry names use the game's existing names, such as `items`, `jobs`, `events`, `adventures`, `quests`, `races`, `classes`, `recipes`, `forging`, `chatter`, `enemies` `travelRegions`, `vessels` and `deeds`. Use the matching bundled JSON as a field-format reference. Import checks field types and common required fields against bundled entries; balance and cross-reference correctness remain the author's responsibility.
 - A pack may contain at most 200 entries, with at most 100 in any one registry. Duplicate entry ids within a registry are rejected.
 - An imported pack with an existing pack id replaces that pack's definition while retaining its enabled/disabled choice.
 - Disabling/removing a pack removes its definitions and script hooks, not existing saved characters, quantities or history. Re-enable/reinstall it before continuing activities dependent on that content.
@@ -68,3 +68,8 @@ Each pack allows at most 50 scripts, each with 1–20 actions. Packs are limited
 Enabled packs are embedded in exports/autosaves. Importing or continuing a save restores its explicit enabled-pack set before gameplay, keeping unrelated installed packs disabled. Older saves without a pack list use the current browser library. Packs are independent of the generated-frontier restoration system.
 
 There is no dependency resolver, load-order editor, remote mod marketplace, arbitrary JavaScript sandbox, migration engine or graphical content editor in this milestone. Test your pack in a spare household and retain both its JSON and a pre-mod save. Imported content is not sent to an external service.
+## Vessels and deeds
+
+Vessel definitions use `kind` (`ship`/`airship`), `price`, `crew`, and `daysSaved`, alongside id/name/description. Positive balance values are the author's responsibility; existing passages automatically use the fastest owned kind.
+
+Deed definitions use `category`, `metric`, and positive `goal`. Supported metrics: `day`, `gold`, `household`, `oldest`, `roomLevels`, `visited`, `cleared`, `quests`, `pets`, `artifacts`, `overseas`, `sanctuaries`, `renown`, `loansRepaid`, `deliveries`, `farmPlots`, `lands`, `vessels`, `successions`. Unknown metrics remain at zero. Deeds reflect current state and pay no rewards.

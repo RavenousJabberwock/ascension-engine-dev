@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the Mod Workshop and trading-post reputation milestone.
+Last updated for the owned-vessels and Book of Deeds milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -39,7 +39,8 @@ This is the maintained feature inventory. Update it after every completed build 
 | Hidden sanctuary | Playable | Overseas trail discovery, local claiming and repeatable safe rest; no remote teleport or calendar advance. |
 | Recall Nexus | Playable | Personal anchors, emergency rescue, voluntary journey/battle retreat and crafting recipe. |
 | Procedural frontiers | Playable | Seeded locations, NPCs, contracts and equipment regenerated safely from saves. |
-| Overseas passages | Partial | Four lands, paid ship/airship travel, saved arrivals and free return berths. Vessel ownership and fully procedural continents remain. |
+| Overseas passages | Partial | Four lands, paid ship/airship travel, saved arrivals and free return berths. Ownable vessels replace fares with crew wages and can shorten crossings; free-roaming sailing and fully procedural continents remain. |
+| Fleet and shipyard | Playable | Three ownable vessels: sloop, galleon and aether skiff. Commission at Silvercross, rename, track departures; automatically use the fastest owned kind on existing routes. No cargo capacity, ship combat, port-bound ownership, idle upkeep or open-ocean navigation. |
 
 ## Economy, crafting and politics
 
@@ -70,6 +71,7 @@ This is the maintained feature inventory. Update it after every completed build 
 
 | Feature | Status | Current scope / limits |
 | --- | --- | --- |
+| Book of Deeds | Playable | Twenty-nine optional household, exploration, wealth, renown and dynasty goals derived from current save records. Progress/filtering and dismissible session notices; no rewards or progression gates. Current-state goals can become unfinished. Hidden sanctuary names/locations stay concealed. |
 | Optional mini-games | Playable | Jobs, shopping, training, brewing, forging, pet drills, foraging and tavern tables. Always optional; normal actions, skip/cancel and relaxed/untimed choices retain progression. |
 | CSV exports | Playable | Shop inventory, market pricing, stock quotes/holdings/history and regional trade quotes. |
 | Saves | Playable | Browser autosave/continue and self-contained JSON import/export; no cross-device account sync. |
@@ -81,14 +83,14 @@ This is the maintained feature inventory. Update it after every completed build 
 
 ## Authored content snapshot
 
-Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions and 8 passages. Counts measure definitions, not final balance or unique generated content.
+Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels and 29 deeds. Counts measure definitions, not final balance or unique generated content.
 
 ## Remaining priorities
 
 1. Deepen childhood/genetic inheritance without prohibiting close-kin dynasties.
 2. Add cadet households, partitioned inheritance and land-related political events.
 3. Expand route hazards and port-connected caravans beyond the implemented trade reputation ranks.
-4. Add vessel ownership and richer islands/continents beyond fixed passenger routes.
+4. Deepen owned vessels with ports, cargo, hazards and richer islands/continents beyond fixed routes.
 5. Extend diplomacy, political marriages and independent faction/NPC economies.
 6. Expand recipe discovery, character rewriting and mod authoring/dependency tools beyond the implemented manager.
 7. Treat cloud saves/multiplayer and release-wide balance/accessibility as separate larger milestones.
@@ -104,7 +106,7 @@ These are future priorities, not work still running or promises of completion in
 - Prior escorted-caravan milestone reported 330 passing checks and a saved-ambush victory/reload playtest; that is historical verification, not a new check of every feature above.
 
 
-## Latest milestone and verification
+## Previous mod/trade milestone (historical verification)
 
 - Added title-screen and in-game Mod Workshop, JSON pack import/toggles/removal, a downloadable example and namespaced content. Registry field shapes and bounded script actions are checked before installation; arbitrary JavaScript is not evaluated.
 - Added dawn, completed-job and battle-victory script events. Dawn uses a saved once-per-day guard; job and battle hooks run in existing atomic transitions. Worker-only energy recovery preserves the rest of the household.
@@ -112,3 +114,13 @@ These are future priorities, not work still running or promises of completion in
 - Added trading-post standing from completed deliveries at both endpoints, with Known/Trusted/Preferred/Partner/Factor ranks, +1% bid prices and +2 daily supply per rank, capped at rank 5. Rank benefits apply to later quotations, not retroactively to the same settlement batch. Rates and names are implementation choices.
 - Live verification: downloaded/imported the example, rejected an unsafe action, bought its item, toggled it off/on, checked dawn dialogue, exported and continued a save, and imported that save into a separate browser with no installed mods. Three caravans reached Known rank; the 390px Mod Workshop fit without horizontal overflow or browser errors. Job and battle-victory scripts are covered by automated integration checks rather than a manual battle playthrough.
 - Final verification: all 347 checks across 58 test files passed; a fresh platform build reported build OK after the final type correction. The 11 mod checks were rerun afterward and passed. Manual removal, every possible registry content type and long modded campaigns were not individually play-tested.
+
+
+## Latest milestone and verification
+
+- Added three vessels with JSON balance values, commissioning at the home shipyard, custom names and saved voyage counts. Ownership is optional in older saves and included in normal save exports.
+- Passage previews, affordability and departures share one set of owned-vessel terms. The fastest owned vessel of the matching kind is used automatically; fares never exceed public fares and crossing lengths never go below one day. Free return routes stay free. Ships cannot help on airship routes. No idle upkeep, cargo benefits or sailing mini-game is added.
+- Ships: Harbour Sloop (1,200g, 10g crew, one day saved); Deepwater Galleon (4,500g, 25g crew, two days saved). Aether Skiff (3,200g, 15g crew) reduces airship fares but not one-day crossing times. Names, rates and goals are implementation choices.
+- Added Book of Deeds with 29 optional goals and current progress, an unfinished-only filter and dismissible announcements for newly fulfilled deeds during the session. No rewards or permanent achievement claims; older saves derive goals immediately.
+- Both the adventure atlas and World Map atlas expose passages/shipyard. Deeds and vessels are mod content registries too.
+- Verification is in progress: rule tests, full-suite results and live travel/deeds checks will be recorded before the milestone closes.
