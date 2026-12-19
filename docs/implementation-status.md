@@ -86,6 +86,8 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 
 ## Verification for this update
 
+- Owned vessels/deeds: all 362 checks across 60 files passed and the fresh build reported OK. Played commissioning/naming a sloop, both atlas entries, a three-day 10g Sunreach crossing, reload mid-passage and after arrival, free homebound quotes, fulfilled-deed notices and filtering. Phone fleet/deeds layouts fit at 390px without browser errors. Galleon/skiff rules were tested automatically, not separate manual voyages; full exported-file import and long campaigns remain untested here.
+
 - Mod Workshop/trade ranks: played example download/import, invalid script rejection, item purchase, disabling/enabling, dawn rewards, exported-save reload and fresh-browser save import. Three settled shipments earned Known rank; the phone layout fit without browser errors. Automated checks also cover job/victory script hooks, exact enabled-pack restoration and other household members' energy. Final test/build totals are maintained in the ongoing inventory.
 
 - Escorted caravans: 330 checks across 56 files passed, fresh build OK. Played a new household through an insured personal escort, forced test ambush, saved-order reload, turn-based victory and full-cargo sale; another reload retained one settlement with no repeated ambush. Phone-width overflow check passed at 390px with no page errors. Defeat, yielding, Recall Nexus retreat, energy limits and insurance accounting are covered by rule tests.
