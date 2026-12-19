@@ -3,7 +3,7 @@ import { ADULT_AGE } from "./family";
 import { registries, type RegistryEntry } from "../registries/registry";
 
 export interface SuccessionLaw extends RegistryEntry {
-  mode: "eldest" | "youngest" | "seniority" | "merit";
+  mode: "eldest" | "youngest" | "seniority" | "merit" | "partition";
 }
 
 export const DEFAULT_SUCCESSION_LAW = "eldest-child";

@@ -1,0 +1,8 @@
+[
+  { "id": "letters", "name": "Letters and numbers", "description": "A tutor drills reading, sums and history.", "ability": "intellect", "yearlyCost": 40 },
+  { "id": "squire-drills", "name": "Squire drills", "description": "Wooden swords, heavy packs and early mornings in the yard.", "ability": "might", "yearlyCost": 40 },
+  { "id": "court-manners", "name": "Court manners", "description": "Dancing, etiquette and the art of pleasant conversation.", "ability": "charisma", "yearlyCost": 60 },
+  { "id": "temple-vigils", "name": "Temple vigils", "description": "Quiet study and long vigils with the shrine keepers.", "ability": "willpower", "yearlyCost": 30 },
+  { "id": "free-roaming", "name": "Free roaming", "description": "Climbing trees, chasing geese and running wild on the grounds.", "ability": "agility", "yearlyCost": 0 },
+  { "id": "farm-chores", "name": "Farm chores", "description": "Honest work with the animals in all weather.", "ability": "vitality", "yearlyCost": 10 }
+]

@@ -21,6 +21,8 @@ import { resolveRaid, rollRaid, type DefenseState } from "./defense";
 import { advancePolitics, type PoliticsState } from "./politics";
 import { ageHousehold } from "./ageing";
 import { settleDynasty, type DynastyState } from "./dynasty";
+import { advanceUpbringing, type UpbringingState } from "./upbringing";
+import { advanceCadets } from "./cadets";
 import { advanceCaravans, type CaravanState } from "./caravans";
 import { advanceGovernance, type GovernanceState } from "./governance";
 import { homeChatter, type ChatterState } from "./chatter";
@@ -45,6 +47,7 @@ export interface EstateState {
   governance?: GovernanceState;
   caravans?: CaravanState;
   dynasty?: DynastyState;
+  upbringing?: UpbringingState;
   /** Unique artifacts already discovered; each drops at most once per save. */
   artifactsFound?: string[];
   exchange?: ExchangeState;
@@ -220,7 +223,9 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   // Raiders left waiting overnight are met by the household automatically.
   const aged = ageHousehold(e.day, estate.day, nextParty);
   for (const n of aged.notes) estate = log(estate, n);
-  const deaths = settleDynasty(estate, aged.party);
+  const taught = advanceUpbringing(estate, nextParty, aged.party);
+  estate = advanceCadets(taught.estate);
+  const deaths = settleDynasty(estate, taught.party);
   estate = deaths.estate;
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }

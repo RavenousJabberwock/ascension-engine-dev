@@ -3,11 +3,13 @@ import type { EstateState } from "./estate";
 import { ADULT_AGE } from "./family";
 import { chooseHeir, resolveDeaths } from "./ageing";
 import { successionLaw, successionLaws } from "./succession";
+import { partitionEstate, releaseMembers, type CadetBranch } from "./cadets";
 
 export interface DynastyState {
   lawId?: string;
   designatedHeirId?: string | undefined;
   memorials: { id: string; name: string; age: number; day: number; wasHead: boolean }[];
+  branches?: CadetBranch[];
   successions: { day: number; predecessorId: string; predecessorName: string; heirId: string; heirName: string; lawId?: string; chosen?: boolean }[];
 }
 
@@ -48,12 +50,6 @@ export function settleDynasty(e: EstateState, party: Character[]): { estate: Est
   const previous = party[0];
   const successor = result.party[0];
   const changedHead = previous && successor && previous.id !== successor.id;
-  const inventory = { ...e.inventory };
-  for (const c of departed) {
-    for (const item of Object.values(c.equipment ?? {})) {
-      if (item) inventory[item] = (inventory[item] ?? 0) + 1;
-    }
-  }
   const dynasty: DynastyState = {
     ...e.dynasty,
     memorials: [...(e.dynasty?.memorials ?? []), ...departed.map((c) => ({ id: c.id, name: c.name, age: c.age, day: e.day, wasHead: c.id === previous?.id }))],
@@ -61,13 +57,9 @@ export function settleDynasty(e: EstateState, party: Character[]): { estate: Est
     designatedHeirId: e.dynasty?.designatedHeirId,
   };
   if (!ids.has(dynasty.designatedHeirId ?? "") || dynasty.designatedHeirId === successor?.id) delete dynasty.designatedHeirId;
-  return {
-    estate: {
-      ...e, dynasty, inventory,
-      energy: Object.fromEntries(Object.entries(e.energy).filter(([id]) => ids.has(id))),
-      assignments: Object.fromEntries(Object.entries(e.assignments ?? {}).filter(([id]) => ids.has(id))),
-      log: [...result.notes.map((text) => ({ day: e.day, text })).reverse(), ...e.log].slice(0, 60),
-    },
-    party: changedHead ? result.party.map((c) => ({ ...c, isPlayer: c.id === successor.id, isCompanion: c.id === successor.id ? false : c.isCompanion })) : result.party,
-  };
+  const released = releaseMembers(e, departed);
+  const party = changedHead ? result.party.map((c) => ({ ...c, isPlayer: c.id === successor.id, isCompanion: c.id === successor.id ? false : c.isCompanion })) : result.party;
+  const estate: EstateState = { ...released, dynasty, log: [...result.notes.map((text) => ({ day: e.day, text })).reverse(), ...e.log].slice(0, 60) };
+  if (changedHead && successionLaw(e.dynasty?.lawId)?.mode === "partition") return partitionEstate(estate, previous, successor, party);
+  return { estate, party };
 }
