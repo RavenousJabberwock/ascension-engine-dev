@@ -1,10 +1,10 @@
-# Current milestone — owned vessels and the Book of Deeds
+# Current milestone — dynasty depth
 
-- [x] Add three ownable ships/airships, commissioning, names and voyage counts.
-- [x] Share owned-vessel fares and crossing lengths between passage previews, checks and saved departures; preserve free return berths.
-- [x] Make fleet/passages available from both atlas entry points.
-- [x] Add data-driven optional campaign deeds and dismissible session notices without rewards or progression gates.
-- [x] Run the full suite, check the build, and play commissioning, travel, reload and deeds on desktop/phone.
-- [x] Update the ongoing feature inventory and implementation checklist with verified scope and limits.
+- [x] Add six optional childhood upbringings, annual tuition and bounded ability gains.
+- [x] Add voluntary cadet houses with endowments, permanent departure and saved tribute.
+- [x] Add partitioned succession, preserving property and recording the main heir.
+- [ ] Test rules, dawn integration, persistence and existing succession.
+- [ ] Play upbringing, cadet founding, inheritance, reload and phone layouts.
+- [ ] Update the ongoing inventory and implementation checklist with verified scope and limits.
 
-No unfinished task remains in this milestone. The earlier Mod Workshop/trade-reputation milestone is complete. Larger future priorities are maintained in docs/feature-inventory.md.
+Earlier milestone tasks are complete. Larger future priorities remain in docs/feature-inventory.md.

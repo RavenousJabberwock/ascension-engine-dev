@@ -28,8 +28,7 @@ export function setUpbringing(e: EstateState, child: Character, id?: string): Es
   if (!isChild(child)) return "Only children can be given an upbringing.";
   const gained = e.upbringing?.[child.id]?.gained ?? 0;
   if (!id) {
-    const rest = { ...e.upbringing };
-    delete rest[child.id];
+    const rest = { ...e.upbringing, [child.id]: { id: "", gained } };
     return withLog({ ...e, upbringing: rest }, `${child.name} is left to an ordinary childhood.`);
   }
   const lesson = registries.get<Upbringing>("upbringings", id);
@@ -62,8 +61,7 @@ export function advanceUpbringing(e: EstateState, before: Character[], after: Ch
       grown = { ...grown, abilities: { ...grown.abilities, [lesson.ability]: grown.abilities[lesson.ability] + 1 } };
       estate = withLog({ ...estate, gold: estate.gold - lesson.yearlyCost }, `${c.name}'s ${lesson.name.toLowerCase()} bore fruit: +1 ${lesson.ability}${lesson.yearlyCost ? ` (${lesson.yearlyCost}g)` : ""}.`);
     }
-    if (c.age >= ADULT_AGE) delete records[c.id];
-    else records[c.id] = { ...record, gained };
+    records[c.id] = { ...record, id: c.age >= ADULT_AGE ? "" : record.id, gained };
     return grown;
   });
   for (const id of Object.keys(records)) if (!after.some((c) => c.id === id)) delete records[id];

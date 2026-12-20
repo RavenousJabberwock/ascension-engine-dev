@@ -58,8 +58,8 @@ export function settleDynasty(e: EstateState, party: Character[]): { estate: Est
   };
   if (!ids.has(dynasty.designatedHeirId ?? "") || dynasty.designatedHeirId === successor?.id) delete dynasty.designatedHeirId;
   const released = releaseMembers(e, departed);
-  const party = changedHead ? result.party.map((c) => ({ ...c, isPlayer: c.id === successor.id, isCompanion: c.id === successor.id ? false : c.isCompanion })) : result.party;
+  const livingParty = changedHead ? result.party.map((c) => ({ ...c, isPlayer: c.id === successor.id, isCompanion: c.id === successor.id ? false : c.isCompanion })) : result.party;
   const estate: EstateState = { ...released, dynasty, log: [...result.notes.map((text) => ({ day: e.day, text })).reverse(), ...e.log].slice(0, 60) };
-  if (changedHead && successionLaw(e.dynasty?.lawId)?.mode === "partition") return partitionEstate(estate, previous, successor, party);
-  return { estate, party };
+  if (changedHead && successionLaw(e.dynasty?.lawId)?.mode === "partition") return partitionEstate(estate, previous, successor, livingParty);
+  return { estate, party: livingParty };
 }

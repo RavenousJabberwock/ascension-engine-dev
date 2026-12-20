@@ -24,7 +24,7 @@ export const CADET_MAX_ENDOWMENT = 5000;
 export const CADET_TRIBUTE_RATE = 0.05;
 export const CADET_TRIBUTE_DAYS = 30;
 
-export const cadetTribute = (b: CadetBranch) => Math.max(1, Math.round(b.endowment * CADET_TRIBUTE_RATE));
+export const cadetTribute = (b: CadetBranch) => Math.round(b.endowment * CADET_TRIBUTE_RATE);
 export const nextTributeDay = (b: CadetBranch) => b.lastTributeDay + CADET_TRIBUTE_DAYS;
 export const cadetBranches = (e: EstateState) => e.dynasty?.branches ?? [];
 
@@ -53,6 +53,7 @@ export function cadetMissing(e: EstateState, party: Character[], member: Charact
   const head = party[0];
   if (!head || !member || !party.some((c) => c.id === member.id)) return "Choose a household member.";
   if (member.id === head.id) return "The head of house cannot leave to found a branch.";
+  if (cadetBranches(e).some((b) => b.id === member.id)) return "This relative has already founded a branch.";
   if (member.age < ADULT_AGE) return "Only adults can found a branch.";
   if (!isKinOfHead(head, member)) return "Only a child or sibling of the head can found a branch.";
   if (party.some((c) => member.kinship.spouseIds.includes(c.id))) return "Their spouse lives in this household.";
@@ -89,9 +90,7 @@ export function partitionEstate(e: EstateState, predecessor: Character, successo
     dynasty: { memorials: [], successions: [], ...estate.dynasty, branches: [...cadetBranches(e), ...cadets.map((c) => branchOf(c, e.day, share, true))] },
   };
   for (const c of cadets) estate = withLog(estate, `${c.name} takes a ${share}g share of the inheritance and founds a cadet house.`);
-  const party = living.filter((c) => !gone.has(c.id)).map((c) => ({
-    ...c, kinship: { ...c.kinship, spouseIds: c.kinship.spouseIds.filter((id) => !gone.has(id)) },
-  }));
+  const party = living.filter((c) => !gone.has(c.id));
   return { estate, party };
 }
 
@@ -101,12 +100,11 @@ export function advanceCadets(e: EstateState): EstateState {
   if (!branches.some((b) => e.day >= nextTributeDay(b))) return e;
   let estate = e;
   const next = branches.map((b) => {
-    let paid = b;
-    while (estate.day >= nextTributeDay(paid)) {
-      const amount = cadetTribute(paid);
-      paid = { ...paid, lastTributeDay: nextTributeDay(paid) };
-      estate = withLog({ ...estate, gold: estate.gold + amount }, `The ${b.name.toLowerCase()} sends ${amount}g in tribute.`);
-    }
+    const periods = Math.floor((e.day - b.lastTributeDay) / CADET_TRIBUTE_DAYS);
+    if (periods <= 0) return b;
+    const amount = cadetTribute(b) * periods;
+    const paid = { ...b, lastTributeDay: b.lastTributeDay + periods * CADET_TRIBUTE_DAYS };
+    estate = withLog({ ...estate, gold: estate.gold + amount }, `The ${b.name.toLowerCase()} sends ${amount}g in tribute.`);
     return paid;
   });
   return { ...estate, dynasty: { memorials: [], successions: [], ...estate.dynasty, branches: next } };

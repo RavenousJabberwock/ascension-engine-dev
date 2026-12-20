@@ -10,6 +10,7 @@ import { designateHeir, nextHeir, setSuccessionLaw } from "../../core/dynasty";
 import { successionLaw, successionLaws } from "../../core/succession";
 import { ADULT_AGE } from "../../core/family";
 import { investmentDate } from "../../core/investments";
+import { DynastyDepth } from "./DynastyDepth";
 
 export function FamilyView({ state, estate, party, active, flash }: {
   state: AscensionState; estate: EstateState; party: Character[]; active: Character; flash: (m: string) => void;
@@ -102,6 +103,7 @@ export function FamilyView({ state, estate, party, active, flash }: {
           </div>
         ) : <p className="mt-3 text-sm text-muted-foreground">No one else in the household yet.</p>}
       </div>
+      <DynastyDepth state={state} estate={estate} party={party} flash={flash} />
       <section className="border-t border-border pt-4 space-y-3">
         <h3 className="text-primary">Succession history</h3>
         {estate.dynasty?.successions.length ? [...estate.dynasty.successions].reverse().map((s) => <div key={`${s.day}-${s.predecessorId}`} className="text-sm break-words"><p>{s.predecessorName} → {s.heirName}</p><p className="text-xs text-muted-foreground">{investmentDate(s.day)} · {s.chosen ? "Chosen heir" : successionLaw(s.lawId)?.name}</p></div>) : <p className="text-sm text-muted-foreground">No succession recorded.</p>}
