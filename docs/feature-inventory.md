@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the owned-vessels and Book of Deeds milestone.
+Last updated for the dynasty-depth milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -17,10 +17,10 @@ This is the maintained feature inventory. Update it after every completed build 
 | Assignments and relationships | Playable | Household duties, bonds, shared activities and mentorship. |
 | Home and battle chatter | Playable | Saved contextual conversations, replies, enemy jeers, warnings and free once-per-turn commands; no stat effects. |
 | Family and genetics | Partial | Marriage, newborn/grown heirs, links and basic ability/skill/graft inheritance. Close kin allowed with compounding weakness; full genetic modeling remains. |
-| Childhood | Partial | Annual ageing and strenuous-action restrictions until adulthood; deeper childhood activities remain. |
+| Childhood | Partial | Annual ageing, Child restrictions, and six optional upbringings. Annual lessons from age 6 grant one ability point, capped at six gains across all lessons; fees, missed tuition and gains persist. Childhood stories and genetics remain shallow. |
 | Ageing and longevity | Playable | Elder/failing-health stages, lifespan deaths, longevity/rejuvenation/immortality consumables. |
-| Succession and memorials | Playable | Chosen heirs, four laws, shared selection previews, persistent history, gear recovery and estate inheritance. |
-| Cadet households / partitioned inheritance | Planned | Wealth and estate assets currently remain undivided. |
+| Succession and memorials | Playable | Chosen heirs, five laws, shared selection previews, persistent history, gear recovery and estate inheritance. |
+| Cadet households / partitioned inheritance | Partial | Adult children/siblings can leave permanently with 200–5,000g and send 5% tribute every 30 days. Optional partition law divides the purse among the heir and other adult children, who become branches; minors, property and investments stay. Branch family simulation, land division and returning founders remain absent. |
 | Biomancy | Partial | Abilities, lifespan, stress, gender and grafts; broad species, psyche and skill rewriting remains. |
 
 ## Exploration and combat
@@ -83,12 +83,12 @@ This is the maintained feature inventory. Update it after every completed build 
 
 ## Authored content snapshot
 
-Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels and 29 deeds. Counts measure definitions, not final balance or unique generated content.
+Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels, 29 deeds, 5 succession laws and 6 upbringings. Counts measure definitions, not final balance or unique generated content.
 
 ## Remaining priorities
 
-1. Deepen childhood/genetic inheritance without prohibiting close-kin dynasties.
-2. Add cadet households, partitioned inheritance and land-related political events.
+1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
+2. Expand cadet family simulation, land division and land-related political events.
 3. Expand route hazards and port-connected caravans beyond the implemented trade reputation ranks.
 4. Deepen owned vessels with ports, cargo, hazards and richer islands/continents beyond fixed routes.
 5. Extend diplomacy, political marriages and independent faction/NPC economies.
@@ -116,7 +116,7 @@ These are future priorities, not work still running or promises of completion in
 - Final verification: all 347 checks across 58 test files passed; a fresh platform build reported build OK after the final type correction. The 11 mod checks were rerun afterward and passed. Manual removal, every possible registry content type and long modded campaigns were not individually play-tested.
 
 
-## Latest milestone and verification
+## Previous owned-vessels milestone (historical verification)
 
 - Added three vessels with JSON balance values, commissioning at the home shipyard, custom names and saved voyage counts. Ownership is optional in older saves and included in normal save exports.
 - Passage previews, affordability and departures share one set of owned-vessel terms. The fastest owned vessel of the matching kind is used automatically; fares never exceed public fares and crossing lengths never go below one day. Free return routes stay free. Ships cannot help on airship routes. No idle upkeep, cargo benefits or sailing mini-game is added.
@@ -125,3 +125,14 @@ These are future priorities, not work still running or promises of completion in
 - Both the adventure atlas and World Map atlas expose passages/shipyard. Deeds and vessels are mod content registries too.
 - Verification: all 362 checks across 60 test files passed, including 15 new vessel/deed rules; fresh platform build OK. Played commissioning and naming the sloop from the World Map atlas, checked the adventure atlas too, sailed to Sunreach for 10g over three days, reloaded during passage and after arrival, and confirmed the free homebound quote. Captain/Far Shores notices and unfinished-only filtering passed; 390px deeds/fleet screens had no overflow or browser errors, and loading did not replay old notices.
 - Limits: galleon/skiff terms, stronger-ship selection and legacy empty fleets were checked automatically rather than separate manual voyages. Full exported-file import and long campaigns with owned vessels were not individually play-tested in this milestone. Port-connected cargo, ship combat and procedural continents remain future work.
+
+
+## Latest milestone — dynasty depth
+
+- Six optional childhood lessons: letters/intellect (40g), squire drills/might (40g), court manners/charisma (60g), temple vigils/willpower (30g), free roaming/agility (free) and farm chores/vitality (10g), charged per new year. Gains start at age 6 and include the year of turning 16, capped at six across all lesson choices and pauses. Insufficient gold skips that year's lesson without debt; ordinary childhood remains viable.
+- Adult children or siblings of the head can permanently leave with 200–5,000g to found branches; a confirmation explains the loss of a playable member. Worn gear returns, beds/duties/energy are released and a departing designated heir is cleared. Founders with spouses in the household cannot leave voluntarily.
+- Branches send 5% of their starting endowment every 30 days, rounded to whole gold; zero-endowment partition branches pay nothing. Saved due markers prevent repeat settlement.
+- Fifth succession law: partition. The main successor is selected by eldest bloodline or chosen-heir override; other surviving adult children each take an equal purse share and leave as branches. The successor retains the remainder and all property/investments; minors remain. Existing laws do not divide wealth. Main succession and deaths retain their separate history/memorials.
+- Upbringings are a mod registry. Branches and lesson records travel in existing browser/file saves without a format change.
+- Verification: annual tuition, founding, confirmation, departure, portable export, Continue/reload, partition succession, file import and tribute passed a live prepared-household playtest. The 390px Family screen fits without overflow or page errors. Final full suite: 378 checks across 61 files passed; the fresh build reported OK. A shared-dawn test also verified bond maturity and cadet tribute cover a due loan before passage arrival, without skipping the normal dawn sequence.
+- Limits: rates, names, caps and starting costs are implementation choices. Branches are tribute records, not independent families or playable households; no divided lands or branch return. All six lesson effects are covered by data/rule checks, not six separate manual childhood campaigns. Long-campaign balance remains untested.

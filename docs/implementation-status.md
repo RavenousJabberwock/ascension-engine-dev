@@ -1,6 +1,6 @@
 # Ascension Forge — implementation checklist
 
-Updated for the Mod Workshop and trading-post reputation milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the dynasty-depth milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
 
@@ -30,7 +30,7 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 - [x] Contextual household conversations at the hearth, saved daily history and automatic dawn chatter. Battle participants exchange attack/guard/spell remarks, enemy jeers and low-health warnings; household actors can taunt enemies, rally allies or warn allies once per turn without spending the turn or changing stats.
 - [x] Marriage, parent/child links, heirs and basic ability/graft/skill inheritance.
 - [x] Yearly ageing, elder/failing health stages, lifespan deaths, chosen adult heirs, automatic bloodline succession, permanent succession history and household memorials; surviving heirs retain estate assets and departed gear returns to the pack.
-- [x] Four selectable succession laws: eldest adult child, youngest adult child, household seniority and merit (base intellect + willpower + charisma). Chosen adult heirs override the law; previews and death settlement share selection rules, and succession history records the law used. Old saves default to eldest bloodline and all estate assets remain with the household.
+- [x] Five selectable succession laws: partitioned inheritance, eldest adult child, youngest adult child, household seniority and merit (base intellect + willpower + charisma). Chosen adult heirs override the law; previews and death settlement share selection rules, and succession history records the law used. Old saves default to eldest bloodline; existing laws leave assets undivided. Partition divides the purse among the successor and other adult children, who leave as cadet houses; property stays with the successor.
 - [x] Daily visitors and household choices; regional news and temporary trade conditions.
 - [x] Four 90-day seasons, daily saved weather, seasonal/weather market effects and weather-sensitive expedition risk.
 - [x] four annual seasonal festivals, one on day 45 of each season (absolute days 45, 135, 225 and 315). Choices cost resources or improve household wellbeing; claims survive reload and cannot repeat that year. The Market shows the next festival.
@@ -50,6 +50,8 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 - [x] Owned fleet: three commissionable ships/airships, custom naming and departure counts, shared owned fares/timing on existing passages; free return berths remain free.
 - [x] Book of Deeds: 29 optional goals, current progress, unfinished filter and dismissible session notices; no rewards, permanent claims or activity gates.
 
+- [x] Six optional childhood upbringings with annual tuition from age 6, capped ability gains, pause/change retention and missed lessons when unaffordable.
+
 ## Partial — playable foundations, more depth needed
 
 - [ ] **Dynasties/genetics:** family links, basic inheritance, ageing, deaths and chosen-heir succession exist; newborn heirs now grow up yearly (child status until 16); full genetic modeling remains unfinished; close-kin unions are allowed (pure lines) with compounding heir weakness.
@@ -66,7 +68,7 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 
 ## Not implemented yet
 
-- [ ] Partitioned inheritance and separate cadet households; four succession laws now exist, but household wealth, rooms, investments, landholdings and derived titles remain undivided.
+- [x] Cadet branches and partitioned cash inheritance: voluntary adult kin departures with endowments, saved 30-day tribute and fifth succession law. Independent branch families, land division and returning founders remain future depth.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
@@ -78,13 +80,15 @@ Updated for the Mod Workshop and trading-post reputation milestone. The maintain
 
 ## Suggested next milestones
 
-1. Genetic depth and childhood beyond the existing grown-heir system.
+1. Genetic depth and childhood stories beyond optional upbringings.
 2. Expand regional caravan markets with additional route hazards and port connections; trading-post reputation now works.
-3. Land-related political events and cadet households with partitioned inheritance.
+3. Land-related political events, cadet family simulation and divided lands beyond the implemented purse partition.
 4. Autonomous faction/NPC simulation and deeper diplomacy.
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Dynasty depth: played annual upbringing tuition/gains, confirmed permanent cadet departure, export, Continue/reload, partition succession, file-import tribute and phone layout without page errors. Rule checks cover costs, caps, insufficient funds, pauses, eligibility, tribute dates, heir overrides, property retention and old-save behavior. Final totals are in the maintained feature inventory.
 
 - Owned vessels/deeds: all 362 checks across 60 files passed and the fresh build reported OK. Played commissioning/naming a sloop, both atlas entries, a three-day 10g Sunreach crossing, reload mid-passage and after arrival, free homebound quotes, fulfilled-deed notices and filtering. Phone fleet/deeds layouts fit at 390px without browser errors. Galleon/skiff rules were tested automatically, not separate manual voyages; full exported-file import and long campaigns remain untested here.
 

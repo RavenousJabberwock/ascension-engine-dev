@@ -8,6 +8,7 @@ import { advanceCadets, cadetMissing, foundCadetBranch } from "./cadets";
 import { settleDynasty, nextHeir } from "./dynasty";
 import { buildSaveFile, exportToJson, importFromJson } from "../persistence/save";
 import { gameStore } from "../state/store";
+import { buyBond } from "./exchange";
 
 bootstrapRegistries();
 const fixture = () => {
@@ -149,6 +150,26 @@ describe("cadet households and partition", () => {
     expect(r.estate.gold).toBe(901);
     expect(r.party.map((c) => c.id)).toContain(f.younger.id);
     expect(r.estate.dynasty?.branches).toBeUndefined();
+  });
+  it("a shared dawn pays bond and cadet tribute before collecting a loan and completing passage", () => {
+    const f = fixture();
+    const r = foundCadetBranch(f.estate, f.party, f.younger.id, 200);
+    if (typeof r === "string") throw new Error(r);
+    const bought = buyBond(r.estate, "crown-short", 100);
+    if (typeof bought === "string") throw new Error(bought);
+    const before: EstateState = { ...bought, day: 30, gold: 0,
+      lending: { history: [], loan: { principal: 100, owed: 100, rate: 0.01, takenDay: 1, dueDay: 31, lastDay: 30 } },
+      travel: { regionId: "hearthlands", visited: ["hearthlands"], history: [], voyage: { passageId: "test", from: "hearthlands", to: "sunreach", departedDay: 28, arrivalDay: 31, fare: 0 } },
+    };
+    const dawn = endDay(before, r.party);
+    expect(dawn.estate.lending?.loan).toBeUndefined();
+    expect(dawn.estate.lending?.repaid).toBe(1);
+    expect(dawn.estate.lending?.defaults ?? 0).toBe(0);
+    expect(dawn.estate.gold).toBe(13); // 104g bond + 10g tribute - 101g loan, manor net clamped to zero first.
+    expect(dawn.estate.travel?.regionId).toBe("sunreach");
+    expect(dawn.estate.travel?.voyage).toBeUndefined();
+    expect(dawn.estate.exchange?.bonds).toHaveLength(0);
+    expect(dawn.estate.dynasty?.branches?.[0]?.lastTributeDay).toBe(31);
   });
   it("portable saves retain branches, tribute dates and childhood gains", () => {
     const f = fixture();
