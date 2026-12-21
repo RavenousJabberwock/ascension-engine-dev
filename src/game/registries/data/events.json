@@ -40,6 +40,33 @@
     ]
   },
   {
+    "id": "greenmere-water-rights", "name": "The Divided Watercourse", "kind": "household", "requiresTerritory": "greenmere-fields",
+    "description": "Greenmere's tenant farmers ask you to reopen an old irrigation channel. Crown surveyors insist the water belongs to an upstream estate; both delegations await your ruling.",
+    "choices": [
+      { "id": "repair", "name": "Fund a shared irrigation channel", "gold": -35, "standing": { "commons": 10, "crown": 3 }, "unrest": -15, "outcome": "A shared channel brings water to both estates. Freeholders praise your fair compromise, and the surveyors accept the settlement." },
+      { "id": "tenants", "name": "Uphold the tenants' claim", "standing": { "commons": 8, "crown": -8 }, "unrest": -8, "outcome": "The tenants reopen their channel with your blessing. Greenmere grows calmer, but Crown surveyors record their objection." },
+      { "id": "defer", "name": "Leave the existing agreement in place", "outcome": "You decline to intervene. Neither delegation gains ground, and the watercourse remains as it was." }
+    ]
+  },
+  {
+    "id": "ironvale-quarry-safety", "name": "Dust Beneath the Mountain", "kind": "household", "requiresTerritory": "ironvale-quarry",
+    "description": "Quarry workers bring a cracked support timber to your hall. The Crown's overseer wants production maintained, while the workers ask for repairs before the next shift.",
+    "choices": [
+      { "id": "repair", "name": "Pay for new supports", "gold": -45, "standing": { "commons": 10, "crown": 5 }, "influence": 3, "unrest": -20, "outcome": "New supports reassure the crews without a lasting stoppage. Workers and overseer acknowledge your stewardship." },
+      { "id": "levy", "name": "Demand an emergency production levy", "gold": 30, "standing": { "commons": -12, "crown": 6 }, "unrest": 15, "outcome": "The overseer collects an extra 30 gold, but the crews resent your priorities. Unrest rises toward a possible strike." },
+      { "id": "defer", "name": "Leave repairs to the ordinary budget", "outcome": "You leave the matter with the quarry steward. There is no special payment or change in standing or unrest." }
+    ]
+  },
+  {
+    "id": "silvercross-wharf-tolls", "name": "A Toll at Every Berth", "kind": "household", "requiresTerritory": "silvercross-wharf",
+    "description": "League factors propose a special wharf toll on small traders. The dockside freeholders warn that another fee will sour relations with the town.",
+    "choices": [
+      { "id": "waive", "name": "Sponsor a toll-free market day", "gold": -25, "standing": { "commons": 8, "merchants": 4 }, "influence": 5, "unrest": -10, "outcome": "Your sponsorship keeps the berths open to small traders. Both dockside families and League factors remember the bustling market." },
+      { "id": "toll", "name": "Approve the special toll", "gold": 40, "standing": { "merchants": 8, "commons": -10 }, "unrest": 12, "outcome": "The toll brings 40 gold and the League's approval, at the cost of dockside goodwill." },
+      { "id": "defer", "name": "Keep the usual wharf rates", "outcome": "You reject the special arrangement. Ordinary wharf business continues without a political change." }
+    ]
+  },
+  {
     "id": "market-boom",
     "name": "Market Boom",
     "kind": "economic",

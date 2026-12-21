@@ -70,6 +70,8 @@ function validateContentShape(value: unknown, examples: unknown[], label: string
     if (samples.every(sample => key in sample) && !(key in obj)) throw new Error(`${label} needs ${key}.`);
   }
   for (const [key, child] of Object.entries(obj)) {
+    // Faction ids are dictionary keys, not required fields from a bundled example.
+    if (key === "standing" && label.includes(".choices entry")) continue;
     const values = samples.filter(sample => key in sample).map(sample => sample[key]);
     validateContentShape(child, values, `${label}.${key}`);
   }
@@ -113,6 +115,22 @@ export function validateModPack(value: unknown): ModPack {
         const bundled = registries.all(kind as RegistryKind).filter(e => !e.id.includes(":"));
         const sameKind = bundled.filter(e => e.kind === entry["kind"]);
         validateContentShape(entry, sameKind.length ? sameKind : bundled, `${kind} content`);
+        if (kind === "events" && entry["kind"] === "household") {
+          if (entry["requiresTerritory"] !== undefined) text(entry["requiresTerritory"], "Petition territory", 90);
+          for (const rawChoice of Array.isArray(entry["choices"]) ? entry["choices"] : []) {
+            const choice = record(rawChoice);
+            if (!choice) throw new Error("Event choices must be objects.");
+            for (const key of ["influence", "unrest"]) if (choice[key] !== undefined) integer(choice[key], `Event ${key}`, -100, 100);
+            if (choice["standing"] !== undefined) {
+              const standing = record(choice["standing"]);
+              if (!standing) throw new Error("Event standing must be an object.");
+              for (const [factionId, change] of Object.entries(standing)) {
+                text(factionId, "Faction id", 90);
+                integer(change, "Event standing change", -100, 100);
+              }
+            }
+          }
+        }
         entryCount += 1;
         return { ...entry, id: id(entry["id"], `${kind} entry id`), name: text(entry["name"], `${kind} entry name`, 100), ...(entry["description"] !== undefined ? { description: text(entry["description"], "Entry description", 1000) } : {}) } as RegistryEntry;
       });

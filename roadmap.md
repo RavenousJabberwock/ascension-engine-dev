@@ -1,4 +1,12 @@
-# Current milestone — dynasty depth
+# Current milestone — landowner petitions
+
+- [ ] Add three conditional land petitions with faction, influence and unrest consequences.
+- [ ] Keep free neutral choices, shared eligibility and visible consequences.
+- [ ] Test atomic resolution, bounds, saves, dawn draws and mod validation.
+- [ ] Play petition choices, reload and phone layouts.
+- [ ] Update feature inventory and implementation checklist.
+
+## Previous milestone — dynasty depth
 
 - [x] Add six optional childhood upbringings, annual tuition and bounded ability gains.
 - [x] Add voluntary cadet houses with endowments, permanent departure and saved tribute.

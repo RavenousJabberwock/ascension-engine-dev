@@ -9,6 +9,7 @@ export function Politics({ estate, update }: { estate: EstateState; update: (e: 
   const p = politicsFor(estate), decree = activeDecree(estate), seats = councilSeats(estate);
   return <section className="mt-5 space-y-6">
     <Governance estate={estate} update={update} />
+    <p className="text-sm text-muted-foreground">Owned lands may send morning petitions to your manor. Rulings can change faction standing and local unrest; each offers a free neutral response. You can also leave a petition unanswered without penalty.</p>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
       <h2 className="flex items-center gap-2 text-xl text-primary"><Crown size={22} />The Marches Council</h2>
       <p className="text-sm text-primary">Influence: {p.influence} · Allied seats: {seats}/8</p>
