@@ -65,6 +65,8 @@ Each pack allows at most 50 scripts, each with 1–20 actions. Packs are limited
 
 ## Saves and current limits
 
+Household events can set `requiresTerritory` to an owned charter id. Their choices can include `standing` (a map of full faction ids to integer changes), `influence` and `unrest` (integers from −100 to 100). Unrest affects the event's required holding; changes clamp to 0–100, faction standing to −100–100, and influence cannot fall below zero. These effects resolve with ordinary costs/rewards and preserve alliance/delegation markers. Include a free neutral choice for optional petitions; bundled petitions can also expire without penalty. References are not automatically namespaced.
+
 Enabled packs are embedded in exports/autosaves. Importing or continuing a save restores its explicit enabled-pack set before gameplay, keeping unrelated installed packs disabled. Older saves without a pack list use the current browser library. Packs are independent of the generated-frontier restoration system.
 
 There is no dependency resolver, load-order editor, remote mod marketplace, arbitrary JavaScript sandbox, migration engine or graphical content editor in this milestone. Test your pack in a spare household and retain both its JSON and a pre-mod save. Imported content is not sent to an external service.

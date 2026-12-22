@@ -1,8 +1,10 @@
 # Ascension Forge — implementation checklist
 
-Updated for the dynasty-depth milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the landowner-petitions milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
+
+- [x] Three optional landowner petitions: owned-charter-only morning disputes over water, quarry safety and wharf tolls; atomic gold, faction standing, influence and local unrest effects. Free neutral responses and unanswered expiry carry no penalty; normal dawn and saved alliance/delegation rules remain intact.
 
 - [x] Hidden overseas sanctuary: discovered only by reaching a particular wilderness trail, then shown in the atlas. Claim it on arrival for free, repeatable full health/magic/energy recovery without ambushes. Returning still requires passage to its island and journey energy; staying does not advance the calendar.
 - [x] Farming investments: 16 livestock, fruit, vegetable and commercial-crop options, including flax for linen, jute, cotton and tobacco. Farm/pasture levels each provide two investment plots; saved production cycles, daily running costs, separate harvest storage, event/season/weather-sensitive sales quotes and investment/sales ledger. Existing manor farm income is retained.
@@ -87,6 +89,8 @@ Updated for the dynasty-depth milestone. The maintained inventory is [feature-in
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Landowner petitions: all 390 checks across 62 files passed, including 12 new rule checks; fresh build OK. Played paid irrigation, saved gold/standing/unrest, Continue/reload, free neutral response, normal dawn and 390px layout without browser errors. Quarry/wharf choices, strike effects, mod validation and portable saves were tested automatically rather than separate manual campaigns. Long-campaign balance remains untested.
 
 - Dynasty depth: played annual upbringing tuition/gains, confirmed permanent cadet departure, export, Continue/reload, partition succession, file-import tribute and phone layout without page errors. Rule checks cover costs, caps, insufficient funds, pauses, eligibility, tribute dates, heir overrides, property retention and old-save behavior. Final totals are in the maintained feature inventory.
 

@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the dynasty-depth milestone.
+Last updated for the landowner-petitions milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -62,7 +62,8 @@ This is the maintained feature inventory. Update it after every completed build 
 | Tavern back room | Playable | Invitations, limited fictional-gold wagers, rare jackpots, optional table reading, underworld attention, demands and bans. |
 | Quests and organizations | Playable | Authored chains/generated contracts, favor, positions and protected claims. |
 | Titles and rivals | Playable | Renown-based titles/discounts, three growing rival houses, rumor schemes and price pressure. |
-| Political factions | Partial | Standing, envoys, offerings, influence, incompatible alliances, council seats/decrees. Broad laws, political marriages and access gates remain. |
+| Political factions | Partial | Standing, envoys, offerings, influence, incompatible alliances, council seats/decrees, and three owned-land petitions with faction trade-offs and local unrest. Broad laws, political marriages and access gates remain. |
+| Landowner petitions | Playable | Water rights at Greenmere, quarry safety at Ironvale and wharf tolls at Silvercross enter the saved morning-visitor pool only for the corresponding charter owner. Visible costs/standing/influence/unrest effects; a free neutral response and unanswered expiry have no penalty. No separate court calendar or autonomous political simulation. |
 | Territorial governance | Playable | Three hereditary charters, development, policies, unrest, income and weekly goods. |
 | Commodities derivatives | Planned | Physical caravan commodities already trade; exchange commodity contracts/options/futures do not. |
 | Autonomous living world | Planned | News/conditions exist; independent NPC life cycles, town economies, wars and off-screen dynasties are not complete. |
@@ -127,7 +128,7 @@ These are future priorities, not work still running or promises of completion in
 - Limits: galleon/skiff terms, stronger-ship selection and legacy empty fleets were checked automatically rather than separate manual voyages. Full exported-file import and long campaigns with owned vessels were not individually play-tested in this milestone. Port-connected cargo, ship combat and procedural continents remain future work.
 
 
-## Latest milestone — dynasty depth
+## Previous milestone — dynasty depth
 
 - Six optional childhood lessons: letters/intellect (40g), squire drills/might (40g), court manners/charisma (60g), temple vigils/willpower (30g), free roaming/agility (free) and farm chores/vitality (10g), charged per new year. Gains start at age 6 and include the year of turning 16, capped at six across all lesson choices and pauses. Insufficient gold skips that year's lesson without debt; ordinary childhood remains viable.
 - Adult children or siblings of the head can permanently leave with 200–5,000g to found branches; a confirmation explains the loss of a playable member. Worn gear returns, beds/duties/energy are released and a departing designated heir is cleared. Founders with spouses in the household cannot leave voluntarily.
@@ -136,3 +137,15 @@ These are future priorities, not work still running or promises of completion in
 - Upbringings are a mod registry. Branches and lesson records travel in existing browser/file saves without a format change.
 - Verification: annual tuition, founding, confirmation, departure, portable export, Continue/reload, partition succession, file import and tribute passed a live prepared-household playtest. The 390px Family screen fits without overflow or page errors. Final full suite: 378 checks across 61 files passed; the fresh build reported OK. A shared-dawn test also verified bond maturity and cadet tribute cover a due loan before passage arrival, without skipping the normal dawn sequence.
 - Limits: rates, names, caps and starting costs are implementation choices. Branches are tribute records, not independent families or playable households; no divided lands or branch return. All six lesson effects are covered by data/rule checks, not six separate manual childhood campaigns. Long-campaign balance remains untested.
+
+## Latest milestone — landowner petitions
+
+- Added three authored land disputes to the existing morning visitors: Greenmere water rights, Ironvale quarry safety and Silvercross wharf tolls. Only the corresponding charter owner can draw or resolve each petition; saved opportunities do not reroll on reload. Festivals retain priority.
+- Choices apply gold, faction standing, influence and local unrest together. Unrest affects the existing strike/income rules; petitions preserve alliance and daily delegation markers. Every petition includes a free neutral choice, and ignoring it carries no added penalty. No mini-game is added here.
+- Existing estate political/land records hold the results, so no new save format or calendar transition is required. Mods can author the same conditional events with bounded standing/influence/unrest changes; faction ids are dictionary keys rather than mandatory bundled faction names.
+- Verification: 390 checks across 62 files passed, including 12 new petition checks; fresh build OK. Live prepared-household playtest verified the paid irrigation ruling, exact saved gold/standing/unrest, Continue/reload, a free neutral answer, normal next-dawn unrest recovery and 390px layout with no browser errors.
+- Limits: quarry/wharf rulings, strike consequences, eligibility, ignored petitions, mod validation and portable save round-trips were checked automatically, not separate manual campaigns. Event text and numerical balance are initial implementation choices; autonomous faction politics, political marriages and long-campaign balance remain future work.
+
+## Rough remaining scope
+
+Approximately 20–30% of the intended feature breadth remains, as a judgment rather than a measured completion score. Autonomous simulation, deeper world travel/genetics/politics, narrative and release-wide balance/accessibility/performance could still account for half or more of the total effort. Cloud saves and multiplayer are separate optional expansions. This is not a schedule or budget estimate.
