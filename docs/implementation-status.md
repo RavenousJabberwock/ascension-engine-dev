@@ -1,8 +1,10 @@
 # Ascension Forge — implementation checklist
 
-Updated for the landowner-petitions milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the overseas-freight milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
+
+- [x] Owned-vessel port freight: eight sealed-cargo offers, 12/30/8-crate holds, shared affordability and loading limits, upfront cargo purchase, locked arrival payment and optional stowing challenge (up to 5% extra payment). Saved one-time settlement precedes due loan collection; passenger travel and free return berths remain independent. No freight hazards or dynamic port economies yet.
 
 - [x] Three optional landowner petitions: owned-charter-only morning disputes over water, quarry safety and wharf tolls; atomic gold, faction standing, influence and local unrest effects. Free neutral responses and unanswered expiry carry no penalty; normal dawn and saved alliance/delegation rules remain intact.
 
@@ -120,3 +122,4 @@ Updated for the landowner-petitions milestone. The maintained inventory is [feat
 
 - 132 tests passed across 27 test files, including festival scheduling, affordability, one-time rewards and JSON save restoration.
 - Browser-verified two-character creation, normal sleep progression to the day-45 Seedfair, purchase costs and goods, one-time claiming, and reload persistence; checked desktop and phone layouts with no horizontal overflow or runtime errors.
+- Overseas freight milestone: 399 checks across 63 files passed; fresh build OK. Live loading/over-capacity blocking, optional cancel, exact purchase, exported voyage, Continue/reload, dawn arrival, one payment, file import and 390px layout passed without browser errors. Full challenge rewards, alternate vessel rules and shared-loan dawn have automated coverage; long-campaign balance remains untested.

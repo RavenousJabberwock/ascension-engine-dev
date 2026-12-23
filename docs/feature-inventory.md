@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the landowner-petitions milestone.
+Last updated for the overseas-freight milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -40,7 +40,9 @@ This is the maintained feature inventory. Update it after every completed build 
 | Recall Nexus | Playable | Personal anchors, emergency rescue, voluntary journey/battle retreat and crafting recipe. |
 | Procedural frontiers | Playable | Seeded locations, NPCs, contracts and equipment regenerated safely from saves. |
 | Overseas passages | Partial | Four lands, paid ship/airship travel, saved arrivals and free return berths. Ownable vessels replace fares with crew wages and can shorten crossings; free-roaming sailing and fully procedural continents remain. |
-| Fleet and shipyard | Playable | Three ownable vessels: sloop, galleon and aether skiff. Commission at Silvercross, rename, track departures; automatically use the fastest owned kind on existing routes. No cargo capacity, ship combat, port-bound ownership, idle upkeep or open-ocean navigation. |
+| Fleet and shipyard | Playable | Three ownable vessels: sloop, galleon and aether skiff. Commission at Silvercross, rename, track departures; automatically use the fastest owned kind on existing routes. Holds carry 12/30/8 crates respectively via eight route-bound freight contracts. No ship combat, port-bound ownership, idle upkeep or open-ocean navigation. |
+
+| Overseas freight | Playable | Eight optional sealed-cargo contracts on sea/airship passages, owned-vessel hold limits, upfront purchase and locked arrival payment. Cargo stays separate from the pack; optional loading challenge adds up to 5% payment. No losses, commodity inventory or variable port markets yet. |
 
 ## Economy, crafting and politics
 
@@ -91,7 +93,7 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
 3. Expand route hazards and port-connected caravans beyond the implemented trade reputation ranks.
-4. Deepen owned vessels with ports, cargo, hazards and richer islands/continents beyond fixed routes.
+4. Deepen owned vessels beyond fixed-route freight with port markets, cargo hazards and richer islands/continents.
 5. Extend diplomacy, political marriages and independent faction/NPC economies.
 6. Expand recipe discovery, character rewriting and mod authoring/dependency tools beyond the implemented manager.
 7. Treat cloud saves/multiplayer and release-wide balance/accessibility as separate larger milestones.
@@ -138,7 +140,7 @@ These are future priorities, not work still running or promises of completion in
 - Verification: annual tuition, founding, confirmation, departure, portable export, Continue/reload, partition succession, file import and tribute passed a live prepared-household playtest. The 390px Family screen fits without overflow or page errors. Final full suite: 378 checks across 61 files passed; the fresh build reported OK. A shared-dawn test also verified bond maturity and cadet tribute cover a due loan before passage arrival, without skipping the normal dawn sequence.
 - Limits: rates, names, caps and starting costs are implementation choices. Branches are tribute records, not independent families or playable households; no divided lands or branch return. All six lesson effects are covered by data/rule checks, not six separate manual childhood campaigns. Long-campaign balance remains untested.
 
-## Latest milestone — landowner petitions
+## Previous milestone — landowner petitions
 
 - Added three authored land disputes to the existing morning visitors: Greenmere water rights, Ironvale quarry safety and Silvercross wharf tolls. Only the corresponding charter owner can draw or resolve each petition; saved opportunities do not reroll on reload. Festivals retain priority.
 - Choices apply gold, faction standing, influence and local unrest together. Unrest affects the existing strike/income rules; petitions preserve alliance and daily delegation markers. Every petition includes a free neutral choice, and ignoring it carries no added penalty. No mini-game is added here.
@@ -149,3 +151,13 @@ These are future priorities, not work still running or promises of completion in
 ## Rough remaining scope
 
 Approximately 20–30% of the intended feature breadth remains, as a judgment rather than a measured completion score. Autonomous simulation, deeper world travel/genetics/politics, narrative and release-wide balance/accessibility/performance could still account for half or more of the total effort. Cloud saves and multiplayer are separate optional expansions. This is not a schedule or budget estimate.
+
+## Latest milestone — overseas freight
+
+- Added sealed-cargo contracts to all eight existing sea/airship routes. Vessel hold capacities are 12 crates for the sloop, 30 for the galleon and 8 for the skiff. The existing fastest matching owned-vessel rule chooses the carrier; ordinary passengers need neither a ship nor a contract.
+- Buy cargo and pay crossing costs together when boarding. Whole-crate limits and affordability are shared by the screen and action. The contract name, quantity, purchase cost and promised payment save with the voyage, so later price/content changes cannot alter a loaded contract. Physical sealed freight does not use ordinary pack inventory.
+- An optional stowing mini-game adds up to 5% to arrival payment. Cancel leaves the normal button available; skip boards without a bonus. No challenge is required. Base cargo prices/payments per crate range from 12/18g orchard provisions to 50/70g sky crystals; these are initial balance choices.
+- Arrival pays once with a saved settlement marker and carries the contract into passage history. Due-day freight income settles before loan collection, while the usual dawn transition still handles weather, caravans, exchange, travel and household events. Free homebound berths remain free even with cargo.
+- Verification: all 399 checks across 63 test files passed, including nine new freight checks; fresh build OK. Live prepared-household playtest checked 12-crate loading, over-capacity blocking, exact 144g cargo + 10g crew purchase, optional cancel, exported cargo, Continue/reload, next-dawn arrival, one recorded payment, file import and 390px layout with no browser errors. The phone card was visually reviewed.
+- Limits: full loading-game success, galleon/skiff freight and shared-loan dawn were checked automatically rather than separate manual voyages. Contracts are guaranteed-price sealed cargo, not autonomous port markets; no hazards, insurance or ship combat yet. Prices and repeat-route profit have not been balanced over long campaigns.
+- An older shared-dawn test now excludes random raid rewards so its bond/tribute/loan accounting assertion is repeatable; game raid rules are unchanged.

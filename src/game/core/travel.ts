@@ -2,8 +2,9 @@ import type { EstateState } from "./estate";
 import { registries, type RegistryEntry } from "../registries/registry";
 import { fleetFor, passageTerms } from "./vessels";
 
-export interface Passage extends RegistryEntry { kind: "ship" | "airship"; from: string; to: string; days: number; fare: number }
-export interface Voyage { passageId: string; from: string; to: string; departedDay: number; arrivalDay: number; fare: number; vesselId?: string }
+export interface Passage extends RegistryEntry { kind: "ship" | "airship"; from: string; to: string; days: number; fare: number; cargo?: { name: string; unitCost: number; unitRevenue: number } }
+export interface PortCargo { name: string; quantity: number; cost: number; revenue: number; settledDay?: number }
+export interface Voyage { passageId: string; from: string; to: string; departedDay: number; arrivalDay: number; fare: number; vesselId?: string; cargo?: PortCargo }
 export interface TravelState { regionId: string; visited: string[]; voyage?: Voyage; history: Voyage[] }
 export const HOME_REGION = "mainland";
 export const travelFor = (e: EstateState): TravelState => e.travel ?? { regionId: HOME_REGION, visited: [HOME_REGION], history: [] };
@@ -31,7 +32,16 @@ export function boardPassage(e: EstateState, id: string): EstateState | string {
     ...(v && own ? { fleet: { owned: { ...fleet.owned, [v.id]: { ...own, voyages: own.voyages + 1 } } } } : {}),
     log: [{ day: e.day, text }, ...e.log].slice(0, 60) };
 }
+/** Cargo income precedes loan collection on a shared due dawn, while arrival still uses the full day transition. */
+export function settlePortCargo(e: EstateState): EstateState {
+  const travel = travelFor(e), voyage = travel.voyage, cargo = voyage?.cargo;
+  if (!voyage || !cargo || e.day < voyage.arrivalDay || cargo.settledDay !== undefined) return e;
+  return { ...e, gold: e.gold + cargo.revenue,
+    travel: { ...travel, voyage: { ...voyage, cargo: { ...cargo, settledDay: e.day } } },
+    log: [{ day: e.day, text: `Delivered ${cargo.quantity} crates of ${cargo.name}; received ${cargo.revenue} gold (${cargo.revenue - cargo.cost - voyage.fare} gold net after cargo and crossing).` }, ...e.log].slice(0, 60) };
+}
 export function advanceTravel(e: EstateState): EstateState {
+  e = settlePortCargo(e);
   const travel = travelFor(e), voyage = travel.voyage;
   if (!voyage || e.day < voyage.arrivalDay) return e;
   return { ...e, travel: { regionId: voyage.to, visited: [...new Set([...travel.visited, voyage.to])], history: [voyage, ...travel.history].slice(0, 20) },

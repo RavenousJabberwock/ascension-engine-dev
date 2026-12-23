@@ -3,7 +3,7 @@
 import { registries, type RegistryEntry } from "../registries/registry";
 import type { EstateState } from "./estate";
 
-export interface Vessel extends RegistryEntry { kind: "ship" | "airship"; price: number; crew: number; daysSaved: number }
+export interface Vessel extends RegistryEntry { kind: "ship" | "airship"; price: number; crew: number; daysSaved: number; cargoCapacity?: number }
 export interface OwnedVessel { name: string; boughtDay: number; voyages: number }
 export interface FleetState { owned: Record<string, OwnedVessel> }
 export interface PassageTerms { fare: number; days: number; vessel?: Vessel }

@@ -1,20 +1,12 @@
-# Current milestone — landowner petitions
+# Current milestone — overseas freight
 
-- [x] Add three conditional land petitions with faction, influence and unrest consequences.
-- [x] Keep free neutral choices, shared eligibility and visible consequences.
-- [x] Test atomic resolution, bounds, saves, dawn draws and mod validation.
-- [x] Play petition choices, reload and phone layouts.
+- [x] Add cargo capacities and eight route-bound freight offers.
+- [x] Add upfront purchase, locked arrival payment and optional loading challenge.
+- [x] Keep passenger travel independent and settle income before due loan collection.
+- [x] Test capacities, costs, challenge bounds, saves and one-time settlement.
+- [x] Play loading, arrival, reload and phone layout.
 - [x] Update feature inventory and implementation checklist.
 
-All landowner-petition tasks are complete: 390 checks across 62 files passed, fresh build OK, and a live paid/neutral ruling, Continue/reload, normal dawn and phone layout check passed. Quarry/wharf variants and portable saves have automated coverage; long-campaign balance remains future work.
+Prior landowner petitions and dynasty-depth milestones are complete. Broader priorities remain in docs/feature-inventory.md.
 
-## Previous milestone — dynasty depth
-
-- [x] Add six optional childhood upbringings, annual tuition and bounded ability gains.
-- [x] Add voluntary cadet houses with endowments, permanent departure and saved tribute.
-- [x] Add partitioned succession, preserving property and recording the main heir.
-- [x] Test rules, dawn integration, persistence and existing succession.
-- [x] Play upbringing, cadet founding, inheritance, reload and phone layouts.
-- [x] Update the ongoing inventory and implementation checklist with verified scope and limits.
-
-All dynasty-depth milestone tasks are complete: 378 checks pass, fresh build OK, and a prepared-household playtest verified tuition, branches, inheritance, exports/imports, reload and phone layout. Earlier milestone tasks are complete. Larger future priorities remain in docs/feature-inventory.md.
+All overseas-freight tasks are complete: 399 checks across 63 files passed, fresh build OK, and live loading/cancel, export/import, Continue/reload, arrival and phone-layout checks passed. Freight hazards, autonomous port markets and long-campaign balance remain future milestones.

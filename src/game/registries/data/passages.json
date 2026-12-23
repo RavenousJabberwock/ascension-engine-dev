@@ -1,10 +1,122 @@
 [
-  {"id":"pearl-cutter","name":"Pearlwind Cutter","kind":"ship","from":"mainland","to":"tideglass","days":2,"fare":40,"description":"A coastal cutter from Silvercross to Lantern Quay. Bunks and return passage are sold separately."},
-  {"id":"pearl-return","name":"Pearlwind Cutter — homebound","kind":"ship","from":"tideglass","to":"mainland","days":2,"fare":0,"description":"The quay's household charter guarantees a free homebound berth."},
-  {"id":"sunreach-clipper","name":"Dawnward Clipper","kind":"ship","from":"mainland","to":"sunreach","days":4,"fare":90,"description":"A deep-sea crossing to the oasis harbours of Sunreach."},
-  {"id":"sunreach-return","name":"Dawnward Clipper — homebound","kind":"ship","from":"sunreach","to":"mainland","days":4,"fare":0,"description":"The harbour charter keeps a free berth for homebound adventurers."},
-  {"id":"cloud-lark","name":"Cloudlark Airship","kind":"airship","from":"mainland","to":"cloudspire","days":1,"fare":140,"description":"An aether-powered airship climbing to the floating docks of Cloudspire."},
-  {"id":"cloud-return","name":"Cloudlark Airship — homebound","kind":"airship","from":"cloudspire","to":"mainland","days":1,"fare":0,"description":"A free homebound berth on the island's scheduled relief airship."},
-  {"id":"island-skyway","name":"Stormpetrel Airship","kind":"airship","from":"tideglass","to":"cloudspire","days":1,"fare":100,"description":"A direct skyway from the island quays to the high docks."},
-  {"id":"skyway-return","name":"Stormpetrel Airship — westbound","kind":"airship","from":"cloudspire","to":"tideglass","days":1,"fare":70,"description":"Descend above the western sea to Lantern Quay."}
+  {
+    "id": "pearl-cutter",
+    "name": "Pearlwind Cutter",
+    "kind": "ship",
+    "from": "mainland",
+    "to": "tideglass",
+    "days": 2,
+    "fare": 40,
+    "description": "A coastal cutter from Silvercross to Lantern Quay. Bunks and return passage are sold separately.",
+    "cargo": {
+      "name": "Orchard provisions",
+      "unitCost": 12,
+      "unitRevenue": 18
+    }
+  },
+  {
+    "id": "pearl-return",
+    "name": "Pearlwind Cutter \u2014 homebound",
+    "kind": "ship",
+    "from": "tideglass",
+    "to": "mainland",
+    "days": 2,
+    "fare": 0,
+    "description": "The quay's household charter guarantees a free homebound berth.",
+    "cargo": {
+      "name": "Island spices",
+      "unitCost": 18,
+      "unitRevenue": 25
+    }
+  },
+  {
+    "id": "sunreach-clipper",
+    "name": "Dawnward Clipper",
+    "kind": "ship",
+    "from": "mainland",
+    "to": "sunreach",
+    "days": 4,
+    "fare": 90,
+    "description": "A deep-sea crossing to the oasis harbours of Sunreach.",
+    "cargo": {
+      "name": "Foundry tools",
+      "unitCost": 30,
+      "unitRevenue": 45
+    }
+  },
+  {
+    "id": "sunreach-return",
+    "name": "Dawnward Clipper \u2014 homebound",
+    "kind": "ship",
+    "from": "sunreach",
+    "to": "mainland",
+    "days": 4,
+    "fare": 0,
+    "description": "The harbour charter keeps a free berth for homebound adventurers.",
+    "cargo": {
+      "name": "Desert silks",
+      "unitCost": 35,
+      "unitRevenue": 50
+    }
+  },
+  {
+    "id": "cloud-lark",
+    "name": "Cloudlark Airship",
+    "kind": "airship",
+    "from": "mainland",
+    "to": "cloudspire",
+    "days": 1,
+    "fare": 140,
+    "description": "An aether-powered airship climbing to the floating docks of Cloudspire.",
+    "cargo": {
+      "name": "Alchemical supplies",
+      "unitCost": 40,
+      "unitRevenue": 60
+    }
+  },
+  {
+    "id": "cloud-return",
+    "name": "Cloudlark Airship \u2014 homebound",
+    "kind": "airship",
+    "from": "cloudspire",
+    "to": "mainland",
+    "days": 1,
+    "fare": 0,
+    "description": "A free homebound berth on the island's scheduled relief airship.",
+    "cargo": {
+      "name": "Sky crystals",
+      "unitCost": 50,
+      "unitRevenue": 70
+    }
+  },
+  {
+    "id": "island-skyway",
+    "name": "Stormpetrel Airship",
+    "kind": "airship",
+    "from": "tideglass",
+    "to": "cloudspire",
+    "days": 1,
+    "fare": 100,
+    "description": "A direct skyway from the island quays to the high docks.",
+    "cargo": {
+      "name": "Pearl instruments",
+      "unitCost": 30,
+      "unitRevenue": 45
+    }
+  },
+  {
+    "id": "skyway-return",
+    "name": "Stormpetrel Airship \u2014 westbound",
+    "kind": "airship",
+    "from": "cloudspire",
+    "to": "tideglass",
+    "days": 1,
+    "fare": 70,
+    "description": "Descend above the western sea to Lantern Quay.",
+    "cargo": {
+      "name": "Aether lenses",
+      "unitCost": 35,
+      "unitRevenue": 50
+    }
+  }
 ]

@@ -47,3 +47,5 @@
 - Household social activities use the socialActivities JSON registry and pure core/social.ts; optional estate bonds store unordered character pairs and last activity day, and mentorship uses ordinary class progress so saves preserve daily limits and learning.
 - Household renown and noble titles are derived in core/renown.ts from existing journey, quest, room and pet progress, with title thresholds in the titles JSON registry; no save fields so old saves gain titles instantly.
 - Seasons are derived from estate day via core/seasons.ts and the seasons JSON registry, stacking with regional price multipliers; no save fields so old saves gain seasons instantly.
+
+- Port freight uses optional passage cargo blocks and vessel hold capacities with pure core/portTrade.ts; locked cargo prices and a settled-day marker live in the saved voyage, and cargo income precedes due-loan collection so reloads cannot repay twice or trigger a false default.

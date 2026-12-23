@@ -158,6 +158,7 @@ describe("cadet households and partition", () => {
     const bought = buyBond(r.estate, "crown-short", 100);
     if (typeof bought === "string") throw new Error(bought);
     const before: EstateState = { ...bought, day: 30, gold: 0,
+      defense: { ...bought.defense, lastRaidDay: 31 }, // Isolate settlement from random raid rewards.
       lending: { history: [], loan: { principal: 100, owed: 100, rate: 0.01, takenDay: 1, dueDay: 31, lastDay: 30 } },
       travel: { regionId: "hearthlands", visited: ["hearthlands"], history: [], voyage: { passageId: "test", from: "hearthlands", to: "sunreach", departedDay: 28, arrivalDay: 31, fare: 0 } },
     };

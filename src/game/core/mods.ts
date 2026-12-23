@@ -66,7 +66,7 @@ function validateContentShape(value: unknown, examples: unknown[], label: string
   const first = samples[0];
   if (!first) return;
   for (const key of Object.keys(first)) {
-    if (key === "description" || key === "sold") continue;
+    if (key === "description" || key === "sold" || key === "cargo" || key === "cargoCapacity") continue;
     if (samples.every(sample => key in sample) && !(key in obj)) throw new Error(`${label} needs ${key}.`);
   }
   for (const [key, child] of Object.entries(obj)) {

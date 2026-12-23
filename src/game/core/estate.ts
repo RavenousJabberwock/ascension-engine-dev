@@ -26,7 +26,7 @@ import { advanceCadets } from "./cadets";
 import { advanceCaravans, type CaravanState } from "./caravans";
 import { advanceGovernance, type GovernanceState } from "./governance";
 import { homeChatter, type ChatterState } from "./chatter";
-import { advanceTravel, type TravelState } from "./travel";
+import { advanceTravel, settlePortCargo, type TravelState } from "./travel";
 import { storeBlocked } from "./storage";
 import { challengePrice, challengeXp } from "./minigames";
 import { advanceTavern, type TavernState } from "./tavern";
@@ -230,6 +230,6 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate)))))))))), raid.party));
+  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settlePortCargo(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))))))), raid.party));
   return runModScripts("onDawn", dawn, raid.party);
 }

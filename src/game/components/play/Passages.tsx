@@ -4,6 +4,7 @@ import { availablePassages, boardPassage, passageBlocked, travelFor } from "../.
 import type { EstateState } from "../../core/estate";
 import { registries } from "../../registries/registry";
 import { fleetFor, passageTerms } from "../../core/vessels";
+import { PortCargo } from "./PortCargo";
 import { Fleet } from "./Fleet";
 
 export function Passages({ estate, update }: { estate: EstateState; update: (e: EstateState | string) => void }) {
@@ -17,7 +18,8 @@ export function Passages({ estate, update }: { estate: EstateState; update: (e: 
         const blocked = passageBlocked(estate, p.id), Icon = p.kind === "airship" ? Wind : Ship, terms = passageTerms(estate, p);
         return <article key={p.id} className="flex min-w-0 flex-col rounded-md border border-border bg-card p-4"><h4 className="flex items-start gap-2 text-primary"><Icon className="h-5 w-5 shrink-0" />{p.name}</h4><p className="mt-2 text-sm">{registries.get("travelRegions", p.to)?.name} · {terms.days} {terms.days === 1 ? "day" : "days"} · {terms.fare}g</p>{terms.vessel && <p className="mt-1 text-xs text-primary">Your {fleetFor(estate).owned[terms.vessel.id]?.name ?? terms.vessel.name} · crew wages instead of a fare</p>}<p className="mt-2 flex-1 text-sm text-muted-foreground">{p.description}</p><Button className="mt-3 h-auto min-h-9 whitespace-normal" disabled={Boolean(blocked)} title={blocked ?? p.name} onClick={() => update(boardPassage(estate, p.id))}><Icon />Board {p.name}<ArrowRight className="shrink-0" /></Button>{blocked && <p className="mt-2 text-xs text-muted-foreground">{blocked}</p>}</article>;
       })}</div>}
-    {travel.history.length > 0 && <details className="mt-4 text-sm"><summary className="cursor-pointer text-muted-foreground">Passage history ({travel.history.length})</summary><ul className="mt-2 space-y-1">{travel.history.slice(0, 5).map((v, i) => <li key={`${v.departedDay}:${i}`}>Day {v.departedDay}–{v.arrivalDay} · {registries.get("travelRegions", v.to)?.name} · {v.fare}g</li>)}</ul></details>}
+    {travel.history.length > 0 && <details className="mt-4 text-sm"><summary className="cursor-pointer text-muted-foreground">Passage history ({travel.history.length})</summary><ul className="mt-2 space-y-1">{travel.history.slice(0, 5).map((v, i) => <li key={`${v.departedDay}:${i}`}>Day {v.departedDay}–{v.arrivalDay} · {registries.get("travelRegions", v.to)?.name} · {v.fare}g{v.cargo && ` · ${v.cargo.quantity} crates of ${v.cargo.name} · payment ${v.cargo.revenue}g`}</li>)}</ul></details>}
+    <PortCargo estate={estate} update={update} />
     <Fleet estate={estate} update={update} />
   </section>;
 }
