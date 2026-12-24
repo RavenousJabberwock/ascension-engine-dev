@@ -58,29 +58,45 @@ import { HOME_REGION, travelFor } from "../../core/travel";
 import { TavernBackRoom, TavernNotice } from "./TavernBackRoom";
 import { Farming } from "./Farming";
 import { ModManager } from "./ModManager";
+import { MorningDesk } from "./MorningDesk";
+import { HouseholdExport } from "./HouseholdExport";
 import { adoptModPacks, enabledModPacks } from "../../core/mods";
 
-type View = "deeds" | "mods" | "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
-const VIEWS: { id: View; label: string }[] = [
-  { id: "mods", label: "Mod Workshop" },
-  { id: "farming", label: "Farming" },
-  { id: "tavern", label: "Tavern Back Room" },
-  { id: "caravans", label: "Caravan Trade" },
-  { id: "politics", label: "Politics" },
-  { id: "exchange", label: "Stock Exchange" },
-  { id: "investments", label: "Investments" },
-  { id: "frontier", label: "Frontiers" },
-  { id: "quests", label: "Quest Journal" },
-  { id: "organizations", label: "Guilds" },
-  { id: "renown", label: "Titles & Renown" },
-  { id: "deeds", label: "Deeds" },
-  { id: "bonds", label: "Household" },
-  { id: "adventure", label: "Adventures" }, { id: "pets", label: "Battle Pets" },
-  { id: "assignments", label: "Assignments" },
-  { id: "town", label: "Town Map" },
-  { id: "manor", label: "Manor" }, { id: "map", label: "World Map" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" }, { id: "workshop", label: "Workshop" }, { id: "jobs", label: "Town Jobs" }, { id: "wilds", label: "Expeditions" }, { id: "market", label: "Market" },
-  { id: "training", label: "Training Hall" }, { id: "guild", label: "Guild Hall" }, { id: "gear", label: "Equipment" }, { id: "recruit", label: "Recruit" }, { id: "family", label: "Family" }, { id: "log", label: "Chronicle" },
+type View = "desk" | "deeds" | "mods" | "farming" | "tavern" | "caravans" | "investments" | "politics" | "organizations" | "exchange" | "frontier" | "quests" | "renown" | "manor" | "assignments" | "map" | "town" | "lab" | "biomancy" | "magic" | "workshop" | "jobs" | "wilds" | "market" | "training" | "guild" | "gear" | "recruit" | "log" | "adventure" | "pets" | "family" | "bonds";
+type GroupId = "dynasty" | "manor" | "world" | "realm";
+const GROUPS: { id: GroupId; label: string; views: { id: View; label: string }[] }[] = [
+  { id: "dynasty", label: "Dynasty & Household", views: [
+    { id: "bonds", label: "Household" }, { id: "family", label: "Family" }, { id: "assignments", label: "Assignments" },
+    { id: "gear", label: "Equipment" }, { id: "guild", label: "Guild Hall" }, { id: "training", label: "Training Hall" },
+    { id: "recruit", label: "Recruit" }, { id: "pets", label: "Battle Pets" },
+  ] },
+  { id: "manor", label: "Manor & Commerce", views: [
+    { id: "manor", label: "Manor" }, { id: "lab", label: "Laboratory" }, { id: "biomancy", label: "Biomancy" }, { id: "magic", label: "Arcanum" },
+    { id: "workshop", label: "Workshop" }, { id: "farming", label: "Farming" }, { id: "town", label: "Town Map" }, { id: "jobs", label: "Town Jobs" },
+    { id: "market", label: "Market" }, { id: "tavern", label: "Tavern Back Room" }, { id: "caravans", label: "Caravan Trade" },
+    { id: "exchange", label: "Stock Exchange" }, { id: "investments", label: "Investments" },
+  ] },
+  { id: "world", label: "World & Frontier", views: [
+    { id: "map", label: "World Map" }, { id: "adventure", label: "Adventures" }, { id: "wilds", label: "Expeditions" },
+    { id: "frontier", label: "Frontiers" }, { id: "quests", label: "Quest Journal" },
+  ] },
+  { id: "realm", label: "Grand Realm", views: [
+    { id: "politics", label: "Politics" }, { id: "organizations", label: "Guilds" }, { id: "renown", label: "Titles & Renown" },
+    { id: "deeds", label: "Deeds" }, { id: "log", label: "Chronicle" }, { id: "mods", label: "Mod Workshop" },
+  ] },
 ];
+const VIEWS: { id: View; label: string }[] = [{ id: "desk", label: "Morning Desk" }, ...GROUPS.flatMap((g) => g.views)];
+const groupOf = (view: View) => GROUPS.find((g) => g.views.some((v) => v.id === view));
+/** Screens that share people, goods or consequences with the open one. */
+const RELATED: Partial<Record<View, View[]>> = {
+  bonds: ["family", "assignments", "gear"], family: ["bonds", "renown", "politics"], assignments: ["bonds", "manor", "farming"],
+  gear: ["market", "workshop", "bonds"], guild: ["training", "organizations"], training: ["guild", "town"], recruit: ["bonds", "manor", "town"], pets: ["adventure", "map"],
+  manor: ["assignments", "farming", "lab"], lab: ["biomancy", "magic", "market"], biomancy: ["lab", "bonds"], magic: ["lab", "workshop"], workshop: ["gear", "market"],
+  farming: ["market", "caravans", "manor"], town: ["jobs", "market", "training"], jobs: ["town", "guild"], market: ["caravans", "gear", "farming"],
+  tavern: ["town", "investments"], caravans: ["market", "map", "investments"], exchange: ["investments", "politics"], investments: ["exchange", "caravans", "farming"],
+  map: ["adventure", "frontier", "quests"], adventure: ["map", "pets", "quests"], wilds: ["map", "adventure"], frontier: ["map", "quests"], quests: ["organizations", "map", "deeds"],
+  politics: ["renown", "organizations", "family"], organizations: ["quests", "politics"], renown: ["politics", "deeds", "family"], deeds: ["renown", "quests"], log: ["politics", "map"],
+};
 
 const btn = "rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-secondary-foreground hover:border-primary disabled:opacity-40 disabled:hover:border-border";
 
@@ -98,7 +114,8 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   const estate = state.estate;
   if (!estate) return null;
   const party = state.partyIds.map((id) => state.characters[id]).filter(Boolean) as Character[];
-  const [view, setView] = useState<View>(estate.adventure ? "adventure" : "manor");
+  const [view, setView] = useState<View>(estate.adventure ? "adventure" : "desk");
+  const [openGroup, setOpenGroup] = useState<GroupId | null>(null);
   const [activeId, setActiveId] = useState(party[0]?.id);
   const [toast, setToast] = useState<string | null>(null);
   const [fade, setFade] = useState<string | null>(null);
@@ -185,6 +202,9 @@ export function PlayScreen({ state }: { state: AscensionState }) {
     if (!todaysCandidates) setCandidates({ day: estate.day, list: [generateRecruit(), generateRecruit(), generateRecruit()] });
     setView("recruit");
   };
+  const go = (next: View) => { setOpenGroup(null); if (next === "recruit") openRecruit(); else setView(next); };
+  const shownGroup = openGroup ?? groupOf(view)?.id ?? null;
+  const known = state.characters;
   const rerollCandidates = () => {
     if (estate.gold < 10) return flash("Not enough gold.");
     gameStore.setState({ estate: { ...estate, gold: estate.gold - 10 } });
@@ -275,19 +295,33 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Day {estate.day}</p>
             <h1 className="text-3xl font-bold text-foreground">{VIEWS.find((v) => v.id === view)?.label}</h1>
+            {groupOf(view) && <p className="mt-1 text-sm text-muted-foreground">{groupOf(view)?.label}</p>}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={() => setDebugOpen((o) => !o)}>Debug</Button>
             <Button variant="secondary" disabled={Boolean(estate.adventure)} onClick={sleep}>{travelFor(estate).voyage ? "Continue passage until morning" : "Sleep until morning"}</Button>
           </div>
         </header>
-        <nav className="mt-5 flex flex-wrap gap-2">
-          {VIEWS.map((v) => (
-            <Button key={v.id} variant={view === v.id ? "default" : "secondary"} type="button" disabled={Boolean(estate.adventure) && v.id !== "adventure"} onClick={() => (v.id === "recruit" ? openRecruit() : setView(v.id))}
-              aria-current={view === v.id ? "page" : undefined}>
-              {v.label}
-            </Button>
-          ))}
+        <nav aria-label="Game sections" className="mt-5">
+          <div className="flex flex-wrap gap-2">
+            <Button variant={view === "desk" ? "default" : "secondary"} type="button" disabled={Boolean(estate.adventure)} onClick={() => go("desk")} aria-current={view === "desk" ? "page" : undefined}>Morning Desk</Button>
+            {GROUPS.map((g) => (
+              <Button key={g.id} type="button" variant={shownGroup === g.id ? "default" : "secondary"} aria-expanded={shownGroup === g.id} aria-controls="section-screens"
+                onClick={() => setOpenGroup(shownGroup === g.id && view === "desk" ? null : g.id)}>
+                {g.label}
+              </Button>
+            ))}
+          </div>
+          {shownGroup && (
+            <div id="section-screens" role="group" aria-label={`${GROUPS.find((g) => g.id === shownGroup)?.label} screens`} className="mt-3 flex flex-wrap gap-2 border-l-2 border-primary/50 pl-3">
+              {GROUPS.find((g) => g.id === shownGroup)?.views.map((v) => (
+                <Button key={v.id} size="sm" variant={view === v.id ? "default" : "outline"} type="button" disabled={Boolean(estate.adventure) && v.id !== "adventure"} onClick={() => go(v.id)}
+                  aria-current={view === v.id ? "page" : undefined}>
+                  {v.label}
+                </Button>
+              ))}
+            </div>
+          )}
         </nav>
 
         {view === "mods" && <div className="mt-6"><ModManager onChanged={() => gameStore.setState({ estate })} /></div>}
@@ -305,6 +339,18 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {!estate.adventure && view !== "tavern" && <TavernNotice estate={estate} open={() => setView("tavern")} />}
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.caravan ? "the caravan ambush" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} recall={recallHome} openService={setView} />}
+        {view === "desk" && !estate.adventure && (
+          <MorningDesk estate={estate} party={party} open={(v) => go(v as View)}>
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4 text-sm text-muted-foreground">
+              <span>Take the roster away to study:</span><HouseholdExport estate={estate} party={party} known={known} />
+            </div>
+          </MorningDesk>
+        )}
+        {(view === "bonds" || view === "family" || view === "assignments") && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <HouseholdExport estate={estate} party={party} known={known} /><span>{party.length} household member{party.length === 1 ? "" : "s"}, one row each.</span>
+          </div>
+        )}
         {view === "pets" && <PetSanctuary estate={estate} update={setEstate} />}
         {view === "quests" && <QuestJournal estate={estate} update={setEstate} />}
         {view === "exchange" && <StockExchange estate={estate} update={setEstate} />}
@@ -322,9 +368,15 @@ export function PlayScreen({ state }: { state: AscensionState }) {
           flash(`${npc.name} joined the household.`);
         }} />}
 
+        {RELATED[view] && !estate.adventure && (
+          <nav aria-label="Related screens" className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Related:</span>
+            {RELATED[view]?.map((id) => <Button key={id} variant="ghost" size="sm" onClick={() => go(id)}>{VIEWS.find((v) => v.id === id)?.label}</Button>)}
+          </nav>
+        )}
         {["tavern", "jobs", "market", "training", "guild", "recruit"].includes(view) && <div className="mt-4"><Button variant="outline" size="sm" onClick={() => setView("town")}>Return to town map</Button></div>}
 
-        {view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && view !== "mods" && (
+        {view !== "desk" && view !== "frontier" && view !== "adventure" && view !== "pets" && view !== "assignments" && view !== "manor" && view !== "map" && view !== "town" && view !== "log" && view !== "wilds" && view !== "recruit" && view !== "mods" && (
           <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted-foreground">Acting:</span>
             {party.map((c) => (
@@ -659,6 +711,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         <div className="mt-6 flex flex-wrap gap-2">
           <button type="button" className={btn} onClick={exportSave}>Export save</button>
           <button type="button" className={btn} onClick={() => fileRef.current?.click()}>Import save</button>
+          <HouseholdExport estate={estate} party={party} known={known} />
           <button type="button" className={btn} onClick={() => { if (confirm("Abandon this game and start over?")) { clearBrowserSave(); gameStore.reset(); } }}>Start over</button>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) importSave(f); e.target.value = ""; }} />
         </div>
