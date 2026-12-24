@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the overseas-freight milestone.
+Last updated to queue the next milestone after overseas freight; no gameplay changed in this planning update.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -77,6 +77,9 @@ This is the maintained feature inventory. Update it after every completed build 
 | Book of Deeds | Playable | Twenty-nine optional household, exploration, wealth, renown and dynasty goals derived from current save records. Progress/filtering and dismissible session notices; no rewards or progression gates. Current-state goals can become unfinished. Hidden sanctuary names/locations stay concealed. |
 | Optional mini-games | Playable | Jobs, shopping, training, brewing, forging, pet drills, foraging and tavern tables. Always optional; normal actions, skip/cancel and relaxed/untimed choices retain progression. |
 | CSV exports | Playable | Shop inventory, market pricing, stock quotes/holdings/history and regional trade quotes. |
+| Household CSV export | Planned | Next milestone: an offline roster spreadsheet covering supported character, condition, progression, duty, equipment and kinship records; shared access from household, Assignments and save/options controls. |
+| Lord's Morning Desk | Planned | Next milestone: pending decisions, overnight reports and rival news with contextual links. Aggregate real game state without exposing hidden discoveries. |
+| Cohesive navigation and discovery | Planned | Next milestone: four grouped domains, selected-screen context and related-screen links; retain all existing activities and keyboard/phone access. |
 | Saves | Playable | Browser autosave/continue and self-contained JSON import/export; no cross-device account sync. |
 | Debug drawer | Playable | Gold, recovery, status, XP, supplies, laboratory/events and persistent perfect manor defence toggle. |
 | Data-driven content | Playable | JSON registries, pure game transitions and internal mod-injection hooks. |
@@ -89,6 +92,8 @@ This is the maintained feature inventory. Update it after every completed build 
 Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels, 29 deeds, 5 succession laws and 6 upbringings. Counts measure definitions, not final balance or unique generated content.
 
 ## Remaining priorities
+
+The next queued milestone is household CSV export plus the Lord's Morning Desk and navigation/discovery overhaul; see [the roadmap](../roadmap.md). This is a to-do update, not an implemented feature or a new gameplay verification. The preferred challenge direction is emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Active rival moves and cadet appeals are follow-on story work, not promised as part of the presentation-only overhaul.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
