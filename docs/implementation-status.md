@@ -1,8 +1,12 @@
 # Ascension Forge — implementation checklist
 
-Updated for the overseas-freight milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the household export and cohesive-discovery milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
+
+- [x] Household CSV roster: one readable, spreadsheet-safe 36-column export shared by Morning Desk, Household, Family, Assignments and save controls; existing saved identity, abilities, progression, condition, duties, lessons, enchanted gear and known kinship. Portraits and non-household rows are excluded.
+- [x] Lord's Morning Desk: real pending decisions, current/overnight reports and derived rival standings with direct screen links; default on Continue and after the normal sleep transition. No hidden-destination leaks or invented NPC moves.
+- [x] Cohesive navigation: four domains, selected-screen context and related-screen links; all 32 existing screens remain reachable, with adventure restrictions preserved.
 
 - [x] Owned-vessel port freight: eight sealed-cargo offers, 12/30/8-crate holds, shared affordability and loading limits, upfront cargo purchase, locked arrival payment and optional stowing challenge (up to 5% extra payment). Saved one-time settlement precedes due loan collection; passenger travel and free return berths remain independent. No freight hazards or dynamic port economies yet.
 
@@ -91,6 +95,8 @@ Updated for the overseas-freight milestone. The maintained inventory is [feature
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Household export/discovery: all 412 tests across 65 files passed; fresh build OK. Live desktop/390px checks downloaded and parsed the CSV, followed desk and contextual links, used keyboard controls, visited every old screen, slept to the desk, exported/imported a save and continued after reload without browser errors. iOS sharing and long-campaign UI density remain untested; active rival maneuvers and cadet appeals are follow-on work, not claimed as implemented.
 
 - Landowner petitions: all 390 checks across 62 files passed, including 12 new rule checks; fresh build OK. Played paid irrigation, saved gold/standing/unrest, Continue/reload, free neutral response, normal dawn and 390px layout without browser errors. Quarry/wharf choices, strike effects, mod validation and portable saves were tested automatically rather than separate manual campaigns. Long-campaign balance remains untested.
 

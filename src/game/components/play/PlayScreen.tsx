@@ -175,6 +175,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
       if (!livingIds.has(c.id)) characters[c.id] = { ...c, isPlayer: false, isCompanion: false, equipment: {} };
     }
     gameStore.setState({ estate: r.estate, characters, partyIds: r.party.map((c) => c.id) });
+    setView("desk"); setOpenGroup(null);
     flash(`Day ${r.estate.day} begins.`);
   };
   const chooseEvent = (id: string) => {
@@ -340,7 +341,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.caravan ? "the caravan ambush" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
         {view === "adventure" && <Adventure estate={estate} party={party} update={setEstate} start={venture} resolve={finishBattle} leave={returnHome} recall={recallHome} openService={setView} />}
         {view === "desk" && !estate.adventure && (
-          <MorningDesk estate={estate} party={party} open={(v) => go(v as View)}>
+          <MorningDesk estate={estate} party={party} open={(v) => { const next = VIEWS.find((x) => x.id === v); if (next) go(next.id); }}>
             <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4 text-sm text-muted-foreground">
               <span>Take the roster away to study:</span><HouseholdExport estate={estate} party={party} known={known} />
             </div>

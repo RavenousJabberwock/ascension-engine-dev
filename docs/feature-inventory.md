@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated to queue the next milestone after overseas freight; no gameplay changed in this planning update.
+Last updated for the household export and cohesive-discovery milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -77,9 +77,9 @@ This is the maintained feature inventory. Update it after every completed build 
 | Book of Deeds | Playable | Twenty-nine optional household, exploration, wealth, renown and dynasty goals derived from current save records. Progress/filtering and dismissible session notices; no rewards or progression gates. Current-state goals can become unfinished. Hidden sanctuary names/locations stay concealed. |
 | Optional mini-games | Playable | Jobs, shopping, training, brewing, forging, pet drills, foraging and tavern tables. Always optional; normal actions, skip/cancel and relaxed/untimed choices retain progression. |
 | CSV exports | Playable | Shop inventory, market pricing, stock quotes/holdings/history and regional trade quotes. |
-| Household CSV export | Planned | Next milestone: an offline roster spreadsheet covering supported character, condition, progression, duty, equipment and kinship records; shared access from household, Assignments and save/options controls. |
-| Lord's Morning Desk | Planned | Next milestone: pending decisions, overnight reports and rival news with contextual links. Aggregate real game state without exposing hidden discoveries. |
-| Cohesive navigation and discovery | Planned | Next milestone: four grouped domains, selected-screen context and related-screen links; retain all existing activities and keyboard/phone access. |
+| Household CSV export | Playable | Spreadsheet-safe, readable 36-column roster: identity, age, base abilities, condition, class levels/XP/mastery, traits, grafts, spells, duties, lessons, enchanted gear/bonuses and known kinship. One row per current household member; no portraits. Shared button in Morning Desk, Household, Family, Assignments and save controls. |
+| Lord's Morning Desk | Playable | Default on Continue and after sleeping: pending visitors, raids, collectors, escorted ambushes, loans, quest claims, unrest, harvests, duties and recovery; recent log, voyages, obligations and cadet tribute reports; real rival standings. No invented NPC moves or hidden destinations. |
+| Cohesive navigation and discovery | Playable | Four grouped domains, selected-screen breadcrumb and contextual related-screen links. All 32 existing screens remain reachable; active-adventure restrictions remain. |
 | Saves | Playable | Browser autosave/continue and self-contained JSON import/export; no cross-device account sync. |
 | Debug drawer | Playable | Gold, recovery, status, XP, supplies, laboratory/events and persistent perfect manor defence toggle. |
 | Data-driven content | Playable | JSON registries, pure game transitions and internal mod-injection hooks. |
@@ -93,7 +93,7 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 
 ## Remaining priorities
 
-The next queued milestone is household CSV export plus the Lord's Morning Desk and navigation/discovery overhaul; see [the roadmap](../roadmap.md). This is a to-do update, not an implemented feature or a new gameplay verification. The preferred challenge direction is emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Active rival moves and cadet appeals are follow-on story work, not promised as part of the presentation-only overhaul.
+The household export, Morning Desk and grouped discovery milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. The next story opportunities are saved active rival maneuvers responding to owned land or renown, and cadet-house appeals using existing branch records; both need bounded choices, persistent outcomes and no reload rerolls. Neither is presented as an available simulation yet.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
@@ -157,7 +157,7 @@ These are future priorities, not work still running or promises of completion in
 
 Approximately 20–30% of the intended feature breadth remains, as a judgment rather than a measured completion score. Autonomous simulation, deeper world travel/genetics/politics, narrative and release-wide balance/accessibility/performance could still account for half or more of the total effort. Cloud saves and multiplayer are separate optional expansions. This is not a schedule or budget estimate.
 
-## Latest milestone — overseas freight
+## Prior milestone — overseas freight
 
 - Added sealed-cargo contracts to all eight existing sea/airship routes. Vessel hold capacities are 12 crates for the sloop, 30 for the galleon and 8 for the skiff. The existing fastest matching owned-vessel rule chooses the carrier; ordinary passengers need neither a ship nor a contract.
 - Buy cargo and pay crossing costs together when boarding. Whole-crate limits and affordability are shared by the screen and action. The contract name, quantity, purchase cost and promised payment save with the voyage, so later price/content changes cannot alter a loaded contract. Physical sealed freight does not use ordinary pack inventory.
@@ -166,3 +166,12 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Verification: all 399 checks across 63 test files passed, including nine new freight checks; fresh build OK. Live prepared-household playtest checked 12-crate loading, over-capacity blocking, exact 144g cargo + 10g crew purchase, optional cancel, exported cargo, Continue/reload, next-dawn arrival, one recorded payment, file import and 390px layout with no browser errors. The phone card was visually reviewed.
 - Limits: full loading-game success, galleon/skiff freight and shared-loan dawn were checked automatically rather than separate manual voyages. Contracts are guaranteed-price sealed cargo, not autonomous port markets; no hazards, insurance or ship combat yet. Prices and repeat-route profit have not been balanced over long campaigns.
 - An older shared-dawn test now excludes random raid rewards so its bond/tribute/loan accounting assertion is repeatable; game raid rules are unchanged.
+
+
+## Latest milestone — household exports and cohesive discovery
+
+- Added one shared household CSV export to the Morning Desk, Household, Family, Assignments and save controls. BOM/CRLF/quote escaping and formula protection use the existing economy-export helper; touch devices retain the existing file-sharing fallback. Known non-household relatives may supply kinship names but are not exported as rows. Unknown relatives are omitted, and gear reflects saved enchantments. Embedded portrait bytes are excluded.
+- Added the read-only Lord's Morning Desk as the normal landing screen and after sleeping. Actionable saved state comes first; reports cover today/yesterday's capped chronicle entries, current passage, loans/shorts and cadet tribute. Rival cards show actual derived renown and first-month grace, never pretend a rival performed a new action. Existing visitors and raid controls remain accessible above the desk.
+- Replaced the wall of 32 buttons with Dynasty & Household, Manor & Commerce, World & Frontier and Grand Realm groups. Each screen identifies its group and has related-screen links where useful. All old activities and active-journey restrictions remain; no economy, save format or NPC simulation rules were changed.
+- Verification: all **412 tests across 65 files** passed; fresh build OK. Live prepared-household playtest downloaded and parsed the actual CSV (names, kinship and enchanted gear), followed desk/related links, used keyboard group navigation, visited all 32 old screens, slept to the new-day desk, exported/imported the JSON save and continued after reload. Desktop and 390px phone layouts were reviewed with no overflow or browser errors.
+- Limits: iOS file-sharing was not exercised on a real device. Core tests cover unavailable/expired visitors, collector and ambush state, due-loan timing, rival grace, ownership-based unrest and unclaimed quests; these were not all individually played as full campaigns. The desk highlights existing consequences, not autonomous rival sabotage or cadet appeals; those remain follow-on story milestones.

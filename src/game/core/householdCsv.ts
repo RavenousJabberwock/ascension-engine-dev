@@ -1,6 +1,6 @@
 // Household roster export for offline comparison. Derived from saved records only:
 // readable names, no embedded portrait data, and the shared spreadsheet-safe escaping.
-import { registries } from "../registries/registry";
+import { registries, type RegistryKind } from "../registries/registry";
 import type { AbilityScores, Character } from "./entities";
 import type { EstateState } from "./estate";
 import { toCsv } from "./marketExports";
@@ -9,7 +9,7 @@ import { lifeStage } from "./ageing";
 
 const ABILITIES: (keyof AbilityScores)[] = ["might", "agility", "intellect", "willpower", "charisma", "vitality"];
 const STAGES = { young: "Child", adult: "Adult", elder: "Elder", beyond: "Failing health" } as const;
-const named = (kind: string, id: string) => registries.get(kind, id)?.name ?? id.replace(/-/g, " ");
+const named = (kind: RegistryKind, id: string) => registries.get(kind, id)?.name ?? id.replace(/-/g, " ");
 const list = (values: string[]) => values.filter(Boolean).join("; ");
 
 export const HOUSEHOLD_CSV_HEADER = [
@@ -41,7 +41,7 @@ export function householdCsv(e: EstateState, party: Character[], known: Record<s
       ...ABILITIES.map((k) => c.abilities[k]),
       e.energy[c.id] ?? 0, c.psyche.stress, c.psyche.morale, c.psyche.loyalty, c.psyche.obedience,
       list(c.statusEffects.map((s) => s.daysRemaining === undefined ? s.name : `${s.name} (${s.daysRemaining}d)`)),
-      list(Object.entries(c.classes).map(([id, p]) => `${named("classes", id)} ${p.mastered ? "(mastered)" : `Lv ${p.level}`}`)),
+      list(Object.entries(c.classes).map(([id, p]) => `${named("classes", id)} ${p.mastered ? "(mastered)" : `Lv ${p.level}, ${p.xp ?? 0} XP`}`)),
       list(c.traitIds.map((id) => named("traits", id))),
       list(c.grafts.map((g) => named("traits", g.traitId))),
       list(c.skills.map((id) => registries.get("spells", id)?.name ?? id.replace(/-/g, " "))),
