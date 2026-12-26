@@ -19,6 +19,7 @@ import { allRivals, rivalRenown, RIVAL_GRACE_DAYS } from "./rivals";
 import { renown } from "./renown";
 import { currentCondition } from "./livingWorld";
 import { registries } from "../registries/registry";
+import { rivalMoveConsequence } from "./rivalMoves";
 
 export type DeskSection = "decision" | "report" | "rival";
 export interface DeskItem {
@@ -42,6 +43,8 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
   const add = (item: DeskItem) => items.push(item);
 
   // --- Decisions waiting on the player ---
+  const move = e.rivalMoves?.pending;
+  if (move) add({ id: "rival-challenge", section: "decision", urgent: e.day >= move.dueDay, title: move.name, detail: `${registries.get("rivals", move.rivalId)?.name ?? move.rivalId} targets ${move.targetName}. Answer through Day ${move.dueDay}; otherwise ${rivalMoveConsequence(move)}.`, view: "politics", action: "Answer the rival" });
   const raid = e.defense?.pending;
   if (raid) add({ id: "raid", section: "decision", urgent: true, title: "Raiders at the gates", detail: `A ${raid.who} with ${raid.foes.length} foes threatens the manor. Sleeping leaves the household to hold alone.`, view: "manor", action: "Go to the manor" });
 
@@ -110,7 +113,7 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
     const theirs = rivalRenown(e, r);
     const gap = theirs - mine;
     const stance = e.day <= RIVAL_GRACE_DAYS ? `Rivals ignore a young house until Day ${RIVAL_GRACE_DAYS + 1}.` : gap > 0 ? "They outrank you, which raises your market prices." : "They trail you for now.";
-    add({ id: `rival-${r.id}`, section: "rival", urgent: gap > 0 && e.day > RIVAL_GRACE_DAYS, title: r.name, detail: `Renown ${theirs} against your ${mine} (${gap > 0 ? `${gap} ahead` : gap < 0 ? `${-gap} behind` : "level"}). ${stance}`, view: "renown", action: "Titles & renown" });
+    add({ id: `rival-${r.id}`, section: "rival", urgent: gap > 0 && e.day > RIVAL_GRACE_DAYS, title: r.name, detail: `Renown ${theirs} against your ${mine} (${gap > 0 ? `${gap} ahead` : gap < 0 ? `${-gap} behind` : "level"}). ${stance}${e.rivals?.[r.id]?.lastOutcome ? ` Last encounter: ${e.rivals[r.id]?.lastOutcome}` : ""}`, view: "renown", action: "Titles & renown" });
   }
   return items;
 }

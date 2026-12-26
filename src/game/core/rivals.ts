@@ -6,8 +6,8 @@ import { registries } from "../registries/registry";
 import type { EstateState } from "./estate";
 import { renown } from "./renown";
 
-export interface RivalHouse { id: string; name: string; motto: string; base: number; growth: number; description: string }
-export interface RivalRecord { setback: number; lastSchemeDay?: number }
+export interface RivalHouse { id: string; name: string; motto: string; base: number; growth: number; description: string; maneuver?: { kind: "land" | "council" | "prestige"; name: string; description: string } }
+export interface RivalRecord { setback: number; lastSchemeDay?: number; lastMoveDay?: number; lastOutcome?: string }
 export type RivalsState = Record<string, RivalRecord>;
 
 export const SCHEME_COST = 40;
@@ -41,7 +41,7 @@ export function schemeAgainst(e: EstateState, rivalId: string): EstateState | st
   if (e.gold < SCHEME_COST) return `You need ${SCHEME_COST} gold.`;
   return {
     ...e, gold: e.gold - SCHEME_COST,
-    rivals: { ...e.rivals, [rivalId]: { setback: rec.setback + SCHEME_SETBACK, lastSchemeDay: e.day } },
+    rivals: { ...e.rivals, [rivalId]: { ...rec, setback: rec.setback + SCHEME_SETBACK, lastSchemeDay: e.day } },
     log: [{ day: e.day, text: `Rumours about ${r.name} spread through court (-${SCHEME_SETBACK} renown).` }, ...e.log].slice(0, 60),
   };
 }

@@ -66,7 +66,7 @@ function validateContentShape(value: unknown, examples: unknown[], label: string
   const first = samples[0];
   if (!first) return;
   for (const key of Object.keys(first)) {
-    if (key === "description" || key === "sold" || key === "cargo" || key === "cargoCapacity") continue;
+    if (key === "description" || key === "sold" || key === "cargo" || key === "cargoCapacity" || key === "maneuver") continue;
     if (samples.every(sample => key in sample) && !(key in obj)) throw new Error(`${label} needs ${key}.`);
   }
   for (const [key, child] of Object.entries(obj)) {
@@ -115,6 +115,12 @@ export function validateModPack(value: unknown): ModPack {
         const bundled = registries.all(kind as RegistryKind).filter(e => !e.id.includes(":"));
         const sameKind = bundled.filter(e => e.kind === entry["kind"]);
         validateContentShape(entry, sameKind.length ? sameKind : bundled, `${kind} content`);
+        if (kind === "rivals" && entry["maneuver"] !== undefined) {
+          const maneuver = record(entry["maneuver"]);
+          if (!maneuver || !["land", "council", "prestige"].includes(String(maneuver["kind"]))) throw new Error("Rival maneuver kind must be land, council or prestige.");
+          text(maneuver["name"], "Maneuver name", 100);
+          text(maneuver["description"], "Maneuver description", 1000);
+        }
         if (kind === "events" && entry["kind"] === "household") {
           if (entry["requiresTerritory"] !== undefined) text(entry["requiresTerritory"], "Petition territory", 90);
           for (const rawChoice of Array.isArray(entry["choices"]) ? entry["choices"] : []) {

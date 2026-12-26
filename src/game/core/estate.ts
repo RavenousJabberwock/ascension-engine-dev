@@ -19,6 +19,7 @@ import { advanceExchange, exchangeFor, recordExchangeAction, type ExchangeState 
 import { advanceWeather, type WeatherState } from "./weather";
 import { resolveRaid, rollRaid, type DefenseState } from "./defense";
 import { advancePolitics, type PoliticsState } from "./politics";
+import { advanceRivalMoves, type RivalMovesState } from "./rivalMoves";
 import { ageHousehold } from "./ageing";
 import { settleDynasty, type DynastyState } from "./dynasty";
 import { advanceUpbringing, type UpbringingState } from "./upbringing";
@@ -84,6 +85,7 @@ export interface EstateState {
   /** Manor defence record and the perfect-defence test toggle; optional. */
   defense?: DefenseState;
   rivals?: import("./rivals").RivalsState;
+  rivalMoves?: RivalMovesState;
   politics?: PoliticsState;
   log: { day: number; text: string; fade?: boolean }[];
 }
@@ -230,6 +232,7 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   let raidParty = deaths.party;
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
-  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settlePortCargo(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(raid.estate))))))))))), raid.party));
+  const rivalDawn = advanceRivalMoves(raid.estate);
+  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settlePortCargo(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(rivalDawn))))))))))), raid.party));
   return runModScripts("onDawn", dawn, raid.party);
 }

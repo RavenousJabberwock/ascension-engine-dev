@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { bootstrapRegistries } from "../registries/bootstrap";
 import { createCharacter } from "./entities";
 import { newEstate, endDay, type EstateState } from "./estate";
@@ -162,7 +162,10 @@ describe("cadet households and partition", () => {
       lending: { history: [], loan: { principal: 100, owed: 100, rate: 0.01, takenDay: 1, dueDay: 31, lastDay: 30 } },
       travel: { regionId: "hearthlands", visited: ["hearthlands"], history: [], voyage: { passageId: "test", from: "hearthlands", to: "sunreach", departedDay: 28, arrivalDay: 31, fare: 0 } },
     };
-    const dawn = endDay(before, r.party);
+    // The perfect-defence fixture can otherwise earn random raid spoils.
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.99);
+    let dawn: ReturnType<typeof endDay>;
+    try { dawn = endDay(before, r.party); } finally { random.mockRestore(); }
     expect(dawn.estate.lending?.loan).toBeUndefined();
     expect(dawn.estate.lending?.repaid).toBe(1);
     expect(dawn.estate.lending?.defaults ?? 0).toBe(0);
