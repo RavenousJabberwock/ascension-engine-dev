@@ -79,7 +79,7 @@ Updated for the household export and cohesive-discovery milestone. The maintaine
 - [x] Cadet branches and partitioned cash inheritance: voluntary adult kin departures with endowments, saved 30-day tribute and fifth succession law. Independent branch families, land division and returning founders remain future depth.
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
-- [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you.
+- [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you. Active saved maneuvers target real charters, allied delegations or renown; three-day deadlines, influence counterplay, paid mediation, free refusal and one-time consequences are accessible through Politics and the Morning Desk.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [~] Town shops and trading routes: regional commodity spreads, contracted arbitrage, reserved cargo, insurance and personally escorted turn-battle defences work. Fully independent town shop stock and additional route hazards remain unfinished.
 - [ ] Exchange commodity contracts and derivatives (physical caravan commodities, company stocks, short selling with collateral and margin calls, three fixed-term bonds and credit-based moneylender loans work).
@@ -95,6 +95,8 @@ Updated for the household export and cohesive-discovery milestone. The maintaine
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Active rivals: 429 tests across 66 files passed; fresh build OK. Live Varrow challenge creation, desk link, counterplay, mediation, keyboard refusal, exact consequences, deadline dawn, exported-file import and Continue/reload passed without browser errors. 390px controls and page-width checks passed, but the screenshot was not retained for visual review. Lisle/Morrow and rival rotation have automatic coverage; full campaigns, cadet appeals and rival battles remain future work.
 
 - Household export/discovery: all 412 tests across 65 files passed; fresh build OK. Live desktop/390px checks downloaded and parsed the CSV, followed desk and contextual links, used keyboard controls, visited every old screen, slept to the desk, exported/imported a save and continued after reload without browser errors. iOS sharing and long-campaign UI density remain untested; active rival maneuvers and cadet appeals are follow-on work, not claimed as implemented.
 

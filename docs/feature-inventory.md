@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the household export and cohesive-discovery milestone.
+Last updated for the active rival-house story milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -63,7 +63,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Caravan protection | Playable | Saved ambush losses, optional insurance, personal escort battles; victory saves cargo, other outcomes settle stored losses/claims once. |
 | Tavern back room | Playable | Invitations, limited fictional-gold wagers, rare jackpots, optional table reading, underworld attention, demands and bans. |
 | Quests and organizations | Playable | Authored chains/generated contracts, favor, positions and protected claims. |
-| Titles and rivals | Playable | Renown-based titles/discounts, three growing rival houses, rumor schemes and price pressure. |
+| Titles and rivals | Playable | Renown-based titles/discounts, three growing rival houses, rumor schemes and price pressure. Saved rival challenges now target owned land, council alliances and growing renown, with deadlines, political counterplay and persistent outcomes. Broader autonomous rival campaigns remain partial. |
 | Political factions | Partial | Standing, envoys, offerings, influence, incompatible alliances, council seats/decrees, and three owned-land petitions with faction trade-offs and local unrest. Broad laws, political marriages and access gates remain. |
 | Landowner petitions | Playable | Water rights at Greenmere, quarry safety at Ironvale and wharf tolls at Silvercross enter the saved morning-visitor pool only for the corresponding charter owner. Visible costs/standing/influence/unrest effects; a free neutral response and unanswered expiry have no penalty. No separate court calendar or autonomous political simulation. |
 | Territorial governance | Playable | Three hereditary charters, development, policies, unrest, income and weekly goods. |
@@ -93,7 +93,7 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 
 ## Remaining priorities
 
-The household export, Morning Desk and grouped discovery milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. The next story opportunities are saved active rival maneuvers responding to owned land or renown, and cadet-house appeals using existing branch records; both need bounded choices, persistent outcomes and no reload rerolls. Neither is presented as an available simulation yet.
+The active rival-house milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include cadet-house appeals using existing branch records, connected rival campaigns and mass-scale household management. These remain future work, not a complete autonomous simulation.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
@@ -168,10 +168,21 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - An older shared-dawn test now excludes random raid rewards so its bond/tribute/loan accounting assertion is repeatable; game raid rules are unchanged.
 
 
-## Latest milestone — household exports and cohesive discovery
+## Prior milestone — household exports and cohesive discovery
 
 - Added one shared household CSV export to the Morning Desk, Household, Family, Assignments and save controls. BOM/CRLF/quote escaping and formula protection use the existing economy-export helper; touch devices retain the existing file-sharing fallback. Known non-household relatives may supply kinship names but are not exported as rows. Unknown relatives are omitted, and gear reflects saved enchantments. Embedded portrait bytes are excluded.
 - Added the read-only Lord's Morning Desk as the normal landing screen and after sleeping. Actionable saved state comes first; reports cover today/yesterday's capped chronicle entries, current passage, loans/shorts and cadet tribute. Rival cards show actual derived renown and first-month grace, never pretend a rival performed a new action. Existing visitors and raid controls remain accessible above the desk.
 - Replaced the wall of 32 buttons with Dynasty & Household, Manor & Commerce, World & Frontier and Grand Realm groups. Each screen identifies its group and has related-screen links where useful. All old activities and active-journey restrictions remain; no economy, save format or NPC simulation rules were changed.
 - Verification: all **412 tests across 65 files** passed; fresh build OK. Live prepared-household playtest downloaded and parsed the actual CSV (names, kinship and enchanted gear), followed desk/related links, used keyboard group navigation, visited all 32 old screens, slept to the new-day desk, exported/imported the JSON save and continued after reload. Desktop and 390px phone layouts were reviewed with no overflow or browser errors.
 - Limits: iOS file-sharing was not exercised on a real device. Core tests cover unavailable/expired visitors, collector and ambush state, due-loan timing, rival grace, ownership-based unrest and unclaimed quests; these were not all individually played as full campaigns. The desk highlights existing consequences, not autonomous rival sabotage or cadet appeals; those remain follow-on story milestones.
+
+
+## Latest milestone — active rival-house stories
+
+- Three authored maneuvers: Varrow provokes unrest on an owned charter; Lisle undermines a real allied delegation; Morrow attacks growing renown (40 or more). Houses ignore the first 30 days. Only eligible rivals act, least-recently-active first with a stable tie-break; challenges are at least 14 days apart and never overlap.
+- Each challenge saves its title, text, target and three-day deadline. Counter with 10 influence to prevent damage and impose a 15-renown setback, mediate for 60g to avoid damage, or refuse for free and accept the consequence. Land consequences add 12 unrest, council consequences subtract 10 saved standing, and prestige consequences subtract up to 8 influence. Missing targets are not replaced.
+- Unanswered challenges settle once on the dawn after their deadline, before land production. Existing dawn systems, incoming cargo-before-loan accounting, visitors and festivals remain independent. A normal visitor may still pass unanswered without penalty; rival challenges explicitly advertise consequences.
+- The Morning Desk links to the challenge in Politics; rival cards retain the latest resolved encounter independently of the capped Chronicle. Ordinary rumor schemes preserve that record. Legacy mod rivals can omit the optional maneuver block; supported kinds are validated.
+- Verification: **429 tests across 66 files passed**, including 17 rival-story checks; fresh build OK. Live prepared-household checks covered a normal dawn creating Varrow's challenge, desk navigation, counterplay, mediation, keyboard refusal, exact effects, deadline settlement, actual JSON export/import and Continue/reload without repetition. The 390px challenge passed visibility and page-width checks; its screenshot could not be retained for visual review. No browser errors were reported.
+- Limits: Lisle/Morrow effects and rival rotation were tested automatically rather than separate manual campaigns. New dialogue and numerical costs/consequences are initial authored content, not user-provided balance values. Cadet appeals, rival battles, multi-stage campaigns and long-campaign density/balance remain future work.
+- An older bond/tribute/loan accounting test now controls random raid rolls; the prior last-raid marker did not prevent new raids. Game raid rules were not changed.
