@@ -14,7 +14,8 @@ import { isChild, UPBRINGING_MIN_AGE } from "./upbringing";
 import { lifeStage } from "./ageing";
 import { allTerritories, governanceFor, UNREST_STRIKE } from "./governance";
 import { travelFor } from "./travel";
-import { cadetBranches, cadetTribute, nextTributeDay } from "./cadets";
+import { cadetBranches, cadetMood, cadetTribute, nextTributeDay } from "./cadets";
+import { cadetAppealEffect } from "./cadetAppeals";
 import { allRivals, rivalRenown, RIVAL_GRACE_DAYS } from "./rivals";
 import { renown } from "./renown";
 import { currentCondition } from "./livingWorld";
@@ -45,6 +46,8 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
   // --- Decisions waiting on the player ---
   const move = e.rivalMoves?.pending;
   if (move) add({ id: "rival-challenge", section: "decision", urgent: e.day >= move.dueDay, title: move.name, detail: `${registries.get("rivals", move.rivalId)?.name ?? move.rivalId} targets ${move.targetName}. Answer through Day ${move.dueDay}; otherwise ${rivalMoveConsequence(move)}.`, view: "politics", action: "Answer the rival" });
+  const appeal = e.cadetAppeals?.pending;
+  if (appeal) add({ id: "cadet-appeal", section: "decision", urgent: e.day >= appeal.dueDay, title: appeal.name, detail: `${appeal.branchName} asks for your help. Answer through Day ${appeal.dueDay}; silence means ${cadetAppealEffect(appeal, "refuse")}.`, view: "family", action: "Answer your kin" });
   const raid = e.defense?.pending;
   if (raid) add({ id: "raid", section: "decision", urgent: true, title: "Raiders at the gates", detail: `A ${raid.who} with ${raid.foes.length} foes threatens the manor. Sleeping leaves the household to hold alone.`, view: "manor", action: "Go to the manor" });
 
@@ -103,7 +106,8 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
 
   const branches = cadetBranches(e);
   const nextBranch = [...branches].sort((a, b) => nextTributeDay(a) - nextTributeDay(b))[0];
-  if (nextBranch) add({ id: "cadets", section: "report", title: "Cadet houses", detail: `${branches.length} branch${branches.length > 1 ? "es" : ""}; ${nextBranch.name} sends ${cadetTribute(nextBranch)}g on Day ${nextTributeDay(nextBranch)}.`, view: "family", action: "Review the family" });
+  const estranged = branches.filter((b) => cadetMood(b) === "estranged").length;
+  if (nextBranch) add({ id: "cadets", section: "report", title: "Cadet houses", detail: `${branches.length} branch${branches.length > 1 ? "es" : ""}; ${nextBranch.name} ${cadetTribute(nextBranch) ? `sends ${cadetTribute(nextBranch)}g` : "withholds its tribute"} on Day ${nextTributeDay(nextBranch)}.${estranged ? ` ${estranged} estranged.` : ""}`, view: "family", action: "Review the family" });
 
   e.log.filter((l) => l.day >= e.day - 1).slice(0, 5).forEach((l, i) => add({ id: `log-${i}`, section: "report", title: l.day === e.day ? "Today" : "Yesterday", detail: l.fade ? `${l.text} (the evening passes discreetly)` : l.text, view: "log", action: "Read the chronicle" }));
 

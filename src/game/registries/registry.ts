@@ -43,6 +43,7 @@ export type RegistryKind =
   | "tiles"
   | "successionLaws"
   | "upbringings"
+  | "cadetAppeals"
   | "skills"
   | "backgrounds"
   | "classes"
@@ -60,7 +61,7 @@ export const REGISTRY_KINDS: readonly RegistryKind[] = [
   "tradeMarkets", "forging", "factions", "decrees", "organizations", "weather", "stocks", "bonds",
   "quests", "titles", "rivals", "seasons", "socialActivities", "biomes", "adventures", "pets",
   "worldEvents", "townSites", "assignments", "mapSites", "races", "recipes", "biomancy", "items",
-  "events", "tiles", "successionLaws", "upbringings", "skills", "backgrounds", "classes", "traits", "jobs", "rooms",
+  "events", "tiles", "successionLaws", "upbringings", "cadetAppeals", "skills", "backgrounds", "classes", "traits", "jobs", "rooms",
   "locations", "spells", "enchants", "followers", "enemies",
 ];
 
@@ -140,6 +141,7 @@ class RegistryManager {
     tiles: {},
     successionLaws: {},
     upbringings: {},
+    cadetAppeals: {},
     skills: {},
     backgrounds: {},
     classes: {},

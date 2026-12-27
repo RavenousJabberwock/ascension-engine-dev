@@ -24,6 +24,7 @@ import { ageHousehold } from "./ageing";
 import { settleDynasty, type DynastyState } from "./dynasty";
 import { advanceUpbringing, type UpbringingState } from "./upbringing";
 import { advanceCadets } from "./cadets";
+import { advanceCadetAppeals, type CadetAppealsState } from "./cadetAppeals";
 import { advanceCaravans, type CaravanState } from "./caravans";
 import { advanceGovernance, type GovernanceState } from "./governance";
 import { homeChatter, type ChatterState } from "./chatter";
@@ -86,6 +87,7 @@ export interface EstateState {
   defense?: DefenseState;
   rivals?: import("./rivals").RivalsState;
   rivalMoves?: RivalMovesState;
+  cadetAppeals?: CadetAppealsState;
   politics?: PoliticsState;
   log: { day: number; text: string; fade?: boolean }[];
 }
@@ -226,7 +228,8 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   const aged = ageHousehold(e.day, estate.day, nextParty);
   for (const n of aged.notes) estate = log(estate, n);
   const taught = advanceUpbringing(estate, nextParty, aged.party);
-  estate = advanceCadets(taught.estate);
+  // Tribute is paid at the ties held overnight; a new or lapsed appeal only affects later tribute.
+  estate = advanceCadetAppeals(advanceCadets(taught.estate));
   const deaths = settleDynasty(estate, taught.party);
   estate = deaths.estate;
   let raidParty = deaths.party;

@@ -43,6 +43,7 @@ import territories from "./data/territories.json";
 import landPolicies from "./data/land-policies.json";
 import successionLaws from "./data/succession-laws.json";
 import upbringings from "./data/upbringings.json";
+import cadetAppeals from "./data/cadet-appeals.json";
 import chatter from "./data/chatter.json";
 import travelRegions from "./data/travel-regions.json";
 import passages from "./data/passages.json";
@@ -68,6 +69,7 @@ export function bootstrapRegistries(): void {
   registries.load("chatter", chatter as RegistryEntry[]);
   registries.load("successionLaws", successionLaws as RegistryEntry[]);
   registries.load("upbringings", upbringings as RegistryEntry[]);
+  registries.load("cadetAppeals", cadetAppeals as RegistryEntry[]);
   registries.load("territories", territories as RegistryEntry[]);
   registries.load("landPolicies", landPolicies as RegistryEntry[]);
   registries.load("tradeMarkets", tradeMarkets as RegistryEntry[]);

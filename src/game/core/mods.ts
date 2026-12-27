@@ -121,6 +121,21 @@ export function validateModPack(value: unknown): ModPack {
           text(maneuver["name"], "Maneuver name", 100);
           text(maneuver["description"], "Maneuver description", 1000);
         }
+        if (kind === "cadetAppeals") {
+          if (!["aid", "title", "feud"].includes(String(entry["kind"]))) throw new Error("Cadet appeal kind must be aid, title or feud.");
+          text(entry["description"], "Appeal description", 1000);
+          integer(entry["refuseTies"], "Appeal refusal ties", -100, 0);
+          for (const key of ["grant", "compromise"]) {
+            const offer = record(entry[key]);
+            if (!offer) throw new Error(`Cadet appeal ${key} must be an object.`);
+            text(offer["label"], "Appeal response label", 100);
+            integer(offer["ties"], "Appeal ties", 0, 100);
+            if (offer["gold"] !== undefined) integer(offer["gold"], "Appeal gold", 0, 100000);
+            if (offer["influence"] !== undefined) integer(offer["influence"], "Appeal influence", 0, 100);
+            const rate = offer["goldRate"];
+            if (rate !== undefined && (typeof rate !== "number" || !(rate >= 0 && rate <= 1))) throw new Error("Appeal goldRate must be between 0 and 1.");
+          }
+        }
         if (kind === "events" && entry["kind"] === "household") {
           if (entry["requiresTerritory"] !== undefined) text(entry["requiresTerritory"], "Petition territory", 90);
           for (const rawChoice of Array.isArray(entry["choices"]) ? entry["choices"] : []) {

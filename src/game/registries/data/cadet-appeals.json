@@ -1,0 +1,23 @@
+[
+  {
+    "id": "lean-winter", "kind": "aid", "name": "A Lean Winter",
+    "description": "{founder} writes in a careful hand: blight took the stores, the roof wants mending, and the branch cannot meet the season without help from the senior house.",
+    "grant": { "label": "Send the full relief", "goldRate": 0.2, "gold": 50, "ties": 15 },
+    "compromise": { "label": "Send half and a stern letter", "goldRate": 0.1, "gold": 25, "ties": 5 },
+    "refuseTies": -15
+  },
+  {
+    "id": "coronet", "kind": "title", "name": "A Coronet for the Branch",
+    "description": "{founder} asks the head of the house to speak for the branch before the heralds, so that the cadet line may bear arms of its own.",
+    "grant": { "label": "Sponsor their patent of arms", "influence": 8, "ties": 20 },
+    "compromise": { "label": "Write a letter of recommendation", "gold": 30, "ties": 5 },
+    "refuseTies": -10
+  },
+  {
+    "id": "boundary-quarrel", "kind": "feud", "name": "A Quarrel at the Boundary Stones",
+    "description": "Riders of {rival} have pulled up the branch's boundary stones. {founder} begs the senior house to stand beside its kin before the matter turns to blood.",
+    "grant": { "label": "Stand with your kin at court", "influence": 5, "ties": 15 },
+    "compromise": { "label": "Pay for a quiet arbitration", "gold": 40, "ties": 5 },
+    "refuseTies": -15
+  }
+]

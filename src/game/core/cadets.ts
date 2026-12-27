@@ -17,6 +17,13 @@ export interface CadetBranch {
   endowment: number;
   lastTributeDay: number;
   partition?: boolean;
+  /** Family ties, -100..100; absent means 0. Shaped by appeals and gifts. */
+  ties?: number;
+  titled?: boolean;
+  appeals?: number;
+  lastAppealDay?: number;
+  lastGiftDay?: number;
+  lastOutcome?: string;
 }
 
 export const CADET_MIN_ENDOWMENT = 200;
@@ -24,7 +31,18 @@ export const CADET_MAX_ENDOWMENT = 5000;
 export const CADET_TRIBUTE_RATE = 0.05;
 export const CADET_TRIBUTE_DAYS = 30;
 
-export const cadetTribute = (b: CadetBranch) => Math.round(b.endowment * CADET_TRIBUTE_RATE);
+export const CADET_DEVOTED_TIES = 30;
+export const CADET_ESTRANGED_TIES = -30;
+export const CADET_DEVOTED_BONUS = 0.25;
+
+export const cadetTies = (b: CadetBranch) => b.ties ?? 0;
+export const cadetMood = (b: CadetBranch): "devoted" | "cordial" | "estranged" =>
+  cadetTies(b) >= CADET_DEVOTED_TIES ? "devoted" : cadetTies(b) <= CADET_ESTRANGED_TIES ? "estranged" : "cordial";
+/** Tribute at the branch's current ties: devoted kin send a quarter more, estranged kin withhold it. */
+export const cadetTribute = (b: CadetBranch) => {
+  const mood = cadetMood(b), base = Math.round(b.endowment * CADET_TRIBUTE_RATE);
+  return mood === "estranged" ? 0 : mood === "devoted" ? Math.round(base * (1 + CADET_DEVOTED_BONUS)) : base;
+};
 export const nextTributeDay = (b: CadetBranch) => b.lastTributeDay + CADET_TRIBUTE_DAYS;
 export const cadetBranches = (e: EstateState) => e.dynasty?.branches ?? [];
 
@@ -104,7 +122,9 @@ export function advanceCadets(e: EstateState): EstateState {
     if (periods <= 0) return b;
     const amount = cadetTribute(b) * periods;
     const paid = { ...b, lastTributeDay: b.lastTributeDay + periods * CADET_TRIBUTE_DAYS };
-    estate = withLog({ ...estate, gold: estate.gold + amount }, `The ${b.name.toLowerCase()} sends ${amount}g in tribute.`);
+    estate = amount > 0
+      ? withLog({ ...estate, gold: estate.gold + amount }, `The ${b.name.toLowerCase()} sends ${amount}g in tribute.`)
+      : withLog(estate, `The ${b.name.toLowerCase()} is estranged and withholds its tribute.`);
     return paid;
   });
   return { ...estate, dynasty: { memorials: [], successions: [], ...estate.dynasty, branches: next } };
