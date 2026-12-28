@@ -4,10 +4,11 @@ import { gameStore, type AscensionState } from "../../state/store";
 import type { Character } from "../../core/entities";
 import type { EstateState } from "../../core/estate";
 import { isChild, setUpbringing, upbringings, UPBRINGING_MIN_AGE, UPBRINGING_MAX_GAIN } from "../../core/upbringing";
-import { cadetBranches, cadetMissing, cadetTribute, foundCadetBranch, nextTributeDay, CADET_MIN_ENDOWMENT, CADET_MAX_ENDOWMENT, CADET_TRIBUTE_DAYS } from "../../core/cadets";
+import { cadetBranches, cadetMissing, cadetMood, cadetTies, cadetTribute, foundCadetBranch, nextTributeDay, CADET_MIN_ENDOWMENT, CADET_MAX_ENDOWMENT, CADET_TRIBUTE_DAYS } from "../../core/cadets";
 import { ADULT_AGE } from "../../core/family";
 import { nextHeir } from "../../core/dynasty";
 import { investmentDate } from "../../core/investments";
+import { cadetGiftBlocked, sendCadetGift, CADET_GIFT_GOLD, CADET_GIFT_TIES } from "../../core/cadetAppeals";
 
 export function DynastyDepth({ state, estate, party, flash }: {
   state: AscensionState; estate: EstateState; party: Character[]; flash: (message: string) => void;
@@ -64,7 +65,7 @@ export function DynastyDepth({ state, estate, party, flash }: {
     </section>
     <section className="border-t border-border pt-4 space-y-3">
       <h3 className="text-primary">Cadet houses</h3>
-      <p className="text-sm text-muted-foreground">An adult child or sibling of the head can leave permanently with an endowment of {CADET_MIN_ENDOWMENT}–{CADET_MAX_ENDOWMENT}g. They stop working and travelling with the household, free a bed, and return worn gear to the pack. Every {CADET_TRIBUTE_DAYS} days their branch sends 5% of its starting endowment as tribute. A relative whose spouse still lives here cannot leave voluntarily.</p>
+      <p className="text-sm text-muted-foreground">An adult child or sibling of the head can leave permanently with an endowment of {CADET_MIN_ENDOWMENT}–{CADET_MAX_ENDOWMENT}g. They stop working and travelling with the household, free a bed, and return worn gear to the pack. Every {CADET_TRIBUTE_DAYS} days a cordial branch sends 5% of its endowment as tribute. Devoted kin (ties ≥30) send 25% more; estranged kin (ties ≤−30) withhold tribute. A relative whose spouse still lives here cannot leave voluntarily.</p>
       {estate.dynasty?.lawId === "partition" && <div className="rounded-md border border-border p-3 text-sm space-y-1">
         <p>Partitioned inheritance is active.</p>
         <p>At today's purse value, each departing adult child would receive {partitionShare}g, shared with {successor?.name ?? "the successor"} who stays. The other adult children leave as branches. Minors remain, and all property and investments stay with the successor.</p>
@@ -85,12 +86,21 @@ export function DynastyDepth({ state, estate, party, flash }: {
       </div>}
       {!branches.length && <p className="text-sm text-muted-foreground">No cadet houses founded yet.</p>}
       {branches.map((b) => <div key={b.id} className="rounded-md border border-border p-3 text-sm space-y-1 break-words">
-        <h4 className="text-primary">{b.name}</h4>
+        <h4 className="text-primary">{b.name}{b.titled ? " · Titled branch" : ""}</h4>
+        <p>Family ties: {cadetTies(b)} · {cadetMood(b)}</p>
         <p>{b.founderName} · founded {investmentDate(b.day)}{b.partition ? " · partitioned inheritance" : ""}</p>
-        <p>Starting endowment: {b.endowment}g · tribute: {cadetTribute(b)}g every {CADET_TRIBUTE_DAYS} days</p>
-        <p className="text-xs text-muted-foreground">Next tribute: {investmentDate(nextTributeDay(b))}</p>
+        <p>Branch endowment: {b.endowment}g · tribute: {cadetTribute(b)}g every {CADET_TRIBUTE_DAYS} days</p>
+        <p className="text-xs text-muted-foreground">Next tribute: {investmentDate(nextTributeDay(b))}{cadetMood(b) === "estranged" ? " · withheld while estranged" : ""}</p>
+        {b.lastOutcome && <p className="text-xs text-muted-foreground">Last letter: {b.lastOutcome}</p>}
+        <Button variant="secondary" className="h-auto whitespace-normal py-2" disabled={Boolean(cadetGiftBlocked(estate, b.id))} onClick={() => {
+          const next = sendCadetGift(estate, b.id);
+          if (typeof next === "string") return flash(next);
+          gameStore.setState({ estate: next });
+          flash(`Gifts sent to ${b.name}.`);
+        }}>Send gifts to {b.founderName} · {CADET_GIFT_GOLD}g</Button>
+        <p className="text-xs text-muted-foreground">{cadetGiftBlocked(estate, b.id) ?? `Family ties +${CADET_GIFT_TIES}; one gift per day. Does not answer a pending letter.`}</p>
       </div>)}
-      <p className="text-xs text-muted-foreground">Branches currently send fixed tribute; they do not own your lands, run independent families or rejoin the household.</p>
+      <p className="text-xs text-muted-foreground">Branches write home after 20 days, with letters at least 21 days apart across all branches. Full relief adds half its cost to the branch endowment; a patent of arms gives a titled branch, and a boundary feud draws in a real rival house. Gifts can mend estrangement. Branches do not own your lands, run independent families or rejoin the household.</p>
     </section>
   </>;
 }

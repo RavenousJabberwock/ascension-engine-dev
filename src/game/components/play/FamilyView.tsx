@@ -11,6 +11,7 @@ import { successionLaw, successionLaws } from "../../core/succession";
 import { ADULT_AGE } from "../../core/family";
 import { investmentDate } from "../../core/investments";
 import { DynastyDepth } from "./DynastyDepth";
+import { CadetAppeal } from "./CadetAppeal";
 
 export function FamilyView({ state, estate, party, active, flash }: {
   state: AscensionState; estate: EstateState; party: Character[]; active: Character; flash: (m: string) => void;
@@ -54,6 +55,11 @@ export function FamilyView({ state, estate, party, active, flash }: {
 
   return (
     <div className="space-y-6 md:col-span-2">
+      <CadetAppeal estate={estate} update={(next) => {
+        if (typeof next === "string") return flash(next);
+        gameStore.setState({ estate: next });
+        flash("Your answer has been sent to the branch.");
+      }} />
       <section className="border-b border-border pb-4 space-y-3">
         <h3 className="text-primary">House succession</h3>
         <p className="text-sm break-words">Head of house: {head?.name ?? "—"}</p>
