@@ -9,7 +9,8 @@
     "maneuver": {
       "kind": "land",
       "name": "The Borderlord’s Provocation",
-      "description": "Varrow agents encourage your tenants to dispute the charter. Your steward traces their promises to the border court; a public answer could turn their own retainers against them."
+      "description": "Varrow agents encourage your tenants to dispute the charter. Your steward traces their promises to the border court; a public answer could turn their own retainers against them.",
+      "reckoning": { "name": "The Border Reckoning", "description": "Varrow riders camp at the boundary stones and call your charter void. Every tenant is watching to see which house blinks; exposing the forged claims before the border court would break their campaign." }
     }
   },
   {
@@ -22,7 +23,8 @@
     "maneuver": {
       "kind": "council",
       "name": "A Seat Bought in Shadows",
-      "description": "Lisle brokers offer favors to one of your allied delegations, asking them to abandon your cause. You can expose the bargain, arrange mediation, or let the faction decide."
+      "description": "Lisle brokers offer favors to one of your allied delegations, asking them to abandon your cause. You can expose the bargain, arrange mediation, or let the faction decide.",
+      "reckoning": { "name": "The Auction of Loyalties", "description": "Lisle opens its ledgers to the whole council, bidding openly for your ally’s seat. Expose who has already been paid and the scandal will bury the house’s ambitions for a season." }
     }
   },
   {
@@ -35,7 +37,8 @@
     "maneuver": {
       "kind": "prestige",
       "name": "The Whisper Campaign",
-      "description": "Morrow courtiers paint your growing household as a danger to the Marches. Their stories undermine your influence; answering publicly may expose the hand behind them."
+      "description": "Morrow courtiers paint your growing household as a danger to the Marches. Their stories undermine your influence; answering publicly may expose the hand behind them.",
+      "reckoning": { "name": "The Night of Long Whispers", "description": "Morrow stages a public accusation before the court, naming your household a menace. Answer it before witnesses and the lie turns on its authors." }
     }
   }
 ]

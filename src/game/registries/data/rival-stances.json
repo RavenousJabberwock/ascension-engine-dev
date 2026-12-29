@@ -1,0 +1,6 @@
+[
+  { "id": "wary", "name": "Wary", "hostility": 0, "severity": 1, "description": "They watch your house and test it now and then. A non-aggression pact is possible." },
+  { "id": "rivalry", "name": "Open rivalry", "hostility": 25, "severity": 1, "description": "They no longer hide their dislike. Pacts are refused until an envoy cools tempers." },
+  { "id": "feud", "name": "Blood feud", "hostility": 50, "severity": 1.5, "description": "They move against you ahead of other houses, and their challenges do half again as much damage." },
+  { "id": "vendetta", "name": "Vendetta", "hostility": 75, "severity": 2, "description": "Their next challenge is a reckoning with doubled damage. Exposing it humbles the house and ends the vendetta." }
+]
