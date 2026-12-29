@@ -75,3 +75,10 @@ There is no dependency resolver, load-order editor, remote mod marketplace, arbi
 Vessel definitions use `kind` (`ship`/`airship`), `price`, `crew`, and `daysSaved`, alongside id/name/description. Positive balance values are the author's responsibility; existing passages automatically use the fastest owned kind.
 
 Deed definitions use `category`, `metric`, and positive `goal`. Supported metrics: `day`, `gold`, `household`, `oldest`, `roomLevels`, `visited`, `cleared`, `quests`, `pets`, `artifacts`, `overseas`, `sanctuaries`, `renown`, `loansRepaid`, `deliveries`, `farmPlots`, `lands`, `vessels`, `successions`. Unknown metrics remain at zero. Deeds reflect current state and pay no rewards.
+
+
+## Cadet-house appeals
+
+The `cadetAppeals` registry uses `registries/data/cadet-appeals.json` as its format reference. Supported `kind` values are `aid`, `title` and `feud`. Each definition has a name, description (`{founder}` and `{rival}` substitutions), a negative `refuseTies` value, and `grant` / `compromise` offers with `label`, non-negative `ties`, optional integer `gold` / `influence`, and optional `goldRate` between 0 and 1. A gold rate is applied to the branch endowment; `gold` is its minimum, not an added fee.
+
+The kind chooses the full-support extra effect: aid adds half the granted gold to branch capital, title awards arms, and feud gives the saved rival a 10-renown setback. Compromise changes ties only. Costs and text are copied into the pending saved letter, so a later mod toggle cannot change an already offered contract. Definitions are content, not executable scripts; changing eligibility, timing or effect formulas requires a game-code change.

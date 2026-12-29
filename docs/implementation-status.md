@@ -80,6 +80,7 @@ Updated for the household export and cohesive-discovery milestone. The maintaine
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you. Active saved maneuvers target real charters, allied delegations or renown; three-day deadlines, influence counterplay, paid mediation, free refusal and one-time consequences are accessible through Politics and the Morning Desk.
+- [x] Cadet-house stories: three authored letters for relief, titles and rival feuds; saved targets/costs/deadlines, full support, compromise and free refusal. Family ties alter tribute, gifts mend estrangement, titles and full relief retain branch progress. Letters appear at the Morning Desk and Family; visitors and rival challenges remain independent.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [~] Town shops and trading routes: regional commodity spreads, contracted arbitrage, reserved cargo, insurance and personally escorted turn-battle defences work. Fully independent town shop stock and additional route hazards remain unfinished.
 - [ ] Exchange commodity contracts and derivatives (physical caravan commodities, company stocks, short selling with collateral and margin calls, three fixed-term bonds and credit-based moneylender loans work).
@@ -95,6 +96,8 @@ Updated for the household export and cohesive-discovery milestone. The maintaine
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Cadet-house appeals: **450 tests across 67 files passed**; fresh build OK. Live dawn letters, desk→Family, full support, compromise, keyboard refusal, exact costs/capital/ties, title sponsorship and real rival feud, JSON export/import, Continue/reload, one-time expiry, estranged tribute and once-per-day gifts passed. Desktop/390px letter screenshots were reviewed with no overflow or browser errors. Rotation, paid blocking, mod validation and tribute ordering are automatically covered; independent branch generations and multi-stage rival campaigns remain future work.
 
 - Active rivals: 429 tests across 66 files passed; fresh build OK. Live Varrow challenge creation, desk link, counterplay, mediation, keyboard refusal, exact consequences, deadline dawn, exported-file import and Continue/reload passed without browser errors. 390px controls and page-width checks passed, but the screenshot was not retained for visual review. Lisle/Morrow and rival rotation have automatic coverage; full campaigns, cadet appeals and rival battles remain future work.
 

@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the active rival-house story milestone.
+Last updated for the cadet-house appeals and family friction milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -20,7 +20,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Childhood | Partial | Annual ageing, Child restrictions, and six optional upbringings. Annual lessons from age 6 grant one ability point, capped at six gains across all lessons; fees, missed tuition and gains persist. Childhood stories and genetics remain shallow. |
 | Ageing and longevity | Playable | Elder/failing-health stages, lifespan deaths, longevity/rejuvenation/immortality consumables. |
 | Succession and memorials | Playable | Chosen heirs, five laws, shared selection previews, persistent history, gear recovery and estate inheritance. |
-| Cadet households / partitioned inheritance | Partial | Adult children/siblings can leave permanently with 200–5,000g and send 5% tribute every 30 days. Optional partition law divides the purse among the heir and other adult children, who become branches; minors, property and investments stay. Branch family simulation, land division and returning founders remain absent. |
+| Cadet households / partitioned inheritance | Partial | Adult children/siblings can leave permanently with 200–5,000g. Branches send 5% tribute every 30 days; devoted ties add 25%, estranged ties withhold it. Three saved appeals ask for relief, titles or support against a real rival, with full support, compromise, free refusal and five-day deadlines. Gifts mend ties; full relief raises branch capital, title sponsorship awards arms, and feud support weakens a rival. Partition divides the purse among adult children while property stays. Independent family simulation, land division and returning founders remain absent. |
 | Biomancy | Partial | Abilities, lifespan, stress, gender and grafts; broad species, psyche and skill rewriting remains. |
 
 ## Exploration and combat
@@ -89,11 +89,11 @@ This is the maintained feature inventory. Update it after every completed build 
 
 ## Authored content snapshot
 
-Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels, 29 deeds, 5 succession laws and 6 upbringings. Counts measure definitions, not final balance or unique generated content.
+Counts come from current JSON registries, excluding generated frontier entries: 66 species, 22 backgrounds, 29 classes, 36 traits; 79 items, 15 alchemy recipes, 12 forging recipes, 10 spells, 6 enchantments, 9 follower types; 9 room types, 16 farming investments, 10 jobs, 13 household events; 42 base adventures plus 6 overseas adventures and 1 hidden refuge, 9 biomes, 32 enemies, 8 pets; 22 quests, 5 organizations, 8 factions, 7 titles, 3 territories, 3 rivals; 6 stocks, 3 bonds, 4 regional trading posts, 4 travel regions, 8 passages, 3 ownable vessels, 29 deeds, 5 succession laws, 6 upbringings and 3 cadet appeals. Counts measure definitions, not final balance or unique generated content.
 
 ## Remaining priorities
 
-The active rival-house milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include cadet-house appeals using existing branch records, connected rival campaigns and mass-scale household management. These remain future work, not a complete autonomous simulation.
+The cadet-house appeals milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include connected rival campaigns and mass-scale household management. These remain future work, not a complete autonomous simulation.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
@@ -177,7 +177,7 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Limits: iOS file-sharing was not exercised on a real device. Core tests cover unavailable/expired visitors, collector and ambush state, due-loan timing, rival grace, ownership-based unrest and unclaimed quests; these were not all individually played as full campaigns. The desk highlights existing consequences, not autonomous rival sabotage or cadet appeals; those remain follow-on story milestones.
 
 
-## Latest milestone — active rival-house stories
+## Prior milestone — active rival-house stories
 
 - Three authored maneuvers: Varrow provokes unrest on an owned charter; Lisle undermines a real allied delegation; Morrow attacks growing renown (40 or more). Houses ignore the first 30 days. Only eligible rivals act, least-recently-active first with a stable tie-break; challenges are at least 14 days apart and never overlap.
 - Each challenge saves its title, text, target and three-day deadline. Counter with 10 influence to prevent damage and impose a 15-renown setback, mediate for 60g to avoid damage, or refuse for free and accept the consequence. Land consequences add 12 unrest, council consequences subtract 10 saved standing, and prestige consequences subtract up to 8 influence. Missing targets are not replaced.
@@ -186,3 +186,14 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Verification: **429 tests across 66 files passed**, including 17 rival-story checks; fresh build OK. Live prepared-household checks covered a normal dawn creating Varrow's challenge, desk navigation, counterplay, mediation, keyboard refusal, exact effects, deadline settlement, actual JSON export/import and Continue/reload without repetition. The 390px challenge passed visibility and page-width checks; its screenshot could not be retained for visual review. No browser errors were reported.
 - Limits: Lisle/Morrow effects and rival rotation were tested automatically rather than separate manual campaigns. New dialogue and numerical costs/consequences are initial authored content, not user-provided balance values. Cadet appeals, rival battles, multi-stage campaigns and long-campaign density/balance remain future work.
 - An older bond/tribute/loan accounting test now controls random raid rolls; the prior last-raid marker did not prevent new raids. Game raid rules were not changed.
+
+
+## Latest milestone — cadet-house appeals and family friction
+
+- Three authored letters: **A Lean Winter** asks for relief, **A Coronet for the Branch** seeks a patent of arms, and **A Quarrel at the Boundary Stones** names a real rival. A branch settles for 20 days before writing; letters across the whole dynasty are at least 21 days apart, oldest-silent branch first. Only one cadet letter waits at a time. Title appeals skip already titled branches.
+- The letter saves its branch, title, text, costs, optional rival and five-day deadline. Full support, compromise and free refusal preview all effects. Unanswered letters settle once after the deadline. Ordinary visitors and rival maneuvers remain independent; missing branches are never replaced or charged.
+- Family ties range from −100 to 100. Cordial branches retain their 5% tribute, devoted kin (≥30 ties) send 25% more, and estranged kin (≤−30) withhold it. Withheld tribute is not repaid retroactively. Gifts cost 50g for +10 ties, once per branch per day, without answering a letter. A gift can restore estranged ties.
+- Full relief costs the greater of 50g or 20% of the branch's capital, gives +15 ties and adds half its cost to capital; half-relief costs the greater of 25g or 10% for +5 ties. Sponsorship costs 8 influence for a titled branch and +20 ties, or 30g for a recommendation and +5 ties. Feud support costs 5 influence for +15 ties and a 10-renown rival setback, or 40g for arbitration and +5 ties. Refusal/silence costs no gold or influence and loses 15 ties (10 for titles).
+- The Morning Desk links to **Family**. The letter appears above succession controls; branch cards show ties, mood, titles, tribute, last outcome and gifts. Tribute settles at overnight ties before a dawn letter expiry changes them. The `cadetAppeals` registry supports validated JSON mods; pending letters retain locked terms if definitions change.
+- Verification: **450 tests across 67 files passed**, including 21 new appeal checks; fresh build OK. Live play exercised dawn creation, desk→Family, all three answers, exact gold/capital/stance effects, a title and real rival feud, actual JSON export/import, Continue/reload, one-time deadline expiry, estranged tribute and a once-per-day gift that did not answer the letter. Desktop and 390px letter screenshots were reviewed; phone controls and page width passed, with no browser errors.
+- Limits: costs and story text are initial authored choices, not user-provided balance values. Branch rotation, paid-response blocking, mod validation and tribute-ordering have automatic coverage rather than separate full campaigns. Long-campaign story density, independent cadet generations, divided lands, returning founders and multi-stage rival campaigns remain outside this milestone.
