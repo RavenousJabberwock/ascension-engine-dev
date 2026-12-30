@@ -66,7 +66,7 @@ function validateContentShape(value: unknown, examples: unknown[], label: string
   const first = samples[0];
   if (!first) return;
   for (const key of Object.keys(first)) {
-    if (key === "description" || key === "sold" || key === "cargo" || key === "cargoCapacity" || key === "maneuver") continue;
+    if (key === "description" || key === "sold" || key === "cargo" || key === "cargoCapacity" || key === "maneuver" || key === "reckoning") continue;
     if (samples.every(sample => key in sample) && !(key in obj)) throw new Error(`${label} needs ${key}.`);
   }
   for (const [key, child] of Object.entries(obj)) {
@@ -120,6 +120,11 @@ export function validateModPack(value: unknown): ModPack {
           if (!maneuver || !["land", "council", "prestige"].includes(String(maneuver["kind"]))) throw new Error("Rival maneuver kind must be land, council or prestige.");
           text(maneuver["name"], "Maneuver name", 100);
           text(maneuver["description"], "Maneuver description", 1000);
+        }
+        if (kind === "rivalStances") {
+          integer(entry["hostility"], "Stance hostility", 0, 100);
+          const severity = entry["severity"];
+          if (typeof severity !== "number" || !(severity >= 1 && severity <= 3)) throw new Error("Stance severity must be between 1 and 3.");
         }
         if (kind === "cadetAppeals") {
           if (!["aid", "title", "feud"].includes(String(entry["kind"]))) throw new Error("Cadet appeal kind must be aid, title or feud.");

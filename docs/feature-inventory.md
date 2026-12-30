@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the cadet-house appeals and family friction milestone.
+Last updated for the connected rival-campaign milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -93,7 +93,7 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 
 ## Remaining priorities
 
-The cadet-house appeals milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include connected rival campaigns and mass-scale household management. These remain future work, not a complete autonomous simulation.
+The connected rival-campaign milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include mass-scale household management, independent cadet generations and richer sea/airship hazards. These remain future work, not a complete autonomous simulation.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
@@ -188,7 +188,7 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - An older bond/tribute/loan accounting test now controls random raid rolls; the prior last-raid marker did not prevent new raids. Game raid rules were not changed.
 
 
-## Latest milestone — cadet-house appeals and family friction
+## Prior milestone — cadet-house appeals and family friction
 
 - Three authored letters: **A Lean Winter** asks for relief, **A Coronet for the Branch** seeks a patent of arms, and **A Quarrel at the Boundary Stones** names a real rival. A branch settles for 20 days before writing; letters across the whole dynasty are at least 21 days apart, oldest-silent branch first. Only one cadet letter waits at a time. Title appeals skip already titled branches.
 - The letter saves its branch, title, text, costs, optional rival and five-day deadline. Full support, compromise and free refusal preview all effects. Unanswered letters settle once after the deadline. Ordinary visitors and rival maneuvers remain independent; missing branches are never replaced or charged.
@@ -197,3 +197,13 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - The Morning Desk links to **Family**. The letter appears above succession controls; branch cards show ties, mood, titles, tribute, last outcome and gifts. Tribute settles at overnight ties before a dawn letter expiry changes them. The `cadetAppeals` registry supports validated JSON mods; pending letters retain locked terms if definitions change.
 - Verification: **450 tests across 67 files passed**, including 21 new appeal checks; fresh build OK. Live play exercised dawn creation, desk→Family, all three answers, exact gold/capital/stance effects, a title and real rival feud, actual JSON export/import, Continue/reload, one-time deadline expiry, estranged tribute and a once-per-day gift that did not answer the letter. Desktop and 390px letter screenshots were reviewed; phone controls and page width passed, with no browser errors.
 - Limits: costs and story text are initial authored choices, not user-provided balance values. Branch rotation, paid-response blocking, mod validation and tribute-ordering have automatic coverage rather than separate full campaigns. Long-campaign story density, independent cadet generations, divided lands, returning founders and multi-stage rival campaigns remain outside this milestone.
+
+## Latest milestone — connected rival campaigns
+
+- Saved hostility (0–100) ties each house's history to later challenges. Wary (0), Open rivalry (25), Blood feud (50) and Vendetta (75) use the new `rivalStances` registry. Feuds move ahead of the ordinary rotation while keeping the 14-day spacing and first-month grace. Damage is normal, ×1.5 for feuds and ×2 for vendettas, copied into the challenge so reloads or later content changes cannot alter it. Old pending challenges without new fields keep normal damage.
+- Exposing an ordinary challenge adds 15 hostility; mediation removes 10; refusal adds 5; expiry adds 10. Each house has authored reckoning text at vendetta. Exposing a reckoning costs the normal 10 influence, prevents damage, imposes a 40-renown setback and resets hostility to 25. Other replies keep their advertised costs and stronger consequences.
+- Peace envoys cost 50g, remove 15 hostility and are limited to one per house per seven days. Pacts cost 15 influence, require hostility at most 24 and last through Day signed +30. A pact suppresses only that house's challenges, not market pressure or other houses. Diplomacy cannot bypass a pending challenge and requires returning from an active adventure.
+- Ordinary rumours add 10 hostility. Betraying a live pact removes it and adds 25 instead; the button explicitly names the betrayal. History, existing setbacks and diplomacy markers survive every response, rumour and save transfer. Visitors and cadet appeals remain independent.
+- Campaign cards and diplomacy are in Politics, status and pact expiry are on the Morning Desk with direct links, and Renown shows grudges and explicit pact-breaking rumours. Legacy mod maneuvers may omit reckonings; modded stance thresholds and severity are bounded.
+- Verification: **468 tests across 68 files passed**, including 18 new campaign checks; fresh build OK. Live play checked exact envoy/pact costs, cooldown, independent visitor, peaceful dawn, Continue/reload, betrayal, imported vendetta, keyboard counter, 40-renown setback, post-reckoning peace, free feud refusal, deadline settlement before production and legacy save loading. JSON exports were parsed for exact effects. Desktop and 390px screenshots reviewed, no page overflow or browser/request errors.
+- Limits: figures and story text are initial authored choices, not user-provided balance values. Pact expiry, rotation and council/prestige damage have automated coverage rather than separate manual campaigns. Long-campaign density and pacing, independent NPC economies, rival armies/battles and large-scale household management remain untested or future work. No economic tightening, mandatory mini-game or new cloud-save requirement was added.

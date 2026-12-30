@@ -21,6 +21,7 @@ import { renown } from "./renown";
 import { currentCondition } from "./livingWorld";
 import { registries } from "../registries/registry";
 import { rivalMoveConsequence } from "./rivalMoves";
+import { FEUD_PRIORITY, pactActive, rivalHostility, rivalStance } from "./rivalCampaigns";
 
 export type DeskSection = "decision" | "report" | "rival";
 export interface DeskItem {
@@ -111,13 +112,15 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
 
   e.log.filter((l) => l.day >= e.day - 1).slice(0, 5).forEach((l, i) => add({ id: `log-${i}`, section: "report", title: l.day === e.day ? "Today" : "Yesterday", detail: l.fade ? `${l.text} (the evening passes discreetly)` : l.text, view: "log", action: "Read the chronicle" }));
 
-  // --- Rival houses: derived standings only ---
+  // --- Rival houses: standing and saved campaign status ---
   const mine = renown(e);
   for (const r of allRivals()) {
     const theirs = rivalRenown(e, r);
+    const hostility = rivalHostility(e, r.id);
+    const campaign = `${rivalStance(e, r.id).name} · hostility ${hostility}/100.${pactActive(e, r.id) ? ` Pact holds through Day ${e.rivals?.[r.id]?.pactUntilDay}.` : ""}`;
     const gap = theirs - mine;
     const stance = e.day <= RIVAL_GRACE_DAYS ? `Rivals ignore a young house until Day ${RIVAL_GRACE_DAYS + 1}.` : gap > 0 ? "They outrank you, which raises your market prices." : "They trail you for now.";
-    add({ id: `rival-${r.id}`, section: "rival", urgent: gap > 0 && e.day > RIVAL_GRACE_DAYS, title: r.name, detail: `Renown ${theirs} against your ${mine} (${gap > 0 ? `${gap} ahead` : gap < 0 ? `${-gap} behind` : "level"}). ${stance}${e.rivals?.[r.id]?.lastOutcome ? ` Last encounter: ${e.rivals[r.id]?.lastOutcome}` : ""}`, view: "renown", action: "Titles & renown" });
+    add({ id: `rival-${r.id}`, section: "rival", urgent: (gap > 0 || hostility >= FEUD_PRIORITY) && e.day > RIVAL_GRACE_DAYS, title: r.name, detail: `Renown ${theirs} against your ${mine} (${gap > 0 ? `${gap} ahead` : gap < 0 ? `${-gap} behind` : "level"}). ${stance} ${campaign}${e.rivals?.[r.id]?.lastOutcome ? ` Last encounter: ${e.rivals[r.id]?.lastOutcome}` : ""}`, view: "politics", action: "Manage rival campaign" });
   }
   return items;
 }

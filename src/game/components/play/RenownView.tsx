@@ -2,6 +2,7 @@ import { Crown } from "lucide-react";
 import type { EstateState } from "../../core/estate";
 import { Button } from "@/components/ui/button";
 import { allRivals, rivalRenown, schemeAgainst, SCHEME_COST } from "../../core/rivals";
+import { pactActive, rivalHostility, rivalStance } from "../../core/rivalCampaigns";
 import { allTitles, currentTitle, nextTitle, renown, renownSources } from "../../core/renown";
 
 export function RenownView({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
@@ -22,11 +23,11 @@ export function RenownView({ estate, update }: { estate: EstateState; update: (n
       </section>
       <section className="rounded-lg border border-border bg-card p-4">
         <h3 className="font-semibold">Rival houses</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Each house with more renown than yours raises your market prices by 2% (after day 30). Spreading rumours costs {SCHEME_COST} gold, once per house per day.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Each house with more renown than yours raises your market prices by 2% (after day 30). Spreading rumours costs {SCHEME_COST} gold, once per house per day, and adds 10 hostility. Against a pact partner it breaks the pact and adds 25 instead. Peace envoys and pacts are available in Politics.</p>
         <ul className="mt-2 space-y-3 text-sm">{allRivals().map((h) => { const rr = rivalRenown(estate, h); const done = estate.rivals?.[h.id]?.lastSchemeDay === estate.day; return (
           <li key={h.id} className="flex flex-wrap items-center justify-between gap-2">
-            <div><p className="font-medium">{h.name} <span className={rr > r ? "text-destructive" : "text-muted-foreground"}>· {rr} renown{rr > r ? " · ahead of you" : ""}</span></p><p className="text-xs italic text-muted-foreground">"{h.motto}" {h.description}</p></div>
-            <Button size="sm" variant="secondary" disabled={done || estate.gold < SCHEME_COST} onClick={() => update(schemeAgainst(estate, h.id))}>{done ? "Done today" : `Spread rumours · ${SCHEME_COST}g`}</Button>
+            <div><p className="font-medium">{h.name} <span className={rr > r ? "text-destructive" : "text-muted-foreground"}>· {rr} renown{rr > r ? " · ahead of you" : ""}</span></p><p className="text-xs italic text-muted-foreground">"{h.motto}" {h.description}</p><p className="mt-1 text-xs text-muted-foreground">{rivalStance(estate, h.id).name} · Hostility {rivalHostility(estate, h.id)}/100{pactActive(estate, h.id) ? ` · Pact through Day ${estate.rivals?.[h.id]?.pactUntilDay}` : ""}</p></div>
+            <Button size="sm" variant="secondary" disabled={done || estate.gold < SCHEME_COST} onClick={() => update(schemeAgainst(estate, h.id))}>{done ? "Done today" : `${pactActive(estate, h.id) ? "Break pact & spread rumours" : "Spread rumours"} · ${SCHEME_COST}g`}</Button>
           </li>); })}</ul>
       </section>
       <section className="rounded-lg border border-border bg-card p-4">

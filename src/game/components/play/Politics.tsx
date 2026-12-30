@@ -5,11 +5,13 @@ import { registries } from "../../registries/registry";
 import { activeDecree, allDecrees, allFactions, conductDiplomacy, councilSeats, factionStanding, petitionCouncil, politicsFor, standingLabel } from "../../core/politics";
 import { Governance } from "./Governance";
 import { RivalChallenge } from "./RivalChallenge";
+import { RivalCampaigns } from "./RivalCampaigns";
 
 export function Politics({ estate, update }: { estate: EstateState; update: (e: EstateState | string) => void }) {
   const p = politicsFor(estate), decree = activeDecree(estate), seats = councilSeats(estate);
   return <section className="mt-5 space-y-6">
     <RivalChallenge estate={estate} update={update} />
+    <RivalCampaigns estate={estate} update={update} />
     <Governance estate={estate} update={update} />
     <p className="text-sm text-muted-foreground">Owned lands may send morning petitions to your manor. Rulings can change faction standing and local unrest; each offers a free neutral response. You can also leave a petition unanswered without penalty.</p>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">

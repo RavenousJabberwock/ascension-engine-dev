@@ -49,3 +49,5 @@
 - Seasons are derived from estate day via core/seasons.ts and the seasons JSON registry, stacking with regional price multipliers; no save fields so old saves gain seasons instantly.
 
 - Port freight uses optional passage cargo blocks and vessel hold capacities with pure core/portTrade.ts; locked cargo prices and a settled-day marker live in the saved voyage, and cargo income precedes due-loan collection so reloads cannot repay twice or trigger a false default.
+
+- Connected rival campaigns use core/rivalCampaigns.ts over optional RivalRecord grudges/pacts and rivalStances JSON; rivalMoves.ts locks stance damage and reckoning text at issue, retaining legacy defaults so reloads and content edits cannot reprice an existing challenge.
