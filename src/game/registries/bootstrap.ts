@@ -31,6 +31,7 @@ import quests from "./data/quests.json";
 import titles from "./data/titles.json";
 import rivals from "./data/rivals.json";
 import rivalStances from "./data/rival-stances.json";
+import stewardPolicies from "./data/steward-policies.json";
 import seasons from "./data/seasons.json";
 import stocks from "./data/stocks.json";
 import bonds from "./data/bonds.json";
@@ -84,6 +85,7 @@ export function bootstrapRegistries(): void {
   registries.load("titles", titles as RegistryEntry[]);
   registries.load("rivals", rivals as RegistryEntry[]);
   registries.load("rivalStances", rivalStances as RegistryEntry[]);
+  registries.load("stewardPolicies", stewardPolicies as RegistryEntry[]);
   registries.load("seasons", seasons as RegistryEntry[]);
   registries.load("socialActivities", socialActivities as RegistryEntry[]);
   registries.load("biomes", biomes as RegistryEntry[]);

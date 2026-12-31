@@ -46,7 +46,7 @@ export function householdCsv(e: EstateState, party: Character[], known: Record<s
       list(c.grafts.map((g) => named("traits", g.traitId))),
       list(c.skills.map((id) => registries.get("spells", id)?.name ?? id.replace(/-/g, " "))),
       list(c.rolePaths.map((id) => id.replace(/-/g, " "))),
-      duty ? named("assignments", duty) : "Off duty",
+      e.stewardship?.stewardId === c.id ? "Steward" : duty ? named("assignments", duty) : "Off duty",
       lesson ? named("upbringings", lesson) : "",
       list(gear), bonus.attack, bonus.defense, bonus.hp,
       kin(c.kinship.spouseIds), kin(c.kinship.parentIds), kin(c.kinship.childIds), kin(c.kinship.siblingIds),

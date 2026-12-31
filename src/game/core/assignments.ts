@@ -4,17 +4,25 @@ import type { EstateState } from "./estate";
 import { gainClassXp } from "./progression";
 
 /** Persistent duty orders; resolved once by endDay, before recovery. */
-export function assignmentBlocked(e: EstateState, c: Character, role: RegistryEntry): string | null {
+/** Reasons a duty cannot be held at all, whatever tonight's energy. */
+export function dutyUnsuitable(e: EstateState, c: Character, role: RegistryEntry): string | null {
   const roomId = String(role["roomId"]);
   const level = Number(role["roomLevel"]);
   if ((e.rooms[roomId] ?? 0) < level) return `Needs ${registries.get("rooms", roomId)?.name ?? roomId} Lv ${level}.`;
   if (role["strenuous"] && c.statusEffects.some((s) => s.blocksStrenuous)) return "Cannot do strenuous work while recovering.";
+  return null;
+}
+
+export function assignmentBlocked(e: EstateState, c: Character, role: RegistryEntry): string | null {
+  const unsuitable = dutyUnsuitable(e, c, role);
+  if (unsuitable) return unsuitable;
   if ((e.energy[c.id] ?? 0) < Number(role["energy"])) return "Not enough energy tonight.";
   return null;
 }
 
 export function assignDuty(e: EstateState, c: Character, roleId: string | null): EstateState | string {
   if (roleId && !registries.get("assignments", roleId)) return "Unknown assignment.";
+  if (roleId && e.stewardship?.stewardId === c.id) return "The steward's evenings are spent running the household.";
   if (roleId) {
     const role = registries.get("assignments", roleId);
     if (role && (e.rooms[String(role["roomId"])] ?? 0) < Number(role["roomLevel"])) return "Build the required room first.";

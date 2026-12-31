@@ -121,6 +121,11 @@ export function validateModPack(value: unknown): ModPack {
           text(maneuver["name"], "Maneuver name", 100);
           text(maneuver["description"], "Maneuver description", 1000);
         }
+        if (kind === "stewardPolicies") {
+          integer(entry["restStress"], "Policy rest threshold", 0, 100);
+          const prefers = entry["prefers"];
+          if (!Array.isArray(prefers) || prefers.some((x) => !["gold", "items", "recovery"].includes(String(x)))) throw new Error("Policy preferences must list gold, items or recovery.");
+        }
         if (kind === "rivalStances") {
           integer(entry["hostility"], "Stance hostility", 0, 100);
           const severity = entry["severity"];

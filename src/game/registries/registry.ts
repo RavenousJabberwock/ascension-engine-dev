@@ -27,6 +27,7 @@ export type RegistryKind =
   | "titles"
   | "rivals"
   | "rivalStances"
+  | "stewardPolicies"
   | "seasons"
   | "socialActivities"
   | "biomes"
@@ -60,7 +61,7 @@ export type RegistryKind =
 export const REGISTRY_KINDS: readonly RegistryKind[] = [
   "vessels", "deeds", "farms", "tavern", "travelRegions", "passages", "chatter", "territories", "landPolicies",
   "tradeMarkets", "forging", "factions", "decrees", "organizations", "weather", "stocks", "bonds",
-  "quests", "titles", "rivals", "rivalStances", "seasons", "socialActivities", "biomes", "adventures", "pets",
+  "quests", "titles", "rivals", "rivalStances", "stewardPolicies", "seasons", "socialActivities", "biomes", "adventures", "pets",
   "worldEvents", "townSites", "assignments", "mapSites", "races", "recipes", "biomancy", "items",
   "events", "tiles", "successionLaws", "upbringings", "cadetAppeals", "skills", "backgrounds", "classes", "traits", "jobs", "rooms",
   "locations", "spells", "enchants", "followers", "enemies",
@@ -129,6 +130,7 @@ class RegistryManager {
     titles: {},
     rivals: {},
     rivalStances: {},
+    stewardPolicies: {},
     seasons: {},
     socialActivities: {},
     biomes: {},

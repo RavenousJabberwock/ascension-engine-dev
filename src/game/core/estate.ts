@@ -7,6 +7,7 @@ import type { AbilityScores, Character } from "./entities";
 import type { Prisoner } from "./expedition";
 import { gainClassXp } from "./progression";
 import { resolveAssignments } from "./assignments";
+import { householdStrain, runSteward, type StewardshipState } from "./stewardship";
 import { drawDailyEvent } from "./dailyEvents";
 import { advanceRegion, buyPrice, type RegionalState } from "./livingWorld";
 import type { AdventureState } from "./adventure";
@@ -72,6 +73,8 @@ export interface EstateState {
   prisoners?: Prisoner[];
   /** Standing household duty orders; absent in older saves. */
   assignments?: Record<string, string>;
+  /** Appointed steward, standing policy and members kept under personal orders; optional. */
+  stewardship?: StewardshipState;
   /** Enchantments applied to pack items: item id -> enchant ids (optional). */
   enchants?: Record<string, string[]>;
   /** Daily choices, optional so older saves remain playable. */
@@ -207,6 +210,11 @@ function settleShortsOnce(e: EstateState): EstateState {
 export function endDay(e: EstateState, party: Character[]): { estate: EstateState; party: Character[] } {
   if (e.adventure) return { estate: e, party };
   e = { ...e, exchange: exchangeFor(e) };
+  // The steward's standing orders are set before tonight's duties resolve.
+  const stewarded = runSteward(e, party);
+  e = stewarded.estate;
+  party = stewarded.party;
+  const strain = householdStrain(e, party);
   const work = resolveAssignments(e, party);
   e = work.estate;
   party = work.party;
@@ -216,7 +224,7 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   const energy = Object.fromEntries(party.map((c) => [c.id, Math.min(MAX_ENERGY, (e.energy[c.id] ?? 0) + recover)]));
   const nextParty = party.map((c) => ({
     ...c,
-    psyche: { ...c.psyche, stress: clamp(c.psyche.stress - calm) },
+    psyche: { ...c.psyche, stress: clamp(clamp(c.psyche.stress - calm) + strain) },
     statusEffects: c.statusEffects
       .map((s) => (s.daysRemaining === undefined ? s : { ...s, daysRemaining: s.daysRemaining - 1 }))
       .filter((s) => s.daysRemaining === undefined || s.daysRemaining > 0),

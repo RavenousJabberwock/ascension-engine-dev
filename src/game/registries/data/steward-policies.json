@@ -1,0 +1,7 @@
+[
+  { "id": "manual", "name": "By your own hand", "description": "The steward keeps order but changes no duties. Every assignment stays exactly as you set it.", "manual": true, "prefers": [], "restStress": 100 },
+  { "id": "balanced", "name": "Even shares", "description": "Idle hands are spread across every open duty so no single task is overcrowded.", "spread": true, "prefers": ["gold", "items", "recovery"], "restStress": 70 },
+  { "id": "coin", "name": "Fill the coffers", "description": "Idle hands go to the best-paid work first. People are pushed hard before they are rested.", "prefers": ["gold", "items", "recovery"], "restStress": 85 },
+  { "id": "provisions", "name": "Stock the stores", "description": "Idle hands gather herbs and reagents first, then earn coin.", "prefers": ["items", "gold", "recovery"], "restStress": 75 },
+  { "id": "comfort", "name": "Keep the hearth warm", "description": "A cook is found first and anyone growing strained is rested early.", "prefers": ["recovery", "items", "gold"], "restStress": 55 }
+]

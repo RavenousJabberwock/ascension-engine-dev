@@ -21,6 +21,7 @@ import { renown } from "./renown";
 import { currentCondition } from "./livingWorld";
 import { registries } from "../registries/registry";
 import { rivalMoveConsequence } from "./rivalMoves";
+import { activeSteward, householdSpan, householdStrain, stewardManages } from "./stewardship";
 import { FEUD_PRIORITY, pactActive, rivalHostility, rivalStance } from "./rivalCampaigns";
 
 export type DeskSection = "decision" | "report" | "rival";
@@ -83,7 +84,10 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
   const harvest = farms().filter((f) => (farmingFor(e).holdings[f.id]?.stock ?? 0) > 0);
   if (harvest.length) add({ id: "harvest", section: "decision", title: "Harvest in the stores", detail: harvest.map((f) => `${farmingFor(e).holdings[f.id]?.stock ?? 0}× ${f.name}`).join(", "), view: "farming", action: "Sell the harvest" });
 
-  const idle = party.filter((c) => !isChild(c) && !e.assignments?.[c.id]);
+  const strain = householdStrain(e, party);
+  if (strain) add({ id: "household-strain", section: "decision", title: "The household is stretched thin", detail: `${party.length} people live here but ${activeSteward(e, party) ? "your steward" : "you alone"} can keep order among ${householdSpan(e, party)}. Everyone gains ${strain} stress each night${activeSteward(e, party) ? "; a more capable steward would manage more" : " until a steward is appointed"}.`, view: "assignments", action: activeSteward(e, party) ? "Review the stewardship" : "Appoint a steward" });
+  const managed = stewardManages(e, party);
+  const idle = party.filter((c) => !isChild(c) && !e.assignments?.[c.id] && e.stewardship?.stewardId !== c.id && !managed(c));
   if (idle.length && party.length > 1) add({ id: "idle", section: "decision", title: "Hands without evening duties", detail: `${names(idle)} ${idle.length > 1 ? "have" : "has"} no standing duty.`, view: "assignments", action: "Set assignments" });
 
   const strained = party.filter((c) => c.psyche.stress >= STRESS_WARNING);
