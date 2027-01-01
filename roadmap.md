@@ -1,14 +1,13 @@
-# Completed milestone — connected rival campaigns
+# Current milestone — household stewardship and bulk management
 
-Prioritize emergent stories and NPC opposition, not stricter late-game economic balance.
+Prioritize emergent stories and large-scale management over economic tightening.
 
-- [x] Add saved rival grudges, authored stances, escalating consequences and a vendetta reckoning.
-- [x] Add peace envoys and non-aggression pacts with clear costs, restrictions and betrayal consequences.
-- [x] Surface campaign status, diplomacy and locked challenge consequences in Politics, Renown and the Morning Desk.
-- [x] Test escalation, de-escalation, pact expiry/betrayal, target locking, repeated settlement and older saves.
-- [x] Play the new decisions in the preview, check phone fit and portable saves.
-- [x] Update feature inventory and implementation checklist.
+- [x] Add an appointed steward, data-driven standing policies and a read-only nightfall preview.
+- [x] Add gentle nightly stress when a household exceeds its head or steward's management span.
+- [ ] Add bulk duties, roster filters, exemptions and tonight's totals to Assignments.
+- [ ] Keep personal orders and old saves compatible; show strain on the Morning Desk.
+- [ ] Test rules, nightly ordering, save transfers and absence of duplicate duty rewards.
+- [ ] Play the tools on desktop and phone widths; update inventory and checklist.
 
-Follow-on: large-scale household management, independent cadet generations and richer sea/airship hazards.
-
-Verification: 468 tests across 68 files passed; fresh build OK. Live diplomacy, exact costs, peaceful dawn, betrayal, imported reckoning, keyboard counter, post-reckoning peace, refusal, deadline damage, legacy saves, JSON export/import and Continue/reload passed. Desktop and 390px screenshots reviewed; no overflow or browser/request errors. Long-campaign density and independent NPC economies remain untested/future work.
+User choice: gentle strain, not income cuts or desertion penalties.
+Follow-on: independent cadet generations and richer sea/airship hazards.
