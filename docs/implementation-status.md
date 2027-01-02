@@ -80,6 +80,7 @@ Updated for the connected rival-campaign milestone. The maintained inventory is 
 - [ ] Autonomous off-screen NPC life cycles, trade routes, faction wars and macroeconomic delta simulation; the ticker/world foundations are scaffolding, not the complete simulation.
 - [x] Manor defense: dawn raids with Debug perfect-defence toggle.
 - [x] Rival houses: three rivals with growing renown, rumour schemes, and price pressure when they outrank you. Active saved maneuvers target real charters, allied delegations or renown; three-day deadlines, influence counterplay, paid mediation, free refusal and one-time consequences are accessible through Politics and the Morning Desk. Saved grudges now connect maneuvers into escalating feuds and authored vendetta reckonings; peace envoys and 30-day pacts offer alternatives, rumours can betray a pact, and issued damage remains locked.
+- [x] Household stewardship: free appointed steward, five standing policies, nightfall preview, personal-order protection, bulk duty orders, roster filters and duty forecast. Gentle strain adds 2 nightly stress per resident beyond the management span; no income or desertion penalties.
 - [x] Cadet-house stories: three authored letters for relief, titles and rival feuds; saved targets/costs/deadlines, full support, compromise and free refusal. Family ties alter tribute, gifts mend estrangement, titles and full relief retain branch progress. Letters appear at the Morning Desk and Family; visitors and rival challenges remain independent.
 - [ ] Full diplomacy and faction-driven access to locations; hostile standing, incompatible alliances and council petitions now work.
 - [~] Town shops and trading routes: regional commodity spreads, contracted arbitrage, reserved cargo, insurance and personally escorted turn-battle defences work. Fully independent town shop stock and additional route hazards remain unfinished.
@@ -96,6 +97,8 @@ Updated for the connected rival-campaign milestone. The maintained inventory is 
 5. A connected multi-continent world with islands, ports, sea-vessel voyages and airship travel; staged around saved travel routes before full procedural world population.
 
 ## Verification for this update
+
+- Household stewardship: **490 tests across 69 files passed**; build OK. Live appointment, strain figures, preview, personal orders, bulk orders, filters, nightly settlement, export/import, Continue and 390px fit passed. Larger-than-manor management and long campaigns remain untested/future work.
 
 - Connected rival campaigns: **468 tests across 68 files passed**; fresh build OK. Live exact-cost envoys/pacts, cooldown, peaceful dawn, pact betrayal, imported reckoning, keyboard counter, post-reckoning peace, free feud refusal, deadline settlement, JSON exports, Continue/reload and legacy-save loading passed. Desktop/390px screenshots reviewed with no overflow or browser/request errors. Pact expiry, rival rotation and council/prestige effects have automatic coverage; long campaigns, independent NPC economies and large-scale management remain future work.
 

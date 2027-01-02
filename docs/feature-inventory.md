@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the connected rival-campaign milestone.
+Last updated for the household stewardship and bulk management milestone.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -15,6 +15,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Manor | Playable | Starting rooms, expansion, beds, daily energy, recovery, income and upkeep. |
 | Recruitment and created followers | Playable | Daily recruits, frontier NPCs and laboratory-created familiars, undead, constructs, plants and living spells. |
 | Assignments and relationships | Playable | Household duties, bonds, shared activities and mentorship. |
+| Household stewardship | Playable | Free appointed steward with five standing policies, read-only nightfall preview, personal-order protection, bulk duty orders, roster search/filters and tonight's duty forecast. Households beyond the management span (4 alone; 6 plus steward talent) gain 2 nightly stress per excess resident; no income cuts or desertions. |
 | Home and battle chatter | Playable | Saved contextual conversations, replies, enemy jeers, warnings and free once-per-turn commands; no stat effects. |
 | Family and genetics | Partial | Marriage, newborn/grown heirs, links and basic ability/skill/graft inheritance. Close kin allowed with compounding weakness; full genetic modeling remains. |
 | Childhood | Partial | Annual ageing, Child restrictions, and six optional upbringings. Annual lessons from age 6 grant one ability point, capped at six gains across all lessons; fees, missed tuition and gains persist. Childhood stories and genetics remain shallow. |
@@ -93,7 +94,7 @@ Counts come from current JSON registries, excluding generated frontier entries: 
 
 ## Remaining priorities
 
-The connected rival-campaign milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include mass-scale household management, independent cadet generations and richer sea/airship hazards. These remain future work, not a complete autonomous simulation.
+The household stewardship milestone is complete; see [the roadmap](../roadmap.md). The preferred challenge direction remains emergent consequences, NPC opponents and large-scale management rather than stricter late-game economic balance. Next opportunities include independent cadet generations, richer sea/airship hazards and management at larger scale than the current eight-bed manor (multiple properties or delegated crews). These remain future work, not a complete autonomous simulation.
 
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
@@ -198,7 +199,7 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Verification: **450 tests across 67 files passed**, including 21 new appeal checks; fresh build OK. Live play exercised dawn creation, desk→Family, all three answers, exact gold/capital/stance effects, a title and real rival feud, actual JSON export/import, Continue/reload, one-time deadline expiry, estranged tribute and a once-per-day gift that did not answer the letter. Desktop and 390px letter screenshots were reviewed; phone controls and page width passed, with no browser errors.
 - Limits: costs and story text are initial authored choices, not user-provided balance values. Branch rotation, paid-response blocking, mod validation and tribute-ordering have automatic coverage rather than separate full campaigns. Long-campaign story density, independent cadet generations, divided lands, returning founders and multi-stage rival campaigns remain outside this milestone.
 
-## Latest milestone — connected rival campaigns
+## Prior milestone — connected rival campaigns
 
 - Saved hostility (0–100) ties each house's history to later challenges. Wary (0), Open rivalry (25), Blood feud (50) and Vendetta (75) use the new `rivalStances` registry. Feuds move ahead of the ordinary rotation while keeping the 14-day spacing and first-month grace. Damage is normal, ×1.5 for feuds and ×2 for vendettas, copied into the challenge so reloads or later content changes cannot alter it. Old pending challenges without new fields keep normal damage.
 - Exposing an ordinary challenge adds 15 hostility; mediation removes 10; refusal adds 5; expiry adds 10. Each house has authored reckoning text at vendetta. Exposing a reckoning costs the normal 10 influence, prevents damage, imposes a 40-renown setback and resets hostility to 25. Other replies keep their advertised costs and stronger consequences.
@@ -207,3 +208,12 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Campaign cards and diplomacy are in Politics, status and pact expiry are on the Morning Desk with direct links, and Renown shows grudges and explicit pact-breaking rumours. Legacy mod maneuvers may omit reckonings; modded stance thresholds and severity are bounded.
 - Verification: **468 tests across 68 files passed**, including 18 new campaign checks; fresh build OK. Live play checked exact envoy/pact costs, cooldown, independent visitor, peaceful dawn, Continue/reload, betrayal, imported vendetta, keyboard counter, 40-renown setback, post-reckoning peace, free feud refusal, deadline settlement before production and legacy save loading. JSON exports were parsed for exact effects. Desktop and 390px screenshots reviewed, no page overflow or browser/request errors.
 - Limits: figures and story text are initial authored choices, not user-provided balance values. Pact expiry, rotation and council/prestige damage have automated coverage rather than separate manual campaigns. Long-campaign density and pacing, independent NPC economies, rival armies/battles and large-scale household management remain untested or future work. No economic tightening, mandatory mini-game or new cloud-save requirement was added.
+
+## Latest milestone — household stewardship and bulk management
+
+- Any adult resident can be appointed steward for free from Assignments. The steward gives up ordinary evening duties and earns 10 class XP each night. Alone, the head keeps order among 4 residents; a steward manages 6, plus one for every two points above 10 in the better of intellect or charisma.
+- Gentle strain (the owner's chosen rule): each resident beyond the span adds 2 stress to everyone each night, applied after nightly recovery. There are no income cuts or desertion-style penalties. The Morning Desk shows a decision card while strain applies.
+- Five JSON standing policies (`steward-policies.json`): By your own hand (changes nothing), Even shares, Fill the coffers, Stock the stores and Keep the hearth warm. At nightfall, before duties resolve, the steward rests people at the policy's stress threshold, replaces duties that can no longer be held and places idle adults. Valid existing duties and residents marked "personal orders" are never changed; the steward adds at most one cook.
+- Assignments also gained a nightfall preview, tonight's expected duty totals, Fill idle hands, Rest weary workers (70+ stress), Clear all duties, multi-select bulk assignment, name search and status filters. Household CSV lists the steward's duty as "Steward".
+- Verification: **490 tests across 69 files passed**; build OK. Live checks on an eight-person household covered the desk card, free appointment, span and strain figures, preview, personal orders, fill/bulk/rest/clear orders, filters and search, nightly settlement with steward XP once, no strain under a capable steward, +8 strain without one, JSON export/import, Continue/reload and 390px fit without horizontal overflow; no browser or request errors. Desktop and phone screenshots reviewed.
+- Limits: spans, thresholds and policy text are initial authored choices apart from the confirmed gentle-strain rule. Existing saves with more than four residents and no steward begin gaining strain immediately. Coin, provisions and comfort policies, children, wounded workers and mod policies have automated rather than manual coverage. Households are still capped by eight beds; multiple properties, delegated crews and long campaigns remain untested or future work.

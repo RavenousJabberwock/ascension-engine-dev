@@ -87,3 +87,5 @@ The kind chooses the full-support extra effect: aid adds half the granted gold t
 ## Connected rival campaigns
 
 Rival definitions may optionally include `maneuver.reckoning` with `name` and `description`; old maneuvers may omit it and receive fallback reckoning text. `rivalStances` definitions use `id`, `name`, `description`, integer `hostility` (0–100) and `severity` (1–3). The highest reached threshold determines the stance and multiplier. New challenges save that multiplier and their text; existing challenges without it keep normal damage. Stance definitions change display and damage, not the fixed diplomacy costs, feud-priority threshold or reckoning-reset rules.
+
+`stewardPolicies` definitions use `id`, `name`, `description`, integer `restStress` (0–100) and a `prefers` list ordered from `gold`, `items` and `recovery`. Optional `spread: true` shares idle hands evenly across duties, and `manual: true` makes the steward change nothing.
