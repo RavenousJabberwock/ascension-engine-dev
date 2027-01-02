@@ -8,6 +8,8 @@ import { buyVessel, fleetFor, passageTerms, renameVessel } from "./vessels";
 bootstrapRegistries();
 const party = [createCharacter({ name: "Mira" }), createCharacter({ name: "Rowan" })];
 const fresh = (gold = 10000): EstateState => ({ ...newEstate(party.map((c) => c.id)), gold });
+/** No peril is rolled, so dates and payments stay exact. */
+const calm = () => 1;
 const ok = (e: EstateState | string) => { if (typeof e === "string") throw Error(e); return e; };
 const sleep = (e: EstateState) => endDay(e, party).estate;
 
@@ -20,7 +22,7 @@ describe("owned vessels", () => {
   });
   it("replaces the fare with crew wages and shortens the crossing", () => {
     const owned = ok(buyVessel(fresh(), "harbour-sloop"));
-    const sailing = ok(boardPassage(owned, "sunreach-clipper"));
+    const sailing = ok(boardPassage(owned, "sunreach-clipper", calm));
     expect(sailing.gold).toBe(8800 - 10);
     expect(travelFor(sailing).voyage?.arrivalDay).toBe(sailing.day + 3);
     expect(fleetFor(sailing).owned["harbour-sloop"]?.voyages).toBe(1);
@@ -32,10 +34,10 @@ describe("owned vessels", () => {
   });
   it("a ship does not help with airship routes", () => {
     const owned = ok(buyVessel(fresh(), "harbour-sloop"));
-    expect(ok(boardPassage(owned, "cloud-lark")).gold).toBe(8800 - 140);
+    expect(ok(boardPassage(owned, "cloud-lark", calm)).gold).toBe(8800 - 140);
   });
   it("can only be commissioned at the home shipyard", () => {
-    let e = ok(boardPassage(fresh(), "pearl-cutter"));
+    let e = ok(boardPassage(fresh(), "pearl-cutter", calm));
     expect(buyVessel(e, "harbour-sloop")).toBe("Wait until your passage ends.");
     e = sleep(sleep(e));
     expect(travelFor(e).regionId).toBe("tideglass");
@@ -48,7 +50,7 @@ describe("owned vessels", () => {
     expect(typeof renameVessel(owned, "sky-skiff", "x".repeat(31))).toBe("string");
   });
   it("keeps owned voyages intact through reload and settles arrival only once", () => {
-    const sailing = ok(boardPassage(ok(buyVessel(fresh(), "harbour-sloop")), "pearl-cutter"));
+    const sailing = ok(boardPassage(ok(buyVessel(fresh(), "harbour-sloop")), "pearl-cutter", calm));
     const restored = JSON.parse(JSON.stringify(sailing)) as EstateState;
     const arrived = sleep(restored);
     expect(travelFor(arrived).regionId).toBe("tideglass");

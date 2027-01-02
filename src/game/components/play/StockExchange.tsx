@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Landmark, TrendingUp, TrendingDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EstateState } from "../../core/estate";
-import { allStocks, exchangeFor, brokerageFee, tradeShares } from "../../core/exchange";
+import { allStocks, exchangeFor, brokerageFee, tradeShares, nextDividendDay, DIVIDEND_INTERVAL } from "../../core/exchange";
 import { MarketCondition } from "./RegionalNews";
 import { MarketExports } from "./MarketExports";
 import { CrownBonds } from "./CrownBonds";
 import { Moneylender } from "./Moneylender";
-import { openShort, coverShort, shortsOf, SHORT_MARGIN, MARGIN_CALL } from "../../core/shorts";
+import { openShort, coverShort, shortsOf, assessShort, SHORT_MARGIN, MARGIN_CALL } from "../../core/shorts";
 
 export function StockExchange({ estate, update }: { estate: EstateState; update: (next: EstateState | string) => void }) {
   const stocks = allStocks();
@@ -30,7 +30,7 @@ export function StockExchange({ estate, update }: { estate: EstateState; update:
         <div><dt className="text-muted-foreground">Treasury</dt><dd className="font-mono">{estate.gold}g</dd></div>
         <div><dt className="text-muted-foreground">Portfolio</dt><dd className="font-mono">{total}g</dd></div>
         <div><dt className="text-muted-foreground">Unrealised gain / loss</dt><dd className="font-mono">{total >= cost ? "+" : ""}{Math.round(total - cost)}g</dd></div>
-        <div><dt className="text-muted-foreground">Next dividend</dt><dd>Day {estate.day + (7 - estate.day % 7)}</dd></div>
+        <div><dt className="text-muted-foreground">Next dividend</dt><dd>Day {nextDividendDay(estate.day)}</dd></div>
       </dl>
     </div>
     <MarketCondition estate={estate} />
@@ -58,11 +58,11 @@ export function StockExchange({ estate, update }: { estate: EstateState; update:
           <p className="mt-3 text-sm">Owned: {held?.shares ?? 0} · Cost basis: {Math.round(held?.cost ?? 0)}g</p>
           <div className="mt-4 border-t border-border pt-3">
             <h4 className="text-sm text-primary">Short selling</h4>
-            <p className="mt-1 text-xs text-muted-foreground">Sell borrowed shares now and buy them back later. Posts {SHORT_MARGIN * 100}% collateral; small daily borrowing fee and any dividends are owed; the broker buys back automatically at dawn if the price reaches {MARGIN_CALL}× your entry.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Sell borrowed shares now and buy them back later. Posts {SHORT_MARGIN * 100}% collateral; small daily borrowing fee and any dividends are owed; the broker buys back automatically at dawn if the price reaches {MARGIN_CALL}× your entry, or sooner once fees and dividends have worn the held funds down to the cost of buying back.</p>
             <div className="mt-2 flex flex-wrap gap-2"><Button variant="outline" disabled={!valid || estate.gold < Math.ceil(value * SHORT_MARGIN) + brokerageFee(value)} onClick={() => update(openShort(estate, selected, quantity))}>Short · {Math.ceil(value * SHORT_MARGIN) + brokerageFee(value)}g collateral</Button><Button variant="outline" disabled={!valid || (shortsOf(estate)[selected]?.shares ?? 0) < quantity} onClick={() => update(coverShort(estate, selected, quantity))}>Buy back</Button></div>
-            {(() => { const p = shortsOf(estate)[selected]; return p ? <p className="mt-2 text-sm">Shorted: {p.shares} at {Math.round(p.entry)}g · {(p.entry - quote.price) >= 0 ? "+" : ""}{Math.round((p.entry - quote.price) * p.shares)}g · forced buy-back at {Math.ceil(p.entry * MARGIN_CALL)}g</p> : null; })()}
+            {(() => { const p = shortsOf(estate)[selected], a = assessShort(estate, selected); return p && a ? <p className="mt-2 text-sm">Shorted: {p.shares} at {Math.round(p.entry)}g · {(p.entry - quote.price) >= 0 ? "+" : ""}{Math.round((p.entry - quote.price) * p.shares)}g · forced buy-back if the next dawn's quote reaches {a.trigger}g (after {a.nextCharges}g of dawn charges)</p> : null; })()}
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">{stock.dividend ? `${stock.dividend}g per share every seventh day` : "Growth company · no dividend"}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{stock.dividend ? `${stock.dividend}g per share every ${DIVIDEND_INTERVAL} days` : "Growth company · no dividend"}</p>
         </div>
       </div>}
     </div>

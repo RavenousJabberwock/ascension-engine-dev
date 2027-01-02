@@ -1,0 +1,86 @@
+[
+  {
+    "id": "shoal-squall",
+    "name": "Squall off the Shoals",
+    "kind": "ship",
+    "description": "A black line of weather races down on the ship. The sailing master wants orders before the first gust lands.",
+    "default": "reef",
+    "options": [
+      { "id": "reef", "label": "Reef the sails and ride it out", "outcome": "The ship rode out the squall under bare poles and lost a day.", "delay": 1, "stress": 4 },
+      { "id": "run", "label": "Run before the wind", "outcome": "The ship tore ahead of the squall, every timber groaning, and kept her schedule.", "stress": 10 },
+      { "id": "pilot", "label": "Pay a local pilot for the sheltered channel", "outcome": "A pilot's lantern led the ship through the lee of the shoals in calm water.", "gold": -25 }
+    ]
+  },
+  {
+    "id": "black-sails",
+    "name": "Black Sails Astern",
+    "kind": "ship",
+    "description": "A lean raider has been closing since first light and now runs up a demand for toll.",
+    "default": "flee",
+    "options": [
+      { "id": "flee", "label": "Lighten the ship and outrun them", "outcome": "Crates went over the side and the raider fell behind after a long, frightened chase.", "delay": 1, "stress": 8, "cargoLoss": 25 },
+      { "id": "toll", "label": "Pay the toll", "outcome": "A purse crossed the water and the raider sheered off without a shot.", "gold": -60 },
+      { "id": "stand", "label": "Stand to arms at the rail", "outcome": "The household lined the rail with steel in hand, and the raider thought better of it.", "stress": 15, "morale": 5 }
+    ]
+  },
+  {
+    "id": "becalmed",
+    "name": "Becalmed",
+    "kind": "ship",
+    "description": "The wind has died to nothing. The sea lies flat as pewter and the sails hang slack.",
+    "default": "wait",
+    "options": [
+      { "id": "wait", "label": "Wait for the wind and rest", "outcome": "The household dozed under awnings until the wind returned a day later.", "delay": 1, "stress": -6 },
+      { "id": "sweeps", "label": "Man the sweeps", "outcome": "Everyone took a turn at the long oars until the ship found moving air.", "stress": 8 },
+      { "id": "tow", "label": "Hire passing longboats to tow", "outcome": "Fisherfolk towed the ship to a steady breeze for a fair price.", "gold": -30 }
+    ]
+  },
+  {
+    "id": "drifting-wreck",
+    "name": "A Drifting Wreck",
+    "kind": "ship",
+    "description": "A dismasted trader wallows ahead, her decks awash and a few figures waving from the stern.",
+    "default": "pass",
+    "options": [
+      { "id": "pass", "label": "Hold course", "outcome": "The wreck slid astern. Nobody spoke of it at supper.", "morale": -3 },
+      { "id": "salvage", "label": "Heave to and salvage her hold", "outcome": "A day's hard work brought up sound casks and a strongbox before she sank.", "gold": 45, "delay": 1 },
+      { "id": "rescue", "label": "Take the survivors aboard", "outcome": "The survivors were fed, bunked and landed safely, and the household stood a little taller.", "gold": -10, "morale": 8 }
+    ]
+  },
+  {
+    "id": "stormwall",
+    "name": "Stormwall Ahead",
+    "kind": "airship",
+    "description": "A towering wall of thunderheads stands across the airship's heading, stitched with lightning.",
+    "default": "circle",
+    "options": [
+      { "id": "circle", "label": "Circle until it breaks", "outcome": "The airship idled in clear air until the storm passed, a day behind schedule.", "delay": 1 },
+      { "id": "climb", "label": "Climb above it", "outcome": "The airship clawed over the stormwall in thin, bitter air and kept her schedule.", "stress": 10 },
+      { "id": "aether", "label": "Burn the aether reserve and skirt it", "outcome": "The reserve tanks roared and the airship swept around the storm at speed.", "gold": -35 }
+    ]
+  },
+  {
+    "id": "sky-reavers",
+    "name": "Sky-reavers on the Wind",
+    "kind": "airship",
+    "description": "Two ragged gliders drop out of the sun and signal the airship to strike her colours.",
+    "default": "dive",
+    "options": [
+      { "id": "dive", "label": "Dive into the cloud bank", "outcome": "Ballast and crates were cut away and the airship vanished into cloud.", "stress": 8, "cargoLoss": 25 },
+      { "id": "ransom", "label": "Fly the ransom flag and pay", "outcome": "The reavers took their coin on a thrown line and peeled away.", "gold": -70 },
+      { "id": "hold", "label": "Hold the deck against them", "outcome": "The household held the deck rail until the gliders broke off.", "stress": 15, "morale": 5 }
+    ]
+  },
+  {
+    "id": "wyvern-flight",
+    "name": "Gull-wyverns Nesting",
+    "kind": "airship",
+    "description": "A shrieking cloud of gull-wyverns wheels around the sea-stacks directly on the airship's route.",
+    "default": "berth",
+    "options": [
+      { "id": "berth", "label": "Give the stacks a wide berth", "outcome": "The long way round cost a day but not a feather.", "delay": 1 },
+      { "id": "horn", "label": "Scatter them with the signal horn", "outcome": "The horn scattered the flock, and rattled everyone aboard nearly as badly.", "stress": 5 },
+      { "id": "scraps", "label": "Buy the galley's fish and bait them away", "outcome": "The flock followed a trail of fish off to leeward while the airship slipped through.", "gold": -10, "morale": 3 }
+    ]
+  }
+]

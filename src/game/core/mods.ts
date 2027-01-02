@@ -126,6 +126,25 @@ export function validateModPack(value: unknown): ModPack {
           const prefers = entry["prefers"];
           if (!Array.isArray(prefers) || prefers.some((x) => !["gold", "items", "recovery"].includes(String(x)))) throw new Error("Policy preferences must list gold, items or recovery.");
         }
+        if (kind === "voyageHazards") {
+          if (!["ship", "airship"].includes(String(entry["kind"]))) throw new Error("Voyage hazard kind must be ship or airship.");
+          text(entry["description"], "Hazard description", 1000);
+          const options = entry["options"];
+          if (!Array.isArray(options) || options.length < 2 || options.length > 4) throw new Error("Voyage hazards need two to four options.");
+          const ids = options.map((raw) => {
+            const option = record(raw);
+            if (!option) throw new Error("Hazard options must be objects.");
+            text(option["label"], "Hazard option label", 100);
+            text(option["outcome"], "Hazard option outcome", 300);
+            if (option["gold"] !== undefined) integer(option["gold"], "Hazard gold", -100000, 100000);
+            if (option["delay"] !== undefined) integer(option["delay"], "Hazard delay", 0, 5);
+            if (option["cargoLoss"] !== undefined) integer(option["cargoLoss"], "Hazard cargo loss", 0, 100);
+            for (const key of ["stress", "morale"]) if (option[key] !== undefined) integer(option[key], `Hazard ${key}`, -50, 50);
+            return { id: text(option["id"], "Hazard option id", 90), free: !(Number(option["gold"] ?? 0) < 0) };
+          });
+          if (new Set(ids.map((o) => o.id)).size !== ids.length) throw new Error("Hazard option ids must be unique.");
+          if (!ids.some((o) => o.id === entry["default"] && o.free)) throw new Error("A voyage hazard's default must name an option that costs no gold.");
+        }
         if (kind === "rivalStances") {
           integer(entry["hostility"], "Stance hostility", 0, 100);
           const severity = entry["severity"];

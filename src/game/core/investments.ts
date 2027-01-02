@@ -1,7 +1,7 @@
 import type { EstateState } from "./estate";
-import { allStocks, exchangeFor } from "./exchange";
+import { allStocks, exchangeFor, nextDividendDay } from "./exchange";
 import { dailyInterest } from "./lending";
-import { MARGIN_CALL, SHORT_BORROW_RATE } from "./shorts";
+import { assessShort } from "./shorts";
 import { SEASON_LENGTH, seasonFor, seasonYear } from "./seasons";
 
 export function investmentDate(day: number): string {
@@ -21,19 +21,20 @@ export function investmentSummary(e: EstateState) {
   const bondInterest = bonds.reduce((sum, h) => sum + h.payout - h.principal, 0);
   const realized = (x.transactions ?? []).reduce((sum, t) => sum + t.profit, 0) + (x.bondHistory ?? []).reduce((sum, h) => sum + h.received - h.principal, 0);
   const dividends = stocks.reduce((sum, s) => sum + s.shares * s.dividend, 0);
-  const dividendDay = e.day + (7 - e.day % 7);
+  const dividendDay = nextDividendDay(e.day);
   const schedule = bonds.map(h => ({ day: h.maturesDay, amount: h.payout, label: h.bondId, kind: "bond" as "bond" | "dividend" }));
   if (dividends) schedule.push({ day: dividendDay, amount: dividends, label: "Share dividends", kind: "dividend" });
   schedule.sort((a, b) => a.day - b.day);
   const shorts = Object.entries(x.shorts ?? {}).map(([id, position]) => {
     const stock = allStocks().find(s => s.id === id);
     const price = x.quotes[id]?.price ?? position.entry;
-    const coverValue = price * position.shares;
+    const coverValue = price * position.shares, a = assessShort(e, id);
     return { id, name: stock?.name ?? id, symbol: stock?.symbol ?? id, ...position, price, coverValue,
       equity: Math.max(0, Math.floor(position.locked - coverValue)),
-      dailyFee: Math.ceil(position.entry * position.shares * SHORT_BORROW_RATE),
-      dividendOwed: position.shares * (stock?.dividend ?? 0),
-      marginRisk: price >= position.entry * MARGIN_CALL || position.locked <= coverValue };
+      dailyFee: a?.dailyFee ?? 0, dividendOwed: a?.dividendOwed ?? 0,
+      /** Quote at which the next dawn forces a buy-back, after that dawn's charges. */
+      trigger: a?.trigger ?? 0, nextCharges: a?.nextCharges ?? 0,
+      marginRisk: Boolean(a?.atRiskAtDawn) };
   });
   const shortEquity = shorts.reduce((sum, s) => sum + s.equity, 0);
   const loan = e.lending?.loan;

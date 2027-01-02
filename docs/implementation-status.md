@@ -1,14 +1,17 @@
 # Ascension Forge — implementation checklist
 
-Updated for the connected rival-campaign milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
+Updated for the perils-of-the-crossing milestone. The maintained inventory is [feature-inventory.md](feature-inventory.md); use it for current scope, counts and remaining priorities. “Implemented” means a playable system exists; it does not mean the final game is complete or fully balanced.
 
 ## Implemented
+
+- [x] Perils of the crossing: seven JSON sea/airship hazards rolled once at boarding and saved with the voyage; hidden until met, one day to give orders from any screen or the Morning Desk, and a free default at the next dawn before cargo payment, loan collection and landing. No boarding battles yet.
+- [x] Finance and job consistency: one dividend calendar, one short-sale dawn forecast shared by settlement and both finance screens, and one town-job eligibility and completion rule shared by ordinary work, the mini-game and job fights.
 
 - [x] Household CSV roster: one readable, spreadsheet-safe 36-column export shared by Morning Desk, Household, Family, Assignments and save controls; existing saved identity, abilities, progression, condition, duties, lessons, enchanted gear and known kinship. Portraits and non-household rows are excluded.
 - [x] Lord's Morning Desk: real pending decisions, current/overnight reports and derived rival standings with direct screen links; default on Continue and after the normal sleep transition. No hidden-destination leaks or invented NPC moves.
 - [x] Cohesive navigation: four domains, selected-screen context and related-screen links; all 32 existing screens remain reachable, with adventure restrictions preserved.
 
-- [x] Owned-vessel port freight: eight sealed-cargo offers, 12/30/8-crate holds, shared affordability and loading limits, upfront cargo purchase, locked arrival payment and optional stowing challenge (up to 5% extra payment). Saved one-time settlement precedes due loan collection; passenger travel and free return berths remain independent. No freight hazards or dynamic port economies yet.
+- [x] Owned-vessel port freight: eight sealed-cargo offers, 12/30/8-crate holds, shared affordability and loading limits, upfront cargo purchase, locked arrival payment and optional stowing challenge (up to 5% extra payment). Saved one-time settlement precedes due loan collection; passenger travel and free return berths remain independent. Crossings can meet saved perils that delay arrival or cost part of the payment; no dynamic port economies yet.
 
 - [x] Three optional landowner petitions: owned-charter-only morning disputes over water, quarry safety and wharf tolls; atomic gold, faction standing, influence and local unrest effects. Free neutral responses and unanswered expiry carry no penalty; normal dawn and saved alliance/delegation rules remain intact.
 

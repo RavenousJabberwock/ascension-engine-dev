@@ -11,6 +11,8 @@ import { initialGameState } from '../engine/types';
 import { EXAMPLE_MOD, validateModPack } from './mods';
 bootstrapRegistries();
 const party = [createCharacter({ name: 'Freighter' }), createCharacter({ name: 'Mate' })];
+/** No peril is rolled, so dates and payments stay exact. */
+const calm = () => 1;
 const ok = (e: EstateState | string) => { if (typeof e === 'string') throw Error(e); return e; };
 const fresh = () => ({ ...newEstate(party.map(c => c.id)), gold: 10000 });
 const owned = (id = 'harbour-sloop') => ok(buyVessel(fresh(), id));
@@ -18,18 +20,18 @@ const owned = (id = 'harbour-sloop') => ok(buyVessel(fresh(), id));
 describe('overseas freight', () => {
   it('keeps ordinary passengers independent of freight and ownership', () => {
     expect(portCargoBlocked(fresh(), 'pearl-cutter', 1)).toContain('Commission');
-    expect(ok(boardPassage(fresh(), 'pearl-cutter')).gold).toBe(9960);
+    expect(ok(boardPassage(fresh(), 'pearl-cutter', calm)).gold).toBe(9960);
   });
   it('enforces hold capacity, whole crates, the current port and one passage', () => {
     for (const n of [0, -1, 1.5, 13, NaN, Infinity]) expect(portCargoBlocked(owned(), 'pearl-cutter', n)).not.toBeNull();
     expect(portCargoBlocked(owned(), 'pearl-cutter', 12)).toBeNull();
     expect(portCargoBlocked(owned(), 'pearl-return', 1)).toContain('another region');
-    expect(boardPortCargo(ok(boardPortCargo(owned(), 'pearl-cutter', 1)), 'pearl-cutter', 1)).toBe('A passage is already underway.');
+    expect(boardPortCargo(ok(boardPortCargo(owned(), 'pearl-cutter', 1, 0, calm)), 'pearl-cutter', 1)).toBe('A passage is already underway.');
   });
   it('charges cargo and crew together and uses the selected vessel’s capacity', () => {
     const e = owned();
     expect(portCargoQuote(e, 'pearl-cutter', 12)).toMatchObject({ cost: 144, revenue: 216, fare: 10, profit: 62, capacity: 12 });
-    expect(ok(boardPortCargo(e, 'pearl-cutter', 12)).gold).toBe(8646);
+    expect(ok(boardPortCargo(e, 'pearl-cutter', 12, 0, calm)).gold).toBe(8646);
     expect(portCargoBlocked({ ...e, gold: 150 }, 'pearl-cutter', 12)).toContain('together');
     expect(portCargoQuote(owned('deepwater-galleon'), 'pearl-cutter', 30)?.capacity).toBe(30);
     expect(portCargoBlocked(e, 'cloud-lark', 1)).toContain('Commission');
@@ -39,17 +41,17 @@ describe('overseas freight', () => {
       expect(p.cargo?.unitRevenue).toBeGreaterThan(p.cargo?.unitCost ?? Infinity);
       expect(portCargoQuote(owned(), p.id, 1)?.name).toBe(p.cargo?.name);
     }
-    const away = advanceTravel({ ...ok(boardPortCargo(owned(), 'pearl-cutter', 1)), day: 2 });
-    expect(ok(boardPortCargo(away, 'pearl-return', 1)).gold).toBe(away.gold - 18);
+    const away = advanceTravel({ ...ok(boardPortCargo(owned(), 'pearl-cutter', 1, 0, calm)), day: 2 });
+    expect(ok(boardPortCargo(away, 'pearl-return', 1, 0, calm)).gold).toBe(away.gold - 18);
   });
   it('caps the optional loading bonus and keeps skip identical to ordinary boarding', () => {
     expect(portCargoQuote(owned(), 'pearl-cutter', 12, 999)?.revenue).toBe(226);
     expect(portCargoQuote(owned(), 'pearl-cutter', 12, -1)?.revenue).toBe(216);
     expect(portCargoQuote(owned(), 'pearl-cutter', 12, NaN)?.revenue).toBe(216);
-    expect(ok(boardPortCargo(owned(), 'pearl-cutter', 12, 0)).travel).toEqual(ok(boardPortCargo(owned(), 'pearl-cutter', 12)).travel);
+    expect(ok(boardPortCargo(owned(), 'pearl-cutter', 12, 0, calm)).travel).toEqual(ok(boardPortCargo(owned(), 'pearl-cutter', 12, 0, calm)).travel);
   });
   it('pays on arrival once and records cargo in passage history', () => {
-    const e = ok(boardPortCargo(owned(), 'pearl-cutter', 12));
+    const e = ok(boardPortCargo(owned(), 'pearl-cutter', 12, 0, calm));
     expect(settlePortCargo(e)).toBe(e);
     const due = { ...e, day: 2 }, paid = settlePortCargo(due);
     expect(paid.gold).toBe(e.gold + 216);
@@ -60,7 +62,7 @@ describe('overseas freight', () => {
     expect(advanceTravel(arrived)).toBe(arrived);
   });
   it('locks contracts across reloads and later definition changes', () => {
-    const e = ok(boardPortCargo(owned(), 'pearl-cutter', 12, 5));
+    const e = ok(boardPortCargo(owned(), 'pearl-cutter', 12, 5, calm));
     const save = buildSaveFile(initialGameState, party, null, e.day, { estate: e, partyIds: party.map(c => c.id) });
     const restored = importFromJson(exportToJson(save)).estate;
     expect(restored).toEqual(e);
@@ -72,7 +74,7 @@ describe('overseas freight', () => {
     } finally { registries.load('passages', [original]); }
   });
   it('pays freight before a due loan while completing normal dawn and arrival', () => {
-    let e = ok(boardPortCargo(owned(), 'pearl-cutter', 12));
+    let e = ok(boardPortCargo(owned(), 'pearl-cutter', 12, 0, calm));
     e = { ...e, gold: 0, lending: { history: [], loan: { principal: 50, owed: 100, takenDay: 1, dueDay: 2, lastDay: 1, rate: 0.01 } } };
     const dawn = endDay(e, party).estate;
     expect(dawn.lending?.repaid).toBe(1);

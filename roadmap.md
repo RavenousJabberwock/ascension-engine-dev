@@ -1,15 +1,13 @@
-# Completed milestone — household stewardship and bulk management
+# Completed milestone — perils of the crossing, with cleanup
 
 Prioritize emergent stories and large-scale management over economic tightening.
 
-- [x] Add an appointed steward, data-driven standing policies and a read-only nightfall preview.
-- [x] Add gentle nightly stress when a household exceeds its head or steward's management span.
-- [x] Add bulk duties, roster filters, exemptions and tonight's totals to Assignments.
-- [x] Keep personal orders and old saves compatible; show strain on the Morning Desk.
-- [x] Test rules, nightly ordering, save transfers and absence of duplicate duty rewards.
-- [x] Play the tools on desktop and phone widths; update inventory and checklist.
+- [x] Cleanup: one dividend calendar, one short-sale dawn forecast, one shared town-job rule; stale checklist heading fixed.
+- [x] Add authored sea and airship hazards as JSON, rolled once at boarding and saved with the voyage.
+- [x] Ask for orders on every screen and the Morning Desk; take a free default at the next dawn if unanswered.
+- [x] Settle delays and cargo losses before cargo payment, loan collection and landing.
+- [x] Test rules, save transfers and mod validation; play a voyage on desktop and phone widths; update inventory and checklist.
 
-User choice: gentle strain, not income cuts or desertion penalties.
-Follow-on: independent cadet generations, richer sea/airship hazards, and management beyond one eight-bed manor.
+Follow-on: boarding battles and optional challenges at sea, independent cadet generations, and management beyond one eight-bed manor.
 
-Verification: 490 tests across 69 files passed; build OK. Live eight-person household checks covered appointment, strain, preview, personal orders, bulk orders, filters, nightly settlement, export/import, Continue and 390px fit; no browser errors. Long campaigns remain untested.
+Verification: 503 tests across 70 files passed; build OK. Live voyage checks covered the card, desk decision, paying a toll, passages record, reload, cargo payment and an unanswered default; no browser errors. Long campaigns remain untested.

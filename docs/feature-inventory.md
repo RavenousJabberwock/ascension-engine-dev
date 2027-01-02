@@ -1,6 +1,6 @@
 # Ascension Forge — ongoing feature inventory
 
-Last updated for the household stewardship and bulk management milestone.
+Last updated for the perils-of-the-crossing milestone and its accompanying cleanup.
 
 This is the maintained feature inventory. Update it after every completed build or milestone: revise scope/status, content counts when registries change, remaining priorities and verification. **Playable** means a system exists, not that balance or release-wide testing is complete. **Partial** identifies implemented foundations with missing depth. **Planned** means no complete player-facing system exists. Features below were reviewed against the current checklist and game modules; only the verification section describes checks performed in this milestone.
 
@@ -43,6 +43,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Overseas passages | Partial | Four lands, paid ship/airship travel, saved arrivals and free return berths. Ownable vessels replace fares with crew wages and can shorten crossings; free-roaming sailing and fully procedural continents remain. |
 | Fleet and shipyard | Playable | Three ownable vessels: sloop, galleon and aether skiff. Commission at Silvercross, rename, track departures; automatically use the fastest owned kind on existing routes. Holds carry 12/30/8 crates respectively via eight route-bound freight contracts. No ship combat, port-bound ownership, idle upkeep or open-ocean navigation. |
 
+| Perils of the crossing | Playable | Seven authored sea and airship hazards (storms, calms, raiders, wrecks, wyverns). About 40% of boardings meet one, rolled once and saved with the voyage; it stays hidden until its day, then asks for orders from any screen and on the Morning Desk. Every hazard has an order that costs no gold, which the crew takes at the next dawn if none is given. Turn battles at sea and optional challenges are not included yet. |
 | Overseas freight | Playable | Eight optional sealed-cargo contracts on sea/airship passages, owned-vessel hold limits, upfront purchase and locked arrival payment. Cargo stays separate from the pack; optional loading challenge adds up to 5% payment. No losses, commodity inventory or variable port markets yet. |
 
 ## Economy, crafting and politics
@@ -58,7 +59,7 @@ This is the maintained feature inventory. Update it after every completed build 
 | Stock exchange | Playable | Six company shares, brokerage, event/action-driven quotes, dividends, history and holdings. |
 | Bonds | Playable | Three fixed-term securities, maturity dates, dawn payouts and early-redemption penalties. |
 | Moneylender and credit | Playable | One loan, standing/reputation/repayment credit score, locked variable rate, repayments, due collection and defaults. |
-| Short selling | Playable | Broker-held proceeds/collateral, buy-back, daily fees, owed dividends and dawn margin calls. Recorded returns are not a complete audit of all short costs. |
+| Short selling | Playable | Broker-held proceeds/collateral, buy-back, daily fees, owed dividends and dawn margin calls. Both finance screens show one shared forecast of the quote that forces a buy-back at the next dawn, after that dawn's charges. Recorded returns are not a complete audit of all short costs. |
 | Investments overview | Playable | Shares, bond schedule/history, current loan debt, projected due amount, short equity/fees/risk, separate obligations and estimated net financial value. Not total estate wealth or spendable cash. |
 | Regional caravans | Partial | Four posts, commodity spreads, limited daily supply, freight, saved deliveries and realized profits. Completed deliveries earn endpoint reputation; every three grants +1% bids and +2 supply, up to five ranks. Independent settlement economies, ports and more hazards remain. |
 | Caravan protection | Playable | Saved ambush losses, optional insurance, personal escort battles; victory saves cargo, other outcomes settle stored losses/claims once. |
@@ -99,7 +100,7 @@ The household stewardship milestone is complete; see [the roadmap](../roadmap.md
 1. Deepen genetics and childhood stories beyond upbringings without prohibiting close-kin dynasties.
 2. Expand cadet family simulation, land division and land-related political events.
 3. Expand route hazards and port-connected caravans beyond the implemented trade reputation ranks.
-4. Deepen owned vessels beyond fixed-route freight with port markets, cargo hazards and richer islands/continents.
+4. Deepen owned vessels beyond fixed-route freight with port markets, boarding battles at sea and richer islands/continents.
 5. Extend diplomacy, political marriages and independent faction/NPC economies.
 6. Expand recipe discovery, character rewriting and mod authoring/dependency tools beyond the implemented manager.
 7. Treat cloud saves/multiplayer and release-wide balance/accessibility as separate larger milestones.
@@ -209,7 +210,7 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Verification: **468 tests across 68 files passed**, including 18 new campaign checks; fresh build OK. Live play checked exact envoy/pact costs, cooldown, independent visitor, peaceful dawn, Continue/reload, betrayal, imported vendetta, keyboard counter, 40-renown setback, post-reckoning peace, free feud refusal, deadline settlement before production and legacy save loading. JSON exports were parsed for exact effects. Desktop and 390px screenshots reviewed, no page overflow or browser/request errors.
 - Limits: figures and story text are initial authored choices, not user-provided balance values. Pact expiry, rotation and council/prestige damage have automated coverage rather than separate manual campaigns. Long-campaign density and pacing, independent NPC economies, rival armies/battles and large-scale household management remain untested or future work. No economic tightening, mandatory mini-game or new cloud-save requirement was added.
 
-## Latest milestone — household stewardship and bulk management
+## Prior milestone — household stewardship and bulk management
 
 - Any adult resident can be appointed steward for free from Assignments. The steward gives up ordinary evening duties and earns 10 class XP each night. Alone, the head keeps order among 4 residents; a steward manages 6, plus one for every two points above 10 in the better of intellect or charisma.
 - Gentle strain (the owner's chosen rule): each resident beyond the span adds 2 stress to everyone each night, applied after nightly recovery. There are no income cuts or desertion-style penalties. The Morning Desk shows a decision card while strain applies.
@@ -217,3 +218,12 @@ Approximately 20–30% of the intended feature breadth remains, as a judgment ra
 - Assignments also gained a nightfall preview, tonight's expected duty totals, Fill idle hands, Rest weary workers (70+ stress), Clear all duties, multi-select bulk assignment, name search and status filters. Household CSV lists the steward's duty as "Steward".
 - Verification: **490 tests across 69 files passed**; build OK. Live checks on an eight-person household covered the desk card, free appointment, span and strain figures, preview, personal orders, fill/bulk/rest/clear orders, filters and search, nightly settlement with steward XP once, no strain under a capable steward, +8 strain without one, JSON export/import, Continue/reload and 390px fit without horizontal overflow; no browser or request errors. Desktop and phone screenshots reviewed.
 - Limits: spans, thresholds and policy text are initial authored choices apart from the confirmed gentle-strain rule. Existing saves with more than four residents and no steward begin gaining strain immediately. Coin, provisions and comfort policies, children, wounded workers and mod policies have automated rather than manual coverage. Households are still capped by eight beds; multiple properties, delegated crews and long campaigns remain untested or future work.
+
+## Latest milestone — perils of the crossing, with cleanup
+
+- Cleanup: share payouts, short-sale dividend charges and both "next dividend" dates now read one dividend calendar. Short-sale warnings on the Stock Exchange and Investments screens use one forecast that matches dawn settlement, including buy-backs caused by fees wearing down the held funds below the advertised 1.5x price. Ordinary town jobs, the job mini-game and "Fight it out" share one eligibility rule and one completion step; a won job fight now also counts as completed work for the exchange, as ordinary jobs already did. The checklist's stale heading was corrected.
+- Added `voyage-hazards.json` (four ship, three airship) as a mod-extensible registry. `core/voyageHazards.ts` rolls at most one hazard when a passage is boarded and saves its name, day and options on the voyage, so reloads and later content edits cannot reroll or reprice it. Multi-day crossings meet it mid-voyage; one-day crossings meet it on the day of departure.
+- Orders can cost gold, add days at sea, lose a share of contracted cargo payment, or change everyone's stress and morale; a wreck can also pay salvage. Unaffordable orders are disabled. A peril left unanswered takes its free default at the next dawn, before cargo payment, loan collection and landing, so a delay can make freight miss a loan due that day.
+- The card appears above every screen while at sea, the Morning Desk lists it as an urgent decision, and the passages screen and passage history record the outcome. The Debug drawer can raise a peril on a current voyage.
+- Verification: **503 tests across 70 files passed**, including 10 peril rules, two dividend/short forecast checks and one job-rule check; build OK. A live prepared voyage checked the card and desk decision with exact effects, the 390px layout without horizontal overflow, paying a toll once, the passages record, reload without re-asking, full cargo payment on arrival, and an unanswered squall taking its default at dawn and delaying arrival by a day; no browser or request errors. Desktop and phone screenshots reviewed.
+- Limits: the 40% chance, costs and text are initial authored choices. Airship hazards, cargo loss, salvage and stress orders have automated rather than manual coverage. The reworded short-sale warnings and job buttons were covered by tests and the build, not re-played by hand. Existing voyages already under way when loading an older save meet no peril. Long campaigns remain untested.

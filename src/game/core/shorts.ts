@@ -1,7 +1,7 @@
 /** Short selling: borrowed shares sold now, bought back later. Pure and save-contained. */
 import { registries } from "../registries/registry";
 import type { EstateState } from "./estate";
-import { brokerageFee, exchangeFor, type Stock } from "./exchange";
+import { brokerageFee, exchangeFor, isDividendDay, type Stock } from "./exchange";
 
 export interface ShortPosition { shares: number; entry: number; locked: number; openedDay: number }
 /** Collateral posted on top of the sale proceeds (both held by the broker). */
@@ -12,6 +12,26 @@ export const SHORT_BORROW_RATE = 0.002;
 export const MARGIN_CALL = 1.5;
 
 export const shortsOf = (e: EstateState) => e.exchange?.shorts ?? {};
+/** What the lender takes from the held funds at the dawn of the given day. */
+export function shortCharges(pos: ShortPosition, stock: Stock | undefined, day: number) {
+  const fee = Math.ceil(pos.entry * pos.shares * SHORT_BORROW_RATE);
+  const dividend = isDividendDay(day) ? pos.shares * (stock?.dividend ?? 0) : 0;
+  return { fee, dividend, total: fee + dividend };
+}
+/** The broker buys back when the quote reaches the price trigger or the held funds no longer cover the shares. */
+const forced = (pos: ShortPosition, locked: number, price: number) => price >= pos.entry * MARGIN_CALL || locked <= price * pos.shares;
+/** Read-only forecast of the next dawn, using the same rules as settlement so warnings cannot drift from it. */
+export function assessShort(e: EstateState, stockId: string) {
+  const pos = shortsOf(e)[stockId];
+  if (!pos) return undefined;
+  const stock = registries.get<Stock>("stocks", stockId), price = e.exchange?.quotes[stockId]?.price ?? pos.entry;
+  const next = shortCharges(pos, stock, e.day + 1);
+  const lockedAfter = Math.max(0, pos.locked - next.total);
+  const priceTrigger = Math.ceil(pos.entry * MARGIN_CALL), fundsTrigger = Math.ceil(lockedAfter / pos.shares);
+  return { price, dailyFee: next.fee, dividendOwed: pos.shares * (stock?.dividend ?? 0), nextCharges: next.total, lockedAfter,
+    priceTrigger, fundsTrigger, trigger: Math.min(priceTrigger, fundsTrigger),
+    atRiskNow: forced(pos, pos.locked, price), atRiskAtDawn: forced(pos, lockedAfter, price) };
+}
 const log = (x: ReturnType<typeof exchangeFor>, day: number, text: string) => [{ day, text }, ...x.ledger].slice(0, 40);
 
 export function openShort(e: EstateState, stockId: string, quantity: number): EstateState | string {
@@ -52,9 +72,8 @@ export function settleShorts(e: EstateState): EstateState {
   let gold = e.gold, ledger = x.ledger;
   for (const [id, pos] of Object.entries(x.shorts)) {
     const s = registries.get<Stock>("stocks", id), price = x.quotes[id]?.price ?? pos.entry;
-    const owed = Math.ceil(pos.entry * pos.shares * SHORT_BORROW_RATE) + (e.day % 7 === 0 ? pos.shares * (s?.dividend ?? 0) : 0);
-    const locked = Math.max(0, pos.locked - owed);
-    if (price >= pos.entry * MARGIN_CALL || locked <= price * pos.shares) {
+    const locked = Math.max(0, pos.locked - shortCharges(pos, s, e.day).total);
+    if (forced(pos, locked, price)) {
       const back = Math.max(0, Math.floor(locked - price * pos.shares));
       gold += back;
       ledger = [{ day: e.day, text: `Margin call: broker bought back ${pos.shares} ${s?.symbol ?? id} at ${price}g; ${back}g collateral returned.` }, ...ledger];

@@ -14,6 +14,7 @@ import { isChild, UPBRINGING_MIN_AGE } from "./upbringing";
 import { lifeStage } from "./ageing";
 import { allTerritories, governanceFor, UNREST_STRIKE } from "./governance";
 import { travelFor } from "./travel";
+import { activePeril, hazardEffect } from "./voyageHazards";
 import { cadetBranches, cadetMood, cadetTribute, nextTributeDay } from "./cadets";
 import { cadetAppealEffect } from "./cadetAppeals";
 import { allRivals, rivalRenown, RIVAL_GRACE_DAYS } from "./rivals";
@@ -52,6 +53,9 @@ export function morningDesk(e: EstateState, party: Character[]): DeskItem[] {
   if (appeal) add({ id: "cadet-appeal", section: "decision", urgent: e.day >= appeal.dueDay, title: appeal.name, detail: `${appeal.branchName} asks for your help. Answer through Day ${appeal.dueDay}; silence means ${cadetAppealEffect(appeal, "refuse")}.`, view: "family", action: "Answer your kin" });
   const raid = e.defense?.pending;
   if (raid) add({ id: "raid", section: "decision", urgent: true, title: "Raiders at the gates", detail: `A ${raid.who} with ${raid.foes.length} foes threatens the manor. Sleeping leaves the household to hold alone.`, view: "manor", action: "Go to the manor" });
+
+  const peril = activePeril(e), fallback = peril?.options.find((o) => o.id === peril.defaultId);
+  if (peril) add({ id: "voyage-peril", section: "decision", urgent: true, title: peril.name, detail: `Your vessel needs orders today. Answer in the card above${fallback ? `; without orders the crew will ${fallback.label.charAt(0).toLowerCase()}${fallback.label.slice(1)} (${hazardEffect(e, fallback)})` : ""}.` });
 
   const event = householdEvents().find((x) => x.id === e.pendingEvent?.id);
   if (event && e.pendingEvent?.day === e.day && eventEligible(e, event)) add({ id: "visitor", section: "decision", title: event.name, detail: "A caller waits at the gate. Answer in the card above, or let the day pass." });

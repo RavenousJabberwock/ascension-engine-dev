@@ -6,7 +6,7 @@ import { registries } from "../../registries/registry";
 import { ABILITY_KEYS } from "../../core/creation";
 import type { Character } from "../../core/entities";
 import {
-  MAX_ENERGY, TRAIN_ENERGY, buy, dailyIncome, dailyUpkeep, doJob, endDay, jobChance, sell,
+  MAX_ENERGY, TRAIN_ENERGY, buy, dailyIncome, dailyUpkeep, doJob, endDay, jobBlocked, jobChance, sell,
   sellPrice, train, trainCost, upgradeCost, upgradeRoom, type EstateState, type Result,
 } from "../../core/estate";
 import { buildSaveFile, clearBrowserSave, downloadSave, importFromJson, saveToBrowser } from "../../persistence/save";
@@ -36,6 +36,8 @@ import { enchantItem } from "../../core/enchanting";
 import { createFollower } from "../../core/followers";
 import { Button } from "@/components/ui/button";
 import { DailyEvent } from "./DailyEvent";
+import { VoyageHazard } from "./VoyageHazard";
+import { answerVoyageHazard, rollVoyageHazard } from "../../core/voyageHazards";
 import { drawDailyEvent, householdEvents, resolveDailyEvent } from "../../core/dailyEvents";
 import { buyPrice, setRegionalCondition } from "../../core/livingWorld";
 import { MarketCondition, RegionalNews } from "./RegionalNews";
@@ -180,6 +182,12 @@ export function PlayScreen({ state }: { state: AscensionState }) {
   };
   const chooseEvent = (id: string) => {
     const r = resolveDailyEvent(estate, party, id);
+    if (typeof r === "string") return flash(r);
+    gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
+    flash(r.message);
+  };
+  const choosePeril = (id: string) => {
+    const r = answerVoyageHazard(estate, party, id);
     if (typeof r === "string") return flash(r);
     gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } });
     flash(r.message);
@@ -336,6 +344,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
             <Button variant="secondary" onClick={() => { const r = resolveRaid(estate, party); gameStore.setState({ estate: r.estate, characters: { ...state.characters, ...Object.fromEntries(r.party.map((c) => [c.id, c])) } }); flash(r.estate.log[0]?.text ?? "Raid resolved."); }}>Let the household hold</Button>
           </div>
         </section>}
+        {!estate.adventure && <VoyageHazard estate={estate} onChoose={choosePeril} />}
         {!estate.adventure && <DailyEvent estate={estate} onChoose={chooseEvent} />}
         {!estate.adventure && view !== "tavern" && <TavernNotice estate={estate} open={() => setView("tavern")} />}
         {estate.adventure && view !== "adventure" && <Button className="mt-4" variant="outline" onClick={() => setView("adventure")}>Return to {estate.adventure.raid ? "the manor defence" : estate.adventure.caravan ? "the caravan ambush" : estate.adventure.job ? "the town job" : registries.get("adventures", estate.adventure.siteId)?.name}</Button>}
@@ -496,10 +505,10 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               <p className="text-xs text-muted-foreground">
                 Uses {String(j["ability"])} · pays {String(j["payMin"])}–{String(j["payMax"])}g · {String(j["energy"])} energy · {jobChance(active, j)}% success
               </p>
-              <button type="button" className={`${btn} mt-3`} disabled={en(active) < Number(j["energy"])} onClick={() => apply(doJob(estate, active, j))}>
+              <button type="button" className={`${btn} mt-3`} disabled={Boolean(jobBlocked(estate, active, j))} onClick={() => apply(doJob(estate, active, j))}>
                 Send {active.name}
               </button>
-              <button type="button" className={`${btn} mt-3 ml-2`} disabled={en(active) < Number(j["energy"])} onClick={() => setFocusJob(j.id)}>
+              <button type="button" className={`${btn} mt-3 ml-2`} disabled={Boolean(jobBlocked(estate, active, j))} onClick={() => setFocusJob(j.id)}>
                 Do it by hand (mini-game)
               </button>
               {focusJob === j.id && (
@@ -508,7 +517,7 @@ export function PlayScreen({ state }: { state: AscensionState }) {
                   onDone={(bonus) => { setFocusJob(null); apply(doJob(estate, active, j, bonus)); }} />
               )}
               {Boolean(j["battle"]) && (
-                <button type="button" className={`${btn} mt-3 ml-2`} disabled={en(active) < Number(j["energy"]) || Boolean(estate.adventure)} onClick={() => { const next = startJobBattle(estate, active, j.id); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }}>
+                <button type="button" className={`${btn} mt-3 ml-2`} disabled={Boolean(jobBlocked(estate, active, j)) || Boolean(estate.adventure)} onClick={() => { const next = startJobBattle(estate, active, j.id); if (typeof next === "string") return flash(next); setEstate(next); setView("adventure"); }}>
                   Fight it out (turn-based, better pay)
                 </button>
               )}
@@ -757,6 +766,14 @@ export function PlayScreen({ state }: { state: AscensionState }) {
               {registries.all("worldEvents").map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
             </select>
             <Button variant="outline" size="sm" onClick={() => setEstate(drawDailyEvent(estate))}>Draw a visitor</Button>
+            <Button variant="outline" size="sm" disabled={!estate.travel?.voyage || Boolean(estate.travel.voyage.hazard)} onClick={() => {
+              const travel = estate.travel, voyage = travel?.voyage;
+              const kind = voyage ? String(registries.get("passages", voyage.passageId)?.["kind"] ?? "ship") : "ship";
+              const picks = [0, Math.random(), 0];
+              const hazard = voyage ? rollVoyageHazard(kind, estate.day, 1, () => picks.shift() ?? 0) : undefined;
+              if (!travel || !voyage || !hazard) return flash("Board a passage first.");
+              setEstate({ ...estate, travel: { ...travel, voyage: { ...voyage, hazard: { ...hazard, day: estate.day } } } });
+            }}>Meet a voyage peril</Button>
             <label className="block text-xs text-muted-foreground" htmlFor="debug-event">Choose visitor</label>
             <select id="debug-event" className="w-full rounded border border-border bg-background p-2 text-foreground" value={estate.pendingEvent?.id ?? ""} onChange={(e) => {
               const id = e.target.value;

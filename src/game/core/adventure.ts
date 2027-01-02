@@ -13,6 +13,7 @@ import { raidOutcome } from "./defense";
 import { rollArtifact } from "./artifacts";
 import { battleBanter, speechTurnKey, type BattleSpeech } from "./chatter";
 import { runModScripts } from "./mods";
+import { completeJob, jobBlocked } from "./jobs";
 import { bestTent, overloaded } from "./storage";
 import { forageExtra } from "./minigames";
 import { destinationBlocked, HOME_REGION, travelFor } from "./travel";
@@ -131,8 +132,8 @@ export function startJobBattle(e: EstateState, c: Character, jobId: string): Est
   if (!job || !fight) return "That job has no fight.";
   if (e.adventure) return "Return from your current journey first.";
   if (!canPerformStrenuous(c)) return `${c.name} is not fit to fight.`;
+  const blocked = jobBlocked(e, c, job); if (blocked) return blocked;
   const cost = Number(job["energy"]);
-  if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
   const units = [...partyUnits(e, [c]), ...foeUnits(fight.foes, 1 + e.day / 300)];
   const order = [...units].sort((a, b) => b.speed - a.speed).map((u) => u.id);
   const battle: TurnBattle = { units, order, cursor: 0, round: 1, result: "active", tile: "town", log: [fight.intro] };
@@ -376,9 +377,9 @@ export function resolveBattle(e: EstateState, party: Character[], random: () => 
     let estate: EstateState = { ...e, gold: e.gold + pay, inventory, pets, adventure: undefined,
       log: [{ day: e.day, text: won ? `${worker?.name} fought through "${job?.name}" and earned ${pay} gold.` : `${worker?.name} was beaten during "${job?.name}" and got only ${pay} gold.` }, ...e.log].slice(0, 60) };
     if (won) estate = rollArtifact(estate, { jobId: s.job.id }, random).estate;
-    let scripted = battleVictoryMods(estate, nextParty, won);
-    scripted = runModScripts("onJobComplete", scripted.estate, scripted.party);
-    return scripted;
+    const scripted = battleVictoryMods(estate, nextParty, won);
+    // Battle-only pay, loot, artifact and victory scripts stay above; completion itself is shared with ordinary jobs.
+    return completeJob(scripted.estate, scripted.party, won);
   }
   if (raid) {
     const pets = e.pets?.map((p) => b.units.some((u) => u.petId === p.id) && b.result === "victory" ? petXp(p, 20) : p);

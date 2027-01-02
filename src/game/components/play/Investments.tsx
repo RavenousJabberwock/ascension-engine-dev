@@ -33,7 +33,8 @@ export function Investments({ estate, update, openExchange }: { estate: EstateSt
       <p className="mt-2">{s.shares} borrowed shares · entry {gold(s.entry)} · quote {gold(s.price)}</p>
       <p>Broker-held funds {gold(s.locked)} · buy-back value {gold(s.coverValue)} · equity estimate {gold(s.equity)}</p>
       <p className="mt-1 text-muted-foreground">Borrow fee {gold(s.dailyFee)} per dawn · dividends owed {gold(s.dividendOwed)} on dividend days.</p>
-      {s.marginRisk && <p className="mt-2 text-destructive">Margin-call risk at current quote; the broker checks again at dawn.</p>}
+      <p className="mt-1 text-muted-foreground">Forced buy-back if the next dawn's quote reaches {gold(s.trigger)}, counted after {gold(s.nextCharges)} of dawn charges. Equity above is before those charges and is an estimate, not a guaranteed exit value.</p>
+      {s.marginRisk && <p className="mt-2 text-destructive">Margin-call risk: at today's quote the next dawn's charges would force a buy-back.</p>}
     </article>)}</div>}
     <h3 className="mt-6 text-lg text-primary">Upcoming obligations</h3>
     {p.obligations.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No scheduled obligations.</p> : <ol className="mt-3 divide-y divide-border">{p.obligations.map(s => <li key={s.label} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><div><p>{s.label}</p><p className="mt-1 text-xs text-muted-foreground">{investmentDate(s.day)} · {Math.max(0, s.day - estate.day)} days remaining</p></div><strong className="font-mono">{gold(s.amount)}</strong></li>)}</ol>}

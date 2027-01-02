@@ -31,6 +31,11 @@ export const bondPayout = (b: Bond, principal: number) => principal + Math.floor
 /** Early redemption returns 90% of principal and forfeits all interest. */
 export const earlyRedemption = (h: BondHolding) => Math.floor(h.principal * 0.9);
 export const allStocks = () => registries.all<Stock>("stocks");
+/** The one dividend calendar: payouts, short obligations and every preview read it. */
+export const DIVIDEND_INTERVAL = 7;
+export const isDividendDay = (day: number) => day % DIVIDEND_INTERVAL === 0;
+/** The next dividend dawn strictly after the given day. */
+export const nextDividendDay = (day: number) => day + (DIVIDEND_INTERVAL - day % DIVIDEND_INTERVAL);
 export const brokerageFee = (value: number) => Math.max(1, Math.ceil(value * 0.01));
 const claimed = (e: EstateState) => Object.keys(e.quests ?? {}).filter(id => e.quests?.[id]?.claimedDay !== undefined);
 export function exchangeFor(e: EstateState): ExchangeState {
@@ -70,7 +75,7 @@ export function advanceExchange(e: EstateState): EstateState {
     const price = Math.max(5, Math.min(s.basePrice * 10, Math.round(previous * (1 + change))));
     const reasons = [event ? `${registries.get("worldEvents", eventId)?.name ?? eventId}: ${event > 0 ? "+" : ""}${Math.round(event * 100)}% pressure` : "", seasonal ? `${season?.name}: seasonal demand` : "", impact ? "Household commerce, contracts or secured routes" : "", "Market speculation"].filter(Boolean);
     quotes[s.id] = { price, previous, history: [...(old?.history ?? []), { day: e.day, price }].slice(-30), reasons };
-    if (e.day % 7 === 0) dividends += (x.holdings[s.id]?.shares ?? 0) * s.dividend;
+    if (isDividendDay(e.day)) dividends += (x.holdings[s.id]?.shares ?? 0) * s.dividend;
   }
   const ledger = [{ day: e.day, text: `Exchange closes: ${eventId ? registries.get("worldEvents", eventId)?.name : "steady regional trade"}.${dividends ? ` Dividends paid: ${dividends}g.` : ""}` }, ...x.ledger].slice(0, 40);
   const due = (x.bonds ?? []).filter(h => h.maturesDay <= e.day), matured = due.reduce((s, h) => s + h.payout, 0);

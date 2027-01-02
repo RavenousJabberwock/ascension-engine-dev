@@ -36,6 +36,9 @@ import { advanceTavern, type TavernState } from "./tavern";
 import { advanceFarming, type FarmingState } from "./farming";
 import type { RefugeState } from "./refuge";
 import { runModScripts, type ModScriptState } from "./mods";
+import { completeJob, jobBlocked } from "./jobs";
+import { advanceVoyageHazard } from "./voyageHazards";
+export { jobBlocked } from "./jobs";
 
 export interface EstateState {
   /** Owned ships and airships; optional for older saves. */
@@ -127,8 +130,8 @@ export function jobChance(c: Character, job: RegistryEntry): number {
 }
 
 export function doJob(e: EstateState, c: Character, job: RegistryEntry, bonus = 0): Result | string {
+  const blocked = jobBlocked(e, c, job); if (blocked) return blocked;
   const cost = Number(job["energy"]);
-  if ((e.energy[c.id] ?? 0) < cost) return `${c.name} is too tired.`;
   const chance = bonus > 0 ? Math.min(99, jobChance(c, job) + bonus) : jobChance(c, job);
   const ok = roll(100) <= chance;
   const min = Number(job["payMin"]), max = Number(job["payMax"]);
@@ -140,8 +143,8 @@ export function doJob(e: EstateState, c: Character, job: RegistryEntry, bonus = 
   const message = ok
     ? `${c.name} completed "${job.name}" and earned ${pay} gold.`
     : `${c.name} botched "${job.name}" and got only ${pay} gold.`;
-  next = log(ok ? recordExchangeAction(next, "job") : next, message, Boolean(job["fadeToBlack"]));
-  const scripted = runModScripts("onJobComplete", next, [character]);
+  next = log(next, message, Boolean(job["fadeToBlack"]));
+  const scripted = completeJob(next, [character], ok);
   character = scripted.party[0] ?? character;
   return { estate: scripted.estate, character, fade: Boolean(job["fadeToBlack"]), message };
 }
@@ -244,6 +247,8 @@ export function endDay(e: EstateState, party: Character[]): { estate: EstateStat
   if (e.defense?.pending) { const r = resolveRaid(estate, raidParty); estate = r.estate; raidParty = r.party; }
   const raid = rollRaid(estate, raidParty);
   const rivalDawn = advanceRivalMoves(raid.estate);
-  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settlePortCargo(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(rivalDawn))))))))))), raid.party));
-  return runModScripts("onDawn", dawn, raid.party);
+  // A peril left without orders is settled first: its delay or cargo loss must precede cargo payment, loan collection and landing.
+  const perils = advanceVoyageHazard(rivalDawn, raid.party);
+  const dawn = advanceTavern(homeChatter(advanceTravel(drawDailyEvent(advanceLending(settlePortCargo(settleShortsOnce(advanceExchange(advanceCaravans(advanceWeather(advanceRegion(advancePolitics(advanceGovernance(perils.estate))))))))))), perils.party));
+  return runModScripts("onDawn", dawn, perils.party);
 }

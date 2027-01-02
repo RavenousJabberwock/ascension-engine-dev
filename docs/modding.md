@@ -89,3 +89,7 @@ The kind chooses the full-support extra effect: aid adds half the granted gold t
 Rival definitions may optionally include `maneuver.reckoning` with `name` and `description`; old maneuvers may omit it and receive fallback reckoning text. `rivalStances` definitions use `id`, `name`, `description`, integer `hostility` (0–100) and `severity` (1–3). The highest reached threshold determines the stance and multiplier. New challenges save that multiplier and their text; existing challenges without it keep normal damage. Stance definitions change display and damage, not the fixed diplomacy costs, feud-priority threshold or reckoning-reset rules.
 
 `stewardPolicies` definitions use `id`, `name`, `description`, integer `restStress` (0–100) and a `prefers` list ordered from `gold`, `items` and `recovery`. Optional `spread: true` shares idle hands evenly across duties, and `manual: true` makes the steward change nothing.
+
+## Voyage hazards
+
+`voyageHazards` entries use `kind` (`ship`/`airship`), `description`, `default` and two to four `options`. Each option needs a unique `id`, a `label` and an `outcome` sentence, and may set `gold` (negative is a cost), `delay` (0–5 days), `cargoLoss` (0–100 percent of contracted cargo payment), `stress` and `morale` (−50 to 50, applied to the whole household). `default` must name an option that costs no gold; the crew takes it when the player gives no orders, so a crossing can never strand a household. A hazard is copied onto the voyage when it is rolled, so editing or removing a pack does not change a peril already met.

@@ -22,10 +22,10 @@ export function portCargoBlocked(e: EstateState, id: string, quantity: number): 
   if (e.gold < q.cost + q.fare) return 'Not enough gold for cargo and crossing together.';
   return null;
 }
-export function boardPortCargo(e: EstateState, id: string, quantity: number, bonus = 0): EstateState | string {
+export function boardPortCargo(e: EstateState, id: string, quantity: number, bonus = 0, random: () => number = Math.random): EstateState | string {
   const blocked = portCargoBlocked(e, id, quantity); if (blocked) return blocked;
   const q = portCargoQuote(e, id, quantity, bonus); if (!q) return 'No freight contract on this route.';
-  const boarded = boardPassage(e, id); if (typeof boarded === 'string') return boarded;
+  const boarded = boardPassage(e, id, random); if (typeof boarded === 'string') return boarded;
   const travel = travelFor(boarded), voyage = travel.voyage;
   if (!voyage) return 'No passage is underway.';
   return { ...boarded, gold: boarded.gold - q.cost,
